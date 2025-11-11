@@ -12,9 +12,10 @@ from math import comb
 class SortingNetwork(Env):
     metadata = {"render_modes": ["human"]}
 
-    def __init__(self, num_inputs, best_known=None, device="cuda"):
+    def __init__(self, num_inputs, best_known=None, device="cuda", return_gpu_tensors=True):
         super().__init__()
         self.device = device
+        self.return_gpu_tensors = return_gpu_tensors  # Performance optimization flag
 
         self.num_inputs = num_inputs
         self.best_known = best_known  # Not strictly used for logic, just info
@@ -104,7 +105,7 @@ class SortingNetwork(Env):
         1) Identify comparator (i, j)
         2) Compare-and-swap on all rows
         3) Compute inversions
-        4) Return shaped reward
+        4) Return shaped reward with progress-based feedback
         """
         i, j = self.action_pairs[action]
         self.actions_taken.append((i, j))
@@ -123,20 +124,25 @@ class SortingNetwork(Env):
         inversions_count = self._compute_unique_inversions(self.state)
 
         done = (inversions_count == 0)
+        
+        # Simple sparse reward: negative of remaining inversions ratio, big bonus when done
         if done:
-            reward = 1.0
+            reward = 10.0  # Large positive reward for success
+            
             # Update best-known if needed
             if len(self.actions_taken) < self.best_found:
                 self.best_found = len(self.actions_taken)
                 self.best_actions = self.actions_taken.copy()
-                print(f"New best found: {self.best_found} comparators")
+                print(f"🎉 New best found: {self.best_found} comparators (target: {self.best_known})")
         else:
-            # negative shaping: ~ -1.x
-            reward = -(inversions_count / self.max_inversions) - 1.0
-
+            # Simple penalty: negative inversions remaining (normalized)
+            reward = -(inversions_count / self.max_inversions) - 0.01  # Small step penalty
+        
         self.prev_inversions = inversions_count
         obs = self._get_observation()
-        info = {}
+        info = {
+            'inversions': inversions_count,
+        }
         return obs, reward, done, False, info
 
     def reset(self, *, seed=None, options=None):
@@ -154,8 +160,17 @@ class SortingNetwork(Env):
 
     def _get_observation(self):
         """
-        Return the entire (2^n, n) bit matrix as a flattened 1D float32 tensor
-        for the agent.
+        Return the entire (2^n, n) bit matrix as a flattened 1D tensor.
+        
+        Performance modes:
+        - return_gpu_tensors=True: Returns GPU tensor (fast, avoids CPU↔GPU transfers)
+        - return_gpu_tensors=False: Returns numpy array (compatible, but slow)
         """
-        # shape (2^n * n)
-        return self.state.view(-1).detach().cpu().numpy().astype(np.float32)
+        if self.return_gpu_tensors:
+            # Fast path: keep data on GPU, return as tensor
+            # This avoids expensive GPU→CPU→GPU transfers
+            return self.state.view(-1).detach()
+        else:
+            # Slow path: convert to numpy (for compatibility)
+            # This causes GPU→CPU transfer every step
+            return self.state.view(-1).detach().cpu().numpy().astype(np.float32)

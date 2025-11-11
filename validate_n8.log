@@ -1,0 +1,1198 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Using device: cuda
+======================================================================
+VALIDATION RUN: Sorting Network n=8
+======================================================================
+Goal: Check if approach can find ANY solution for n=8
+Running 3000 episodes - faster test before n=14
+======================================================================
+
+Environment: 2,048 obs, 28 actions
+Q-Network: 1,851,420 parameters
+
+Validation config: 3000 episodes, max 38 steps
+
+/workspace/sortingnets/sortingnets/trainer.py:71: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler() if use_mixed_precision else None
+✓ GPU tensor mode enabled - avoiding CPU↔GPU transfers
+✓ Mixed precision training: True
+✓ Learning frequency: every 4 steps
+
+/workspace/sortingnets/sortingnets/trainer.py:220: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+Episode 10/3000:
+  Avg reward (last 10): -11.325
+  Avg loss (last 100): 0.0087
+  Avg Q-value (last 100): 0.000
+  Epsilon: 0.997
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 20/3000:
+  Avg reward (last 10): -11.867
+  Avg loss (last 100): 0.0001
+  Avg Q-value (last 100): 0.000
+  Epsilon: 0.994
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 30/3000:
+  Avg reward (last 10): -11.443
+  Avg loss (last 100): 0.0058
+  Avg Q-value (last 100): -0.251
+  Epsilon: 0.991
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 40/3000:
+  Avg reward (last 10): -11.674
+  Avg loss (last 100): 0.0003
+  Avg Q-value (last 100): -0.251
+  Epsilon: 0.988
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 50/3000:
+  Avg reward (last 10): -11.442
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): -0.267
+  Epsilon: 0.984
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 60/3000:
+  Avg reward (last 10): -10.315
+  Avg loss (last 100): 0.0060
+  Avg Q-value (last 100): -0.267
+  Epsilon: 0.981
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 70/3000:
+  Avg reward (last 10): -9.829
+  Avg loss (last 100): 0.0001
+  Avg Q-value (last 100): -0.325
+  Epsilon: 0.978
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 80/3000:
+  Avg reward (last 10): -10.877
+  Avg loss (last 100): 0.0028
+  Avg Q-value (last 100): -0.459
+  Epsilon: 0.975
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 90/3000:
+  Avg reward (last 10): -10.542
+  Avg loss (last 100): 0.0032
+  Avg Q-value (last 100): -0.684
+  Epsilon: 0.972
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 100/3000:
+  Avg reward (last 10): -9.861
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): -0.707
+  Epsilon: 0.969
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 0.157 (2.9%)
+  env_step: 0.654 (12.0%)
+  episode_total: 5.441 (100.0%)
+  learning: 4.459 (82.0%)
+  replay_push: 0.155 (2.9%)
+  step_total: 5.435 (99.9%)
+  target_update: 0.001 (0.0%)
+
+Episode 110/3000:
+  Avg reward (last 10): -10.773
+  Avg loss (last 100): 0.0050
+  Avg Q-value (last 100): -0.707
+  Epsilon: 0.966
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 120/3000:
+  Avg reward (last 10): -11.839
+  Avg loss (last 100): 0.0052
+  Avg Q-value (last 100): -0.707
+  Epsilon: 0.963
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 130/3000:
+  Avg reward (last 10): -11.277
+  Avg loss (last 100): 0.0052
+  Avg Q-value (last 100): -0.777
+  Epsilon: 0.960
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 140/3000:
+  Avg reward (last 10): -11.503
+  Avg loss (last 100): 0.0053
+  Avg Q-value (last 100): -0.777
+  Epsilon: 0.957
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 150/3000:
+  Avg reward (last 10): -8.881
+  Avg loss (last 100): 0.0053
+  Avg Q-value (last 100): -0.722
+  Epsilon: 0.953
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 160/3000:
+  Avg reward (last 10): -10.618
+  Avg loss (last 100): 0.0053
+  Avg Q-value (last 100): -0.761
+  Epsilon: 0.950
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 170/3000:
+  Avg reward (last 10): -10.583
+  Avg loss (last 100): 0.0055
+  Avg Q-value (last 100): -0.843
+  Epsilon: 0.947
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 180/3000:
+  Avg reward (last 10): -11.525
+  Avg loss (last 100): 0.0055
+  Avg Q-value (last 100): -0.875
+  Epsilon: 0.944
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 190/3000:
+  Avg reward (last 10): -11.800
+  Avg loss (last 100): 0.0056
+  Avg Q-value (last 100): -1.098
+  Epsilon: 0.941
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 200/3000:
+  Avg reward (last 10): -10.445
+  Avg loss (last 100): 0.0056
+  Avg Q-value (last 100): -1.105
+  Epsilon: 0.938
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 0.326 (2.5%)
+  env_step: 1.596 (12.4%)
+  episode_total: 12.822 (100.0%)
+  learning: 10.509 (82.0%)
+  replay_push: 0.353 (2.8%)
+  step_total: 12.809 (99.9%)
+  target_update: 0.003 (0.0%)
+
+Episode 210/3000:
+  Avg reward (last 10): -10.787
+  Avg loss (last 100): 0.0050
+  Avg Q-value (last 100): -1.208
+  Epsilon: 0.935
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 220/3000:
+  Avg reward (last 10): -12.351
+  Avg loss (last 100): 0.0038
+  Avg Q-value (last 100): -1.403
+  Epsilon: 0.932
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 230/3000:
+  Avg reward (last 10): -10.796
+  Avg loss (last 100): 0.0029
+  Avg Q-value (last 100): -1.411
+  Epsilon: 0.929
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 240/3000:
+  Avg reward (last 10): -10.341
+  Avg loss (last 100): 0.0022
+  Avg Q-value (last 100): -1.422
+  Epsilon: 0.926
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 250/3000:
+  Avg reward (last 10): -10.246
+  Avg loss (last 100): 0.0018
+  Avg Q-value (last 100): -1.429
+  Epsilon: 0.922
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 260/3000:
+  Avg reward (last 10): -10.464
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -1.429
+  Epsilon: 0.919
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 270/3000:
+  Avg reward (last 10): -9.777
+  Avg loss (last 100): 0.0013
+  Avg Q-value (last 100): -1.451
+  Epsilon: 0.916
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 280/3000:
+  Avg reward (last 10): -11.316
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -1.470
+  Epsilon: 0.913
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 290/3000:
+  Avg reward (last 10): -10.678
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -1.520
+  Epsilon: 0.910
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 300/3000:
+  Avg reward (last 10): -10.967
+  Avg loss (last 100): 0.0009
+  Avg Q-value (last 100): -1.658
+  Epsilon: 0.907
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 0.543 (2.7%)
+  env_step: 2.566 (12.6%)
+  episode_total: 20.339 (100.0%)
+  learning: 16.615 (81.7%)
+  replay_push: 0.555 (2.7%)
+  step_total: 20.320 (99.9%)
+  target_update: 0.004 (0.0%)
+
+Episode 310/3000:
+  Avg reward (last 10): -10.315
+  Avg loss (last 100): 0.0009
+  Avg Q-value (last 100): -1.725
+  Epsilon: 0.904
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 320/3000:
+  Avg reward (last 10): -10.257
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -1.762
+  Epsilon: 0.901
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 330/3000:
+  Avg reward (last 10): -10.235
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -1.750
+  Epsilon: 0.898
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 340/3000:
+  Avg reward (last 10): -11.094
+  Avg loss (last 100): 0.0009
+  Avg Q-value (last 100): -1.743
+  Epsilon: 0.894
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 350/3000:
+  Avg reward (last 10): -11.381
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -1.764
+  Epsilon: 0.891
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 360/3000:
+  Avg reward (last 10): -10.574
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -1.842
+  Epsilon: 0.888
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 370/3000:
+  Avg reward (last 10): -10.658
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -1.922
+  Epsilon: 0.885
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 380/3000:
+  Avg reward (last 10): -11.361
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -2.008
+  Epsilon: 0.882
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 390/3000:
+  Avg reward (last 10): -11.500
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -1.995
+  Epsilon: 0.879
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 400/3000:
+  Avg reward (last 10): -11.539
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -2.102
+  Epsilon: 0.876
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 0.778 (2.8%)
+  env_step: 3.465 (12.6%)
+  episode_total: 27.597 (100.0%)
+  learning: 22.516 (81.6%)
+  replay_push: 0.759 (2.8%)
+  step_total: 27.571 (99.9%)
+  target_update: 0.006 (0.0%)
+
+Episode 410/3000:
+  Avg reward (last 10): -11.493
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -2.090
+  Epsilon: 0.873
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 420/3000:
+  Avg reward (last 10): -11.167
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -2.209
+  Epsilon: 0.870
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 430/3000:
+  Avg reward (last 10): -11.073
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -2.199
+  Epsilon: 0.867
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 440/3000:
+  Avg reward (last 10): -10.295
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -2.336
+  Epsilon: 0.863
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 450/3000:
+  Avg reward (last 10): -11.579
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -2.379
+  Epsilon: 0.860
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 460/3000:
+  Avg reward (last 10): -10.688
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -2.517
+  Epsilon: 0.857
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 470/3000:
+  Avg reward (last 10): -11.169
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -2.731
+  Epsilon: 0.854
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 480/3000:
+  Avg reward (last 10): -11.636
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -2.855
+  Epsilon: 0.851
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 490/3000:
+  Avg reward (last 10): -12.473
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -2.995
+  Epsilon: 0.848
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 500/3000:
+  Avg reward (last 10): -11.458
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -3.026
+  Epsilon: 0.845
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 1.087 (3.1%)
+  env_step: 4.450 (12.5%)
+  episode_total: 35.485 (100.0%)
+  learning: 28.870 (81.4%)
+  replay_push: 0.977 (2.8%)
+  step_total: 35.452 (99.9%)
+  target_update: 0.007 (0.0%)
+
+Episode 510/3000:
+  Avg reward (last 10): -10.747
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -3.041
+  Epsilon: 0.842
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 520/3000:
+  Avg reward (last 10): -11.131
+  Avg loss (last 100): 0.0010
+  Avg Q-value (last 100): -3.235
+  Epsilon: 0.839
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 530/3000:
+  Avg reward (last 10): -11.364
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -3.240
+  Epsilon: 0.836
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 540/3000:
+  Avg reward (last 10): -11.829
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -3.457
+  Epsilon: 0.832
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 550/3000:
+  Avg reward (last 10): -12.592
+  Avg loss (last 100): 0.0011
+  Avg Q-value (last 100): -3.696
+  Epsilon: 0.829
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 560/3000:
+  Avg reward (last 10): -12.153
+  Avg loss (last 100): 0.0012
+  Avg Q-value (last 100): -3.795
+  Epsilon: 0.826
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 570/3000:
+  Avg reward (last 10): -10.807
+  Avg loss (last 100): 0.0012
+  Avg Q-value (last 100): -3.917
+  Epsilon: 0.823
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 580/3000:
+  Avg reward (last 10): -10.905
+  Avg loss (last 100): 0.0012
+  Avg Q-value (last 100): -4.060
+  Epsilon: 0.820
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 590/3000:
+  Avg reward (last 10): -10.824
+  Avg loss (last 100): 0.0012
+  Avg Q-value (last 100): -4.294
+  Epsilon: 0.817
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 600/3000:
+  Avg reward (last 10): -10.953
+  Avg loss (last 100): 0.0012
+  Avg Q-value (last 100): -4.368
+  Epsilon: 0.814
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 1.427 (3.3%)
+  env_step: 5.430 (12.5%)
+  episode_total: 43.429 (100.0%)
+  learning: 35.258 (81.2%)
+  replay_push: 1.193 (2.7%)
+  step_total: 43.389 (99.9%)
+  target_update: 0.008 (0.0%)
+
+Episode 610/3000:
+  Avg reward (last 10): -11.707
+  Avg loss (last 100): 0.0014
+  Avg Q-value (last 100): -4.658
+  Epsilon: 0.811
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 620/3000:
+  Avg reward (last 10): -11.737
+  Avg loss (last 100): 0.0014
+  Avg Q-value (last 100): -4.733
+  Epsilon: 0.808
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 630/3000:
+  Avg reward (last 10): -9.617
+  Avg loss (last 100): 0.0014
+  Avg Q-value (last 100): -4.683
+  Epsilon: 0.804
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 640/3000:
+  Avg reward (last 10): -11.892
+  Avg loss (last 100): 0.0015
+  Avg Q-value (last 100): -4.847
+  Epsilon: 0.801
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 650/3000:
+  Avg reward (last 10): -11.161
+  Avg loss (last 100): 0.0015
+  Avg Q-value (last 100): -5.047
+  Epsilon: 0.798
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 660/3000:
+  Avg reward (last 10): -10.707
+  Avg loss (last 100): 0.0015
+  Avg Q-value (last 100): -5.039
+  Epsilon: 0.795
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 670/3000:
+  Avg reward (last 10): -11.000
+  Avg loss (last 100): 0.0015
+  Avg Q-value (last 100): -5.080
+  Epsilon: 0.792
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 680/3000:
+  Avg reward (last 10): -11.443
+  Avg loss (last 100): 0.0015
+  Avg Q-value (last 100): -5.216
+  Epsilon: 0.789
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 690/3000:
+  Avg reward (last 10): -10.921
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -5.131
+  Epsilon: 0.786
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 700/3000:
+  Avg reward (last 10): -11.517
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -5.373
+  Epsilon: 0.783
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 1.798 (3.5%)
+  env_step: 6.386 (12.5%)
+  episode_total: 51.152 (100.0%)
+  learning: 41.424 (81.0%)
+  replay_push: 1.401 (2.7%)
+  step_total: 51.106 (99.9%)
+  target_update: 0.010 (0.0%)
+
+Episode 710/3000:
+  Avg reward (last 10): -11.549
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -5.399
+  Epsilon: 0.780
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 720/3000:
+  Avg reward (last 10): -10.361
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -5.461
+  Epsilon: 0.777
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 730/3000:
+  Avg reward (last 10): -12.592
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -5.454
+  Epsilon: 0.773
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 740/3000:
+  Avg reward (last 10): -12.165
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -5.576
+  Epsilon: 0.770
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 750/3000:
+  Avg reward (last 10): -11.530
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -5.575
+  Epsilon: 0.767
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 760/3000:
+  Avg reward (last 10): -11.886
+  Avg loss (last 100): 0.0016
+  Avg Q-value (last 100): -5.477
+  Epsilon: 0.764
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 770/3000:
+  Avg reward (last 10): -10.893
+  Avg loss (last 100): 0.0019
+  Avg Q-value (last 100): -5.495
+  Epsilon: 0.761
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 780/3000:
+  Avg reward (last 10): -11.497
+  Avg loss (last 100): 0.0019
+  Avg Q-value (last 100): -5.642
+  Epsilon: 0.758
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 790/3000:
+  Avg reward (last 10): -12.006
+  Avg loss (last 100): 0.0019
+  Avg Q-value (last 100): -6.005
+  Epsilon: 0.755
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 800/3000:
+  Avg reward (last 10): -14.119
+  Avg loss (last 100): 0.0020
+  Avg Q-value (last 100): -6.049
+  Epsilon: 0.752
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 2.212 (3.7%)
+  env_step: 7.304 (12.3%)
+  episode_total: 59.144 (100.0%)
+  learning: 47.851 (80.9%)
+  replay_push: 1.613 (2.7%)
+  step_total: 59.091 (99.9%)
+  target_update: 0.011 (0.0%)
+
+Episode 810/3000:
+  Avg reward (last 10): -11.964
+  Avg loss (last 100): 0.0020
+  Avg Q-value (last 100): -6.141
+  Epsilon: 0.749
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 820/3000:
+  Avg reward (last 10): -11.559
+  Avg loss (last 100): 0.0022
+  Avg Q-value (last 100): -6.395
+  Epsilon: 0.746
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 830/3000:
+  Avg reward (last 10): -11.894
+  Avg loss (last 100): 0.0023
+  Avg Q-value (last 100): -6.538
+  Epsilon: 0.742
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 840/3000:
+  Avg reward (last 10): -12.041
+  Avg loss (last 100): 0.0023
+  Avg Q-value (last 100): -6.497
+  Epsilon: 0.739
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 850/3000:
+  Avg reward (last 10): -11.473
+  Avg loss (last 100): 0.0022
+  Avg Q-value (last 100): -6.586
+  Epsilon: 0.736
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 860/3000:
+  Avg reward (last 10): -11.673
+  Avg loss (last 100): 0.0022
+  Avg Q-value (last 100): -6.596
+  Epsilon: 0.733
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 870/3000:
+  Avg reward (last 10): -11.845
+  Avg loss (last 100): 0.0022
+  Avg Q-value (last 100): -6.756
+  Epsilon: 0.730
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 880/3000:
+  Avg reward (last 10): -10.846
+  Avg loss (last 100): 0.0021
+  Avg Q-value (last 100): -6.979
+  Epsilon: 0.727
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 890/3000:
+  Avg reward (last 10): -11.853
+  Avg loss (last 100): 0.0021
+  Avg Q-value (last 100): -7.085
+  Epsilon: 0.724
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 900/3000:
+  Avg reward (last 10): -12.294
+  Avg loss (last 100): 0.0019
+  Avg Q-value (last 100): -7.364
+  Epsilon: 0.721
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 2.665 (4.0%)
+  env_step: 8.277 (12.3%)
+  episode_total: 67.266 (100.0%)
+  learning: 54.307 (80.7%)
+  replay_push: 1.832 (2.7%)
+  step_total: 67.206 (99.9%)
+  target_update: 0.013 (0.0%)
+
+Episode 910/3000:
+  Avg reward (last 10): -12.413
+  Avg loss (last 100): 0.0019
+  Avg Q-value (last 100): -7.413
+  Epsilon: 0.718
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 920/3000:
+  Avg reward (last 10): -13.202
+  Avg loss (last 100): 0.0019
+  Avg Q-value (last 100): -7.618
+  Epsilon: 0.714
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 930/3000:
+  Avg reward (last 10): -13.394
+  Avg loss (last 100): 0.0019
+  Avg Q-value (last 100): -8.009
+  Epsilon: 0.711
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 940/3000:
+  Avg reward (last 10): -12.219
+  Avg loss (last 100): 0.0019
+  Avg Q-value (last 100): -8.033
+  Epsilon: 0.708
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 950/3000:
+  Avg reward (last 10): -12.129
+  Avg loss (last 100): 0.0018
+  Avg Q-value (last 100): -8.271
+  Epsilon: 0.705
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 960/3000:
+  Avg reward (last 10): -11.812
+  Avg loss (last 100): 0.0018
+  Avg Q-value (last 100): -8.377
+  Epsilon: 0.702
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 970/3000:
+  Avg reward (last 10): -11.776
+  Avg loss (last 100): 0.0018
+  Avg Q-value (last 100): -8.569
+  Epsilon: 0.699
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 980/3000:
+  Avg reward (last 10): -12.415
+  Avg loss (last 100): 0.0020
+  Avg Q-value (last 100): -8.588
+  Epsilon: 0.696
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 990/3000:
+  Avg reward (last 10): -11.884
+  Avg loss (last 100): 0.0020
+  Avg Q-value (last 100): -8.574
+  Epsilon: 0.693
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1000/3000:
+  Avg reward (last 10): -11.068
+  Avg loss (last 100): 0.0020
+  Avg Q-value (last 100): -8.482
+  Epsilon: 0.690
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 3.172 (4.2%)
+  env_step: 9.264 (12.3%)
+  episode_total: 75.273 (100.0%)
+  learning: 60.582 (80.5%)
+  replay_push: 2.048 (2.7%)
+  step_total: 75.207 (99.9%)
+  target_update: 0.014 (0.0%)
+
+Episode 1010/3000:
+  Avg reward (last 10): -12.246
+  Avg loss (last 100): 0.0024
+  Avg Q-value (last 100): -8.818
+  Epsilon: 0.687
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1020/3000:
+  Avg reward (last 10): -12.865
+  Avg loss (last 100): 0.0024
+  Avg Q-value (last 100): -8.883
+  Epsilon: 0.683
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1030/3000:
+  Avg reward (last 10): -10.477
+  Avg loss (last 100): 0.0024
+  Avg Q-value (last 100): -8.378
+  Epsilon: 0.680
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1040/3000:
+  Avg reward (last 10): -13.504
+  Avg loss (last 100): 0.0025
+  Avg Q-value (last 100): -8.521
+  Epsilon: 0.677
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1050/3000:
+  Avg reward (last 10): -12.489
+  Avg loss (last 100): 0.0025
+  Avg Q-value (last 100): -8.744
+  Epsilon: 0.674
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1060/3000:
+  Avg reward (last 10): -13.525
+  Avg loss (last 100): 0.0025
+  Avg Q-value (last 100): -8.921
+  Epsilon: 0.671
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1070/3000:
+  Avg reward (last 10): -11.433
+  Avg loss (last 100): 0.0024
+  Avg Q-value (last 100): -8.766
+  Epsilon: 0.668
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1080/3000:
+  Avg reward (last 10): -13.276
+  Avg loss (last 100): 0.0024
+  Avg Q-value (last 100): -8.837
+  Epsilon: 0.665
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1090/3000:
+  Avg reward (last 10): -12.533
+  Avg loss (last 100): 0.0021
+  Avg Q-value (last 100): -8.845
+  Epsilon: 0.662
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1100/3000:
+  Avg reward (last 10): -12.636
+  Avg loss (last 100): 0.0021
+  Avg Q-value (last 100): -9.083
+  Epsilon: 0.659
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 3.677 (4.4%)
+  env_step: 10.168 (12.3%)
+  episode_total: 82.736 (100.0%)
+  learning: 66.425 (80.3%)
+  replay_push: 2.238 (2.7%)
+  step_total: 82.663 (99.9%)
+  target_update: 0.015 (0.0%)
+
+Episode 1110/3000:
+  Avg reward (last 10): -12.121
+  Avg loss (last 100): 0.0022
+  Avg Q-value (last 100): -9.385
+  Epsilon: 0.656
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1120/3000:
+  Avg reward (last 10): -13.415
+  Avg loss (last 100): 0.0022
+  Avg Q-value (last 100): -9.334
+  Epsilon: 0.652
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1130/3000:
+  Avg reward (last 10): -12.291
+  Avg loss (last 100): 0.0022
+  Avg Q-value (last 100): -9.566
+  Epsilon: 0.649
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1140/3000:
+  Avg reward (last 10): -12.223
+  Avg loss (last 100): 0.0026
+  Avg Q-value (last 100): -9.870
+  Epsilon: 0.646
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1150/3000:
+  Avg reward (last 10): -13.309
+  Avg loss (last 100): 0.0026
+  Avg Q-value (last 100): -10.199
+  Epsilon: 0.643
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1160/3000:
+  Avg reward (last 10): -12.908
+  Avg loss (last 100): 0.0026
+  Avg Q-value (last 100): -10.081
+  Epsilon: 0.640
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1170/3000:
+  Avg reward (last 10): -12.828
+  Avg loss (last 100): 0.0027
+  Avg Q-value (last 100): -10.315
+  Epsilon: 0.637
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1180/3000:
+  Avg reward (last 10): -15.544
+  Avg loss (last 100): 0.0027
+  Avg Q-value (last 100): -11.149
+  Epsilon: 0.634
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1190/3000:
+  Avg reward (last 10): -12.595
+  Avg loss (last 100): 0.0027
+  Avg Q-value (last 100): -11.035
+  Epsilon: 0.631
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1200/3000:
+  Avg reward (last 10): -12.558
+  Avg loss (last 100): 0.0027
+  Avg Q-value (last 100): -11.303
+  Epsilon: 0.628
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 4.218 (4.7%)
+  env_step: 11.086 (12.3%)
+  episode_total: 90.486 (100.0%)
+  learning: 72.498 (80.1%)
+  replay_push: 2.436 (2.7%)
+  step_total: 90.407 (99.9%)
+  target_update: 0.016 (0.0%)
+
+Episode 1210/3000:
+  Avg reward (last 10): -12.393
+  Avg loss (last 100): 0.0027
+  Avg Q-value (last 100): -11.512
+  Epsilon: 0.624
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1220/3000:
+  Avg reward (last 10): -13.030
+  Avg loss (last 100): 0.0026
+  Avg Q-value (last 100): -11.460
+  Epsilon: 0.621
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1230/3000:
+  Avg reward (last 10): -13.561
+  Avg loss (last 100): 0.0026
+  Avg Q-value (last 100): -11.137
+  Epsilon: 0.618
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1240/3000:
+  Avg reward (last 10): -13.011
+  Avg loss (last 100): 0.0028
+  Avg Q-value (last 100): -10.919
+  Epsilon: 0.615
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1250/3000:
+  Avg reward (last 10): -13.915
+  Avg loss (last 100): 0.0033
+  Avg Q-value (last 100): -11.177
+  Epsilon: 0.612
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1260/3000:
+  Avg reward (last 10): -12.889
+  Avg loss (last 100): 0.0032
+  Avg Q-value (last 100): -10.912
+  Epsilon: 0.609
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1270/3000:
+  Avg reward (last 10): -13.268
+  Avg loss (last 100): 0.0029
+  Avg Q-value (last 100): -10.866
+  Epsilon: 0.606
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1280/3000:
+  Avg reward (last 10): -14.311
+  Avg loss (last 100): 0.0029
+  Avg Q-value (last 100): -11.338
+  Epsilon: 0.603
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1290/3000:
+  Avg reward (last 10): -13.729
+  Avg loss (last 100): 0.0029
+  Avg Q-value (last 100): -11.779
+  Epsilon: 0.600
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1300/3000:
+  Avg reward (last 10): -13.443
+  Avg loss (last 100): 0.0025
+  Avg Q-value (last 100): -11.808
+  Epsilon: 0.597
+  Best found: inf comparators
+  LR: 0.000500
+
+Timing Statistics (seconds):
+  action_selection: 4.827 (4.9%)
+  env_step: 12.037 (12.2%)
+  episode_total: 98.909 (100.0%)
+  learning: 79.101 (80.0%)
+  replay_push: 2.673 (2.7%)
+  step_total: 98.822 (99.9%)
+  target_update: 0.018 (0.0%)
+
+Episode 1310/3000:
+  Avg reward (last 10): -12.915
+  Avg loss (last 100): 0.0025
+  Avg Q-value (last 100): -12.185
+  Epsilon: 0.593
+  Best found: inf comparators
+  LR: 0.000500
+
+Episode 1320/3000:
+  Avg reward (last 10): -13.407
+  Avg loss (last 100): 0.0035
+  Avg Q-value (last 100): -12.334
+  Epsilon: 0.590
+  Best found: inf comparators
+  LR: 0.000500
+
