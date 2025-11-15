@@ -20,8 +20,7 @@ if __name__ == "__main__":
     print(f"PROFILING: Sorting Network n={n}")
     print("="*70)
     
-    # Enable GPU tensor returns for better performance
-    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device, return_gpu_tensors=True)
+    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device)
     
     input_dim = env.observation_space.shape[0]  # 2^12 * 12 = 49,152 floats!
     output_dim = env.action_space.n  # C(12,2) = 66 actions

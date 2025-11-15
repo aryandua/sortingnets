@@ -5,21 +5,13 @@ import torch
 import numpy as np
 
 class QNetwork(nn.Module):
-    def __init__(self, input_dim, output_dim, layer_size=256, num_layers=2):
+    def __init__(self, n, action_space):
         super().__init__()
-        layers = []
-        in_dim = input_dim
 
-        for _ in range(num_layers):
-            layers.append(nn.Linear(in_dim, layer_size))
-            layers.append(nn.ReLU())
-            in_dim = layer_size
-
-        layers.append(nn.Linear(in_dim, output_dim))
-        self.net = nn.Sequential(*layers)
-
+        self.embedding = nn.embedding(2**n, action_space)
+    
     def forward(self, x):
-        return self.net(x)
+        return nn.sum(self.embedding(x), dim=1)
     
 
 class ReplayBuffer:

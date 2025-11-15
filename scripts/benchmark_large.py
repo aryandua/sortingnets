@@ -13,7 +13,7 @@ def benchmark_mode(use_gpu_tensors, name, episodes=10):
     n = 10  # Larger problem!
     best_known = 29
     
-    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device, return_gpu_tensors=use_gpu_tensors)
+    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device)
     
     input_dim = env.observation_space.shape[0]  # 10,240 for n=10!
     output_dim = env.action_space.n

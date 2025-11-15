@@ -8,25 +8,21 @@ import numpy as np
 from gym import Env, spaces
 from math import comb
 
+def get_num_inversions(val) -> int:
+    # 00100 --> 2 inversions
+    # 0111000 --> 9 inversions
 
 class SortingNetwork(Env):
     metadata = {"render_modes": ["human"]}
 
-    def __init__(self, num_inputs, best_known=None, device="cuda", return_gpu_tensors=True):
+    def __init__(self, num_inputs, best_known=None, device="cuda"):
         super().__init__()
         self.device = device
-        self.return_gpu_tensors = return_gpu_tensors  # Performance optimization flag
 
         self.num_inputs = num_inputs
-        self.best_known = best_known  # Not strictly used for logic, just info
+        self.best_known = best_known 
 
-        # Number of possible states = 2^n
-        self.n_states = 2 ** num_inputs
-
-        # Generate all bit patterns [0..2^n-1], each as an n-bit vector
-        # shape: (2^n, n)
-        all_indices = torch.arange(self.n_states, device=self.device)
-        self.state = self._int_to_bits(all_indices, num_inputs)  # [2^n, n]
+        self.state = torch.arange(self.n_states, device=self.device)
         self.reset_state = self.state.clone()
 
         # Action space = all pairs (i,j) with i<j
@@ -34,114 +30,63 @@ class SortingNetwork(Env):
                                       for j in range(i+1, num_inputs)]
         self.action_space = spaces.Discrete(len(self.action_pairs))
 
-        # Observations = entire (2^n, n) matrix. We'll flatten to 1D for the agent.
-        low = np.zeros((self.n_states * num_inputs,), dtype=np.float32)
-        high = np.ones((self.n_states * num_inputs,), dtype=np.float32)
-        self.observation_space = spaces.Box(low=low, high=high, dtype=np.float32)
+        self.inversions_cache = torch.tensor([get_num_inversions(i) for i in range(self.n_states)], device="gpu")
+        self.observation_space = spaces.MultiDiscrete(np.array([num_inputs] * self.n_states))
 
-        # Precompute maximum inversions
-        # maxInversions = sum_{k=1..(n-1)} [comb(n,k)*(n-k)] is an upper bound
-        # but let's just compute the total from the unsorted initial patterns:
-        self.max_inversions = self._compute_unique_inversions(self.state)
-        self.prev_inversions = self.max_inversions
+        action_step_table = np.zeros(shape=(self.actions, self.n_states) dtype=np.uint64)
+        for action in self.action_pairs:
+            for state in self.state.numpy().cpu():
+                i, j = action
+                if ((state >> i) & 0x1 == 1) && ((state >> j) 0x1 == 0):
+                    new_state = state ^ ((1 << i) + (1 << j))
+                else:
+                    new_state = state
+                action_step_table[action][state] = new_state
+        self.action_step_table = torch.tensor(action_step_table, device=self.device)
 
-        # For tracking best discovered solutions
         self.best_actions = []
         self.best_found = float('inf')
         self.actions_taken = []
-
-    def _int_to_bits(self, x, n):
-        """
-        Convert an integer tensor x into an [len(x), n] bit tensor,
-        where n is the bit-width.
-        """
-        # x is shape [len], each row is a single integer
-        # We want shape [len, n], with 0/1 bits
-        # Torch built-in: torch.binary_encode only for strings, so we do manual.
-        # Easiest: shift and mask each bit from right-to-left
-        # But let's do vectorized approach:
-        # (x.unsqueeze(1) >> torch.arange(n)[None,:]) & 1
-        # then flip left-right. We'll do it directly:
-        bits = (x.unsqueeze(1) >> torch.arange(n, device=self.device)) & 1
-        # bits is shape [batch, n] from LSB -> MSB, we might want to flip columns:
-        bits = torch.flip(bits, dims=(1,)).float()
-        return bits
-
-    def _bits_to_int(self, bits):
-        """
-        Convert an [batch, n]-shaped bit tensor to an integer tensor shape [batch].
-        bits are from left->right, i.e. bits[:,0] is the most significant bit.
-        """
-        n = bits.size(1)
-        powers = 2 ** torch.arange(n-1, -1, -1, device=self.device).float()
-        # multiply and sum
-        return torch.sum(bits * powers, dim=1)
-
-    def _compute_unique_inversions(self, state_tensor):
-        """
-        State_tensor: shape [2^n, n], all bit patterns. Some might be duplicates,
-        but typically they are unique. We'll interpret them as unique anyway.
-
-        We'll do the standard "count inversions in each row" across n bits
-        and sum them up. Or do a partial "unique" approach as the original code did.
-        """
-        # The environment's negative reward is - (inversions / max_inversions) - 1
-        # For speed, we do standard "count inversions" across each row:
-        #   inversions(row) = sum_i sum_j [i<j and row[i] > row[j]]
-        # But that is O(n^2 * 2^n) if done naively.
-
-        # The original code does a cumsum trick:
-        #   onescount = cumsum(row, dim=1)
-        #   row_inversions = sum(onescount * (1 - row))
-        # We'll do that in vectorized form:
-        onescount = torch.cumsum(state_tensor, dim=1)
-        inv_each = onescount * (1.0 - state_tensor)
-        inv_sum_per_row = torch.sum(inv_each, dim=1)
-        total_inv = torch.sum(inv_sum_per_row)
-        return total_inv.item()  # returns a Python float
 
     def step(self, action):
         """
         1) Identify comparator (i, j)
         2) Compare-and-swap on all rows
         3) Compute inversions
-        4) Return shaped reward with progress-based feedback
+        4) Return shaped reward with progress-based feedback (delta-based)
         """
         i, j = self.action_pairs[action]
         self.actions_taken.append((i, j))
 
-        # Compare-and-swap in parallel
-        left_bits = self.state[:, i]
-        right_bits = self.state[:, j]
+        self.state = self.action_step_table[action][self.state]
 
-        # new_left = min(left, right), new_right = max(left, right)
-        new_left = torch.minimum(left_bits, right_bits)
-        new_right = torch.maximum(left_bits, right_bits)
-        self.state[:, i] = new_left
-        self.state[:, j] = new_right
-
-        # Compute new unique inversions
-        inversions_count = self._compute_unique_inversions(self.state)
+        inversions_count = self.inversions_cache[self.state]
 
         done = (inversions_count == 0)
-        
-        # Simple sparse reward: negative of remaining inversions ratio, big bonus when done
+
+        # Delta-based reward shaping:
+        # Reward is proportional to reduction in inversions, small step penalty,
+        # and extra penalty for no-op actions (no row would swap).
         if done:
-            reward = 10.0  # Large positive reward for success
-            
-            # Update best-known if needed
+            reward = 5.0  # Terminal bonus to strongly encourage finishing
             if len(self.actions_taken) < self.best_found:
                 self.best_found = len(self.actions_taken)
                 self.best_actions = self.actions_taken.copy()
                 print(f"🎉 New best found: {self.best_found} comparators (target: {self.best_known})")
         else:
-            # Simple penalty: negative inversions remaining (normalized)
-            reward = -(inversions_count / self.max_inversions) - 0.01  # Small step penalty
+            delta_norm = (prev_inversions - inversions_count) / self.max_inversions
+            # Stronger step penalty to better differentiate shorter sequences
+            reward = float(delta_norm) - 0.05
+            if not any_swap:
+                reward -= 0.05
         
         self.prev_inversions = inversions_count
         obs = self._get_observation()
         info = {
             'inversions': inversions_count,
+            'prev_inversions': prev_inversions,
+            'max_inversions': self.max_inversions,
+            'swapped': bool(any_swap.item()),
         }
         return obs, reward, done, False, info
 
@@ -161,16 +106,17 @@ class SortingNetwork(Env):
     def _get_observation(self):
         """
         Return the entire (2^n, n) bit matrix as a flattened 1D tensor.
-        
-        Performance modes:
-        - return_gpu_tensors=True: Returns GPU tensor (fast, avoids CPU↔GPU transfers)
-        - return_gpu_tensors=False: Returns numpy array (compatible, but slow)
         """
-        if self.return_gpu_tensors:
-            # Fast path: keep data on GPU, return as tensor
-            # This avoids expensive GPU→CPU→GPU transfers
-            return self.state.view(-1).detach()
-        else:
-            # Slow path: convert to numpy (for compatibility)
-            # This causes GPU→CPU transfer every step
-            return self.state.view(-1).detach().cpu().numpy().astype(np.float32)
+        # Always return a torch tensor on the configured device (GPU or CPU)
+        return self.state.detach()
+
+    def get_action_mask(self):
+        """
+        Diagnostics helper: boolean tensor/array of shape [num_actions] where True
+        indicates the comparator would perform at least one swap on the current state.
+        Does not alter environment state; intended for logging only.
+        """
+        left = self.state.index_select(1, self._left_idx)   # [2^n, num_actions]
+        right = self.state.index_select(1, self._right_idx) # [2^n, num_actions]
+        valid = (left > right).any(dim=0)                   # [num_actions]
+        return valid

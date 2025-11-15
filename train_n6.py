@@ -21,8 +21,7 @@ if __name__ == "__main__":
     print(f"  Device: {device}")
     print()
     
-    # Enable GPU tensor returns for better performance
-    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device, return_gpu_tensors=True)
+    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device)
     
     input_dim = env.observation_space.shape[0]  # 2^6 * 6 = 384 floats
     output_dim = env.action_space.n  # C(6,2) = 15 actions

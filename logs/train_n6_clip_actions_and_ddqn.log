@@ -1,0 +1,22 @@
+Using device: cuda
+======================================================================
+Training Sorting Network for n=9
+======================================================================
+  Inputs (n): 9
+  Best known solution: 25 comparators
+  Device: cuda
+
+Environment setup:
+  Observation size: 4,608 floats (18.00 KB)
+  Action space: 36 possible comparators
+
+Q-Network: 3,166,244 parameters
+
+Training configuration:
+  Episodes: 10000
+  Max steps per episode: 200
+  Batch size: 32
+  Learning rate: 2e-05
+  Epsilon decay steps: 100000
+======================================================================
+

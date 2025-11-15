@@ -15,8 +15,7 @@ if __name__ == "__main__":
     n = 5  # Smaller problem for quick test
     best_known = 9  # from prior research for n=5
     
-    # Enable GPU tensor returns for better performance
-    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device, return_gpu_tensors=True)
+    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device)
     
     input_dim = env.observation_space.shape[0]
     output_dim = env.action_space.n

@@ -13,7 +13,7 @@ def benchmark_mode(use_gpu_tensors, name, episodes=20):
     n = 5
     best_known = 9
     
-    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device, return_gpu_tensors=use_gpu_tensors)
+    env = SortingNetwork(num_inputs=n, best_known=best_known, device=device)
     
     input_dim = env.observation_space.shape[0]
     output_dim = env.action_space.n
