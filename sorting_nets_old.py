@@ -227,9 +227,9 @@ def main():
 
     # Create memory object
     if memory_str == "sequential":
-        memory = SequentialMemory(limit=50000, window_length=1)
+        memory = SequentialMemory(limit=5000, window_length=1)
     else:
-        memory = SequentialMemory(limit=50000, window_length=1)
+        memory = SequentialMemory(limit=5000, window_length=1)
 
     agent = DQNAgent(
         model=model,

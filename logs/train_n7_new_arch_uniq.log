@@ -1,0 +1,653 @@
+✅ Torch SortingNetwork initialized on cuda  (n=7, states=128, actions=21)
+🎉 New best: 82 comparators (target: 16)
+🎉 New best: 53 comparators (target: 16)
+🎉 New best: 45 comparators (target: 16)
+Episode 10/200000:
+  Avg reward (last 10): -74.350
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.000
+  Avg steps (last 10): 79
+  Epsilon: 0.996
+  Best found: 45 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.005 (0.8%)
+  env_step: 0.672 (97.2%)
+  episode_total: 0.691 (100.0%)
+  replay_push: 0.011 (1.6%)
+  step_total: 0.691 (99.9%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+🎉 New best: 41 comparators (target: 16)
+cuda:0
+Episode 20/200000:
+  Avg reward (last 10): -63.050
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 5.525
+  Avg steps (last 10): 68
+  Epsilon: 0.993
+  Best found: 41 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.096 (7.1%)
+  env_step: 1.228 (90.9%)
+  episode_total: 1.351 (100.0%)
+  replay_push: 0.022 (1.6%)
+  step_total: 1.350 (99.9%)
+  target_update: 0.000 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+🎉 New best: 40 comparators (target: 16)
+Episode 30/200000:
+  Avg reward (last 10): -70.650
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 5.704
+  Avg steps (last 10): 75
+  Epsilon: 0.989
+  Best found: 40 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.109 (5.1%)
+  env_step: 1.971 (92.8%)
+  episode_total: 2.123 (100.0%)
+  replay_push: 0.035 (1.6%)
+  step_total: 2.122 (99.9%)
+  target_update: 0.000 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+Episode 40/200000:
+  Avg reward (last 10): -67.050
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 5.631
+  Avg steps (last 10): 72
+  Epsilon: 0.985
+  Best found: 40 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.143 (5.1%)
+  env_step: 2.586 (92.9%)
+  episode_total: 2.784 (100.0%)
+  replay_push: 0.045 (1.6%)
+  step_total: 2.782 (99.9%)
+  target_update: 0.000 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+Episode 50/200000:
+  Avg reward (last 10): -73.250
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 5.741
+  Avg steps (last 10): 78
+  Epsilon: 0.981
+  Best found: 40 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.190 (5.3%)
+  env_step: 3.292 (92.7%)
+  episode_total: 3.551 (100.0%)
+  replay_push: 0.056 (1.6%)
+  step_total: 3.549 (100.0%)
+  target_update: 0.000 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+🎉 New best: 38 comparators (target: 16)
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+Episode 60/200000:
+  Avg reward (last 10): -68.550
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 6.061
+  Avg steps (last 10): 73
+  Epsilon: 0.978
+  Best found: 38 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.205 (4.8%)
+  env_step: 3.944 (93.2%)
+  episode_total: 4.230 (100.0%)
+  replay_push: 0.066 (1.6%)
+  step_total: 4.228 (100.0%)
+  target_update: 0.001 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+Episode 70/200000:
+  Avg reward (last 10): -66.250
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 6.082
+  Avg steps (last 10): 71
+  Epsilon: 0.974
+  Best found: 38 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.229 (4.6%)
+  env_step: 4.654 (93.5%)
+  episode_total: 4.976 (100.0%)
+  replay_push: 0.076 (1.5%)
+  step_total: 4.974 (100.0%)
+  target_update: 0.001 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+Episode 80/200000:
+  Avg reward (last 10): -65.350
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 6.089
+  Avg steps (last 10): 70
+  Epsilon: 0.971
+  Best found: 38 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.257 (4.5%)
+  env_step: 5.330 (93.6%)
+  episode_total: 5.696 (100.0%)
+  replay_push: 0.088 (1.5%)
+  step_total: 5.694 (100.0%)
+  target_update: 0.001 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+🎉 New best: 32 comparators (target: 16)
+Episode 90/200000:
+  Avg reward (last 10): -64.750
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 6.295
+  Avg steps (last 10): 70
+  Epsilon: 0.967
+  Best found: 32 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.301 (4.7%)
+  env_step: 5.950 (93.4%)
+  episode_total: 6.373 (100.0%)
+  replay_push: 0.098 (1.5%)
+  step_total: 6.369 (100.0%)
+  target_update: 0.001 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+Episode 100/200000:
+  Avg reward (last 10): -73.550
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 6.430
+  Avg steps (last 10): 78
+  Epsilon: 0.963
+  Best found: 32 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.345 (4.8%)
+  env_step: 6.700 (93.3%)
+  episode_total: 7.181 (100.0%)
+  replay_push: 0.109 (1.5%)
+  step_total: 7.177 (100.0%)
+  target_update: 0.001 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+Episode 110/200000:
+  Avg reward (last 10): -67.950
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 6.448
+  Avg steps (last 10): 73
+  Epsilon: 0.960
+  Best found: 32 comparators
+  LR: 0.000300
+
+Timing Statistics (seconds, cumulative):
+  action_selection: 0.386 (4.8%)
+  env_step: 7.473 (93.3%)
+  episode_total: 8.011 (100.0%)
+  replay_push: 0.122 (1.5%)
+  step_total: 8.008 (100.0%)
+  target_update: 0.002 (0.0%)
+
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0
+cuda:0

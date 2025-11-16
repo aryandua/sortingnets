@@ -11,7 +11,7 @@ from gym import Env, spaces
 def get_num_inversions(val: int, n: int) -> int:
     inversions = 0
     ones_so_far = 0
-    for i in range(n):  # LSB -> MSB to match comparator logic
+    for i in range(n):
         if (val >> i) & 1:
             ones_so_far += 1
         else:
@@ -40,7 +40,7 @@ class SortingNetwork(Env):
         *,
         dense_reward: bool = True,
         terminal_reward: float = 5.0,
-        step_penalty: float = 0.01,
+        step_penalty: float = 1,
         verbose: bool = False,
     ):
         super().__init__()
@@ -149,7 +149,7 @@ class SortingNetwork(Env):
             reward += self.terminal_reward
 
         # Commit transition
-        self.state = new_state
+        self.state = torch.unique(new_state) # todo, try to move this before compute reward computation
         self.actions_taken.append(self.action_pairs[action])
 
         # Track best
@@ -176,3 +176,15 @@ class SortingNetwork(Env):
     def close(self):
         pass
 
+
+
+# test the environment
+if __name__ == "__main__":
+    env = SortingNetwork(num_inputs=14)
+    env.reset()
+    print(env.state)
+    x = None
+    while x is None or not x[2]:
+        action = env.action_space.sample()
+        x = env.step(action)
+    print(env.state)

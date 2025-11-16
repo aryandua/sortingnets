@@ -91,7 +91,9 @@ def train_dqn(
     min_buffer_size: int = 0,
 ):
     # ---- Setup ----
+    # Track timing for current reporting period (resets every 10 episodes)
     timings = defaultdict(float)
+    timing_counts = defaultdict(int)  # Count operations for averaging
     if device is None:
         device = "cuda" if torch.cuda.is_available() else "cpu"
     device = torch.device(device)
@@ -116,9 +118,6 @@ def train_dqn(
     else:
         state_dtype = np.int64
 
-    if min_buffer_size <= 0:
-        min_buffer_size = max(batch_size * 20, 2048)  # practical warmup without exploding RAM
-
     replay_buffer = ReplayBuffer(
         capacity=buffer_capacity,
         state_length=env.n_states,
@@ -139,15 +138,19 @@ def train_dqn(
     # ---- Training loop ----
     for episode in range(num_episodes):
         episode_start = time.time()
+        
+        # Time env reset
+        reset_t0 = time.time()
         obs_raw, _ = env.reset()
         obs = to_torch_obs(obs_raw, device)
+        timings["env_reset"] += time.time() - reset_t0
+        timing_counts["env_reset"] += 1
 
         done = False
         ep_reward = 0.0
         steps = 0
 
         while not done and steps < max_steps_per_episode:
-            step_start = time.time()
             steps += 1
             global_step += 1
 
@@ -157,27 +160,32 @@ def train_dqn(
             if not np.isnan(max_q):
                 all_q_values.append(max_q)
             timings["action_selection"] += time.time() - a_sel_t0
+            timing_counts["action_selection"] += 1
 
             # Epsilon schedule (linear)
             if epsilon > end_epsilon:
                 epsilon = max(end_epsilon, epsilon - epsilon_decay)
 
-            # Step environment (already torch.long on correct device)
+            # Step environment
             env_t0 = time.time()
             next_obs_raw, reward, done = env.step(action)
             timings["env_step"] += time.time() - env_t0
+            timing_counts["env_step"] += 1
 
             # Convert obs for NN (ensures dtype/device)
+            conv_t0 = time.time()
             next_obs = to_torch_obs(next_obs_raw, device)
+            timings["obs_conversion"] += time.time() - conv_t0
+            timing_counts["obs_conversion"] += 1
 
             # Store transition (move states to CPU compactly)
             rb_t0 = time.time()
-            # Non-blocking device→host copy; cast compact dtype
             obs_np = obs.detach().to("cpu", non_blocking=True).numpy().astype(state_dtype, copy=False)
             next_obs_np = next_obs.detach().to("cpu", non_blocking=True).numpy().astype(state_dtype, copy=False)
             done_flag = float(done or (steps >= max_steps_per_episode))
             replay_buffer.push(obs_np, action, reward, next_obs_np, done_flag)
             timings["replay_push"] += time.time() - rb_t0
+            timing_counts["replay_push"] += 1
 
             obs = next_obs
             ep_reward += float(reward)
@@ -186,21 +194,27 @@ def train_dqn(
             if len(replay_buffer) >= max(batch_size, min_buffer_size):
                 learn_t0 = time.time()
                 batch = replay_buffer.sample(batch_size)
+                timings["replay_sample"] += time.time() - learn_t0
+                timing_counts["replay_sample"] += 1
+                
+                update_t0 = time.time()
                 loss = _update_q_net(qnet, target_qnet, batch, optimizer, gamma)
+                timings["q_update"] += time.time() - update_t0
+                timing_counts["q_update"] += 1
+                
                 # keep logging manageable
                 if len(all_losses) < 1000 or global_step % 100 == 0:
                     all_losses.append(loss)
-                timings["learning"] += time.time() - learn_t0
 
             # Sync target
             if global_step % target_update_freq == 0:
                 tgt_t0 = time.time()
                 target_qnet.load_state_dict(qnet.state_dict())
                 timings["target_update"] += time.time() - tgt_t0
+                timing_counts["target_update"] += 1
 
-            timings["step_total"] += time.time() - step_start
-
-        timings["episode_total"] += time.time() - episode_start
+        episode_time = time.time() - episode_start
+        timings["episode_total"] += episode_time
         all_rewards.append(ep_reward)
         all_steps.append(steps)
 
@@ -211,21 +225,68 @@ def train_dqn(
             avg_q = np.mean(all_q_values[-100:]) if all_q_values else 0.0
             avg_steps_10 = int(np.mean(all_steps[-10:])) if all_steps else 0
 
-            print(f"Episode {episode + 1}/{num_episodes}:")
-            print(f"  Avg reward (last 10): {avg_reward_10:.3f}")
-            print(f"  Avg loss (last 100): {avg_loss:.4f}")
-            print(f"  Avg Q-value (last 100): {avg_q:.3f}")
-            print(f"  Avg steps (last 10): {avg_steps_10}")
-            print(f"  Epsilon: {epsilon:.3f}")
-            print(f"  Best found: {env.best_found} comparators")
-            print(f"  LR: {optimizer.param_groups[0]['lr']:.6f}")
+            print(f"\n{'='*70}")
+            print(f"Episode {episode + 1}/{num_episodes}")
+            print(f"{'='*70}")
+            print(f"  Avg reward (last 10 eps):  {avg_reward_10:>8.3f}")
+            print(f"  Avg loss (last 100):       {avg_loss:>8.4f}")
+            print(f"  Avg Q-value (last 100):    {avg_q:>8.3f}")
+            print(f"  Avg steps (last 10 eps):   {avg_steps_10:>8d}")
+            print(f"  Epsilon:                   {epsilon:>8.3f}")
+            print(f"  Best found:                {env.best_found:>8d} comparators")
+            print(f"  Learning rate:             {optimizer.param_groups[0]['lr']:>8.6f}")
 
-            print("\nTiming Statistics (seconds, cumulative):")
+            # Calculate timing statistics for the last 10 episodes
             total_time = timings["episode_total"]
-            for key, value in sorted(timings.items()):
-                frac = 100 * value / total_time if total_time > 0 else 0.0
-                print(f"  {key}: {value:.3f} ({frac:.1f}%)")
-            print()
+            if total_time > 0:
+                print(f"\n{'-'*70}")
+                print(f"Timing Statistics (last 10 episodes)")
+                print(f"{'-'*70}")
+                print(f"{'Operation':<25} {'Total (s)':>10} {'Per Call (ms)':>14} {'%':>6} {'Calls':>8}")
+                print(f"{'-'*70}")
+                
+                # Calculate component times (exclude episode_total from components)
+                component_keys = [k for k in sorted(timings.keys()) if k != "episode_total"]
+                component_total = sum(timings[k] for k in component_keys)
+                
+                # Show individual components
+                for key in component_keys:
+                    value = timings[key]
+                    count = timing_counts[key]
+                    avg_ms = (value / count * 1000) if count > 0 else 0.0
+                    pct = (value / total_time * 100) if total_time > 0 else 0.0
+                    print(f"{key:<25} {value:>10.3f} {avg_ms:>14.3f} {pct:>6.1f} {count:>8}")
+                
+                # Show overhead (time not accounted for)
+                overhead = total_time - component_total
+                overhead_pct = (overhead / total_time * 100) if total_time > 0 else 0.0
+                print(f"{'-'*70}")
+                print(f"{'other/overhead':<25} {overhead:>10.3f} {'':>14} {overhead_pct:>6.1f}")
+                print(f"{'TOTAL':<25} {total_time:>10.3f} {'':>14} {100.0:>6.1f}")
+                
+                # Performance metrics
+                steps_total = sum(all_steps[-10:])
+                if steps_total > 0:
+                    print(f"\n{'-'*70}")
+                    print(f"Performance Metrics")
+                    print(f"{'-'*70}")
+                    print(f"  Time per episode:          {total_time/10:>8.3f} s")
+                    print(f"  Time per step:             {(total_time/steps_total)*1000:>8.3f} ms")
+                    print(f"  Steps per second:          {steps_total/total_time:>8.1f}")
+                    
+                    # Estimate how long training will take
+                    episodes_remaining = num_episodes - (episode + 1)
+                    if episodes_remaining > 0:
+                        eta_seconds = (total_time / 10) * episodes_remaining
+                        eta_hours = eta_seconds / 3600
+                        eta_mins = (eta_seconds % 3600) / 60
+                        print(f"  Estimated time remaining:  {int(eta_hours)}h {int(eta_mins)}m")
+                
+            print(f"{'='*70}\n")
+            
+            # Reset timings for next reporting period
+            timings.clear()
+            timing_counts.clear()
 
         # ---- Checkpointing ----
         if (episode + 1) % save_freq == 0:
@@ -266,8 +327,8 @@ if __name__ == "__main__":
     profiler.enable()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    n = 6
-    best_known = 12 # known optimal for n=4
+    n = 14
+    best_known = 50 # known optimal for n=4
 
     # Torch env (GPU-friendly). You can tweak dense_reward/penalties if desired.
     env = SortingNetwork(
@@ -276,15 +337,15 @@ if __name__ == "__main__":
         device=device,
         dense_reward=True,
         terminal_reward=5.0,
-        step_penalty=0.005,
+        step_penalty=1.0,
         verbose=True,
     )
 
-    qnet = QNetwork(n, env.action_space.n).to(device)
-    target_qnet = QNetwork(n, env.action_space.n).to(device)
+    qnet = QNetwork(n, env.action_space.n, 512).to(device)
+    target_qnet = QNetwork(n, env.action_space.n, 512).to(device)
     target_qnet.load_state_dict(qnet.state_dict())
 
-    max_steps = 512  # generous for small n; increase if needed
+    max_steps = 512
 
     rewards_history, losses_history, q_values_history = train_dqn(
         env,
@@ -292,10 +353,10 @@ if __name__ == "__main__":
         target_qnet,
         num_episodes=200000,
         max_steps_per_episode=max_steps,
-        batch_size=256,
+        batch_size=32,
         gamma=0.99,
-        lr=3e-4,
-        buffer_capacity=200000,          # with compact dtype, this stays reasonable
+        lr=5e-4,
+        buffer_capacity=20000,          # with compact dtype, this stays reasonable
         start_epsilon=1.0,
         end_epsilon=0.01,
         epsilon_decay_steps=200000,       # linear decay over many steps
