@@ -342,8 +342,8 @@ if __name__ == "__main__":
         verbose=True,
     )
 
-    qnet = AttnBackedQNetwork(n=n, action_space=env.action_space.n, embed_dim=512, num_heads=16, mlp_dim_multiplier=1).to(device)
-    target_qnet = AttnBackedQNetwork(n=n, action_space=env.action_space.n, embed_dim=512, num_heads=16, mlp_dim_multiplier=1).to(device)
+    qnet = AttnBackedQNetwork(n=n, action_space=env.action_space.n, embed_dim=1024, num_heads=16, mlp_dim_multiplier=1).to(device)
+    target_qnet = AttnBackedQNetwork(n=n, action_space=env.action_space.n, embed_dim=1024, num_heads=16, mlp_dim_multiplier=1).to(device)
     target_qnet.load_state_dict(qnet.state_dict())
 
     max_steps = 512
