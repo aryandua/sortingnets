@@ -10,7 +10,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-from deepq_n import QNetwork, ReplayBuffer
+from deepq_n import QNetwork, ReplayBuffer, AttnBackedQNetwork
 from sorting_network_env import SortingNetwork
 
 def to_torch_obs(obs, device):
@@ -31,8 +31,12 @@ def _select_action(qnet: nn.Module, obs: torch.Tensor, epsilon: float, action_sp
     """
     if np.random.rand() < epsilon:
         return np.random.randint(action_space_n), float("nan")
-    q_values = qnet(obs.unsqueeze(0))          # [1, A]
-    max_q, action = torch.max(q_values, dim=1) # both [1]
+    
+    # Add batch dimension: [2^n] -> [1, 2^n]
+    obs_batch = obs.unsqueeze(0)
+    
+    q_values = qnet(obs_batch)  # [1, action_space]
+    max_q, action = torch.max(q_values, dim=1) 
     return int(action.item()), float(max_q.item())
 
 
@@ -46,17 +50,15 @@ def _update_q_net(
     """
     One Double-DQN update step.
     """
-    states, actions, rewards, next_states, dones = batch  # shapes: [B, 2^n], [B], [B], [B, 2^n], [B]
+    states, actions, rewards, next_states, dones = batch
 
-    # Current Q(s,a)
-    q_values = qnet(states)                              # [B, A]
+    q_values = qnet(states)  # [B, action_space]
     current_q = q_values.gather(1, actions.unsqueeze(1)).squeeze(1)  # [B]
 
-    # Target Double DQN
     with torch.no_grad():
-        next_q_values = qnet(next_states)                # online net for argmax
-        next_actions = next_q_values.argmax(dim=1)       # [B]
-        next_target_q_values = target_qnet(next_states)  # target net for value
+        next_q_values = qnet(next_states)  # [B, action_space]
+        next_actions = next_q_values.argmax(dim=1)  # [B]
+        next_target_q_values = target_qnet(next_states)  # [B, action_space]
         next_target = next_target_q_values.gather(1, next_actions.unsqueeze(1)).squeeze(1)  # [B]
         target = rewards + gamma * next_target * (1.0 - dones)
 
@@ -76,7 +78,7 @@ def train_dqn(
     target_qnet: nn.Module,
     num_episodes: int = 1000,
     max_steps_per_episode: int = 200,
-    batch_size: int = 64,
+    batch_size: int = 16,
     gamma: float = 0.99,
     lr: float = 1e-4,
     buffer_capacity: int = 100000,
@@ -327,22 +329,21 @@ if __name__ == "__main__":
     profiler.enable()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    n = 14
-    best_known = 50 # known optimal for n=4
+    n = 9
+    best_known = 25 # known optimal for n=14
 
-    # Torch env (GPU-friendly). You can tweak dense_reward/penalties if desired.
     env = SortingNetwork(
         num_inputs=n,
         best_known=best_known,
         device=device,
-        dense_reward=True,
+        dense_reward=False,
         terminal_reward=5.0,
-        step_penalty=1.0,
+        step_penalty=0.5,
         verbose=True,
     )
 
-    qnet = QNetwork(n, env.action_space.n, 512).to(device)
-    target_qnet = QNetwork(n, env.action_space.n, 512).to(device)
+    qnet = AttnBackedQNetwork(n=n, action_space=env.action_space.n, embed_dim=512, num_heads=16, mlp_dim_multiplier=1).to(device)
+    target_qnet = AttnBackedQNetwork(n=n, action_space=env.action_space.n, embed_dim=512, num_heads=16, mlp_dim_multiplier=1).to(device)
     target_qnet.load_state_dict(qnet.state_dict())
 
     max_steps = 512
@@ -353,18 +354,18 @@ if __name__ == "__main__":
         target_qnet,
         num_episodes=200000,
         max_steps_per_episode=max_steps,
-        batch_size=32,
+        batch_size=8,
         gamma=0.99,
-        lr=5e-4,
-        buffer_capacity=20000,          # with compact dtype, this stays reasonable
+        lr=1e-4,
+        buffer_capacity=2048,          
         start_epsilon=1.0,
         end_epsilon=0.01,
-        epsilon_decay_steps=200000,       # linear decay over many steps
-        target_update_freq=1000,          # steps
+        epsilon_decay_steps=200000,
+        target_update_freq=100,
         device=device,
         save_freq=1000,
         checkpoint_path="checkpoints",
-        min_buffer_size=8192,             # warmup
+        min_buffer_size=2048,
     )
 
     print("\n" + "=" * 50)

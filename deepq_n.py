@@ -1,50 +1,123 @@
-# deepq_n.py
-
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
+
+
+class AttnBackedQNetwork(nn.Module):
+    """
+    Attention-backed Q-network that operates on fixed-size state vectors.
+    
+    State: [B, 2^n] - batch of state tensors where each state represents all 2^n configurations
+    """
+
+    def __init__(
+        self,
+        n: int,
+        action_space: int,
+        embed_dim: int,
+        num_heads: int,
+        mlp_dim_multiplier: int = 4,
+    ):
+        super().__init__()
+        self.n = n
+        self.state_size = 2 ** n
+        
+        # Token space is {0, ..., 2^n - 1}
+        self.embedding = nn.Embedding(2 ** n, embed_dim)
+
+        assert embed_dim % num_heads == 0, "embed_dim must be divisible by num_heads"
+
+        # Learned query token
+        self.q_token = nn.Parameter(torch.randn(1, 1, embed_dim))
+
+        self.attn = nn.MultiheadAttention(
+            embed_dim=embed_dim,
+            num_heads=num_heads,
+            batch_first=True,
+        )
+
+        self.mlp = nn.Sequential(
+            nn.Linear(embed_dim, mlp_dim_multiplier * embed_dim),
+            nn.GELU(),
+            nn.Linear(mlp_dim_multiplier * embed_dim, embed_dim),
+        )
+
+        self.linear_proj = nn.Linear(embed_dim, action_space)
+
+    def forward(self, states: torch.Tensor) -> torch.Tensor:
+        """
+        Args:
+            states: LongTensor of shape [B, 2^n] - batch of state vectors
+
+        Returns:
+            Q-values: FloatTensor of shape [B, action_space]
+        """
+        B = states.size(0)
+        
+        # Embed all states: [B, 2^n, D]
+        emb = self.embedding(states)
+        
+        # Expand learned query token for batch: [B, 1, D]
+        q_token = self.q_token.expand(B, 1, -1)
+
+        # Cross-attention: Q-token attends to state tokens
+        attn_output, _ = self.attn(
+            q_token,  # query: [B, 1, D]
+            emb,      # key: [B, 2^n, D]
+            emb,      # value: [B, 2^n, D]
+        )  # -> [B, 1, D]
+
+        attn_output = attn_output.squeeze(1)  # [B, D]
+
+        mlp_output = self.mlp(attn_output)    # [B, D]
+        action_q_values = self.linear_proj(mlp_output)  # [B, action_space]
+
+        return action_q_values
 
 
 class QNetwork(nn.Module):
-    def __init__(self, n: int, action_space: int, embed_dim: int):
+    """
+    Simpler Q-network that uses mean pooling over embeddings.
+    """
+
+    def __init__(self, n: int, action_space: int, embed_dim: int, num_heads: int):
         super().__init__()
-        # padding_idx=0 keeps the 0-embedding at zero (for padding in ReplayBuffer)
-        self.embedding = nn.Embedding(2 ** n, embed_dim, padding_idx=0)
-        self.linear_proj = nn.Linear(embed_dim, action_space)
         self.n = n
+        self.state_size = 2 ** n
+        # num_heads kept for signature compatibility; unused here.
+        self.embedding = nn.Embedding(2 ** n, embed_dim)
+        self.linear_proj = nn.Linear(embed_dim, action_space)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(self, states: torch.Tensor) -> torch.Tensor:
         """
-        x: LongTensor of shape [B, 2^n] (or [2^n] which will be broadcasted by caller)
-        returns: [B, action_space]
+        Args:
+            states: LongTensor of shape [B, 2^n]
+
+        Returns:
+            Q-values: FloatTensor [B, action_space]
         """
-        if x.dim() == 1:
-            x = x.unsqueeze(0)
-
-        # [B, 2^n, A] -> sum over rows -> [B, A]
-        # return self.linear_proj(self.glu2(self.ff0(self.glu1(torch.sum(self.embedding(x), dim=1)))))
-        return self.linear_proj(torch.sum(self.embedding(x), dim=1))
-
+        emb = self.embedding(states)  # [B, 2^n, D]
+        pooled_mean = emb.mean(dim=1)  # [B, D]
+        return self.linear_proj(pooled_mean)  # [B, action_space]
 
 
 class ReplayBuffer:
     """
-    Fast ring buffer with support for dynamic-sized states.
-    States are stored as individual arrays (variable length).
-    All arrays live on CPU (optionally pinned). Sampling moves to the target device efficiently.
+    Fast ring buffer for fixed-size states.
     """
 
     def __init__(
         self,
         capacity: int,
-        state_length: int = None,  # Made optional for backward compatibility
+        state_length: int,
         *,
         state_dtype: np.dtype = np.uint16,
         pin_memory: bool = True,
         device: str | torch.device | None = None,
     ):
         self.capacity = int(capacity)
-        self.state_length = int(state_length) if state_length is not None else None
+        self.state_length = int(state_length)
         self.state_dtype = state_dtype
         self.pin_memory = pin_memory
 
@@ -52,29 +125,26 @@ class ReplayBuffer:
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.device = torch.device(device)
 
-        # Store states as lists to support variable lengths
-        self.states = [None] * self.capacity
+        # Fixed-size states stored in contiguous arrays
+        self.states = np.empty((self.capacity, self.state_length), dtype=state_dtype)
+        self.next_states = np.empty((self.capacity, self.state_length), dtype=state_dtype)
         self.actions = np.empty((self.capacity,), dtype=np.int16)
         self.rewards = np.empty((self.capacity,), dtype=np.float32)
-        self.next_states = [None] * self.capacity
         self.dones = np.empty((self.capacity,), dtype=np.float32)
 
         self.size = 0
         self.position = 0
 
-        # Optional pinned torch storages for fast transfers
-        self._pinned = self.pin_memory and (self.device.type == "cuda")
-        self._pin_states = None
-        self._pin_next_states = None
-        if self._pinned:
-            self._pin_states = torch.empty(
-                (0,), dtype=torch.int64, pin_memory=True
-            )  # placeholders to check property
-
-    def push(self, state: np.ndarray, action: int, reward: float, next_state: np.ndarray, done: float):
+    def push(
+        self,
+        state: np.ndarray,
+        action: int,
+        reward: float,
+        next_state: np.ndarray,
+        done: float,
+    ):
         idx = self.position
 
-        # Store states as individual arrays (supports variable length)
         self.states[idx] = state.astype(self.state_dtype, copy=False)
         self.actions[idx] = int(action)
         self.rewards[idx] = float(reward)
@@ -85,59 +155,48 @@ class ReplayBuffer:
         self.size = min(self.size + 1, self.capacity)
 
     def sample(self, batch_size: int):
+        """
+        Returns batch on the target device:
+
+            states:       LongTensor [B, state_length]
+            actions:      LongTensor [B]
+            rewards:      FloatTensor [B]
+            next_states:  LongTensor [B, state_length]
+            dones:        FloatTensor [B]
+        """
         import random
 
         assert self.size >= batch_size, "Not enough samples in buffer"
 
-        # Random indices
         idxs = random.sample(range(self.size), batch_size)
 
-        # Collect states and next_states (variable length arrays)
-        s_list = [self.states[i] for i in idxs]
-        ns_list = [self.next_states[i] for i in idxs]
-        
-        # Find max length in this batch for padding
-        max_len_s = max(len(s) for s in s_list)
-        max_len_ns = max(len(ns) for ns in ns_list)
-        max_len = max(max_len_s, max_len_ns)
-        
-        # Pad states to max length (pad with zeros)
-        s_padded = np.zeros((batch_size, max_len), dtype=np.int64)
-        ns_padded = np.zeros((batch_size, max_len), dtype=np.int64)
-        
-        for i, (s, ns) in enumerate(zip(s_list, ns_list)):
-            s_padded[i, :len(s)] = s
-            ns_padded[i, :len(ns)] = ns
-        
-        # Get scalar values
+        s = self.states[idxs]
+        ns = self.next_states[idxs]
         a = self.actions[idxs]
         r = self.rewards[idxs]
         d = self.dones[idxs]
 
-        # Move tensors to device, using pinned-memory fast path if on CUDA
+        # Convert to tensors
+        s_t = torch.from_numpy(s.astype(np.int64, copy=False))
+        ns_t = torch.from_numpy(ns.astype(np.int64, copy=False))
+        a_t = torch.from_numpy(a.astype(np.int64, copy=False))
+        r_t = torch.from_numpy(r.astype(np.float32, copy=False))
+        d_t = torch.from_numpy(d.astype(np.float32, copy=False))
+
         use_cuda = self.device.type == "cuda"
 
-        # NOTE: embeddings expect Long indices
-        state_t = torch.from_numpy(s_padded)
-        next_state_t = torch.from_numpy(ns_padded)
-        action_t = torch.from_numpy(a.astype(np.int64, copy=False))
-        reward_t = torch.from_numpy(r.astype(np.float32, copy=False))
-        done_t = torch.from_numpy(d.astype(np.float32, copy=False))
+        def move(x: torch.Tensor) -> torch.Tensor:
+            if use_cuda and self.pin_memory and x.device.type == "cpu":
+                return x.pin_memory().to(self.device, non_blocking=True)
+            return x.to(self.device)
 
-        if use_cuda:
-            state_t = state_t.pin_memory().to(self.device, non_blocking=True)
-            next_state_t = next_state_t.pin_memory().to(self.device, non_blocking=True)
-            action_t = action_t.pin_memory().to(self.device, non_blocking=True)
-            reward_t = reward_t.pin_memory().to(self.device, non_blocking=True)
-            done_t = done_t.pin_memory().to(self.device, non_blocking=True)
-        else:
-            state_t = state_t.to(self.device)
-            next_state_t = next_state_t.to(self.device)
-            action_t = action_t.to(self.device)
-            reward_t = reward_t.to(self.device)
-            done_t = done_t.to(self.device)
-
-        return state_t.long(), action_t.long(), reward_t.float(), next_state_t.long(), done_t.float()
+        return (
+            move(s_t).long(),
+            move(a_t).long(),
+            move(r_t).float(),
+            move(ns_t).long(),
+            move(d_t).float(),
+        )
 
     def __len__(self):
         return self.size

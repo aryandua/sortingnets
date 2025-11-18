@@ -42,6 +42,7 @@ class SortingNetwork(Env):
         terminal_reward: float = 5.0,
         step_penalty: float = 1,
         verbose: bool = False,
+        profile_step: bool = False,
     ):
         super().__init__()
 
@@ -51,11 +52,16 @@ class SortingNetwork(Env):
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.device = torch.device(device)
         self.verbose = verbose
+        self.profile_step = profile_step
 
         # Reward config
         self.dense_reward = dense_reward
         self.terminal_reward = float(terminal_reward)
         self.step_penalty = float(step_penalty)
+        
+        # Profiling data
+        self.step_timings = {}
+        self.step_counts = {}
 
         # State/action sizes
         self.n_states = 1 << self.num_inputs                           # 2^n
@@ -132,8 +138,7 @@ class SortingNetwork(Env):
 
         # Apply comparator to all rows: new_state = T[action][state]
         row = self.action_step_table[action]     # [S], long
-        new_state = row[self.state]              # [S], long
-
+        new_state = row[self.state]
         # Done when all rows are sorted after this action
         done_tensor = self.is_sorted_cache[new_state]   # [S] bool
         done = bool(torch.all(done_tensor))
@@ -148,8 +153,7 @@ class SortingNetwork(Env):
         if done:
             reward += self.terminal_reward
 
-        # Commit transition
-        self.state = torch.unique(new_state) # todo, try to move this before compute reward computation
+        self.state = new_state
         self.actions_taken.append(self.action_pairs[action])
 
         # Track best
@@ -180,11 +184,23 @@ class SortingNetwork(Env):
 
 # test the environment
 if __name__ == "__main__":
-    env = SortingNetwork(num_inputs=14)
+    env = SortingNetwork(num_inputs=14, dense_reward=False)
     env.reset()
     print(env.state)
     x = None
-    while x is None or not x[2]:
-        action = env.action_space.sample()
-        x = env.step(action)
+    num_steps = 0
+    import time
+    start_time = time.time()
+    for _ in range(10):
+        while x is None or not x[2]:
+            action = env.action_space.sample()
+            x = env.step(action)
+            num_steps += 1
+        env.reset()
+        x = None
+    end_time = time.time()
+    print(f"Time taken: {end_time - start_time} seconds")
+    print(f"Number of steps: {num_steps}")
+    print(f"Steps per second: {num_steps / (end_time - start_time)}")
+    print(f"Average time per step: {(end_time - start_time) / num_steps} seconds")
     print(env.state)
