@@ -114,6 +114,8 @@ class SortingNetwork(Env):
 
         # Mutable env state
         self.state = torch.arange(self.n_states, dtype=torch.long, device=self.device)
+        self.visible_n = 4
+        self.best_known_ = {4: 6, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 39, 13: 45, 14: 51 }
         self.reset_state = self.state.clone()
         self.actions_taken: List[Tuple[int, int]] = []
 
@@ -136,10 +138,9 @@ class SortingNetwork(Env):
     def step(self, action: int):
         action = int(action)
 
-        # Apply comparator to all rows: new_state = T[action][state]
         row = self.action_step_table[action]     # [S], long
         new_state = row[self.state]
-        # Done when all rows are sorted after this action
+        
         done_tensor = self.is_sorted_cache[new_state]   # [S] bool
         done = bool(torch.all(done_tensor))
 
