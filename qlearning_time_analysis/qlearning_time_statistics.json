@@ -1,0 +1,26 @@
+{
+  "n12": {
+    "mean_q_learning": 97.34493942946465,
+    "std_q_learning": 0.3434714429562421,
+    "mean_environment": 2.3899570144587727,
+    "std_environment": 0.31515820677806633,
+    "mean_other": 0.10386869871043375,
+    "std_other": 0.019284787821784936
+  },
+  "n13": {
+    "mean_q_learning": 98.83638133942935,
+    "std_q_learning": 0.16722797827793118,
+    "mean_environment": 0.9778680890695115,
+    "std_environment": 0.13620480878089836,
+    "mean_other": 0.09583439166878333,
+    "std_other": 0.019980203711488148
+  },
+  "n14": {
+    "mean_q_learning": 99.29004237288136,
+    "std_q_learning": 0.1356825654923628,
+    "mean_environment": 0.6034190531852717,
+    "std_environment": 0.10960584645611689,
+    "mean_other": 0.0077805376972530675,
+    "std_other": 0.02678650785128459
+  }
+}

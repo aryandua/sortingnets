@@ -28,7 +28,8 @@ class SortingNetwork(Env):
         terminal_reward: float = 2.0,
         step_penalty: float = 1.0,
         visible_n: int = 14,
-        dense_reward: bool = False
+        dense_reward: bool = False,
+        dense_reward_weight: float = 1.0,
     ):
         super().__init__()
         self.visible_n = visible_n
@@ -45,6 +46,7 @@ class SortingNetwork(Env):
         self.step_penalty = step_penalty
         
         self.dense_reward = dense_reward
+        self.dense_reward_weight = dense_reward_weight
 
         self.num_actions = math.comb(self.visible_n, 2)
         self.action_pairs: List[Tuple[int, int]] = [
@@ -54,6 +56,9 @@ class SortingNetwork(Env):
         self.observation_space = spaces.Box(
             low=0, high=(1 << self.visible_n) - 1, shape=(1 << self.visible_n,), dtype=np.int64
         )
+        self.state_size = 1 << self.visible_n
+        # Alias for compatibility with trainer expecting state_space
+        self.state_space = self.state_size
 
         states_np = np.arange(1 << self.visible_n, dtype=np.int64)
         action_step_table_np = np.empty((self.num_actions, 1 << self.visible_n), dtype=np.int64)
@@ -82,7 +87,7 @@ class SortingNetwork(Env):
 
         # Mutable env state
         self.state = torch.arange(1 << self.visible_n, dtype=torch.long, device=self.device)
-        self.best_known_ = {4: 5, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 39, 13: 45, 14: 50 }
+        self.best_known_ = {4: 5, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 39, 13: 44, 14: 50 }
         self.actions_taken: List[Tuple[int, int]] = []
 
         self.best_actions: List[Tuple[int, int]] = []
@@ -117,7 +122,7 @@ class SortingNetwork(Env):
 
         reward = -self.step_penalty
         if self.dense_reward:
-            reward += num_inversions.item() / self.max_inversions
+            reward -= (num_inversions.item() / self.max_inversions) * self.dense_reward_weight
         if done:
             reward += self.terminal_reward
 
@@ -137,6 +142,12 @@ class SortingNetwork(Env):
             print(f"🎉🎉🎉🎉🎉 Declaring victory for n={self.visible_n} 🎉🎉🎉🎉🎉")
             print(f"Best actions: {self.best_actions}")
             self.update_visible_n()
+
+        if self.visible_n >= 13: 
+            if done and len(self.actions_taken) <= int(self.best_known_[self.visible_n] * self.move_on_factor[self.visible_n]) + 1:
+                print(f"Found known optimal for n={self.visible_n}")
+                print(f"Best actions: {self.best_actions}")
+                print("Search continues...")
 
         return observation, reward, done
 

@@ -1,0 +1,66 @@
+{
+  "n7": {
+    "mean_steps_per_sec": 856.1578244274809,
+    "std_steps_per_sec": 315.6035242800926,
+    "mean_episodes_per_sec": 23.923562220917276,
+    "std_episodes_per_sec": 4.977078225934966,
+    "median_steps_per_sec": 825.4,
+    "median_episodes_per_sec": 24.390243902439025
+  },
+  "n8": {
+    "mean_steps_per_sec": 646.9699657403883,
+    "std_steps_per_sec": 28.010988383686684,
+    "mean_episodes_per_sec": 16.146160189818772,
+    "std_episodes_per_sec": 3.7367011101644465,
+    "median_steps_per_sec": 652.3,
+    "median_episodes_per_sec": 16.666666666666668
+  },
+  "n9": {
+    "mean_steps_per_sec": 649.2613434727504,
+    "std_steps_per_sec": 18.672499517894703,
+    "mean_episodes_per_sec": 14.720017320995,
+    "std_episodes_per_sec": 3.589620882429039,
+    "median_steps_per_sec": 648.1,
+    "median_episodes_per_sec": 15.384615384615383
+  },
+  "n10": {
+    "mean_steps_per_sec": 634.6106815869786,
+    "std_steps_per_sec": 21.3255520539779,
+    "mean_episodes_per_sec": 12.333614836803907,
+    "std_episodes_per_sec": 3.0092115835928435,
+    "median_steps_per_sec": 634.6,
+    "median_episodes_per_sec": 12.987012987012987
+  },
+  "n11": {
+    "mean_steps_per_sec": 411.2686453022578,
+    "std_steps_per_sec": 29.25248322923484,
+    "mean_episodes_per_sec": 6.892651798135533,
+    "std_episodes_per_sec": 1.525198950040343,
+    "median_steps_per_sec": 403.6,
+    "median_episodes_per_sec": 7.142857142857142
+  },
+  "n12": {
+    "mean_steps_per_sec": 225.00011723329428,
+    "std_steps_per_sec": 26.103380531492004,
+    "mean_episodes_per_sec": 3.2772075136064207,
+    "std_episodes_per_sec": 0.6764131936819829,
+    "median_steps_per_sec": 216.8,
+    "median_episodes_per_sec": 3.3898305084745766
+  },
+  "n13": {
+    "mean_steps_per_sec": 115.3137679932261,
+    "std_steps_per_sec": 13.466969663428006,
+    "mean_episodes_per_sec": 2.0050248571072937,
+    "std_episodes_per_sec": 0.3959291781805503,
+    "median_steps_per_sec": 109.8,
+    "median_episodes_per_sec": 2.2222222222222223
+  },
+  "n14": {
+    "mean_steps_per_sec": 63.343234950321445,
+    "std_steps_per_sec": 10.027107158244416,
+    "mean_episodes_per_sec": 0.9308186441630466,
+    "std_episodes_per_sec": 0.1970688507139925,
+    "median_steps_per_sec": 59.8,
+    "median_episodes_per_sec": 1.0090817356205852
+  }
+}

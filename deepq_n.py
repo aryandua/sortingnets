@@ -258,6 +258,103 @@ class MLPQNetwork(nn.Module):
         features = self.mlp(pooled_mean)
         return self.linear_proj(features)
 
+    # Faster forward pass for unique states
+    def forward_slow(self, states: torch.Tensor, lengths: torch.Tensor | None = None) -> torch.Tensor:
+        """
+        states: LongTensor [B, L] containing unique token IDs (no padding needed)
+        lengths: LongTensor [B] -> optional if L is constant for all examples
+        """
+
+        # states is [B, L], tokens are unique per row
+        B, L = states.shape
+
+        # Pull out the embedding matrix: [V, D]
+        W = self.embedding.weight  # (state_size+1, embed_dim)
+
+        # Directly gather embeddings: gives [B, L, D]
+        # BUT we do NOT keep the big tensor — we sum immediately
+        pooled = W[states].sum(dim=1)  # → [B, D]
+
+        # Normalize to mean embedding
+        if lengths is None:
+            pooled = pooled / L
+        else:
+            pooled = pooled / lengths.unsqueeze(1)
+
+        # MLP + final projection
+        features = self.mlp(pooled)      # [B, hidden]
+        return self.linear_proj(features)  # [B, action_space]
+
+
+class PartialMLPQNetwork(nn.Module):
+    """
+    Mean-pooled embedding encoder followed by configurable MLP stack before
+    projecting to action logits.
+    """
+
+    def __init__(
+        self,
+        state_space: int,
+        action_space: int,
+        embed_dim: int,
+        *,
+        mlp_layers: int = 2,
+        hidden_dims: Sequence[int] | None = None,
+        activation: type[nn.Module] = nn.ReLU,
+    ):
+        super().__init__()
+        if mlp_layers < 0:
+            raise ValueError("mlp_layers must be non-negative.")
+        self.state_size = state_space
+        self.pad_token = self.state_size
+        self.embedding = nn.Embedding(self.state_size + 1, embed_dim, padding_idx=self.pad_token)
+
+        if hidden_dims is None:
+            hidden_dims = [embed_dim] * mlp_layers
+        else:
+            hidden_dims = list(hidden_dims)
+            if mlp_layers and mlp_layers != len(hidden_dims):
+                raise ValueError(
+                    "When hidden_dims is provided its length must match mlp_layers."
+                )
+            mlp_layers = len(hidden_dims)
+
+        mlp = []
+        in_dim = embed_dim
+        for width in hidden_dims:
+            mlp.append(nn.Linear(in_dim, width))
+            mlp.append(activation())
+            in_dim = width
+        self.mlp = nn.Sequential(*mlp) if mlp else nn.Identity()
+        self.linear_proj = nn.Linear(in_dim, action_space)
+
+    def forward(self, states: torch.Tensor, lengths: torch.Tensor | None = None) -> torch.Tensor:
+        if states.dim() == 1:
+            states = states.unsqueeze(0)
+        batch_size, max_len = states.shape
+        if lengths is None:
+            lengths = torch.full(
+                (batch_size,),
+                max_len,
+                device=states.device,
+                dtype=torch.long,
+            )
+        else:
+            lengths = lengths.to(device=states.device, dtype=torch.long)
+
+        emb = self.embedding(states)  # [B, L, D]
+        mask = (
+            torch.arange(max_len, device=states.device)
+            .unsqueeze(0)
+            .expand(batch_size, -1)
+            < lengths.unsqueeze(1)
+        ).unsqueeze(-1)
+        masked_emb = emb * mask
+        denom = lengths.clamp(min=1).unsqueeze(-1).to(masked_emb.dtype)
+        pooled_mean = masked_emb.sum(dim=1) / denom  # [B, D]
+        features = self.mlp(pooled_mean)
+        return self.linear_proj(features)
+
 class ReplayBuffer:
     """
     Fast ring buffer for fixed-size states.

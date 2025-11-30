@@ -1,0 +1,12 @@
+{
+  "n": 14,
+  "checkpoint": "/workspace/adua/sortingnets/n14_chkpts_51run/checkpoint_ep70000.pt",
+  "max_total_comparators": 100,
+  "num_trials": 8281,
+  "num_solved": 8271,
+  "num_unsolved": 10,
+  "success_rate": 0.998792416374834,
+  "solved_best_length": 51,
+  "solved_worst_length": 61,
+  "solved_mean_length": 53.49316890339741
+}

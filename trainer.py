@@ -10,7 +10,8 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-from deepq_n import MLPQNetwork, QNetwork, ReplayBuffer, AttentionQNetwork
+from deepq_n import MLPQNetwork, PartialMLPQNetwork, QNetwork, ReplayBuffer, AttentionQNetwork
+from partial_sorting_network_env import PartialSortingNetwork
 from sorting_network_env import SortingNetwork
 
 def to_torch_obs(obs, device):
@@ -149,7 +150,7 @@ def train_dqn(
     optimizer = optim.Adam(qnet.parameters(), lr=lr)
 
     state_dtype = np.uint16
-    state_length = 1 << n
+    state_length = env.state_size
     pad_token = state_length
 
     replay_buffer = ReplayBuffer(
@@ -170,6 +171,12 @@ def train_dqn(
     all_q_values: List[float] = []
     all_steps: List[int] = []
 
+    # # Track progress for plateau-based epsilon boosts
+    # last_best = float("inf")
+    # last_improve_ep = -1
+    # plateau_patience_episodes = 6000
+    # plateau_epsilon = 0.3
+
     # ---- Training loop ----
     for episode in range(num_episodes):
         episode_start = time.time()
@@ -181,6 +188,25 @@ def train_dqn(
         timings["env_reset"] += time.time() - reset_t0
         timing_counts["env_reset"] += 1
 
+        # # -------------------------
+        # #   Plateau-based epsilon bump
+        # # -------------------------
+        # # If best_found has improved since last episode, record it
+        # if env.best_found < last_best:
+        #     last_best = env.best_found
+        #     last_improve_ep = episode
+
+        # # If we've seen at least one finite best and it hasn't improved for a
+        # # while, briefly increase epsilon to encourage fresh exploration.
+        # if last_best < float("inf") and (episode - last_improve_ep) > plateau_patience_episodes:
+        #     if epsilon < plateau_epsilon:
+        #         print(
+        #             f"Plateau detected: no improvement in best_found for "
+        #             f"{plateau_patience_episodes} episodes "
+        #             f"(current best={env.best_found}). "
+        #             f"Bumping epsilon from {epsilon:.3f} to {plateau_epsilon:.3f}"
+        #         )
+        #     epsilon = max(epsilon, plateau_epsilon)
         ep_reward = 0.0
         steps = 0
 
@@ -377,14 +403,14 @@ if __name__ == "__main__":
     device = "cuda" if torch.cuda.is_available() else "cpu"
     # n = 14
     # env = SortingNetwork(visible_n=12, move_on_factor={12: 1.5, 13: 1.5, 14: 1.0}, dense_reward=True)
-    n=12
-    env = SortingNetwork(visible_n=12, move_on_factor=1.0, dense_reward=True)
+    n=14
+    env = SortingNetwork(visible_n=n, dense_reward=False, move_on_factor=1.0)
 
     qnet = MLPQNetwork(n=n, action_space=math.comb(n, 2), embed_dim=512).to(device)
     target_qnet = MLPQNetwork(n=n, action_space=math.comb(n, 2), embed_dim=512).to(device)
     target_qnet.load_state_dict(qnet.state_dict())
 
-    max_steps = 256
+    max_steps = 512
 
     rewards_history, losses_history, q_values_history = train_dqn(
         n,
@@ -396,15 +422,15 @@ if __name__ == "__main__":
         batch_size=32,
         gamma=0.99,
         lr=3e-5,
-        buffer_capacity=2048,          
+        buffer_capacity=200_000,
         start_epsilon=1.0,
         end_epsilon=0.01,
-        epsilon_decay_steps=2_000_000,
+        epsilon_decay_steps=20_000_000,
         target_update_freq=100,
         device=device,
         save_freq=1000,
         checkpoint_path="checkpoints",
-        min_buffer_size=2048,
+        min_buffer_size=20_000,
     )
 
     print("\n" + "=" * 50)
