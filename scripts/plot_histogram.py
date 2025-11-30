@@ -97,12 +97,10 @@ def main() -> None:
 			x = rect.get_x() + rect.get_width() / 2.0
 			y = rect.get_height()
 			plt.text(x, y, f"{int(cnt)}", ha="center", va="bottom", fontsize=8)
-	plt.xlabel("Number of comparators (num_actions)")
+	plt.xlabel("Number of comparators in solved network")
 	plt.ylabel("Count")
-	title = "Histogram of Network Sizes (num_actions)"
+	title = "Found Network Sizes"
 	sub = f"Trials={total}, Solved={len(solved)} ({(len(solved)/total)*100:.2f}%)"
-	if args.solved_only:
-		title += " [Solved Only]"
 	plt.title(f"{title}\n{sub}")
 	plt.grid(axis="y", linestyle="--", alpha=0.4)
 	plt.tight_layout()

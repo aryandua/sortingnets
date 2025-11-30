@@ -1,0 +1,230 @@
+{
+  "4": {
+    "0.0": {
+      "success": 0,
+      "total": 20,
+      "success_rate": 0.0
+    },
+    "0.05": {
+      "success": 15,
+      "total": 20,
+      "success_rate": 0.75,
+      "best": 6,
+      "mean": 31.8
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 6,
+      "mean": 29.1
+    }
+  },
+  "5": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 10,
+      "mean": 10.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 10,
+      "mean": 10.35
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 10,
+      "mean": 10.25
+    }
+  },
+  "6": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 13,
+      "mean": 13.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 13,
+      "mean": 13.95
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 13,
+      "mean": 14.1
+    }
+  },
+  "7": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 17,
+      "mean": 17.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 17,
+      "mean": 17.7
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 17,
+      "mean": 18.2
+    }
+  },
+  "8": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 22,
+      "mean": 22.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 21,
+      "mean": 22.95
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 22,
+      "mean": 23.65
+    }
+  },
+  "9": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 27,
+      "mean": 27.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 27,
+      "mean": 28.5
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 28,
+      "mean": 29.85
+    }
+  },
+  "10": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 35,
+      "mean": 35.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 32,
+      "mean": 35.65
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 33,
+      "mean": 35.95
+    }
+  },
+  "11": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 40,
+      "mean": 40.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 39,
+      "mean": 41.0
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 40,
+      "mean": 42.35
+    }
+  },
+  "12": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 45,
+      "mean": 45.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 45,
+      "mean": 46.95
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 45,
+      "mean": 47.7
+    }
+  },
+  "13": {
+    "0.0": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 54,
+      "mean": 54.0
+    },
+    "0.05": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 51,
+      "mean": 55.3
+    },
+    "0.1": {
+      "success": 20,
+      "total": 20,
+      "success_rate": 1.0,
+      "best": 53,
+      "mean": 56.35
+    }
+  }
+}
