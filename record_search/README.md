@@ -84,6 +84,7 @@ Useful options:
 --seed N                reproducible PRNG seed
 --checkpoint-every N    generation interval (default 25)
 --intensify-centers N   exact radius-two centers per start/resume (default 4)
+--objective MODE        failures (default) or inversions
 ```
 
 The `run_*a100.sh` scripts and corresponding Supervisor configs keep sustained

@@ -62,6 +62,11 @@ struct Individual {
   Score score;
 };
 
+enum class Objective {
+  kFailingInputs,
+  kInversionEvents,
+};
+
 struct Options {
   std::filesystem::path seeds;
   std::filesystem::path output = "run";
@@ -73,6 +78,7 @@ struct Options {
       0x5eed00ULL + static_cast<std::uint64_t>(kInputs);
   std::uint64_t checkpoint_every = 25;
   std::size_t intensify_centers = 4;
+  Objective objective = Objective::kFailingInputs;
   bool exhaustive_radius1 = true;
 };
 
@@ -80,6 +86,7 @@ std::array<std::uint8_t, kComparatorCount> g_left{};
 std::array<std::uint8_t, kComparatorCount> g_right{};
 int g_pair_to_id[kInputs][kInputs];
 volatile std::sig_atomic_t g_stop_requested = 0;
+Objective g_objective = Objective::kFailingInputs;
 
 __constant__ std::uint64_t c_initial_wires[kInputs * kWords];
 __constant__ std::uint8_t c_left[kComparatorCount];
@@ -261,6 +268,12 @@ __global__ void score_networks_kernel(const std::uint8_t* candidates,
 }
 
 bool score_less(const Score& left, const Score& right) {
+  if (g_objective == Objective::kInversionEvents) {
+    if (left.inversion_events != right.inversion_events) {
+      return left.inversion_events < right.inversion_events;
+    }
+    return left.failing_inputs < right.failing_inputs;
+  }
   if (left.failing_inputs != right.failing_inputs) {
     return left.failing_inputs < right.failing_inputs;
   }
@@ -1248,6 +1261,16 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--intensify-centers") {
       options.intensify_centers =
           parse_u64(next_value(), "--intensify-centers");
+    } else if (argument == "--objective") {
+      const std::string objective = next_value();
+      if (objective == "failures") {
+        options.objective = Objective::kFailingInputs;
+      } else if (objective == "inversions") {
+        options.objective = Objective::kInversionEvents;
+      } else {
+        throw std::runtime_error(
+            "--objective must be failures or inversions");
+      }
     } else if (argument == "--skip-radius1") {
       options.exhaustive_radius1 = false;
     } else if (argument == "--help" || argument == "-h") {
@@ -1261,6 +1284,7 @@ Options parse_options(int argc, char** argv) {
           << "  --seed N\n"
           << "  --checkpoint-every N\n"
           << "  --intensify-centers N\n"
+          << "  --objective failures|inversions\n"
           << "  --skip-radius1\n";
       std::exit(0);
     } else {
@@ -1282,6 +1306,7 @@ Options parse_options(int argc, char** argv) {
 int main(int argc, char** argv) {
   try {
     const Options options = parse_options(argc, argv);
+    g_objective = options.objective;
     initialize_comparators();
     std::filesystem::create_directories(options.output);
     std::signal(SIGINT, signal_handler);

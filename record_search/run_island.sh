@@ -45,6 +45,10 @@ common_args=(
   --checkpoint-every 25
 )
 
+if [[ "${island}" -eq 2 ]]; then
+  common_args+=(--objective inversions)
+fi
+
 if [[ -s "${checkpoint}" ]]; then
   exec stdbuf -oL -eL "${binary}" \
     --resume "${checkpoint}" \
