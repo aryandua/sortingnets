@@ -41,6 +41,7 @@ exec stdbuf -oL -eL "./${binary}" \
   --generations 1 \
   --checkpoint-every 1 \
   --skip-radius1 \
+  --intensify-centers 0 \
   --radius3-centers 1 \
   --radius3-positions "${positions}" \
   --genotype-centers \
