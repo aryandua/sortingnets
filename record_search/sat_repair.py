@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Exact CNF/CEGIS repair of a near-sorting network.
+
+Each mutable comparator position is a one-hot choice. Comparator semantics are
+encoded directly as conditional CNF gates for only the zero-one inputs
+currently in the counterexample set. Every satisfying model is checked over
+all 2**n inputs by the independent scalar verifier, and newly failing inputs
+are added to the same incremental SAT instance.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Dict, Iterable, List, Sequence, Set, Tuple
+
+from pysat.card import CardEnc, EncType
+from pysat.formula import IDPool
+from pysat.solvers import Solver
+
+from verifier import (
+    Comparator,
+    Network,
+    apply_scalar,
+    load_networks,
+    verify_scalar,
+)
+
+
+def comparator_table(n: int) -> Tuple[List[Comparator], Dict[Comparator, int]]:
+    comparators = [
+        (left, right)
+        for left in range(n)
+        for right in range(left + 1, n)
+    ]
+    return comparators, {
+        comparator: identifier
+        for identifier, comparator in enumerate(comparators)
+    }
+
+
+def diverse_counterexamples(
+    failing_inputs: Iterable[int], limit: int
+) -> List[int]:
+    by_weight: Dict[int, List[int]] = {}
+    for value in failing_inputs:
+        by_weight.setdefault(bin(value).count("1"), []).append(value)
+    selected: List[int] = []
+    while len(selected) < limit and by_weight:
+        for weight in sorted(list(by_weight)):
+            values = by_weight[weight]
+            selected.append(values.pop(0))
+            if not values:
+                del by_weight[weight]
+            if len(selected) == limit:
+                break
+    return selected
+
+
+class SatRepairProblem:
+    def __init__(
+        self,
+        n: int,
+        original: Sequence[Comparator],
+        max_changes: int,
+        mutable_start: int,
+        solver_name: str,
+    ) -> None:
+        if mutable_start < 0 or mutable_start > len(original):
+            raise ValueError("mutable_start is outside the network")
+        self.n = n
+        self.original = list(original)
+        self.mutable_start = mutable_start
+        self.comparators, pair_to_id = comparator_table(n)
+        self.pool = IDPool(start_from=1)
+        self.solver = Solver(name=solver_name)
+        self.selections: Dict[int, List[int]] = {}
+        self.constrained_inputs: Set[int] = set()
+
+        changed_literals: List[int] = []
+        for position in range(mutable_start, len(original)):
+            choices = [
+                self.pool.id(("select", position, comparator))
+                for comparator in range(len(self.comparators))
+            ]
+            self.selections[position] = choices
+            self.solver.append_formula(
+                CardEnc.equals(
+                    lits=choices,
+                    bound=1,
+                    encoding=EncType.seqcounter,
+                    vpool=self.pool,
+                ).clauses
+            )
+            old_identifier = pair_to_id[original[position]]
+            changed_literals.append(-choices[old_identifier])
+
+        if changed_literals and max_changes < len(changed_literals):
+            self.solver.append_formula(
+                CardEnc.atmost(
+                    lits=changed_literals,
+                    bound=max_changes,
+                    encoding=EncType.seqcounter,
+                    vpool=self.pool,
+                ).clauses
+            )
+
+    def close(self) -> None:
+        self.solver.delete()
+
+    def _new_state(self, input_value: int, position: int) -> List[int]:
+        return [
+            self.pool.id(("state", input_value, position, wire))
+            for wire in range(self.n)
+        ]
+
+    def _add_conditional_or(
+        self, selection: int, left: int, right: int, output: int
+    ) -> None:
+        # selection -> (output <-> (left OR right))
+        self.solver.add_clause([-selection, -left, output])
+        self.solver.add_clause([-selection, -right, output])
+        self.solver.add_clause([-selection, left, right, -output])
+
+    def _add_conditional_and(
+        self, selection: int, left: int, right: int, output: int
+    ) -> None:
+        # selection -> (output <-> (left AND right))
+        self.solver.add_clause([-selection, left, -output])
+        self.solver.add_clause([-selection, right, -output])
+        self.solver.add_clause([-selection, -left, -right, output])
+
+    def add_input(self, value: int) -> None:
+        if value in self.constrained_inputs:
+            return
+        self.constrained_inputs.add(value)
+
+        prefix_output = apply_scalar(
+            value, self.original[: self.mutable_start]
+        )
+        current = self._new_state(value, self.mutable_start)
+        for wire, variable in enumerate(current):
+            self.solver.add_clause(
+                [variable if (prefix_output >> wire) & 1 else -variable]
+            )
+
+        for position in range(self.mutable_start, len(self.original)):
+            output = self._new_state(value, position + 1)
+            choices = self.selections[position]
+            for wire in range(self.n):
+                incident_choices: List[int] = []
+                for comparator, (left, right) in enumerate(self.comparators):
+                    if wire != left and wire != right:
+                        continue
+                    selection = choices[comparator]
+                    incident_choices.append(selection)
+                    if wire == left:
+                        self._add_conditional_or(
+                            selection,
+                            current[left],
+                            current[right],
+                            output[wire],
+                        )
+                    else:
+                        self._add_conditional_and(
+                            selection,
+                            current[left],
+                            current[right],
+                            output[wire],
+                        )
+
+                # If the selected comparator does not touch this wire, its
+                # value passes through unchanged. Exactly-one selection makes
+                # the disjunction of incident choices the "touched" signal.
+                self.solver.add_clause(
+                    incident_choices + [-current[wire], output[wire]]
+                )
+                self.solver.add_clause(
+                    incident_choices + [current[wire], -output[wire]]
+                )
+            current = output
+
+        # Wires are sorted descending from index 0 upward: forbid 0,1.
+        for wire in range(self.n - 1):
+            self.solver.add_clause([current[wire], -current[wire + 1]])
+
+    def solve(self) -> Tuple[str, Network]:
+        if not self.solver.solve():
+            return "unsat", []
+        model = set(literal for literal in self.solver.get_model() if literal > 0)
+        network = list(self.original[: self.mutable_start])
+        for position in range(self.mutable_start, len(self.original)):
+            choices = self.selections[position]
+            selected = [
+                identifier
+                for identifier, variable in enumerate(choices)
+                if variable in model
+            ]
+            if len(selected) != 1:
+                raise RuntimeError(
+                    "position {} has {} selected comparators".format(
+                        position, len(selected)
+                    )
+                )
+            network.append(self.comparators[selected[0]])
+        return "sat", network
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("candidate", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--n", type=int, default=14)
+    parser.add_argument("--max-changes", type=int, default=3)
+    parser.add_argument("--mutable-start", type=int, default=0)
+    parser.add_argument("--counterexamples", type=int, default=32)
+    parser.add_argument("--iterations", type=int, default=100)
+    parser.add_argument("--solver", default="cadical195")
+    args = parser.parse_args()
+
+    original = load_networks(args.candidate, args.n)[0]
+    initial = verify_scalar(args.n, original)
+    if initial["valid"]:
+        raise SystemExit("candidate is already valid")
+
+    problem = SatRepairProblem(
+        args.n,
+        original,
+        args.max_changes,
+        args.mutable_start,
+        args.solver,
+    )
+    try:
+        for value in diverse_counterexamples(
+            initial["failing_inputs"], args.counterexamples
+        ):
+            problem.add_input(value)
+
+        for iteration in range(1, args.iterations + 1):
+            result, network = problem.solve()
+            if result != "sat":
+                print(
+                    "iteration={} result={} constrained_inputs={}".format(
+                        iteration, result, len(problem.constrained_inputs)
+                    ),
+                    flush=True,
+                )
+                return 1
+
+            verification = verify_scalar(args.n, network)
+            changes = [
+                position
+                for position, (old, new) in enumerate(
+                    zip(original, network)
+                )
+                if old != new
+            ]
+            print(
+                "iteration={} changes={} failing_inputs={} constrained={}".format(
+                    iteration,
+                    changes,
+                    verification["failing_input_count"],
+                    len(problem.constrained_inputs),
+                ),
+                flush=True,
+            )
+            if verification["valid"]:
+                output = {
+                    "n": args.n,
+                    "length": len(network),
+                    "valid": True,
+                    "method": "cnf-cegis-{}".format(args.solver),
+                    "max_changes": args.max_changes,
+                    "changed_positions": changes,
+                    "actions": [
+                        list(comparator) for comparator in network
+                    ],
+                }
+                args.output.write_text(json.dumps(output, indent=2) + "\n")
+                print(
+                    "VALID NETWORK WRITTEN TO {}".format(args.output),
+                    flush=True,
+                )
+                return 0
+
+            added = 0
+            for value in diverse_counterexamples(
+                verification["failing_inputs"], args.counterexamples
+            ):
+                if value not in problem.constrained_inputs:
+                    problem.add_input(value)
+                    added += 1
+            if added == 0:
+                raise RuntimeError("CEGIS made no progress")
+    finally:
+        problem.close()
+
+    print("iteration limit reached", flush=True)
+    return 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
