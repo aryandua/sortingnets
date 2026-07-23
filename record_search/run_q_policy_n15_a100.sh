@@ -143,6 +143,16 @@ for milestone in 12 15 20 25 30 40; do
         "${cut}" "${cut}" 1
     done
   fi
+  if [[ "${milestone}" -ge 15 ]]; then
+    perturb_passes=4
+    for cut in 52 50 48; do
+      sample_policy \
+        "deep_suffix_perturbed_${milestone}_cut_${cut}" 2 \
+        "$((parent_count * perturb_passes))" \
+        "$((800 + milestone * 10 + cut))" \
+        parent-grid 1 64 8 "${cut}" "${cut}" 1
+    done
+  fi
 done
 
 run=0
