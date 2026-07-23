@@ -182,6 +182,11 @@ the less saturated n=15 target.
 It starts from all 379 verified multilevel n=15 parents and tests size-55
 deletions plus guided and stochastic contractions while the Q-policy pipeline
 learns completions from those trajectories.
+The first consolidated n=15 target checkpoint contains 84 scalar-verified
+seven-failure masks. All receive exact radius-two coverage, and exhaustive
+one-comparator insertion recovers 360 valid size-56 parents. A second
+eight-failure-aware parent island keeps those record-adjacent lineages from
+being diluted by the broad multilevel walk.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`
