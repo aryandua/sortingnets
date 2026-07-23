@@ -1,5 +1,5 @@
 NVCC ?= nvcc
-TARGETS := gpu_search gpu_search_n13 gpu_search_n15
+TARGETS := gpu_search gpu_search_n13 gpu_search_n15 gpu_search_n16
 
 NVCCFLAGS ?= -O3 -std=c++17 -lineinfo
 ARCH ?= sm_80
@@ -18,6 +18,10 @@ gpu_search_n13: gpu_search.cu
 gpu_search_n15: gpu_search.cu
 	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) \
 		-DSORTINGNET_INPUTS=15 -DSORTINGNET_LENGTH=55 $< -o $@
+
+gpu_search_n16: gpu_search.cu
+	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) \
+		-DSORTINGNET_INPUTS=16 -DSORTINGNET_LENGTH=59 $< -o $@
 
 test:
 	python3 -m unittest -v test_verifier.py

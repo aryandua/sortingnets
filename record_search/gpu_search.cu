@@ -88,7 +88,9 @@ int g_pair_to_id[kInputs][kInputs];
 volatile std::sig_atomic_t g_stop_requested = 0;
 Objective g_objective = Objective::kFailingInputs;
 
+#if SORTINGNET_INPUTS <= 15
 __constant__ std::uint64_t c_initial_wires[kInputs * kWords];
+#endif
 __constant__ std::uint8_t c_left[kComparatorCount];
 __constant__ std::uint8_t c_right[kComparatorCount];
 
@@ -98,6 +100,30 @@ __device__ __forceinline__ std::uint64_t mix64(std::uint64_t value) {
   value = (value ^ (value >> 27)) * 0x94d049bb133111ebULL;
   return value ^ (value >> 31);
 }
+
+#if SORTINGNET_INPUTS > 15
+__device__ __forceinline__ std::uint64_t initial_wire_word(
+    int wire, int word) {
+  switch (wire) {
+    case 0:
+      return 0xaaaaaaaaaaaaaaaaULL;
+    case 1:
+      return 0xccccccccccccccccULL;
+    case 2:
+      return 0xf0f0f0f0f0f0f0f0ULL;
+    case 3:
+      return 0xff00ff00ff00ff00ULL;
+    case 4:
+      return 0xffff0000ffff0000ULL;
+    case 5:
+      return 0xffffffff00000000ULL;
+    default:
+      return ((word >> (wire - 6)) & 1) != 0
+                 ? ~std::uint64_t{0}
+                 : std::uint64_t{0};
+  }
+}
+#endif
 
 void check_cuda(cudaError_t result, const char* expression, const char* file,
                 int line) {
@@ -132,8 +158,13 @@ __global__ void score_networks_kernel(const std::uint8_t* candidates,
 
 #pragma unroll
   for (int wire = 0; wire < kInputs; ++wire) {
+#if SORTINGNET_INPUTS <= 15
     wires[wire * kWords + thread] =
         c_initial_wires[wire * kWords + thread];
+#else
+    wires[wire * kWords + thread] =
+        initial_wire_word(wire, thread);
+#endif
   }
   __syncthreads();
 
@@ -306,6 +337,7 @@ struct CandidateHash {
 class GpuEvaluator {
  public:
   explicit GpuEvaluator(std::size_t capacity) : capacity_(capacity) {
+#if SORTINGNET_INPUTS <= 15
     std::vector<std::uint64_t> initial(kInputs * kWords);
     for (int wire = 0; wire < kInputs; ++wire) {
       for (int word = 0; word < kWords; ++word) {
@@ -322,6 +354,7 @@ class GpuEvaluator {
 
     CUDA_CHECK(cudaMemcpyToSymbol(c_initial_wires, initial.data(),
                                   initial.size() * sizeof(initial[0])));
+#endif
     CUDA_CHECK(cudaMemcpyToSymbol(c_left, g_left.data(), g_left.size()));
     CUDA_CHECK(cudaMemcpyToSymbol(c_right, g_right.data(), g_right.size()));
     const int shared_bytes =

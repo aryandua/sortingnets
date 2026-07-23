@@ -11,15 +11,16 @@ Both compiled targets would improve published size bounds:
 | `gpu_search` | 14 inputs, 50 comparators | 48...51 | 138 thesis networks of size 51 |
 | `gpu_search_n13` | 13 inputs, 44 comparators | 44...45 | published size-45 network |
 | `gpu_search_n15` | 15 inputs, 55 comparators | 53...56 | published size-56 network |
+| `gpu_search_n16` | 16 inputs, 59 comparators | 57...60 | published size-60 network |
 
 A valid n=13 result would meet the lower bound; a valid n=14 result would lower
 its upper bound. The n=15 target provides another independent opportunity to
-lower an upper bound.
+lower an upper bound, as does the n=16 target.
 
 ## Correctness boundary
 
-Every GPU fitness evaluation checks all `2**n` Boolean inputs (16,384 for n=14
-and 8,192 for n=13). The search uses the same comparator orientation as
+Every GPU fitness evaluation checks all `2**n` Boolean inputs (8,192 for n=13
+through 65,536 for n=16). The search uses the same comparator orientation as
 `sorting_network_env.py`: for `(i,j)` with `i < j`, wire `i` receives OR and
 wire `j` receives AND.
 
@@ -58,6 +59,10 @@ make
 ./gpu_search_n15 \
   --seeds seeds/n15_56.json \
   --output run_n15
+
+./gpu_search_n16 \
+  --seeds seeds/n16_60.json \
+  --output run_n16
 ```
 
 The search first adds the mirror-dual of every thesis seed, deletes every
