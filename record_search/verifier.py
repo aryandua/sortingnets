@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
@@ -116,7 +117,8 @@ def verify_scalar(n: int, network: Sequence[Comparator]) -> Dict[str, Any]:
     }
 
 
-def _initial_wire_bitsets(n: int) -> Tuple[List[int], int]:
+@lru_cache(maxsize=None)
+def _initial_wire_bitsets(n: int) -> Tuple[Tuple[int, ...], int]:
     input_count = 1 << n
     all_inputs_mask = (1 << input_count) - 1
     wires: List[int] = []
@@ -126,7 +128,7 @@ def _initial_wire_bitsets(n: int) -> Tuple[List[int], int]:
             if (value >> wire) & 1:
                 bits |= 1 << value
         wires.append(bits)
-    return wires, all_inputs_mask
+    return tuple(wires), all_inputs_mask
 
 
 def score_bit_parallel(n: int, network: Sequence[Comparator]) -> Dict[str, Any]:
@@ -138,7 +140,8 @@ def score_bit_parallel(n: int, network: Sequence[Comparator]) -> Dict[str, Any]:
     each unsorted input once.
     """
 
-    wires, all_inputs_mask = _initial_wire_bitsets(n)
+    initial_wires, all_inputs_mask = _initial_wire_bitsets(n)
+    wires = list(initial_wires)
     for left, right in network:
         old_left = wires[left]
         old_right = wires[right]
