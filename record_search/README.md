@@ -117,6 +117,10 @@ the valid parent manifold instead of repeatedly editing only one invalid
 child. `run_parent_walk_a100.sh` reconstructs its 6,674 verified starting
 parents from the tracked unified score-three corpus when necessary, so the
 island does not depend on an untracked machine snapshot.
+The five masks first exposed by the merged checkpoint have 68 verified
+one-insertion completions across three masks; the remaining two have none.
+`run_parent_walk_merge2_a100.sh` evolves those completions as a separate
+parent component so they are not diluted by the larger historical corpus.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`
