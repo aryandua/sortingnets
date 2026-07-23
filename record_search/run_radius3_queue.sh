@@ -1,0 +1,76 @@
+#!/bin/bash
+set -uo pipefail
+
+utils=/opt/supervisor-scripts/utils
+. "${utils}/environment.sh"
+
+search_dir=/workspace/sortingnets-record-search/record_search
+queue_dir="${search_dir}/n14_radius3_queue"
+mkdir -p "${queue_dir}"
+cd "${search_dir}"
+
+# Basin 01 is run separately before this queue. The first three queued basins
+# have a score-preserving one-change neighbor; the rest are ordered by their
+# best one-change score.
+jobs=(
+  "06|1,7,12,13,16,21,25,32,35,44"
+  "07|1,5,16,22,23,26,27,28,32,47"
+  "08|0,3,4,6,16,18,27,29,31,46"
+  "02|0,14,16,19,20,21,29,30,36,43"
+  "03|12,13,16,21,28,30,32,35,38,47"
+  "05|0,1,9,12,19,20,22,29,33,34"
+  "00|2,5,18,19,21,22,26,29,37,42"
+  "04|5,8,10,14,15,21,22,24,28,29"
+)
+
+child_pid=
+stop_child() {
+  if [[ -n "${child_pid}" ]]; then
+    kill -TERM "${child_pid}" 2>/dev/null || true
+    wait "${child_pid}" 2>/dev/null || true
+  fi
+  exit 0
+}
+trap stop_child TERM INT
+
+for entry in "${jobs[@]}"; do
+  basin="${entry%%|*}"
+  positions="${entry#*|}"
+  run_dir="${queue_dir}/basin_${basin}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue basin=${basin} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting basin=${basin} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --seeds "${search_dir}/seeds/n14_basin${basin}_parent_51.json" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((144000000 + 10#${basin} * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD basin=${basin}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed basin=${basin} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed basin=${basin}"
+done
+
+echo "radius3 queue exhausted without a record"

@@ -104,6 +104,9 @@ n=14 set contains 87,480,000 such candidates per center, making a
 neighborhood that is too awkward for a general SAT solver practical on the
 A100. Explicit positions can be ranked by their best one-change score to
 concentrate the enumeration on the candidate's sensitive comparators.
+`run_radius3_queue.sh` applies that strategy reproducibly to eight distinct
+n=14 defect basins, using independently verified valid parents and a separate
+checkpoint/artifact directory for each basin.
 
 The `run_*a100.sh` scripts and corresponding Supervisor configs keep sustained
 runs alive across SSH disconnects. The Vast workspace is not volume-backed, so
