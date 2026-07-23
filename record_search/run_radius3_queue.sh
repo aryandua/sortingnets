@@ -39,6 +39,9 @@ equivalent_g4_jobs=(
   "13|13|18,22,24,28,30,31,35,36,40,46"
   "27|27|17,18,19,26,27,30,32,35,37,47"
 )
+multilevel_731_jobs=(
+  "07|7|0,1,2,9,17,18,20,22,29,47"
+)
 
 child_pid=
 stop_child() {
@@ -176,4 +179,47 @@ for entry in "${equivalent_g4_jobs[@]}"; do
   echo "radius3 queue completed equivalent_g4=${label}"
 done
 
-echo "radius3 parent, evolved, and equivalent queues exhausted without a record"
+for entry in "${multilevel_731_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/multilevel_731_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue multilevel_731=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting multilevel_731=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/n14_multilevel_731_best3_basins.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((149000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD multilevel_731=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed multilevel_731=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed multilevel_731=${label}"
+done
+
+echo "radius3 parent, evolved, equivalent, and expanded-multilevel queues exhausted without a record"

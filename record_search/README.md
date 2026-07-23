@@ -214,6 +214,9 @@ The radius-three queue includes distinct size-50 genotypes recovered from the
 fourth exact-equivalence expansion even when their three-input failure masks
 were seen before; repair neighborhoods depend on genotype, not only on the
 failure mask.
+The expanded 731-parent multilevel corpus contributes two additional
+mirror-dual three-input defect masks; one representative is queued because a
+radius-three repair and its mirror cover both exactly.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.
