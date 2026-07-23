@@ -30,16 +30,17 @@ class RepairProblem:
     ) -> None:
         self.n = n
         self.original = list(original)
+        self.index_bits = max(1, n.bit_length())
         self.solver = z3.Solver()
         if timeout_ms:
             self.solver.set(timeout=timeout_ms)
 
         self.left = [
-            z3.Int("left_{}".format(position))
+            z3.BitVec("left_{}".format(position), self.index_bits)
             for position in range(len(original))
         ]
         self.right = [
-            z3.Int("right_{}".format(position))
+            z3.BitVec("right_{}".format(position), self.index_bits)
             for position in range(len(original))
         ]
         changes = []
@@ -50,9 +51,11 @@ class RepairProblem:
                 self.solver.add(left == old_left, right == old_right)
             else:
                 self.solver.add(
-                    left >= 0,
-                    left < right,
-                    right < n,
+                    z3.ULT(left, right),
+                    z3.ULT(
+                        right,
+                        z3.BitVecVal(n, self.index_bits),
+                    ),
                 )
                 changes.append(
                     z3.Or(left != old_left, right != old_right)
@@ -63,10 +66,13 @@ class RepairProblem:
         )
         self.constrained_inputs: Set[int] = set()
 
-    def _select(self, bits: Sequence[z3.BoolRef], index: z3.IntNumRef):
+    def _select(self, bits: Sequence[z3.BoolRef], index: z3.BitVecRef):
         return z3.Or(
             [
-                z3.And(index == wire, bits[wire])
+                z3.And(
+                    index == z3.BitVecVal(wire, self.index_bits),
+                    bits[wire],
+                )
                 for wire in range(self.n)
             ]
         )
