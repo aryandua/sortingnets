@@ -4,7 +4,7 @@ set -euo pipefail
 utils=/opt/supervisor-scripts/utils
 . "${utils}/environment.sh"
 
-target="${1:?target must be n13, n13p, n13h, n14, n14p, n14h, n15, n15p, or n16}"
+target="${1:?target must be n13, n13p, n13h, n14, n14p, n14m, n14h, n15, n15p, n15s, or n16}"
 island="${2:?island id is required}"
 search_dir=/workspace/sortingnets-record-search/record_search
 
@@ -34,6 +34,11 @@ case "${target}" in
     seeds="${search_dir}/seeds/n14_from_n15_51.json"
     numeric_target=142
     ;;
+  n14m)
+    binary=./gpu_search
+    seeds="${search_dir}/seeds/n14_multilevel_51.json"
+    numeric_target=143
+    ;;
   n14h)
     binary=./gpu_search
     seeds="${search_dir}/seeds/n14_hybrid_51.json"
@@ -48,6 +53,11 @@ case "${target}" in
     binary=./gpu_search_n15
     seeds="${search_dir}/seeds/n15_projected_56.json"
     numeric_target=151
+    ;;
+  n15s)
+    binary=./gpu_search_n15
+    seeds="${search_dir}/seeds/n15_snapshot_56.json"
+    numeric_target=152
     ;;
   n16)
     binary=./gpu_search_n16
