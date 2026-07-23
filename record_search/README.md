@@ -177,6 +177,10 @@ python3 merge_seed_corpora.py n14-multilevel.json \
   n14-snapshots.json n14-from-n15.json --n 14 --length 51
 ```
 
+`subtract_seed_corpora.py` creates independently verified incremental corpora
+when the CPU walks grow. Exact GPU scans can then cover only newly discovered
+valid parents instead of repeating the older corpus.
+
 `collect_deletion_basins.py` exhausts every one-comparator deletion from such
 a valid corpus and archives one scalar-verified representative of each
 distinct globally best failure mask.
