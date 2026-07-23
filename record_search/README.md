@@ -44,6 +44,8 @@ The record-frontier mode stops the beam at comparator 55.  At cut 54 it
 exhausts all 105 possible final actions; cuts 53 and 52 widen to 128 states
 with 32 and 16 actions per state, respectively, before the usual 64-by-8 beam
 takes over for longer completions.
+The cut-54 pass is model-independent and therefore runs once at epoch 12;
+later checkpoints start at cut 53.
 Starting at epoch 15, four additional passes replace one comparator inside
 each retained parent prefix at cuts 52, 50, and 48 before beam completion.
 These controlled off-demonstration states test whether the policy can rejoin

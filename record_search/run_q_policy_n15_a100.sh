@@ -118,11 +118,15 @@ for milestone in 12 15 20 25 30 40; do
 
   # The demonstrations include every prefix of every parent.  Systematically
   # preserve deep prefixes and ask the Q policy whether each known
-  # six-to-eight-comparator tail has a shorter replacement.  The grid begins
-  # at cut 54 and descends so even an interrupted milestone covers all
-  # parents in the most record-relevant suffix neighborhoods first.
+  # six-to-eight-comparator tail has a shorter replacement.  Epoch 12 begins
+  # at the exhaustive cut-54 baseline; later grids skip that model-independent
+  # check and descend from cut 53.
   if [[ "${milestone}" -ge 10 ]]; then
-    for cut in 54 53 52 51 50 49 48; do
+    cuts=(53 52 51 50 49 48)
+    if [[ "${milestone}" -eq 12 ]]; then
+      cuts=(54 "${cuts[@]}")
+    fi
+    for cut in "${cuts[@]}"; do
       beam_width=64
       beam_actions=8
       if [[ "${cut}" -eq 54 ]]; then
