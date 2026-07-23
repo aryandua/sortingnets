@@ -185,6 +185,9 @@ emits one scalar-verified representative per minimum-failure mask.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.
+`--candidates FILE --candidate-index N` starts directly from a selected
+target-length member of such a corpus, bypassing the valid-parent deletion
+step.
 
 The hybrid Supervisor configuration also runs independent valid-network walks
 from the published n=13 size-45, n=15 size-56, and n=16 size-60 seeds. These

@@ -70,8 +70,10 @@ enum class Objective {
 
 struct Options {
   std::filesystem::path seeds;
+  std::filesystem::path candidates;
   std::filesystem::path output = "run";
   std::filesystem::path resume;
+  int candidate_index = -1;
   std::size_t population = 8192;
   std::size_t batch = 131072;
   std::uint64_t generations = 0;
@@ -534,6 +536,99 @@ std::vector<SeedNetwork> load_seed_networks(
   std::sort(seeds.begin(), seeds.end());
   seeds.erase(std::unique(seeds.begin(), seeds.end()), seeds.end());
   return seeds;
+}
+
+std::vector<Candidate> load_target_candidates(
+    const std::filesystem::path& path, int candidate_index) {
+  std::ifstream input(path);
+  if (!input) {
+    throw std::runtime_error(
+        "cannot open candidate file: " + path.string());
+  }
+  std::ostringstream buffer;
+  buffer << input.rdbuf();
+  const std::string text = buffer.str();
+  std::vector<Candidate> candidates;
+  std::size_t search_position = 0;
+  while (true) {
+    const std::size_t actions_key =
+        text.find("\"actions\"", search_position);
+    if (actions_key == std::string::npos) {
+      break;
+    }
+    const std::size_t opening = text.find('[', actions_key);
+    if (opening == std::string::npos) {
+      throw std::runtime_error("actions field has no opening bracket");
+    }
+    int depth = 0;
+    std::size_t closing = opening;
+    for (; closing < text.size(); ++closing) {
+      if (text[closing] == '[') {
+        ++depth;
+      } else if (text[closing] == ']') {
+        --depth;
+        if (depth == 0) {
+          break;
+        }
+      }
+    }
+    if (closing == text.size()) {
+      throw std::runtime_error(
+          "unterminated actions field in candidate JSON");
+    }
+    const std::vector<unsigned> numbers = extract_unsigned_integers(
+        text.substr(opening, closing - opening + 1));
+    if (numbers.size() != 2 * kNetworkLength) {
+      throw std::runtime_error(
+          "candidate actions field has the wrong comparator count");
+    }
+    Candidate network{};
+    for (int position = 0; position < kNetworkLength; ++position) {
+      unsigned left = numbers[2 * position];
+      unsigned right = numbers[2 * position + 1];
+      if (left >= kInputs || right >= kInputs || left == right) {
+        throw std::runtime_error(
+            "invalid comparator in candidate JSON");
+      }
+      if (left > right) {
+        std::swap(left, right);
+      }
+      network[position] =
+          static_cast<std::uint8_t>(g_pair_to_id[left][right]);
+    }
+    candidates.push_back(network);
+    search_position = closing + 1;
+  }
+  if (candidates.empty()) {
+    throw std::runtime_error(
+        "candidate JSON contains no actions fields");
+  }
+  if (candidate_index >= 0) {
+    if (candidate_index >= static_cast<int>(candidates.size())) {
+      throw std::runtime_error(
+          "--candidate-index is outside the candidate corpus");
+    }
+    const Candidate selected = candidates[candidate_index];
+    candidates.assign(1, selected);
+  }
+
+  const std::size_t original_count = candidates.size();
+  for (std::size_t index = 0; index < original_count; ++index) {
+    Candidate mirror{};
+    for (int position = 0; position < kNetworkLength; ++position) {
+      const int old_id = candidates[index][position];
+      const int left = kInputs - 1 - g_right[old_id];
+      const int right = kInputs - 1 - g_left[old_id];
+      mirror[position] =
+          static_cast<std::uint8_t>(g_pair_to_id[left][right]);
+    }
+    candidates.push_back(mirror);
+  }
+  std::sort(candidates.begin(), candidates.end());
+  candidates.erase(
+      std::unique(candidates.begin(), candidates.end()),
+      candidates.end());
+  return candidates;
 }
 
 Candidate delete_position(const SeedNetwork& seed, int deleted) {
@@ -1439,6 +1534,11 @@ Options parse_options(int argc, char** argv) {
     };
     if (argument == "--seeds") {
       options.seeds = next_value();
+    } else if (argument == "--candidates") {
+      options.candidates = next_value();
+    } else if (argument == "--candidate-index") {
+      options.candidate_index = static_cast<int>(
+          parse_u64(next_value(), "--candidate-index"));
     } else if (argument == "--output") {
       options.output = next_value();
     } else if (argument == "--resume") {
@@ -1482,7 +1582,9 @@ Options parse_options(int argc, char** argv) {
       options.exhaustive_radius1 = false;
     } else if (argument == "--help" || argument == "-h") {
       std::cout
-          << "Usage: gpu_search --seeds FILE [options]\n"
+          << "Usage: gpu_search (--seeds FILE | --candidates FILE) "
+             "[options]\n"
+          << "  --candidate-index N\n"
           << "  --output DIR\n"
           << "  --resume FILE\n"
           << "  --population N\n"
@@ -1501,8 +1603,20 @@ Options parse_options(int argc, char** argv) {
       throw std::runtime_error("unknown option: " + argument);
     }
   }
-  if (options.seeds.empty() && options.resume.empty()) {
-    throw std::runtime_error("--seeds is required for a fresh run");
+  const int input_modes =
+      !options.resume.empty() + !options.seeds.empty() +
+      !options.candidates.empty();
+  if (input_modes != 1) {
+    throw std::runtime_error(
+        "use exactly one of --resume, --seeds, or --candidates");
+  }
+  if (!options.seeds.empty() && !options.candidates.empty()) {
+    throw std::runtime_error(
+        "--seeds and --candidates are mutually exclusive");
+  }
+  if (options.candidate_index >= 0 && options.candidates.empty()) {
+    throw std::runtime_error(
+        "--candidate-index requires --candidates");
   }
   if (options.population == 0 || options.batch == 0 ||
       options.checkpoint_every == 0) {
@@ -1592,13 +1706,21 @@ int main(int argc, char** argv) {
                 << population.front().score.failing_inputs << ","
                 << population.front().score.inversion_events << ")\n";
     } else {
-      const std::vector<SeedNetwork> seeds =
-          load_seed_networks(options.seeds);
-      const std::vector<Candidate> deletion_bases =
-          make_deletion_bases(seeds);
-      std::cout << "loaded " << seeds.size()
-                << " unique seed+mirror networks; generated "
-                << deletion_bases.size() << " unique target-length deletions\n";
+      std::vector<Candidate> deletion_bases;
+      if (!options.candidates.empty()) {
+        deletion_bases = load_target_candidates(
+            options.candidates, options.candidate_index);
+        std::cout << "loaded " << deletion_bases.size()
+                  << " unique target-length candidate+mirror networks\n";
+      } else {
+        const std::vector<SeedNetwork> seeds =
+            load_seed_networks(options.seeds);
+        deletion_bases = make_deletion_bases(seeds);
+        std::cout << "loaded " << seeds.size()
+                  << " unique seed+mirror networks; generated "
+                  << deletion_bases.size()
+                  << " unique target-length deletions\n";
+      }
 
       for (std::size_t offset = 0; offset < deletion_bases.size();
            offset += options.batch) {
