@@ -71,9 +71,14 @@ def main() -> int:
     parser.add_argument("--source-length", type=int, required=True)
     parser.add_argument("--extra-comparators", type=int, required=True)
     parser.add_argument("--source-count", type=int, default=8)
+    parser.add_argument("--source-start", type=int, default=0)
     parser.add_argument("--random-patterns", type=int, default=4)
     parser.add_argument("--seed", type=int, default=20260723)
     args = parser.parse_args()
+    if args.source_start < 0 or args.source_count < 1:
+        raise SystemExit(
+            "--source-start must be nonnegative and --source-count positive"
+        )
 
     target_n = args.source_n + 1
     sources = []
@@ -86,7 +91,10 @@ def main() -> int:
         if not verify_scalar(args.source_n, source)["valid"]:
             raise RuntimeError("source fails scalar verification")
         sources.append(source)
-    sources = sorted(set(sources))[: args.source_count]
+    sources = sorted(set(sources))
+    sources = sources[
+        args.source_start : args.source_start + args.source_count
+    ]
 
     rng = random.Random(args.seed)
     output = []
@@ -132,7 +140,7 @@ def main() -> int:
                     "valid": initial_score["valid"],
                     "source": "Q-network symbolic one-wire extension",
                     "template_id": len(output),
-                    "source_index": source_index,
+                    "source_index": args.source_start + source_index,
                     "source_candidate_sha256": network_sha256(source),
                     "insertion_boundaries": list(boundaries),
                     "mutable_positions": mutable_positions,

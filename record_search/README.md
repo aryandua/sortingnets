@@ -63,6 +63,10 @@ neighborhoods are also UNSAT after 173 total CEGIS iterations (at most 320
 accumulated input constraints per template).  These exclusions are archived
 as `n15_q_extension56_template*.json`; they rule out those structured parent
 extensions before spending GPU time on their deletion neighborhoods.
+The template builder and SAT queue also accept source offsets, arbitrary
+corpus tags, and configurable worker counts.  This lets the same exact search
+resume across the remaining Q-generated source networks without re-solving
+the initial archived batch.
 
 ## Correctness boundary
 

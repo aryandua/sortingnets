@@ -6,10 +6,17 @@ research_dir="${SORTINGNETS_RESEARCH:-/home/aryan/research/sortingnets}"
 python_bin="${SAT_PYTHON:-${research_dir}/.venv-sat/bin/python}"
 extension_length="${Q_EXTENSION_LENGTH:-55}"
 max_changes=$((extension_length - 51))
-corpus="${repo_dir}/record_search/candidates/n15_q_extension${extension_length}_templates.json"
-result_dir="${research_dir}/candidates/n15_q_extension${extension_length}"
-report_dir="${research_dir}/sat_reports/n15_q_extension${extension_length}"
-log_dir="${research_dir}/logs/n15_q_extension${extension_length}"
+tag="${Q_EXTENSION_TAG:-n15_q_extension${extension_length}}"
+corpus="${Q_EXTENSION_CORPUS:-${repo_dir}/record_search/candidates/${tag}_templates.json}"
+result_dir="${research_dir}/candidates/${tag}"
+report_dir="${research_dir}/sat_reports/${tag}"
+log_dir="${research_dir}/logs/${tag}"
+workers="${Q_EXTENSION_WORKERS:-4}"
+nice_level="${Q_EXTENSION_NICE:-10}"
+if ! [[ "${workers}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Q_EXTENSION_WORKERS must be a positive integer" >&2
+  exit 2
+fi
 mkdir -p "${result_dir}" "${report_dir}" "${log_dir}"
 cd "${repo_dir}"
 
@@ -62,7 +69,7 @@ for entry in "${jobs[@]}"; do
     echo "q-extension template=${index} already complete"
     continue
   fi
-  nice -n 10 "${python_bin}" record_search/sat_repair.py \
+  nice -n "${nice_level}" "${python_bin}" record_search/sat_repair.py \
     "${corpus}" "${output}" \
     --n 15 \
     --network-index "$((10#${index}))" \
@@ -75,7 +82,7 @@ for entry in "${jobs[@]}"; do
     > "${log}" 2>&1 &
   children+=("$!")
   echo "q-extension template=${index} pid=$!"
-  if [[ "${#children[@]}" -eq 4 ]]; then
+  if [[ "${#children[@]}" -eq "${workers}" ]]; then
     wait_batch
   fi
 done
