@@ -17,6 +17,6 @@ exec env \
   SAT_PYTHON="${repo_dir}/.venv-sat/bin/python" \
   Q_EXTENSION_LENGTH="${length}" \
   Q_EXTENSION_TAG="${tag}" \
-  Q_EXTENSION_WORKERS=4 \
+  Q_EXTENSION_WORKERS=6 \
   Q_EXTENSION_NICE=10 \
   "${repo_dir}/record_search/run_q_extension_sat_queue.sh"

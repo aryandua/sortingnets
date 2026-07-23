@@ -107,7 +107,7 @@ The template builder and SAT queue also accept source offsets, arbitrary
 corpus tags, and configurable worker counts.  This lets the same exact search
 resume across the remaining Q-generated source networks without re-solving
 the initial archived batch.  The two `q_extension*_remaining` Supervisor
-services divide eight low-priority CPU workers between the 910 n=15/55 and
+services divide twelve low-priority CPU workers between the 910 n=15/55 and
 910 n=15/56 templates while the A100 continues the learned and evolutionary
 searches.  The queue uses a rolling worker pool, immediately replacing each
 completed solver instead of leaving cores idle behind a slow batch member.
