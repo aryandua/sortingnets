@@ -185,6 +185,22 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         trajectories.append((first_sample, len(network)))
 
     flat_states = np.concatenate(chunks)
+    state_keys = []
+    demonstrated_actions: dict[tuple[int, bytes], set[int]] = {}
+    for state, action in zip(chunks, actions):
+        key = (
+            len(state),
+            hashlib.blake2b(state, digest_size=16).digest(),
+        )
+        state_keys.append(key)
+        demonstrated_actions.setdefault(key, set()).add(action)
+    policy_targets = np.zeros(
+        (len(actions), len(comparators)), dtype=np.uint8
+    )
+    for index, key in enumerate(state_keys):
+        policy_targets[
+            index, list(demonstrated_actions[key])
+        ] = 1
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez(
         args.output,
@@ -192,6 +208,7 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         offsets=np.asarray(offsets, dtype=np.uint64),
         actions=np.asarray(actions, dtype=np.uint16),
         returns=np.asarray(returns, dtype=np.float32),
+        policy_targets=policy_targets,
         trajectories=np.asarray(trajectories, dtype=np.uint32),
         n=np.asarray([args.n], dtype=np.uint8),
         parent_length=np.asarray(
@@ -199,11 +216,12 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         ),
     )
     print(
-        "parents={} variants={} transitions={} state_tokens={} "
-        "dataset_mib={:.1f} output={}".format(
+        "parents={} variants={} transitions={} unique_states={} "
+        "state_tokens={} dataset_mib={:.1f} output={}".format(
             len(parents),
             len(variants),
             len(actions),
+            len(demonstrated_actions),
             len(flat_states),
             args.output.stat().st_size / (1024 * 1024),
             args.output,
@@ -274,6 +292,11 @@ def train_policy(args: argparse.Namespace) -> int:
     offsets = data["offsets"]
     actions = data["actions"]
     returns = data["returns"]
+    policy_targets = (
+        data["policy_targets"]
+        if "policy_targets" in data.files
+        else None
+    )
     hidden_dims = [int(value) for value in args.hidden_dims.split(",")]
     model = SetQNetwork(n, args.embed_dim, hidden_dims).to(device)
     embedding_optimizer = torch.optim.SparseAdam(
@@ -306,6 +329,7 @@ def train_policy(args: argparse.Namespace) -> int:
         model.train()
         total_loss = 0.0
         total_correct = 0
+        total_acceptable = 0
         total = 0
         for start in range(0, len(all_indices), args.batch_size):
             indices = all_indices[start : start + args.batch_size]
@@ -320,6 +344,14 @@ def train_policy(args: argparse.Namespace) -> int:
                 returns[indices],
                 device=device,
             )
+            acceptable_targets = None
+            if policy_targets is not None:
+                acceptable_targets = torch.as_tensor(
+                    policy_targets[indices].astype(
+                        np.float32, copy=False
+                    ),
+                    device=device,
+                )
             embedding_optimizer.zero_grad(set_to_none=True)
             dense_optimizer.zero_grad(set_to_none=True)
             with torch.autocast(
@@ -334,9 +366,23 @@ def train_policy(args: argparse.Namespace) -> int:
                 return_loss = nn.functional.smooth_l1_loss(
                     chosen.float(), target_returns
                 )
-                policy_loss = nn.functional.cross_entropy(
-                    q_values.float(), targets
-                )
+                if acceptable_targets is None:
+                    policy_loss = nn.functional.cross_entropy(
+                        q_values.float(), targets
+                    )
+                else:
+                    target_distribution = (
+                        acceptable_targets
+                        / acceptable_targets.sum(
+                            dim=1, keepdim=True
+                        )
+                    )
+                    policy_loss = -(
+                        target_distribution
+                        * nn.functional.log_softmax(
+                            q_values.float(), dim=1
+                        )
+                    ).sum(dim=1).mean()
                 loss = return_loss + args.policy_weight * policy_loss
             loss.backward()
             nn.utils.clip_grad_norm_(dense_parameters, args.grad_clip)
@@ -346,11 +392,24 @@ def train_policy(args: argparse.Namespace) -> int:
             total_correct += int(
                 (q_values.argmax(dim=1) == targets).sum().item()
             )
+            if acceptable_targets is not None:
+                predicted = q_values.argmax(dim=1, keepdim=True)
+                total_acceptable += int(
+                    acceptable_targets.gather(
+                        1, predicted
+                    ).sum().item()
+                )
+            else:
+                total_acceptable = total_correct
             total += len(indices)
 
         print(
-            "epoch={} loss={:.6f} demonstration_accuracy={:.4f}".format(
-                epoch, total_loss / total, total_correct / total
+            "epoch={} loss={:.6f} demonstration_accuracy={:.4f} "
+            "acceptable_action_accuracy={:.4f}".format(
+                epoch,
+                total_loss / total,
+                total_correct / total,
+                total_acceptable / total,
             ),
             flush=True,
         )

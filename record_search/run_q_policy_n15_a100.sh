@@ -8,7 +8,7 @@ repo_dir=/workspace/sortingnets-record-search
 search_dir="${repo_dir}/record_search"
 python_bin="${repo_dir}/.venv-rl/bin/python"
 run_dir="${search_dir}/n15_q_policy"
-dataset="${run_dir}/n15_demonstrations_v2.npz"
+dataset="${run_dir}/n15_demonstrations_v3.npz"
 model_dir="${run_dir}/model"
 mkdir -p "${run_dir}/samples" "${run_dir}/near" "${run_dir}/frontier"
 cd "${repo_dir}"

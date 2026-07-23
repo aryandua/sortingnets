@@ -41,6 +41,11 @@ The record-frontier mode stops the beam at comparator 55.  At cut 54 it
 exhausts all 105 possible final actions; cuts 53 and 52 widen to 128 states
 with 32 and 16 actions per state, respectively, before the usual 64-by-8 beam
 takes over for longer completions.
+Demonstration construction groups identical set-valued states and records
+every next action observed across the parent corpus.  The policy loss trains
+against that full action set rather than treating another demonstrated action
+as a negative label; logs report both exact trajectory-action accuracy and
+the more meaningful acceptable-action accuracy.
 `extract_valid_parent_checkpoint.py` closes the loop in the other direction:
 it independently verifies valid parents retained by the GPU walks and emits
 them in the common JSON corpus format.  In particular, the compact
