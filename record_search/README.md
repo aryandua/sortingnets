@@ -37,6 +37,9 @@ Each cut is independently resumable, and the top record-length beam states
 are scored exactly and archived by failing-input mask so they can seed the
 fixed-length GPU and SAT repair stages instead of being discarded when the
 policy subsequently reaches a valid length-56 completion.
+`extract_novel_frontier.py` canonicalizes wire mirrors, removes genotypes
+already present in any supplied exact-search corpus, and scalar-verifies the
+survivors before they are assigned new GPU coverage.
 The record-frontier mode stops the beam at comparator 55.  At cut 54 it
 exhausts all 105 possible final actions; cuts 53 and 52 widen to 128 states
 with 32 and 16 actions per state, respectively, before the usual 64-by-8 beam
