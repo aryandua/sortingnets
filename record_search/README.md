@@ -116,6 +116,11 @@ search's continually refreshed parent corpus.  It preserves a chosen parent
 prefix and makes every remaining record-length comparator symbolic; the queue
 derives the change budget per template, allowing different suffix depths in
 one resumable batch.
+The first complete batch covers all 83 targeted live parents at each cut from
+53 through 48.  All 498 suffix-completion instances are UNSAT after one CEGIS
+iteration and 64 constrained inputs apiece.  The consolidated, per-template
+reports and corpus hash are archived as
+`exact_results/n15_parent_suffix55_exact_results.json`.
 
 ## Correctness boundary
 
