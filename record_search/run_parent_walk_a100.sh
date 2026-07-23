@@ -29,6 +29,7 @@ common_args=(
   --batch 131072
   --generations 0
   --checkpoint-every 25
+  --parent-contract-samples 16
   --seed 176268642
 )
 

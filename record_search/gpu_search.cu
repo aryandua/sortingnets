@@ -96,6 +96,7 @@ struct Options {
   bool exhaustive_radius1 = true;
   bool genotype_centers = false;
   bool parent_walk = false;
+  std::size_t parent_contract_samples = 0;
 };
 
 std::array<std::uint8_t, kComparatorAlphabetSize> g_left{};
@@ -1395,6 +1396,17 @@ void scan_parent_deletions(
     batch_parents.clear();
   };
 
+  auto enqueue_child = [&](const Candidate& child,
+                           const Individual& parent) {
+    if (unique_children.insert(child).second) {
+      batch.push_back(child);
+      batch_parents.push_back(parent);
+      if (batch.size() == options.batch) {
+        flush();
+      }
+    }
+  };
+
   for (const Individual& parent : parents) {
     for (int deleted = 0;
          deleted < kNetworkLength &&
@@ -1403,13 +1415,46 @@ void scan_parent_deletions(
       Candidate child = parent.candidate;
       child[deleted] =
           static_cast<std::uint8_t>(kIdentityComparator);
-      if (unique_children.insert(child).second) {
-        batch.push_back(child);
-        batch_parents.push_back(parent);
-        if (batch.size() == options.batch) {
-          flush();
-        }
+      enqueue_child(child, parent);
+    }
+
+    // Sample the much larger exact contraction neighborhood: remove two
+    // parent comparators and insert one arbitrary comparator at any target
+    // position.  The trailing identity keeps the GPU representation fixed at
+    // parent length while the semantics contain exactly L-1 comparators.
+    for (std::size_t sample = 0;
+         sample < options.parent_contract_samples &&
+         !found_record && !g_stop_requested;
+         ++sample) {
+      int first = static_cast<int>(random() % kNetworkLength);
+      int second = static_cast<int>(random() % kNetworkLength);
+      while (second == first) {
+        second = static_cast<int>(random() % kNetworkLength);
       }
+      if (first > second) {
+        std::swap(first, second);
+      }
+      const int inserted =
+          static_cast<int>(random() % (kNetworkLength - 1));
+      const std::uint8_t repair = static_cast<std::uint8_t>(
+          random() % kComparatorCount);
+
+      Candidate child{};
+      int source = 0;
+      for (int target = 0;
+           target < kNetworkLength - 1; ++target) {
+        if (target == inserted) {
+          child[target] = repair;
+          continue;
+        }
+        while (source == first || source == second) {
+          ++source;
+        }
+        child[target] = parent.candidate[source++];
+      }
+      child[kNetworkLength - 1] =
+          static_cast<std::uint8_t>(kIdentityComparator);
+      enqueue_child(child, parent);
     }
   }
   flush();
@@ -2249,6 +2294,9 @@ Options parse_options(int argc, char** argv) {
       options.genotype_centers = true;
     } else if (argument == "--parent-walk") {
       options.parent_walk = true;
+    } else if (argument == "--parent-contract-samples") {
+      options.parent_contract_samples = parse_u64(
+          next_value(), "--parent-contract-samples");
     } else if (argument == "--help" || argument == "-h") {
       std::cout
           << "Usage: gpu_search (--seeds FILE | --candidates FILE) "
@@ -2269,6 +2317,7 @@ Options parse_options(int argc, char** argv) {
           << "  --objective failures|inversions\n"
           << "  --genotype-centers\n"
           << "  --parent-walk (valid L parents, test every L-1 deletion)\n"
+          << "  --parent-contract-samples N\n"
           << "  --skip-radius1\n";
       std::exit(0);
     } else {
@@ -2303,6 +2352,9 @@ Options parse_options(int argc, char** argv) {
       throw std::runtime_error(
           "--parent-walk cannot be combined with contraction or radius three");
     }
+  } else if (options.parent_contract_samples != 0) {
+    throw std::runtime_error(
+        "--parent-contract-samples requires --parent-walk");
   }
   if (options.contraction_block != 0) {
     if (options.seeds.empty()) {

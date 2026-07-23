@@ -97,6 +97,7 @@ Useful options:
 --radius3-positions LIST explicit comma-separated mutable positions
 --genotype-centers      deduplicate exact centers by network/mirror pair
 --parent-walk           evolve valid L parents and test every L-1 deletion
+--parent-contract-samples N stochastic two-delete/one-insert probes per parent
 --contract-block N      exact contiguous N-to-(N-1) contraction scan
 --objective MODE        failures (default) or inversions
 ```
@@ -126,6 +127,10 @@ sequences for known three-input masks. Their deletion itself was already
 tested by construction; `run_parent_delta_centers_a100.sh` additionally
 exhausts the distinct mirror-canonical radius-two neighborhood of every
 sequence.
+Each persistent parent island also samples 16 two-delete/one-insert
+contractions from every newly accepted valid parent. This covers a controlled
+stochastic slice of the 5,801,250-member contraction neighborhood per parent
+in addition to all 51 deterministic single deletions.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`
