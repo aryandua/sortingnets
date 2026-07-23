@@ -101,3 +101,19 @@ walk logs so they can seed new fixed-size GPU islands.
 
 The alternate n=15 corpus contains the two valid size-56 networks obtained by
 removing an outer wire from the published n=16 size-60 network.
+
+## Exact local repair
+
+`cegis_repair.py` uses Z3 to replace at most a requested number of comparators
+in a near-sorting fixed-length candidate. It starts with the candidate's known
+failing inputs, solves symbolically, verifies each model over all `2**n`
+inputs with the independent scalar verifier, and adds any new counterexamples
+back to the solver:
+
+```bash
+python3 -m pip install z3-solver
+python3 cegis_repair.py run/best_candidate.json repaired.json \
+  --n 14 --max-changes 3 --counterexamples 32
+```
+
+An output file is written only after exhaustive scalar verification succeeds.
