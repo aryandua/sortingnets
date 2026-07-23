@@ -211,6 +211,10 @@ any repair pass, preserving new failure masks and genotypes for offline
 analysis even after the island evolves away from them.
 `analyze_gpu_checkpoint.py` independently re-scores that V3 checkpoint and
 emits one scalar-verified representative per minimum-failure mask.
+`merge_gpu_checkpoints.py` round-robins unique candidates from compatible V3
+checkpoints and restores global fitness ordering. A cross-island run can
+therefore recombine old valid-parent neighborhoods with SAT-hybrid genotypes
+instead of evolving the two populations in isolation.
 `rank_repair_positions.py` exhaustively scores all one-comparator
 replacements at every position of those representatives. Its top-position
 sets drive both bounded radius-three scans and noncontiguous SAT repairs,
