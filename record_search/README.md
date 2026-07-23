@@ -121,6 +121,11 @@ The five masks first exposed by the merged checkpoint have 68 verified
 one-insertion completions across three masks; the remaining two have none.
 `run_parent_walk_merge2_a100.sh` evolves those completions as a separate
 parent component so they are not diluted by the larger historical corpus.
+The first archived parent-walk snapshots add 43 scalar-verified comparator
+sequences for known three-input masks. Their deletion itself was already
+tested by construction; `run_parent_delta_centers_a100.sh` additionally
+exhausts the distinct mirror-canonical radius-two neighborhood of every
+sequence.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`
