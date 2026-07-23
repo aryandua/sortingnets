@@ -10,9 +10,11 @@ Both compiled targets would improve published size bounds:
 | --- | --- | --- | --- |
 | `gpu_search` | 14 inputs, 50 comparators | 48...51 | 138 thesis networks of size 51 |
 | `gpu_search_n13` | 13 inputs, 44 comparators | 44...45 | published size-45 network |
+| `gpu_search_n15` | 15 inputs, 55 comparators | 53...56 | published size-56 network |
 
 A valid n=13 result would meet the lower bound; a valid n=14 result would lower
-its upper bound.
+its upper bound. The n=15 target provides another independent opportunity to
+lower an upper bound.
 
 ## Correctness boundary
 
@@ -52,6 +54,10 @@ make
 ./gpu_search_n13 \
   --seeds seeds/n13_45.json \
   --output run_n13
+
+./gpu_search_n15 \
+  --seeds seeds/n15_56.json \
+  --output run_n15
 ```
 
 The search first adds the mirror-dual of every thesis seed, deletes every

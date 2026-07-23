@@ -4,7 +4,7 @@ set -euo pipefail
 utils=/opt/supervisor-scripts/utils
 . "${utils}/environment.sh"
 
-target="${1:?target must be n13 or n14}"
+target="${1:?target must be n13, n14, or n15}"
 island="${2:?island id is required}"
 search_dir=/workspace/sortingnets-record-search/record_search
 
@@ -18,6 +18,11 @@ case "${target}" in
     binary=./gpu_search
     seeds=/workspace/sortingnets-record-search/eval_results/n14_ep70000_fixed2/unique_networks_len51.json
     numeric_target=14
+    ;;
+  n15)
+    binary=./gpu_search_n15
+    seeds="${search_dir}/seeds/n15_56.json"
+    numeric_target=15
     ;;
   *)
     echo "unsupported target: ${target}" >&2

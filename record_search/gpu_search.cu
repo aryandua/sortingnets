@@ -311,6 +311,11 @@ class GpuEvaluator {
                                   initial.size() * sizeof(initial[0])));
     CUDA_CHECK(cudaMemcpyToSymbol(c_left, g_left.data(), g_left.size()));
     CUDA_CHECK(cudaMemcpyToSymbol(c_right, g_right.data(), g_right.size()));
+    const int shared_bytes =
+        kInputs * kWords * sizeof(std::uint64_t);
+    CUDA_CHECK(cudaFuncSetAttribute(
+        score_networks_kernel,
+        cudaFuncAttributeMaxDynamicSharedMemorySize, shared_bytes));
     CUDA_CHECK(cudaMalloc(&device_candidates_,
                           capacity_ * sizeof(Candidate)));
     CUDA_CHECK(cudaMalloc(&device_scores_, capacity_ * sizeof(Score)));
