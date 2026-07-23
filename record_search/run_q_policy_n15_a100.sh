@@ -43,11 +43,16 @@ sample_policy() {
   beam_actions="$8"
   prefix_min="${9:-0}"
   prefix_max="${10:-16}"
+  stop_at_record="${11:-0}"
   output="${run_dir}/samples/${label}.json"
   near_output="${run_dir}/near/${label}.json"
   frontier_output="${run_dir}/frontier/${label}.json"
   if [[ -e "${output}" ]]; then
     return
+  fi
+  stop_args=()
+  if [[ "${stop_at_record}" -eq 1 ]]; then
+    stop_args+=(--stop-at-record-length)
   fi
   "${python_bin}" record_search/q_policy_search.py sample \
     "${model_dir}/latest.pt" \
@@ -72,6 +77,7 @@ sample_policy() {
     --frontier-per-episode 8 \
     --frontier-limit 4096 \
     --frontier-save-every 128 \
+    "${stop_args[@]}" \
     --device cuda \
     --log-every 16 \
     --seed "$((219268642 + salt * 7919 + slot * 101))"
@@ -117,11 +123,24 @@ for milestone in 5 10 15 20 25 30; do
   # parents in the most record-relevant suffix neighborhoods first.
   if [[ "${milestone}" -ge 10 ]]; then
     for cut in 54 53 52 51 50 49 48; do
+      beam_width=64
+      beam_actions=8
+      if [[ "${cut}" -eq 54 ]]; then
+        beam_width=105
+        beam_actions=105
+      elif [[ "${cut}" -eq 53 ]]; then
+        beam_width=128
+        beam_actions=32
+      elif [[ "${cut}" -eq 52 ]]; then
+        beam_width=128
+        beam_actions=16
+      fi
       sample_policy \
-        "deep_suffix_augmented_${milestone}_cut_${cut}" 0 \
+        "deep_suffix_wide_${milestone}_cut_${cut}" 0 \
         "${parent_count}" \
         "$((500 + milestone * 10 + cut))" \
-        parent-grid 0 64 8 "${cut}" "${cut}"
+        parent-grid 0 "${beam_width}" "${beam_actions}" \
+        "${cut}" "${cut}" 1
     done
   fi
 done

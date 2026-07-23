@@ -514,6 +514,7 @@ def beam_complete(
     device: torch.device,
     capture_length: int | None = None,
     capture_count: int = 0,
+    stop_at_capture: bool = False,
 ) -> tuple[Network, np.ndarray, list[Network]]:
     state = initial_state
     effective_prefix = []
@@ -573,6 +574,9 @@ def beam_complete(
             captured = [
                 item[1] for item in beam[:capture_count]
             ]
+            if stop_at_capture:
+                best = beam[0]
+                return best[1], best[2], captured
     if not beam:
         return tuple(effective_prefix), state, captured
     best = beam[0]
@@ -672,6 +676,7 @@ def sample_policy(args: argparse.Namespace) -> int:
                 device,
                 args.record_length,
                 args.frontier_per_episode,
+                args.stop_at_record_length,
             )
             for frontier_candidate in captured:
                 frontier_score = score_bit_parallel(
@@ -892,6 +897,7 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--frontier-per-episode", type=int, default=0)
     sample.add_argument("--frontier-limit", type=int, default=4096)
     sample.add_argument("--frontier-save-every", type=int, default=0)
+    sample.add_argument("--stop-at-record-length", action="store_true")
     sample.add_argument("--device", default="cuda")
     sample.add_argument("--log-every", type=int, default=25)
     sample.add_argument("--seed", type=int, default=20260723)
