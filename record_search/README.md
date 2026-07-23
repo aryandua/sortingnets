@@ -314,7 +314,10 @@ complete sensitivity-ranked radius-three scan through
 `run_n13_radius3_a100.sh`.
 `run_sat_intermediate_g4_a100.sh` starts a second n=14 hybrid lineage from an
 independently generated 107-failure intermediate in an exact-equivalence
-basin.
+basin. It reaches the three-failure frontier through a different trajectory,
+contributing four masks and 49 genotypes absent from the earlier SAT and
+cross-island archives. All 49 receive exact radius-two coverage and the four
+new masks enter the radius-three queue.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
