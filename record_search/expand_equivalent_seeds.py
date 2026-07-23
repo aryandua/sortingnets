@@ -69,6 +69,12 @@ def main() -> int:
         default=0,
         help="zero keeps every exact alternative",
     )
+    parser.add_argument(
+        "--max-new-per-source",
+        type=int,
+        default=0,
+        help="zero keeps every generated rewrite",
+    )
     args = parser.parse_args()
 
     if args.max_wires < 2 or args.max_block_length < 2:
@@ -80,6 +86,8 @@ def main() -> int:
     for network in sources:
         if len(network) != args.length:
             raise RuntimeError("source has unexpected length")
+        source_rewrites = 0
+        limit_reached = False
         for block_length in range(2, args.max_block_length + 1):
             for position in range(len(network) - block_length + 1):
                 block = network[position : position + block_length]
@@ -103,7 +111,19 @@ def main() -> int:
                     ] = instantiate(alternative, wires)
                     before = len(expanded)
                     expanded.add(tuple(candidate))
-                    rewrites += len(expanded) != before
+                    added = len(expanded) != before
+                    rewrites += added
+                    source_rewrites += added
+                    if (
+                        args.max_new_per_source
+                        and source_rewrites >= args.max_new_per_source
+                    ):
+                        limit_reached = True
+                        break
+                if limit_reached:
+                    break
+            if limit_reached:
+                break
 
     output = []
     for identifier, network in enumerate(sorted(expanded), start=1):
