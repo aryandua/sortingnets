@@ -1,0 +1,22 @@
+{
+  "n": 15,
+  "length": 56,
+  "input_networks": 85,
+  "unique_networks": 83,
+  "include_mirrors": false,
+  "scalar_verified": false,
+  "sources": [
+    {
+      "path": "n15_parent_walk_multilevel/promising_parent_checkpoint.txt",
+      "generation": 3375,
+      "checkpoint_sha256": "a69dad218c33e0678feff87a7712ffef591f5564a5583fbef3bd278fd74d221f",
+      "population": 5
+    },
+    {
+      "path": "n15_parent_walk_best7/promising_parent_checkpoint.txt",
+      "generation": 1875,
+      "checkpoint_sha256": "a8d909ca74f32a8ea5952cb09bed523d097c04cb2c0f1c63c5c75e011d96b567",
+      "population": 80
+    }
+  ]
+}

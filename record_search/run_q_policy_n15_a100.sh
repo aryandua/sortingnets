@@ -8,15 +8,21 @@ repo_dir=/workspace/sortingnets-record-search
 search_dir="${repo_dir}/record_search"
 python_bin="${repo_dir}/.venv-rl/bin/python"
 run_dir="${search_dir}/n15_q_policy"
-dataset="${run_dir}/n15_demonstrations.npz"
+dataset="${run_dir}/n15_demonstrations_v2.npz"
 model_dir="${run_dir}/model"
 mkdir -p "${run_dir}/samples" "${run_dir}/near" "${run_dir}/frontier"
 cd "${repo_dir}"
 
+parent_corpora=(
+  record_search/seeds/n15_multilevel_56.json
+  record_search/seeds/n15_parent_walk_promising_latest_56.json
+)
+parent_count=462
+
 if [[ ! -s "${dataset}" ]]; then
   "${python_bin}" record_search/q_policy_search.py \
     build-demonstrations "${dataset}" \
-    record_search/seeds/n15_multilevel_56.json \
+    "${parent_corpora[@]}" \
     --n 15 \
     --parent-length 56 \
     --commuted-variants 0 \
@@ -46,7 +52,7 @@ sample_policy() {
   "${python_bin}" record_search/q_policy_search.py sample \
     "${model_dir}/latest.pt" \
     "${output}" \
-    record_search/seeds/n15_multilevel_56.json \
+    "${parent_corpora[@]}" \
     --near-output "${near_output}" \
     --frontier-output "${frontier_output}" \
     --n 15 \
@@ -110,10 +116,10 @@ for milestone in 5 10 15 20 25 30; do
   # at cut 54 and descends so even an interrupted milestone covers all
   # parents in the most record-relevant suffix neighborhoods first.
   if [[ "${milestone}" -ge 10 ]]; then
-    parent_count=379
     for cut in 54 53 52 51 50 49 48; do
       sample_policy \
-        "deep_suffix_${milestone}_cut_${cut}" 0 "${parent_count}" \
+        "deep_suffix_augmented_${milestone}_cut_${cut}" 0 \
+        "${parent_count}" \
         "$((500 + milestone * 10 + cut))" \
         parent-grid 0 64 8 "${cut}" "${cut}"
     done

@@ -37,6 +37,14 @@ Each cut is independently resumable, and the top record-length beam states
 are scored exactly and archived by failing-input mask so they can seed the
 fixed-length GPU and SAT repair stages instead of being discarded when the
 policy subsequently reaches a valid length-56 completion.
+`extract_valid_parent_checkpoint.py` closes the loop in the other direction:
+it independently verifies valid parents retained by the GPU walks and emits
+them in the common JSON corpus format.  In particular, the compact
+`promising_parent_checkpoint.txt` files expose parents whose deletions reached
+the low-failure archive, giving later Q suffix sweeps a targeted, continually
+refreshed curriculum.  The current augmented n=15 curriculum contains 462
+distinct valid parents: the original 379 plus 83 newly verified parents tied
+to the live low-failure archives.
 
 `build_q_extension_templates.py` also turns the 138 Q-generated n=14/51
 networks into n=15/55 symbolic templates by inserting four unconstrained
