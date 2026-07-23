@@ -75,6 +75,11 @@ completion is scalar-verified and retained as a new parent; every invalid
 record-length state is exact-scored and archived by failure mask. The first
 n=15 checkpoint produced 282 valid size-56 parents, 201 outside the
 demonstration corpus, and those parents feed a separate GPU parent walk.
+`run_q_suffix_dqn_n15_explore_a100.sh` is a diversity-oriented companion
+lineage. It starts from the epoch-20 policy, includes replay-generated
+parents, samples earlier cuts, applies two prefix mutations, and uses a wider
+epsilon schedule. Its separate output directory keeps the exploratory replay
+distribution and checkpoints independently auditable.
 
 The same two-stage pipeline runs independently at n=16. The imitation
 curriculum starts from 74 verified size-60 parents and targets size 59; its
