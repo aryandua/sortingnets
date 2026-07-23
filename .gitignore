@@ -11,3 +11,4 @@ record_search/gpu_search_n15
 record_search/run*/
 record_search/*_run*/
 record_search/benchmark*/
+record_search/sorterhunter_runs/
