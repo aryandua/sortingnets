@@ -53,6 +53,13 @@ a good basin through a genuinely different genotype.
 Subsequent deep-prefix grids retain and exact-score as many as 64 terminal
 beam states per parent (up to 16,384 failure-mask representatives per cut);
 the earlier epoch-12 corpus used eight and remains an immutable baseline.
+Sampling accepts additional ensemble checkpoints and averages their Q-values
+on the same batched set-state tensors.  This exposes actions supported by
+both an earlier basin-faithful policy and a later, more exploratory policy
+without merging or retraining either checkpoint.
+The `sortingnets_n15_q_ensemble` service combines the archived epoch-12 and
+epoch-15 policies at cuts 53, 50, and 48, retaining broad exact-scored
+frontiers while the primary service continues training.
 The epoch-12 deterministic grid already adds 43 mirror-canonical
 seven-failure genotypes across 40 known masks, primarily at cut 48.  A
 genotype-centered service gives every one its own exact radius-two scan,

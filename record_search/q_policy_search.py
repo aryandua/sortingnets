@@ -449,7 +449,9 @@ def load_model(
 
 @torch.no_grad()
 def policy_values(
-    model: SetQNetwork, state: np.ndarray, device: torch.device
+    models: Sequence[SetQNetwork],
+    state: np.ndarray,
+    device: torch.device,
 ) -> np.ndarray:
     tokens = torch.as_tensor(
         state.astype(np.int64, copy=False),
@@ -462,13 +464,15 @@ def policy_values(
         dtype=torch.bfloat16,
         enabled=device.type == "cuda",
     ):
-        values = model(tokens, offsets)[0]
+        values = torch.stack(
+            [model(tokens, offsets)[0] for model in models]
+        ).mean(dim=0)
     return values.float().cpu().numpy()
 
 
 @torch.no_grad()
 def batch_policy_values(
-    model: SetQNetwork,
+    models: Sequence[SetQNetwork],
     states: Sequence[np.ndarray],
     device: torch.device,
 ) -> np.ndarray:
@@ -488,7 +492,12 @@ def batch_policy_values(
         dtype=torch.bfloat16,
         enabled=device.type == "cuda",
     ):
-        values = model(token_tensor, offset_tensor)
+        values = torch.stack(
+            [
+                model(token_tensor, offset_tensor)
+                for model in models
+            ]
+        ).mean(dim=0)
     return values.float().cpu().numpy()
 
 
@@ -563,7 +572,7 @@ def initial_prefix(
 
 
 def beam_complete(
-    model: SetQNetwork,
+    models: Sequence[SetQNetwork],
     initial_state: np.ndarray,
     prefix: Sequence[Comparator],
     comparators: Sequence[Comparator],
@@ -586,7 +595,7 @@ def beam_complete(
     captured: list[Network] = []
     while beam and len(beam[0][1]) < max_steps:
         values_batch = batch_policy_values(
-            model, [item[2] for item in beam], device
+            models, [item[2] for item in beam], device
         )
         expanded = {}
         completed = []
@@ -606,7 +615,7 @@ def beam_complete(
                     continue
                 next_network = network + (comparators[int(action)],)
                 next_score = score + float(values[action]) - maximum
-                if sorted_state(model.n, next_state):
+                if sorted_state(models[0].n, next_state):
                     completed.append(
                         (next_score, next_network, next_state)
                     )
@@ -647,6 +656,26 @@ def sample_policy(args: argparse.Namespace) -> int:
     model, _ = load_model(args.checkpoint, device)
     if model.n != args.n:
         raise SystemExit("checkpoint n does not match --n")
+    models = [model]
+    for path in args.ensemble_checkpoint:
+        member, _ = load_model(path, device)
+        if (
+            member.n != model.n
+            or member.embed_dim != model.embed_dim
+            or member.hidden_dims != model.hidden_dims
+        ):
+            raise SystemExit(
+                f"ensemble checkpoint is incompatible: {path}"
+            )
+        models.append(member)
+    print(
+        "policy_models={} primary={} ensemble={}".format(
+            len(models),
+            args.checkpoint,
+            [str(path) for path in args.ensemble_checkpoint],
+        ),
+        flush=True,
+    )
     parents = verified_parent_networks(
         args.parents,
         args.n,
@@ -725,7 +754,7 @@ def sample_policy(args: argparse.Namespace) -> int:
         )
         if args.beam_width > 1:
             network, state, captured = beam_complete(
-                model,
+                models,
                 initial,
                 prefix,
                 comparators,
@@ -757,7 +786,7 @@ def sample_policy(args: argparse.Namespace) -> int:
                 len(network) < args.max_steps
                 and not sorted_state(args.n, state)
             ):
-                values = policy_values(model, state, device)
+                values = policy_values(models, state, device)
                 tried = set()
                 while True:
                     action = choose_action(
@@ -929,6 +958,12 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("output", type=Path)
     sample.add_argument("parents", nargs="+", type=Path)
     sample.add_argument("--near-output", type=Path)
+    sample.add_argument(
+        "--ensemble-checkpoint",
+        action="append",
+        type=Path,
+        default=[],
+    )
     sample.add_argument("--frontier-output", type=Path)
     sample.add_argument("--n", type=int, required=True)
     sample.add_argument("--parent-length", type=int, required=True)
