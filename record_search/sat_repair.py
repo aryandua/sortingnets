@@ -25,6 +25,7 @@ from verifier import (
     Network,
     apply_scalar,
     load_networks,
+    score_bit_parallel,
     verify_scalar,
 )
 
@@ -294,6 +295,11 @@ def main() -> int:
         type=Path,
         help="optional machine-readable SAT/UNSAT run report",
     )
+    parser.add_argument(
+        "--best-effort-output",
+        type=Path,
+        help="persist the best exhaustively scored intermediate model",
+    )
     args = parser.parse_args()
 
     networks = load_networks(args.candidate, args.n)
@@ -328,6 +334,44 @@ def main() -> int:
         [list(comparator) for comparator in original],
         separators=(",", ":"),
     ).encode()
+    best_effort_score = (
+        1 << args.n,
+        (1 << args.n) * args.n * args.n,
+    )
+
+    def write_best_effort(
+        network: Network,
+        iteration: int,
+        changes: Sequence[int],
+        score: Tuple[int, int],
+    ) -> None:
+        if args.best_effort_output is None:
+            return
+        output = {
+            "n": args.n,
+            "length": len(network),
+            "valid": score[0] == 0,
+            "method": "cnf-cegis-{}-intermediate".format(
+                args.solver
+            ),
+            "source_candidate_sha256": hashlib.sha256(
+                canonical_network
+            ).hexdigest(),
+            "iteration": iteration,
+            "max_changes": args.max_changes,
+            "changed_positions": list(changes),
+            "failing_input_count": score[0],
+            "inversion_events": score[1],
+            "actions": [
+                list(comparator) for comparator in network
+            ],
+        }
+        args.best_effort_output.parent.mkdir(
+            parents=True, exist_ok=True
+        )
+        args.best_effort_output.write_text(
+            json.dumps(output, indent=2) + "\n"
+        )
 
     def write_report(result: str, iteration: int, constrained: int) -> None:
         if args.report is None:
@@ -386,6 +430,11 @@ def main() -> int:
                 return 1
 
             verification = verify_scalar(args.n, network)
+            exact_score = score_bit_parallel(args.n, network)
+            score_pair = (
+                exact_score["failing_input_count"],
+                exact_score["inversion_events"],
+            )
             changes = [
                 position
                 for position, (old, new) in enumerate(
@@ -402,6 +451,11 @@ def main() -> int:
                 ),
                 flush=True,
             )
+            if score_pair < best_effort_score:
+                best_effort_score = score_pair
+                write_best_effort(
+                    network, iteration, changes, score_pair
+                )
             if verification["valid"]:
                 output = {
                     "n": args.n,
