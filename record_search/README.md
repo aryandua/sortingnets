@@ -102,6 +102,11 @@ walk logs so they can seed new fixed-size GPU islands.
 The alternate n=15 corpus contains the two valid size-56 networks obtained by
 removing an outer wire from the published n=16 size-60 network.
 
+The hybrid Supervisor configuration also runs independent valid-network walks
+from the published n=13 size-45 and n=15 size-56 seeds. These complement the
+GPU search by attempting comparator removal while remaining inside the space
+of exact sorting networks.
+
 ## Exact local repair
 
 `cegis_repair.py` uses Z3 to replace at most a requested number of comparators
