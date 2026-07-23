@@ -229,6 +229,9 @@ radius-three repair and its mirror cover both exactly.
 The SAT-to-GPU island contributes four further failure masks not present in
 either the original 96-mask evolved archive or that expanded parent corpus;
 their sensitivity-ranked radius-three neighborhoods are queued separately.
+Exact CNF checks have also excluded the ranked ten-position neighborhoods of
+two of those masks and the island's current best genotype; the reproducible
+reports are archived under `sat_results/`.
 Its first broad reheat contributes ten more minimum-score masks; those exact
 radius-three neighborhoods are preserved in a separate corpus so earlier
 candidate indices remain stable.
