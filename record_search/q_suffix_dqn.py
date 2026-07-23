@@ -350,13 +350,30 @@ def main() -> int:
         args.parent_length,
         args.scalar_parents,
     )
-    parents = sorted(
-        {
-            orientation
-            for parent in loaded_parents
-            for orientation in (parent, mirror_network(args.n, parent))
-        }
-    )
+    parent_set = {
+        orientation
+        for parent in loaded_parents
+        for orientation in (parent, mirror_network(args.n, parent))
+    }
+    successes: dict[Network, dict] = {}
+    previous_successes_path = args.output_dir / "successes.json"
+    if previous_successes_path.exists():
+        for item in json.loads(previous_successes_path.read_text()):
+            network = tuple(
+                tuple(comparator) for comparator in item["actions"]
+            )
+            if len(network) != args.parent_length:
+                raise RuntimeError(
+                    "saved DQN success has the wrong parent length"
+                )
+            if not score_bit_parallel(args.n, network)["valid"]:
+                raise RuntimeError(
+                    "saved DQN success is not a sorting network"
+                )
+            successes[network] = item
+            parent_set.add(network)
+            parent_set.add(mirror_network(args.n, network))
+    parents = sorted(parent_set)
     comparators = comparator_table(args.n)
     state_dtype = np.uint16 if args.n <= 15 else np.uint32
     initial = np.arange(1 << args.n, dtype=state_dtype)
@@ -374,21 +391,39 @@ def main() -> int:
     )
     effective_actions = EffectiveActionCache(comparators, state_dtype)
     rng = np.random.default_rng(args.seed)
+    starting_episode = (
+        int(source_metadata.get("dqn_episode", 0))
+        if source_metadata.get("training_mode") == "suffix-double-dqn"
+        else 0
+    )
+    updates = (
+        int(source_metadata.get("dqn_updates", 0))
+        if starting_episode > 0
+        else 0
+    )
     print(
-        "parents={} orientations={} replay_seeded={} checkpoint_epoch={} "
+        "parents={} orientations={} learned_parents={} replay_seeded={} "
+        "checkpoint_epoch={} resume_episode={} resume_updates={} "
         "device={}".format(
             len(loaded_parents),
             len(parents),
+            len(successes),
             seeded,
             source_metadata.get("epoch"),
+            starting_episode,
+            updates,
             device,
         ),
         flush=True,
     )
 
-    updates = 0
     recent_losses: list[tuple[float, float, float]] = []
-    for _ in range(args.warmup_updates):
+    warmup_updates = (
+        min(100, args.warmup_updates)
+        if starting_episode > 0
+        else args.warmup_updates
+    )
+    for _ in range(warmup_updates):
         recent_losses.append(
             update_q_network(
                 online,
@@ -411,10 +446,40 @@ def main() -> int:
         if updates % args.target_update_every == 0:
             target.load_state_dict(online.state_dict())
 
-    successes: dict[Network, dict] = {}
     frontier: dict[int, tuple[tuple[int, int], Network]] = {}
     best_frontier: tuple[int, int] | None = None
-    best_success_length: int | None = None
+    previous_frontier_path = args.output_dir / "frontier.json"
+    if previous_frontier_path.exists():
+        for item in json.loads(previous_frontier_path.read_text()):
+            network = tuple(
+                tuple(comparator) for comparator in item["actions"]
+            )
+            if len(network) != args.record_length:
+                raise RuntimeError(
+                    "saved DQN frontier has the wrong record length"
+                )
+            score = score_bit_parallel(args.n, network)
+            if score["valid"]:
+                raise RuntimeError(
+                    "saved DQN frontier unexpectedly contains a sorter"
+                )
+            objective = (
+                score["failing_input_count"],
+                score["inversion_events"],
+            )
+            old = frontier.get(score["failure_mask"])
+            if old is None or (objective, network) < (old[0], old[1]):
+                frontier[score["failure_mask"]] = (
+                    objective,
+                    network,
+                )
+            if best_frontier is None or objective < best_frontier:
+                best_frontier = objective
+    best_success_length = (
+        min(len(network) for network in successes)
+        if successes
+        else None
+    )
 
     def write_artifacts(episode: int) -> None:
         success_output = sorted(
@@ -452,7 +517,7 @@ def main() -> int:
             updates,
         )
 
-    for episode in range(args.episodes):
+    for episode in range(starting_episode, args.episodes):
         progress = episode / max(1, args.episodes - 1)
         curriculum_min = max(
             args.prefix_min,
@@ -583,6 +648,13 @@ def main() -> int:
                         ],
                     },
                 )
+                for orientation in (
+                    candidate,
+                    mirror_network(args.n, candidate),
+                ):
+                    if orientation not in parent_set:
+                        parent_set.add(orientation)
+                        parents.append(orientation)
                 if (
                     best_success_length is None
                     or len(candidate) < best_success_length
