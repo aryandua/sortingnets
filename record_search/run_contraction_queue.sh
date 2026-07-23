@@ -21,8 +21,9 @@ trap stop_child TERM INT
 
 run_contraction() {
   label=$1
-  source=$2
-  block=$3
+  binary=$2
+  source=$3
+  block=$4
   run_dir="${queue_dir}/${label}"
   completed="${run_dir}/contraction.completed"
   if [[ -e "${completed}" ]]; then
@@ -32,7 +33,7 @@ run_contraction() {
 
   mkdir -p "${run_dir}"
   echo "contraction queue starting ${label} block=${block}"
-  stdbuf -oL -eL ./gpu_search \
+  stdbuf -oL -eL "${binary}" \
     --seeds "${source}" \
     --output "${run_dir}" \
     --population 8192 \
@@ -60,7 +61,25 @@ run_contraction() {
 # sources need not be repeated because contraction commutes with mirroring.
 run_contraction \
   multilevel_3to2 \
+  ./gpu_search \
   "${search_dir}/seeds/n14_multilevel_51.json" \
+  3
+
+# The same exact neighborhood is inexpensive for the other open-size targets.
+run_contraction \
+  n13_multilevel_3to2 \
+  ./gpu_search_n13 \
+  "${search_dir}/seeds/n13_multilevel_45.json" \
+  3
+run_contraction \
+  n15_multilevel_3to2 \
+  ./gpu_search_n15 \
+  "${search_dir}/seeds/n15_multilevel_56.json" \
+  3
+run_contraction \
+  n16_snapshot_3to2 \
+  ./gpu_search_n16 \
+  "${search_dir}/seeds/n16_snapshot_60.json" \
   3
 
 # A 4-to-3 scan is much larger, so target one representative valid parent
@@ -68,6 +87,7 @@ run_contraction \
 for basin in $(seq -w 0 12); do
   run_contraction \
     "basin_${basin}_4to3" \
+    ./gpu_search \
     "${search_dir}/seeds/n14_basin${basin}_parent_51.json" \
     4
 done
