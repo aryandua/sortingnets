@@ -44,6 +44,8 @@ sample_policy() {
   prefix_min="${9:-0}"
   prefix_max="${10:-16}"
   stop_at_record="${11:-0}"
+  frontier_per_episode="${12:-8}"
+  frontier_limit="${13:-4096}"
   output="${run_dir}/samples/${label}.json"
   near_output="${run_dir}/near/${label}.json"
   frontier_output="${run_dir}/frontier/${label}.json"
@@ -74,8 +76,8 @@ sample_policy() {
     --top-k 8 \
     --beam-width "${beam_width}" \
     --beam-actions "${beam_actions}" \
-    --frontier-per-episode 8 \
-    --frontier-limit 4096 \
+    --frontier-per-episode "${frontier_per_episode}" \
+    --frontier-limit "${frontier_limit}" \
     --frontier-save-every 128 \
     "${stop_args[@]}" \
     --device cuda \
@@ -144,7 +146,7 @@ for milestone in 12 15 20 25 30 40; do
         "${parent_count}" \
         "$((500 + milestone * 10 + cut))" \
         parent-grid 0 "${beam_width}" "${beam_actions}" \
-        "${cut}" "${cut}" 1
+        "${cut}" "${cut}" 1 64 16384
     done
   fi
   if [[ "${milestone}" -ge 15 ]]; then
@@ -154,7 +156,7 @@ for milestone in 12 15 20 25 30 40; do
         "deep_suffix_perturbed_${milestone}_cut_${cut}" 2 \
         "$((parent_count * perturb_passes))" \
         "$((800 + milestone * 10 + cut))" \
-        parent-grid 1 64 8 "${cut}" "${cut}" 1
+        parent-grid 1 64 8 "${cut}" "${cut}" 1 64 16384
     done
   fi
 done
