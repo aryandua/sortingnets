@@ -118,4 +118,13 @@ for basin in $(seq -w 0 13); do
     4
 done
 
+# The 731-parent refresh contributes thirteen further exact parent
+# genotypes among its best deletion basins. They are distinct from all
+# individually queued parents even when a failure mask is not new.
+run_contraction \
+  expanded_basin_parents_4to3 \
+  ./gpu_search \
+  "${search_dir}/seeds/n14_expanded_basin_parents_51.json" \
+  4
+
 echo "contraction queue exhausted without a record"

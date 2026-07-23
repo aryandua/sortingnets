@@ -115,7 +115,9 @@ prefix and suffix, so it covers a strictly larger exact neighborhood.
 verified multilevel n=14 corpus, applies the same inexpensive exact scan to
 the n=13, n=15, and n=16 open-size targets, then checks the much larger n=14
 4-to-3 neighborhood around one valid parent for each archived best defect
-basin.
+basin. The expanded-corpus queue also covers thirteen additional exact parent
+genotypes whose masks overlap older basins but whose contextual neighborhoods
+are different.
 `run_radius3_queue.sh` applies that strategy reproducibly to twelve distinct
 n=14 defect basins, using independently verified valid parents and a separate
 checkpoint/artifact directory for each basin.
