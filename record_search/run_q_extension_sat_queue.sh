@@ -39,22 +39,31 @@ stop_children() {
 }
 trap stop_children TERM INT
 
-wait_batch() {
-  for child in "${children[@]}"; do
-    wait "${child}"
-    child_status=$?
-    if [[ "${child_status}" -ne 0 && "${child_status}" -ne 1 &&
-          "${child_status}" -ne 3 ]]; then
-      queue_status="${child_status}"
-    fi
-  done
-  children=()
+check_record() {
   if [[ "${extension_length}" -eq 55 ]] &&
       find "${result_dir}" -maxdepth 1 -name '*_valid55.json' \
       -type f -size +0c | grep -q .; then
     echo "Q-EXTENSION RECORD CANDIDATE FOUND"
     exit 10
   fi
+}
+
+wait_one() {
+  completed_pid=
+  child_status=0
+  wait -n -p completed_pid "${children[@]}" || child_status=$?
+  if [[ "${child_status}" -ne 0 && "${child_status}" -ne 1 &&
+        "${child_status}" -ne 3 ]]; then
+    queue_status="${child_status}"
+  fi
+  remaining=()
+  for child in "${children[@]}"; do
+    if [[ "${child}" != "${completed_pid}" ]]; then
+      remaining+=("${child}")
+    fi
+  done
+  children=("${remaining[@]}")
+  check_record
 }
 
 for entry in "${jobs[@]}"; do
@@ -83,13 +92,13 @@ for entry in "${jobs[@]}"; do
     > "${log}" 2>&1 &
   children+=("$!")
   echo "q-extension template=${index} pid=$!"
-  if [[ "${#children[@]}" -eq "${workers}" ]]; then
-    wait_batch
+  if [[ "${#children[@]}" -ge "${workers}" ]]; then
+    wait_one
   fi
 done
 
-if [[ "${#children[@]}" -gt 0 ]]; then
-  wait_batch
-fi
+while [[ "${#children[@]}" -gt 0 ]]; do
+  wait_one
+done
 echo "q-extension SAT queue completed without a record"
 exit "${queue_status}"

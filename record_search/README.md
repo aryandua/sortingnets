@@ -85,7 +85,8 @@ resume across the remaining Q-generated source networks without re-solving
 the initial archived batch.  The two `q_extension*_remaining` Supervisor
 services divide eight low-priority CPU workers between the 910 n=15/55 and
 910 n=15/56 templates while the A100 continues the learned and evolutionary
-searches.
+searches.  The queue uses a rolling worker pool, immediately replacing each
+completed solver instead of leaving cores idle behind a slow batch member.
 `build_parent_suffix_templates.py` applies the same solver to the learned
 search's continually refreshed parent corpus.  It preserves a chosen parent
 prefix and makes every remaining record-length comparator symbolic; the queue
