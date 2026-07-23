@@ -5,7 +5,6 @@ repo_dir="${SORTINGNETS_REPO:-/home/aryan/sortingnets}"
 research_dir="${SORTINGNETS_RESEARCH:-/home/aryan/research/sortingnets}"
 python_bin="${SAT_PYTHON:-${research_dir}/.venv-sat/bin/python}"
 extension_length="${Q_EXTENSION_LENGTH:-55}"
-max_changes=$((extension_length - 51))
 tag="${Q_EXTENSION_TAG:-n15_q_extension${extension_length}}"
 corpus="${Q_EXTENSION_CORPUS:-${repo_dir}/record_search/candidates/${tag}_templates.json}"
 result_dir="${research_dir}/candidates/${tag}"
@@ -27,7 +26,7 @@ import sys
 
 for index, candidate in enumerate(json.load(open(sys.argv[1]))):
     positions = ",".join(map(str, candidate["mutable_positions"]))
-    print(f"{index:02d}|{positions}")
+    print(f"{index:02d}|{len(candidate['mutable_positions'])}|{positions}")
 PY
 )
 
@@ -60,7 +59,9 @@ wait_batch() {
 
 for entry in "${jobs[@]}"; do
   index="${entry%%|*}"
-  positions="${entry#*|}"
+  remainder="${entry#*|}"
+  candidate_max_changes="${remainder%%|*}"
+  positions="${remainder#*|}"
   output="${result_dir}/template${index}_valid${extension_length}.json"
   report="${report_dir}/template${index}.json"
   intermediate="${result_dir}/template${index}_intermediate.json"
@@ -73,7 +74,7 @@ for entry in "${jobs[@]}"; do
     "${corpus}" "${output}" \
     --n 15 \
     --network-index "$((10#${index}))" \
-    --max-changes "${max_changes}" \
+    --max-changes "${candidate_max_changes}" \
     --mutable-positions "${positions}" \
     --counterexamples 64 \
     --iterations 200 \
