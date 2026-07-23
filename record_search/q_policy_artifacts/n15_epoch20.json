@@ -1,0 +1,37 @@
+{
+  "n": 15,
+  "epoch": 20,
+  "architecture": {
+    "state_encoder": "mean-pooled sparse EmbeddingBag",
+    "embedding_dimension": 512,
+    "hidden_dimensions": [
+      512,
+      512
+    ],
+    "actions": 105
+  },
+  "curriculum": {
+    "valid_parents": 663,
+    "mirror_augmented_variants": 1160,
+    "transitions": 64960,
+    "unique_states": 35921,
+    "state_tokens": 173735156,
+    "multi_action_targets": true,
+    "includes_replay_generated_parents": true
+  },
+  "metrics": {
+    "loss": 2.453669,
+    "demonstration_accuracy": 0.3073,
+    "acceptable_action_accuracy": 0.4292
+  },
+  "checkpoint": {
+    "sha256": "4347b53854ec240c20dca0c48f2040515d617d1fbeef05c845967f83efbfd0c0",
+    "bytes": 208292477,
+    "local_external_path": "/home/aryan/research/sortingnets/q_policy/n15/checkpoint_epoch20.pt",
+    "remote_path": "/workspace/sortingnets-record-search/record_search/n15_q_policy/model/checkpoint_epoch20.pt"
+  },
+  "dataset": {
+    "sha256": "0480549ee45f1f3e04c0330520401c6301aba7daa3928228bc7c5301805b947d",
+    "remote_path": "/workspace/sortingnets-record-search/record_search/n15_q_policy/n15_demonstrations_v4.npz"
+  }
+}
