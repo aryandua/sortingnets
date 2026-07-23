@@ -346,6 +346,9 @@ Completing the second SAT lineage's expanded defects contributes 553 more
 valid parents; their 21,694-network identity expansion is screened as another
 contextual-completion delta. It contributes 19 further genotypes for known
 masks, all retained for exact radius-two scans.
+An exact SAT run in the expanded G4 lineage has also produced an
+independently verified 80-failure intermediate; a third SAT-to-GPU island
+continues from that structurally distinct point.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
