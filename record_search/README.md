@@ -422,6 +422,10 @@ contributes 34 new scalar-verified genotypes. All 34 receive exact
 mirror-canonical radius-two scans. Their 975 valid one-insertion completions
 also seed a dedicated parent walk with deterministic deletions and sampled
 two-delete/one-insert contractions.
+The first exact identity expansion of those parents contains 37,791 verified
+networks. Its complete deletion screen is reproducible through
+`run_sat_g4m3_equivalent_screen_a100.sh`, including local regeneration when
+the large generated corpus is absent.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
