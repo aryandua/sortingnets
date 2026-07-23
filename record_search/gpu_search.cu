@@ -17,6 +17,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -748,17 +749,20 @@ std::vector<Individual> merge_population(
 
   std::vector<Individual> pool;
   pool.reserve(genotype_unique.size());
-  std::unordered_set<std::uint64_t> seen_behaviors;
-  seen_behaviors.reserve(genotype_unique.size());
+  std::unordered_map<std::uint64_t, std::uint8_t> behavior_counts;
+  behavior_counts.reserve(genotype_unique.size());
   for (const Individual& individual : genotype_unique) {
-    if (seen_behaviors.insert(individual.score.behavior_hash).second) {
+    std::uint8_t& count =
+        behavior_counts[individual.score.behavior_hash];
+    if (count < 2) {
       pool.push_back(individual);
+      ++count;
     }
   }
 
-  // If there are fewer semantic behaviors than requested individuals, fill
-  // the remainder with distinct genotypes. Normally the behavior pool is much
-  // larger; this fallback also makes hash collision harmless.
+  // If the capped behavior pool is smaller than requested, fill the remainder
+  // with distinct genotypes. Normally the behavior pool is much larger; this
+  // fallback also makes hash collision harmless.
   if (pool.size() < target_size) {
     std::unordered_set<Candidate, CandidateHash> already_selected;
     already_selected.reserve(target_size);

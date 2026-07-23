@@ -69,8 +69,9 @@ The search first adds the mirror-dual of every thesis seed, deletes every
 possible comparator, then exhaustively evaluates every one-comparator
 replacement around those size-50 candidates. It retains a diverse elite
 population and continues with fixed-length evolutionary mutations. Selection
-deduplicates exact output behavior, not just comparator text, and reserves
-population slots for the best representatives of distinct failing-input sets.
+caps exact output behavior at two structurally distinct genotypes, rather than
+deduplicating only comparator text, and reserves population slots for the best
+representatives of distinct failing-input sets.
 Mutation combines SorterHunter-style operators, all-inverted-pair repair, and
 a learned position-specific comparator distribution. Near-working candidates receive
 exhaustive two-comparator replacement passes. Unlike SorterHunter's valid-only
