@@ -241,6 +241,9 @@ candidate indices remain stable.
 A later reheat contributes one further minimum-score mask,
 `[2, 4096, 4098]`; its sensitivity-ranked ten-position radius-three
 neighborhood is queued independently.
+`run_checkpoint_centers_a100.sh` also exhausts the full radius-two
+neighborhood around all 39 representatives from a later reheat, covering 25
+new genotypes that evolution produced after the island's initial exact pass.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.
