@@ -116,6 +116,9 @@ different walk dynamics.
 
 The alternate n=15 corpus contains the two valid size-56 networks obtained by
 removing an outer wire from the published n=16 size-60 network.
+Projecting the published and derived size-56 n=15 networks once more supplies
+three independently verified size-51 n=14 seeds in
+`seeds/n14_from_n15_51.json`.
 
 The hybrid Supervisor configuration also runs independent valid-network walks
 from the published n=13 size-45, n=15 size-56, and n=16 size-60 seeds. These
