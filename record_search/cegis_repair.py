@@ -31,7 +31,7 @@ class RepairProblem:
         self.n = n
         self.original = list(original)
         self.index_bits = max(1, n.bit_length())
-        self.solver = z3.Solver()
+        self.solver = z3.SolverFor("QF_BV")
         if timeout_ms:
             self.solver.set(timeout=timeout_ms)
 
@@ -60,10 +60,13 @@ class RepairProblem:
                 changes.append(
                     z3.Or(left != old_left, right != old_right)
                 )
-        self.solver.add(
-            z3.Sum([z3.If(change, 1, 0) for change in changes])
-            <= max_changes
-        )
+        if changes:
+            self.solver.add(
+                z3.PbLe(
+                    [(change, 1) for change in changes],
+                    max_changes,
+                )
+            )
         self.constrained_inputs: Set[int] = set()
 
     def _select(self, bits: Sequence[z3.BoolRef], index: z3.BitVecRef):
