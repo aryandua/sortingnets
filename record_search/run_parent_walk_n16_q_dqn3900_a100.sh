@@ -25,11 +25,11 @@ common_args=(
 )
 
 if [[ -s "${checkpoint}" ]]; then
-  exec stdbuf -oL -eL ./gpu_search_n16 \
+  exec stdbuf -oL -eL ./gpu_parent_walk_n16 \
     --resume "${checkpoint}" \
     "${common_args[@]}"
 fi
-exec stdbuf -oL -eL ./gpu_search_n16 \
+exec stdbuf -oL -eL ./gpu_parent_walk_n16 \
   --candidates \
   "${search_dir}/seeds/n16_q_suffix_dqn_episode3900_novel_60.json" \
   "${common_args[@]}"
