@@ -279,6 +279,10 @@ Its later archive adds 13 unseen seven-failure masks and changes the retained
 genotype for 41 shared masks.  Those 54 scalar-verified novel centers run as
 a separate exact radius-two service so mask-level deduplication cannot hide
 their distinct comparator neighborhoods.
+That 54-center service is also complete: 884,858,540 exact candidates did not
+improve `(7,12)`.  Its status and log are archived under `exact_results/`;
+the input corpus SHA-256 is
+`5db19cf762860d16e08248ff94e99071d91702ef30eb835438e22ef5eb6dfd1d`.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`
