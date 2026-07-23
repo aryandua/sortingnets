@@ -341,6 +341,12 @@ masks. It adds four masks and 65 genotypes beyond every tracked corpus; all
 radius-three and SAT queues. Only one of those masks has a valid
 one-insertion completion, yielding 23 parents for a separate contraction
 walk. The merged checkpoint then replaces the subsumed evolution workers.
+Its continuing evolution produces 68 additional mirror-canonical genotypes
+in the same 132 masks in the first archived follow-up snapshot.
+`subtract_candidate_corpora.py` independently verifies and subtracts these
+against every tracked corpus under the same mirror equivalence used by the
+GPU. Their 1,163 valid insertions seed another parent island, and all 68
+radius-two neighborhoods are exhausted separately.
 
 Exact center selection defaults to failure-mask diversity for broad evolved
 archives. Corpora whose novelty is specifically their comparator sequence

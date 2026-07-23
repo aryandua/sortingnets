@@ -5,6 +5,7 @@ from pathlib import Path
 
 from complete_candidate_insertions import enumerate_source
 from merge_candidate_corpora import mask_values
+from subtract_candidate_corpora import mirror_network, network_key
 from verifier import load_networks, score_bit_parallel, verify_scalar
 
 
@@ -12,6 +13,19 @@ OPTIMAL_N4 = [(0, 1), (2, 3), (0, 2), (1, 3), (1, 2)]
 
 
 class VerifierTests(unittest.TestCase):
+    def test_mirror_canonical_network_key(self):
+        network = ((0, 1), (2, 4), (1, 3))
+        mirrored = ((3, 4), (0, 2), (1, 3))
+        self.assertEqual(mirror_network(5, network), mirrored)
+        self.assertEqual(
+            network_key(5, network, True),
+            network_key(5, mirrored, True),
+        )
+        self.assertNotEqual(
+            network_key(5, network, False),
+            network_key(5, mirrored, False),
+        )
+
     def test_known_n4_network(self):
         bit_parallel = score_bit_parallel(4, OPTIMAL_N4)
         scalar = verify_scalar(4, OPTIMAL_N4)
