@@ -96,6 +96,7 @@ Useful options:
 --radius3-stop N        exclusive mutable-position bound
 --radius3-positions LIST explicit comma-separated mutable positions
 --genotype-centers      deduplicate exact centers by network/mirror pair
+--parent-walk           evolve valid L parents and test every L-1 deletion
 --contract-block N      exact contiguous N-to-(N-1) contraction scan
 --objective MODE        failures (default) or inversions
 ```
@@ -106,6 +107,17 @@ n=14 set contains 87,480,000 such candidates per center, making a
 neighborhood that is too awkward for a general SAT solver practical on the
 A100. Explicit positions can be ranked by their best one-change score to
 concentrate the enumeration on the candidate's sensitive comparators.
+
+`gpu_parent_walk_n14` is compiled at length 51 and uses an internal identity
+symbol to score a one-comparator deletion with the same kernel. Its
+`--parent-walk` mode keeps only exhaustively valid size-51 mutations, tests
+every deletion from each newly accepted mirror-canonical parent, and retains
+a diverse size-50 deletion frontier. This moves the search globally across
+the valid parent manifold instead of repeatedly editing only one invalid
+child. `run_parent_walk_a100.sh` reconstructs its 6,674 verified starting
+parents from the tracked unified score-three corpus when necessary, so the
+island does not depend on an untracked machine snapshot.
+
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`
 comparators with every possible block of `N-1` comparators. For example,

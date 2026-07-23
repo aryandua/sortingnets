@@ -37,6 +37,11 @@ constexpr int kNetworkLength = SORTINGNET_LENGTH;
 constexpr int kInputCount = 1 << kInputs;
 constexpr int kWords = kInputCount / 64;
 constexpr int kComparatorCount = kInputs * (kInputs - 1) / 2;
+// The extra identity symbol is used only by --parent-walk to represent one
+// deleted comparator while the fixed-width GPU kernel evaluates the
+// resulting target-length child.
+constexpr int kIdentityComparator = kComparatorCount;
+constexpr int kComparatorAlphabetSize = kComparatorCount + 1;
 constexpr int kThreads = kWords;
 constexpr int kWarps = (kThreads + 31) / 32;
 
@@ -89,10 +94,11 @@ struct Options {
   Objective objective = Objective::kFailingInputs;
   bool exhaustive_radius1 = true;
   bool genotype_centers = false;
+  bool parent_walk = false;
 };
 
-std::array<std::uint8_t, kComparatorCount> g_left{};
-std::array<std::uint8_t, kComparatorCount> g_right{};
+std::array<std::uint8_t, kComparatorAlphabetSize> g_left{};
+std::array<std::uint8_t, kComparatorAlphabetSize> g_right{};
 int g_pair_to_id[kInputs][kInputs];
 volatile std::sig_atomic_t g_stop_requested = 0;
 Objective g_objective = Objective::kFailingInputs;
@@ -100,8 +106,8 @@ Objective g_objective = Objective::kFailingInputs;
 #if SORTINGNET_INPUTS <= 15
 __constant__ std::uint64_t c_initial_wires[kInputs * kWords];
 #endif
-__constant__ std::uint8_t c_left[kComparatorCount];
-__constant__ std::uint8_t c_right[kComparatorCount];
+__constant__ std::uint8_t c_left[kComparatorAlphabetSize];
+__constant__ std::uint8_t c_right[kComparatorAlphabetSize];
 
 __device__ __forceinline__ std::uint64_t mix64(std::uint64_t value) {
   value += 0x9e3779b97f4a7c15ULL;
@@ -456,6 +462,9 @@ void initialize_comparators() {
       ++id;
     }
   }
+  // Comparing a wire with itself is an exact identity operation.
+  g_left[kIdentityComparator] = 0;
+  g_right[kIdentityComparator] = 0;
 }
 
 std::vector<unsigned> extract_unsigned_integers(const std::string& text) {
@@ -683,6 +692,30 @@ std::string candidate_actions_json(const Candidate& candidate) {
   return output.str();
 }
 
+std::string parent_child_actions_json(const Candidate& candidate) {
+  std::ostringstream output;
+  output << "[\n";
+  int emitted = 0;
+  for (int position = 0; position < kNetworkLength; ++position) {
+    const int id = candidate[position];
+    if (id == kIdentityComparator) {
+      continue;
+    }
+    if (emitted > 0) {
+      output << ",\n";
+    }
+    output << "    [" << static_cast<int>(g_left[id]) << ", "
+           << static_cast<int>(g_right[id]) << "]";
+    ++emitted;
+  }
+  output << "\n  ]";
+  if (emitted != kNetworkLength - 1) {
+    throw std::runtime_error(
+        "parent-walk child does not contain exactly one deletion");
+  }
+  return output.str();
+}
+
 void atomic_write(const std::filesystem::path& path,
                   const std::string& contents) {
   const std::filesystem::path temporary =
@@ -723,6 +756,29 @@ void write_best(const std::filesystem::path& output_directory,
        << "  \"phase\": \"" << phase << "\",\n"
        << "  \"candidates_evaluated\": " << evaluated << ",\n"
        << "  \"actions\": " << candidate_actions_json(best.candidate) << "\n"
+       << "}\n";
+  atomic_write(output_directory / "best_candidate.json", json.str());
+}
+
+void write_parent_child(
+    const std::filesystem::path& output_directory,
+    const Individual& best, std::uint64_t generation,
+    const std::string& phase, std::uint64_t evaluated) {
+  std::ostringstream json;
+  json << "{\n"
+       << "  \"n\": " << kInputs << ",\n"
+       << "  \"length\": " << (kNetworkLength - 1) << ",\n"
+       << "  \"valid\": "
+       << (best.score.failing_inputs == 0 ? "true" : "false") << ",\n"
+       << "  \"failing_input_count\": " << best.score.failing_inputs
+       << ",\n"
+       << "  \"inversion_events\": " << best.score.inversion_events
+       << ",\n"
+       << "  \"generation\": " << generation << ",\n"
+       << "  \"phase\": \"" << phase << "\",\n"
+       << "  \"candidates_evaluated\": " << evaluated << ",\n"
+       << "  \"actions\": "
+       << parent_child_actions_json(best.candidate) << "\n"
        << "}\n";
   atomic_write(output_directory / "best_candidate.json", json.str());
 }
@@ -1254,6 +1310,304 @@ std::vector<Candidate> make_broad_offspring(
   return result;
 }
 
+void scan_parent_deletions(
+    GpuEvaluator& evaluator,
+    const std::vector<Individual>& parents,
+    std::vector<Individual>& child_frontier,
+    const Options& options, std::mt19937_64& random,
+    std::uint64_t generation, std::uint64_t& evaluated,
+    double& kernel_seconds, bool& found_record) {
+  std::vector<Candidate> batch;
+  batch.reserve(options.batch);
+  std::unordered_set<Candidate, CandidateHash> unique_children;
+  unique_children.reserve(parents.size() * kNetworkLength);
+
+  auto flush = [&]() {
+    if (batch.empty() || found_record || g_stop_requested) {
+      return;
+    }
+    auto evaluated_batch = evaluator.evaluate(batch);
+    kernel_seconds += evaluated_batch.second / 1000.0;
+    evaluated += batch.size();
+    const bool had_frontier = !child_frontier.empty();
+    const Score old_best =
+        had_frontier
+            ? child_frontier.front().score
+            : Score{std::numeric_limits<std::uint32_t>::max(),
+                    std::numeric_limits<std::uint32_t>::max(),
+                    0, 0, 0, 0, 0, 0};
+    for (std::size_t index = 0;
+         index < evaluated_batch.first.size(); ++index) {
+      if (evaluated_batch.first[index].failing_inputs == 0) {
+        const Individual record{
+            batch[index], evaluated_batch.first[index]};
+        write_parent_child(
+            options.output, record, generation,
+            "parent-walk-record", evaluated);
+        std::cout << "PARENT WALK RECORD CANDIDATE FOUND after "
+                  << evaluated << " evaluations\n";
+        found_record = true;
+        break;
+      }
+    }
+    child_frontier = merge_population(
+        child_frontier, batch, evaluated_batch.first,
+        options.population, random, 0.90);
+    if (!child_frontier.empty() &&
+        (!had_frontier ||
+         score_less(child_frontier.front().score, old_best))) {
+      std::cout << "parent-walk generation=" << generation
+                << " deletion best=("
+                << child_frontier.front().score.failing_inputs
+                << ","
+                << child_frontier.front().score.inversion_events
+                << ")\n";
+      write_parent_child(
+          options.output, child_frontier.front(), generation,
+          found_record ? "parent-walk-record"
+                       : "parent-walk-deletion",
+          evaluated);
+    }
+    batch.clear();
+  };
+
+  for (const Individual& parent : parents) {
+    for (int deleted = 0;
+         deleted < kNetworkLength &&
+         !found_record && !g_stop_requested;
+         ++deleted) {
+      Candidate child = parent.candidate;
+      child[deleted] =
+          static_cast<std::uint8_t>(kIdentityComparator);
+      if (unique_children.insert(child).second) {
+        batch.push_back(child);
+        if (batch.size() == options.batch) {
+          flush();
+        }
+      }
+    }
+  }
+  flush();
+}
+
+int run_parent_walk(
+    GpuEvaluator& evaluator, const Options& options,
+    std::mt19937_64& random,
+    const std::chrono::steady_clock::time_point& started) {
+  std::vector<Individual> population;
+  std::uint64_t generation = 0;
+  std::uint64_t evaluated = 0;
+  double kernel_seconds = 0.0;
+  bool found_record = false;
+  std::vector<Individual> initial_scan_parents;
+
+  if (!options.resume.empty()) {
+    bool needs_rescore = false;
+    generation = load_checkpoint(
+        options.resume, random, population, needs_rescore);
+    if (population.empty()) {
+      throw std::runtime_error(
+          "parent-walk checkpoint contains an empty population");
+    }
+    if (needs_rescore) {
+      std::vector<Candidate> candidates;
+      candidates.reserve(population.size());
+      for (const Individual& individual : population) {
+        candidates.push_back(individual.candidate);
+      }
+      auto rescored = evaluator.evaluate(candidates);
+      kernel_seconds += rescored.second / 1000.0;
+      evaluated += candidates.size();
+      for (std::size_t index = 0;
+           index < population.size(); ++index) {
+        population[index].score = rescored.first[index];
+      }
+    }
+  } else {
+    std::vector<Candidate> loaded = load_target_candidates(
+        options.candidates, options.candidate_index);
+    std::unordered_set<Candidate, CandidateHash> unique_parents;
+    unique_parents.reserve(loaded.size());
+    std::vector<Candidate> candidates;
+    candidates.reserve(loaded.size());
+    for (const Candidate& candidate : loaded) {
+      const Candidate canonical =
+          canonical_mirror_candidate(candidate);
+      if (unique_parents.insert(canonical).second) {
+        candidates.push_back(canonical);
+      }
+    }
+    std::cout << "parent-walk loaded " << candidates.size()
+              << " mirror-canonical source networks\n";
+    for (std::size_t offset = 0; offset < candidates.size();
+         offset += options.batch) {
+      const std::size_t end =
+          std::min(candidates.size(), offset + options.batch);
+      std::vector<Candidate> batch(
+          candidates.begin() + offset, candidates.begin() + end);
+      auto scored = evaluator.evaluate(batch);
+      kernel_seconds += scored.second / 1000.0;
+      evaluated += batch.size();
+      for (const Score& score : scored.first) {
+        if (score.failing_inputs != 0) {
+          throw std::runtime_error(
+              "--parent-walk input contains a non-sorting network");
+        }
+      }
+      for (std::size_t index = 0; index < batch.size(); ++index) {
+        initial_scan_parents.push_back(
+            {batch[index], scored.first[index]});
+      }
+      population = merge_population(
+          population, batch, scored.first,
+          options.population, random, 0.75);
+    }
+  }
+
+  for (const Individual& parent : population) {
+    if (parent.score.failing_inputs != 0) {
+      throw std::runtime_error(
+          "parent-walk population contains a non-sorting network");
+    }
+  }
+  std::sort(population.begin(), population.end(), individual_less);
+
+  std::unordered_set<Candidate, CandidateHash> seen_parents;
+  seen_parents.reserve(options.population * 8);
+  for (const Individual& parent : initial_scan_parents) {
+    seen_parents.insert(parent.candidate);
+  }
+  for (Individual& parent : population) {
+    parent.candidate =
+        canonical_mirror_candidate(parent.candidate);
+    seen_parents.insert(parent.candidate);
+  }
+  std::sort(population.begin(), population.end(), individual_less);
+  population.erase(
+      std::unique(
+          population.begin(), population.end(),
+          [](const Individual& left, const Individual& right) {
+            return left.candidate == right.candidate;
+          }),
+      population.end());
+
+  std::vector<Individual> child_frontier;
+  const std::vector<Individual>& parents_to_scan =
+      initial_scan_parents.empty()
+          ? population
+          : initial_scan_parents;
+  scan_parent_deletions(
+      evaluator, parents_to_scan, child_frontier, options, random,
+      generation, evaluated, kernel_seconds, found_record);
+  if (child_frontier.empty()) {
+    throw std::runtime_error(
+        "parent-walk deletion scan produced an empty frontier");
+  }
+  if (found_record) {
+    return 10;
+  }
+
+  std::uint64_t accepted_total = 0;
+  std::uint64_t stagnation = 0;
+  while (!found_record && !g_stop_requested &&
+         (options.generations == 0 ||
+          generation < options.generations)) {
+    ++generation;
+    std::vector<Candidate> offspring = make_offspring(
+        population, options.batch, stagnation, random);
+    auto scored = evaluator.evaluate(offspring);
+    kernel_seconds += scored.second / 1000.0;
+    evaluated += offspring.size();
+
+    std::vector<Candidate> new_candidates;
+    std::vector<Score> new_scores;
+    new_candidates.reserve(offspring.size() / 100 + 1);
+    new_scores.reserve(offspring.size() / 100 + 1);
+    for (std::size_t index = 0; index < offspring.size(); ++index) {
+      if (scored.first[index].failing_inputs != 0) {
+        continue;
+      }
+      Candidate canonical =
+          canonical_mirror_candidate(offspring[index]);
+      if (seen_parents.insert(canonical).second) {
+        new_candidates.push_back(canonical);
+        new_scores.push_back(scored.first[index]);
+      }
+    }
+
+    std::vector<Individual> new_parents;
+    new_parents.reserve(new_candidates.size());
+    for (std::size_t index = 0;
+         index < new_candidates.size(); ++index) {
+      new_parents.push_back(
+          {new_candidates[index], new_scores[index]});
+    }
+    if (new_parents.empty()) {
+      ++stagnation;
+    } else {
+      accepted_total += new_parents.size();
+      stagnation = 0;
+      population = merge_population(
+          population, new_candidates, new_scores,
+          options.population, random, 0.50);
+      scan_parent_deletions(
+          evaluator, new_parents, child_frontier, options, random,
+          generation, evaluated, kernel_seconds, found_record);
+    }
+
+    if (generation % options.checkpoint_every == 0 ||
+        found_record) {
+      const double elapsed =
+          std::chrono::duration<double>(
+              std::chrono::steady_clock::now() - started)
+              .count();
+      save_checkpoint(
+          options.output / "checkpoint.txt", generation,
+          random, population);
+      save_checkpoint(
+          options.output / "deletion_checkpoint.txt",
+          generation, random, child_frontier);
+      write_status(
+          options.output, child_frontier.front(), generation,
+          found_record ? "parent-walk-record" : "parent-walk",
+          evaluated, elapsed, kernel_seconds);
+      std::cout << "parent-walk checkpoint generation="
+                << generation
+                << " parents=" << population.size()
+                << " new_valid=" << new_parents.size()
+                << " accepted_total=" << accepted_total
+                << " deletion_best=("
+                << child_frontier.front().score.failing_inputs
+                << ","
+                << child_frontier.front().score.inversion_events
+                << ") rate=" << std::fixed
+                << std::setprecision(0)
+                << (elapsed > 0.0 ? evaluated / elapsed : 0.0)
+                << " candidates/s\n";
+    }
+  }
+
+  const double elapsed =
+      std::chrono::duration<double>(
+          std::chrono::steady_clock::now() - started)
+          .count();
+  save_checkpoint(
+      options.output / "checkpoint.txt", generation,
+      random, population);
+  save_checkpoint(
+      options.output / "deletion_checkpoint.txt", generation,
+      random, child_frontier);
+  write_status(
+      options.output, child_frontier.front(), generation,
+      found_record ? "parent-walk-record" : "parent-walk-stopped",
+      evaluated, elapsed, kernel_seconds);
+  write_parent_child(
+      options.output, child_frontier.front(), generation,
+      found_record ? "parent-walk-record" : "parent-walk-stopped",
+      evaluated);
+  return found_record ? 10 : 0;
+}
+
 std::vector<Individual> score_and_merge(
     GpuEvaluator& evaluator, std::vector<Individual> population,
     const std::vector<Candidate>& candidates, const Options& options,
@@ -1703,6 +2057,8 @@ Options parse_options(int argc, char** argv) {
       options.exhaustive_radius1 = false;
     } else if (argument == "--genotype-centers") {
       options.genotype_centers = true;
+    } else if (argument == "--parent-walk") {
+      options.parent_walk = true;
     } else if (argument == "--help" || argument == "-h") {
       std::cout
           << "Usage: gpu_search (--seeds FILE | --candidates FILE) "
@@ -1722,6 +2078,7 @@ Options parse_options(int argc, char** argv) {
           << "  --contract-block N\n"
           << "  --objective failures|inversions\n"
           << "  --genotype-centers\n"
+          << "  --parent-walk (valid L parents, test every L-1 deletion)\n"
           << "  --skip-radius1\n";
       std::exit(0);
     } else {
@@ -1742,6 +2099,20 @@ Options parse_options(int argc, char** argv) {
   if (options.candidate_index >= 0 && options.candidates.empty()) {
     throw std::runtime_error(
         "--candidate-index requires --candidates");
+  }
+  if (options.parent_walk) {
+    if (!options.seeds.empty()) {
+      throw std::runtime_error(
+          "--parent-walk requires --candidates or --resume");
+    }
+    if (options.contraction_block != 0 ||
+        options.radius3_centers != 0 ||
+        options.radius3_start >= 0 ||
+        options.radius3_stop >= 0 ||
+        !options.radius3_positions.empty()) {
+      throw std::runtime_error(
+          "--parent-walk cannot be combined with contraction or radius three");
+    }
   }
   if (options.contraction_block != 0) {
     if (options.seeds.empty()) {
@@ -1812,6 +2183,11 @@ int main(int argc, char** argv) {
     double kernel_seconds = 0.0;
     bool found_record = false;
     const auto started = std::chrono::steady_clock::now();
+
+    if (options.parent_walk) {
+      return run_parent_walk(
+          evaluator, options, random, started);
+    }
 
     if (options.contraction_block != 0) {
       // Mirroring is unnecessary here: every contraction of a mirrored
