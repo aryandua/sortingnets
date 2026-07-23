@@ -1133,6 +1133,30 @@ std::vector<Individual> intensify_best_candidate(
     }
   }
 
+  // Exhaust every delete/insert repair. This changes both comparator identity
+  // and ordering and is therefore not covered by position replacements.
+  for (int repair = 0; repair < kComparatorCount; ++repair) {
+    for (int deleted = 0; deleted < kNetworkLength; ++deleted) {
+      for (int inserted = 0; inserted < kNetworkLength; ++inserted) {
+        Candidate candidate = center;
+        candidate[deleted] = static_cast<std::uint8_t>(repair);
+        if (deleted < inserted) {
+          std::rotate(candidate.begin() + deleted,
+                      candidate.begin() + deleted + 1,
+                      candidate.begin() + inserted + 1);
+        } else if (inserted < deleted) {
+          std::rotate(candidate.begin() + inserted,
+                      candidate.begin() + deleted,
+                      candidate.begin() + deleted + 1);
+        }
+        batch.push_back(candidate);
+        if (batch.size() == options.batch) {
+          flush();
+        }
+      }
+    }
+  }
+
   // Exhaustive two-position replacement.
   for (int first = 0;
        first < kNetworkLength - 1 && !found_record && !g_stop_requested;
