@@ -266,7 +266,9 @@ complete deletion screen first, so exact follow-up can be allocated to masks
 and genotypes absent from generation one.
 Completing the generation-one deletion defects recovers another 526 valid
 parents outside both large corpora; their 10,809-network identity expansion
-is screened as a separate contextual-completion delta.
+is screened as a separate contextual-completion delta. It adds four genotypes
+for known masks; their distinct radius-two and ranked radius-three
+neighborhoods are retained rather than discarded by mask alone.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.

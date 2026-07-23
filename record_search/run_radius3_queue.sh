@@ -86,6 +86,12 @@ sat_g4_equivalent_jobs=(
   "02|2|0,1,2,4,7,8,17,21,30,32"
   "03|3|0,1,2,5,9,18,21,27,28,31"
 )
+cross_completion_delta_jobs=(
+  "00|0|0,1,8,9,12,14,15,22,25,40"
+  "01|1|0,1,9,11,12,14,15,18,25,40"
+  "02|2|0,1,2,16,21,29,34,37,39,47"
+  "03|3|0,10,14,15,16,29,34,37,40,47"
+)
 
 child_pid=
 stop_child() {
@@ -565,6 +571,49 @@ for entry in "${sat_g4_equivalent_jobs[@]}"; do
   fi
   touch "${completed}"
   echo "radius3 queue completed sat_g4_equivalent=${label}"
+done
+
+for entry in "${cross_completion_delta_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/cross_completion_delta_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue cross_completion_delta=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting cross_completion_delta=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/candidates/n14_cross_completion_delta_new_genotypes.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((168000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD cross_completion_delta=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed cross_completion_delta=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed cross_completion_delta=${label}"
 done
 
 echo "radius3 all queued basin families exhausted without a record"
