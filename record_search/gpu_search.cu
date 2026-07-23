@@ -1028,6 +1028,38 @@ std::vector<Candidate> make_offspring(
   return result;
 }
 
+std::vector<Candidate> make_broad_offspring(
+    const std::vector<Individual>& population, std::size_t count,
+    std::mt19937_64& random) {
+  std::vector<Candidate> result;
+  result.reserve(count);
+  const PositionModel position_model(population);
+  std::uniform_int_distribution<std::size_t> parent_distribution(
+      0, population.size() - 1);
+  std::uniform_int_distribution<int> mutation_distribution(4, 24);
+  std::bernoulli_distribution guided_step(0.20);
+
+  while (result.size() < count) {
+    const std::size_t first = parent_distribution(random);
+    const std::size_t second = parent_distribution(random);
+    Candidate candidate = population[first].candidate;
+    const int mutations = mutation_distribution(random);
+    for (int mutation = 0; mutation < mutations; ++mutation) {
+      if (guided_step(random) &&
+          (population[first].score.bad_pair_mask_low != 0 ||
+           population[first].score.bad_pair_mask_high != 0)) {
+        apply_guided_repair(
+            candidate, population[first].score, random);
+      } else {
+        mutate_once(candidate, population[second].candidate,
+                    position_model, random);
+      }
+    }
+    result.push_back(candidate);
+  }
+  return result;
+}
+
 std::vector<Individual> score_and_merge(
     GpuEvaluator& evaluator, std::vector<Individual> population,
     const std::vector<Candidate>& candidates, const Options& options,
@@ -1414,6 +1446,18 @@ int main(int argc, char** argv) {
         }
       } else {
         ++stagnation;
+      }
+
+      if (!found_record && stagnation >= 2000) {
+        std::vector<Candidate> broad_offspring =
+            make_broad_offspring(population, options.batch, random);
+        population = score_and_merge(
+            evaluator, std::move(population), broad_offspring, options,
+            random, evaluated, kernel_seconds, found_record, 0.10);
+        std::cout << "reheat generation=" << generation << " best=("
+                  << population.front().score.failing_inputs << ","
+                  << population.front().score.inversion_events << ")\n";
+        stagnation = 0;
       }
 
       if (generation % options.checkpoint_every == 0) {
