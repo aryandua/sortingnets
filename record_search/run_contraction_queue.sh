@@ -148,4 +148,13 @@ run_contraction \
   "${search_dir}/seeds/n14_expanded_basin_parents_51.json" \
   4
 
+# The next independently verified refresh adds seven failure masks that
+# were absent from both earlier deletion-basin collections.  Scan the
+# corresponding seven new parent genotypes exactly as one compact batch.
+run_contraction \
+  refresh2_new_mask_parents_4to3 \
+  ./gpu_search \
+  "${search_dir}/seeds/n14_refresh2_new_mask_parents_51.json" \
+  4
+
 echo "contraction queue exhausted without a record"
