@@ -1448,7 +1448,7 @@ int main(int argc, char** argv) {
         ++stagnation;
       }
 
-      if (!found_record && stagnation >= 2000) {
+      if (!found_record && stagnation >= 1000) {
         std::vector<Candidate> broad_offspring =
             make_broad_offspring(population, options.batch, random);
         population = score_and_merge(
