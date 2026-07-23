@@ -98,3 +98,6 @@ an outer wire from each thesis n=14 network, then retains the best
 `collect_sorterhunter_seeds.py` closes the hybrid loop by extracting,
 deduplicating, and independently verifying valid size-51 networks from the CPU
 walk logs so they can seed new fixed-size GPU islands.
+
+The alternate n=15 corpus contains the two valid size-56 networks obtained by
+removing an outer wire from the published n=16 size-60 network.
