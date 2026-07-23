@@ -222,6 +222,9 @@ failure mask.
 The expanded 731-parent multilevel corpus contributes two additional
 mirror-dual three-input defect masks; one representative is queued because a
 radius-three repair and its mirror cover both exactly.
+The SAT-to-GPU island contributes four further failure masks not present in
+either the original 96-mask evolved archive or that expanded parent corpus;
+their sensitivity-ranked radius-three neighborhoods are queued separately.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.

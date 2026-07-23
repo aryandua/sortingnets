@@ -42,6 +42,12 @@ equivalent_g4_jobs=(
 multilevel_731_jobs=(
   "07|7|0,1,2,9,17,18,20,22,29,47"
 )
+sat_hybrid_jobs=(
+  "06|6|0,1,2,4,17,21,23,25,32,49"
+  "13|13|0,1,2,4,17,21,23,25,31,43"
+  "20|20|1,6,7,8,19,21,23,27,38,42"
+  "26|26|0,3,5,10,12,17,23,26,32,42"
+)
 
 child_pid=
 stop_child() {
@@ -222,4 +228,47 @@ for entry in "${multilevel_731_jobs[@]}"; do
   echo "radius3 queue completed multilevel_731=${label}"
 done
 
-echo "radius3 parent, evolved, equivalent, and expanded-multilevel queues exhausted without a record"
+for entry in "${sat_hybrid_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/sat_hybrid_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue sat_hybrid=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting sat_hybrid=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/n14_sat_hybrid_best3_basins.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((150000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD sat_hybrid=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed sat_hybrid=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed sat_hybrid=${label}"
+done
+
+echo "radius3 parent, evolved, equivalent, expanded-multilevel, and SAT-hybrid queues exhausted without a record"
