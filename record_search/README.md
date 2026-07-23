@@ -255,6 +255,11 @@ seven-failure masks. All receive exact radius-two coverage, and exhaustive
 one-comparator insertion recovers 360 valid size-56 parents. A second
 eight-failure-aware parent island keeps those record-adjacent lineages from
 being diluted by the broad multilevel walk.
+That first 84-center radius-two sweep is complete: it exact-scored
+1,376,373,800 candidates in 4,333.801 seconds and did not improve `(7,12)`.
+The immutable status and full service log are archived under
+`exact_results/`; the source corpus SHA-256 is
+`01a322d7fbdf2a68311990769ea197f38b869d3d8ec20687fcc2753fcefcca19`.
 Its later archive adds 13 unseen seven-failure masks and changes the retained
 genotype for 41 shared masks.  Those 54 scalar-verified novel centers run as
 a separate exact radius-two service so mask-level deduplication cannot hide
