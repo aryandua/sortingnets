@@ -274,6 +274,9 @@ parents outside both large corpora; their 10,809-network identity expansion
 is screened as a separate contextual-completion delta. It adds four genotypes
 for known masks; their distinct radius-two and ranked radius-three
 neighborhoods are retained rather than discarded by mask alone.
+Closing one-insertion completions over the unified 321-genotype corpus adds
+531 parents outside every previously screened expansion; their 10,628
+identity variants form the next queued deletion screen.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.
