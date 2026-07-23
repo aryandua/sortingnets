@@ -46,7 +46,7 @@ case "${target}" in
     ;;
   n14r3)
     binary=./gpu_search
-    seeds="${search_dir}/seeds/n14_basin00_parent_51.json"
+    seeds="${search_dir}/seeds/n14_basin01_parent_51.json"
     numeric_target=144
     ;;
   n15)
@@ -103,8 +103,8 @@ if [[ "${target}" == n14r3 ]]; then
   common_args+=(
     --intensify-centers 1
     --radius3-centers 1
-    --radius3-start 26
-    --radius3-stop 36
+    --radius3-start 40
+    --radius3-stop 50
   )
 fi
 
