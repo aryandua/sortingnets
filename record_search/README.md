@@ -116,9 +116,9 @@ The alternate n=15 corpus contains the two valid size-56 networks obtained by
 removing an outer wire from the published n=16 size-60 network.
 
 The hybrid Supervisor configuration also runs independent valid-network walks
-from the published n=13 size-45 and n=15 size-56 seeds. These complement the
-GPU search by attempting comparator removal while remaining inside the space
-of exact sorting networks.
+from the published n=13 size-45, n=15 size-56, and n=16 size-60 seeds. These
+complement the GPU search by attempting comparator removal while remaining
+inside the space of exact sorting networks.
 
 ## Exact local repair
 
