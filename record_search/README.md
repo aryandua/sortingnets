@@ -95,6 +95,7 @@ Useful options:
 --radius3-start N       first mutable position for radius three
 --radius3-stop N        exclusive mutable-position bound
 --radius3-positions LIST explicit comma-separated mutable positions
+--genotype-centers      deduplicate exact centers by network/mirror pair
 --contract-block N      exact contiguous N-to-(N-1) contraction scan
 --objective MODE        failures (default) or inversions
 ```
@@ -277,6 +278,21 @@ neighborhoods are retained rather than discarded by mask alone.
 Closing one-insertion completions over the unified 321-genotype corpus adds
 531 parents outside every previously screened expansion; their 10,628
 identity variants form the next queued deletion screen.
+That screen contributes 21 comparator sequences absent from all earlier
+score-three archives, even though their failure masks were already known.
+A later merge of five evolving checkpoints contains 128 failure masks,
+including five new masks and another 54 previously unseen comparator
+sequences after the completion-delta overlap is removed. The new masks enter
+their independently ranked radius-three and SAT queues, while every new
+sequence is covered by a mirror-canonical radius-two scan.
+
+Exact center selection defaults to failure-mask diversity for broad evolved
+archives. Corpora whose novelty is specifically their comparator sequence
+must pass `--genotype-centers`; this canonicalizes a sequence with its
+wire-reflected mirror and prevents distinct networks sharing a failure mask
+from being silently skipped. `run_unified_delta_centers_a100.sh` applies that
+mode to the two current incremental corpora. The earlier contextual-
+completion center scripts use it as well when rerun.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.

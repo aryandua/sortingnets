@@ -88,6 +88,7 @@ struct Options {
   int contraction_block = 0;
   Objective objective = Objective::kFailingInputs;
   bool exhaustive_radius1 = true;
+  bool genotype_centers = false;
 };
 
 std::array<std::uint8_t, kComparatorCount> g_left{};
@@ -343,6 +344,23 @@ struct CandidateHash {
     return static_cast<std::size_t>(hash);
   }
 };
+
+Candidate mirror_candidate(const Candidate& candidate) {
+  Candidate mirror{};
+  for (int position = 0; position < kNetworkLength; ++position) {
+    const int old_id = candidate[position];
+    const int left = kInputs - 1 - g_right[old_id];
+    const int right = kInputs - 1 - g_left[old_id];
+    mirror[position] =
+        static_cast<std::uint8_t>(g_pair_to_id[left][right]);
+  }
+  return mirror;
+}
+
+Candidate canonical_mirror_candidate(const Candidate& candidate) {
+  Candidate mirror = mirror_candidate(candidate);
+  return std::min(candidate, mirror);
+}
 
 class GpuEvaluator {
  public:
@@ -620,15 +638,7 @@ std::vector<Candidate> load_target_candidates(
 
   const std::size_t original_count = candidates.size();
   for (std::size_t index = 0; index < original_count; ++index) {
-    Candidate mirror{};
-    for (int position = 0; position < kNetworkLength; ++position) {
-      const int old_id = candidates[index][position];
-      const int left = kInputs - 1 - g_right[old_id];
-      const int right = kInputs - 1 - g_left[old_id];
-      mirror[position] =
-          static_cast<std::uint8_t>(g_pair_to_id[left][right]);
-    }
-    candidates.push_back(mirror);
+    candidates.push_back(mirror_candidate(candidates[index]));
   }
   std::sort(candidates.begin(), candidates.end());
   candidates.erase(
@@ -1691,6 +1701,8 @@ Options parse_options(int argc, char** argv) {
       }
     } else if (argument == "--skip-radius1") {
       options.exhaustive_radius1 = false;
+    } else if (argument == "--genotype-centers") {
+      options.genotype_centers = true;
     } else if (argument == "--help" || argument == "-h") {
       std::cout
           << "Usage: gpu_search (--seeds FILE | --candidates FILE) "
@@ -1709,6 +1721,7 @@ Options parse_options(int argc, char** argv) {
           << "  --radius3-positions P0,P1,...\n"
           << "  --contract-block N\n"
           << "  --objective failures|inversions\n"
+          << "  --genotype-centers\n"
           << "  --skip-radius1\n";
       std::exit(0);
     } else {
@@ -1953,16 +1966,27 @@ int main(int argc, char** argv) {
         population.front().score.failing_inputs <= 16) {
       std::vector<Individual> centers;
       std::unordered_set<std::uint64_t> center_failure_hashes;
+      std::unordered_set<Candidate, CandidateHash> center_genotypes;
       for (const Individual& individual : population) {
         if (centers.size() == options.intensify_centers) {
           break;
         }
-        if (center_failure_hashes
-                .insert(individual.score.failure_hash)
-                .second) {
+        const bool is_new_center = options.genotype_centers
+            ? center_genotypes
+                  .insert(canonical_mirror_candidate(
+                      individual.candidate))
+                  .second
+            : center_failure_hashes
+                  .insert(individual.score.failure_hash)
+                  .second;
+        if (is_new_center) {
           centers.push_back(individual);
         }
       }
+      std::cout << "intensification centers=" << centers.size()
+                << " diversity="
+                << (options.genotype_centers ? "genotypes" : "masks")
+                << "\n";
       for (const Individual& center : centers) {
         if (found_record || g_stop_requested) {
           break;
@@ -1977,16 +2001,27 @@ int main(int argc, char** argv) {
         options.radius3_centers > 0) {
       std::vector<Individual> centers;
       std::unordered_set<std::uint64_t> center_failure_hashes;
+      std::unordered_set<Candidate, CandidateHash> center_genotypes;
       for (const Individual& individual : population) {
         if (centers.size() == options.radius3_centers) {
           break;
         }
-        if (center_failure_hashes
-                .insert(individual.score.failure_hash)
-                .second) {
+        const bool is_new_center = options.genotype_centers
+            ? center_genotypes
+                  .insert(canonical_mirror_candidate(
+                      individual.candidate))
+                  .second
+            : center_failure_hashes
+                  .insert(individual.score.failure_hash)
+                  .second;
+        if (is_new_center) {
           centers.push_back(individual);
         }
       }
+      std::cout << "radius3 centers=" << centers.size()
+                << " diversity="
+                << (options.genotype_centers ? "genotypes" : "masks")
+                << "\n";
       for (const Individual& center : centers) {
         if (found_record || g_stop_requested) {
           break;

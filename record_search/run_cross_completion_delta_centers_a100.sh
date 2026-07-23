@@ -17,5 +17,6 @@ exec stdbuf -oL -eL ./gpu_search \
   --generations 1 \
   --checkpoint-every 1 \
   --skip-radius1 \
+  --genotype-centers \
   --intensify-centers 4 \
   --seed 167268642
