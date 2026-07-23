@@ -5,7 +5,7 @@ utils=/opt/supervisor-scripts/utils
 . "${utils}/environment.sh"
 
 search_dir=/workspace/sortingnets-record-search/record_search
-run_dir="${search_dir}/n14_parent_walk_all_lineages"
+run_dir="${search_dir}/n14_parent_walk_mask_guided"
 checkpoint="${run_dir}/checkpoint.txt"
 parents="${search_dir}/generated_seeds/n14_all_lineages_valid_insertions_51.json"
 mkdir -p "${run_dir}" "$(dirname "${parents}")"

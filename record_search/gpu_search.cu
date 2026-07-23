@@ -42,6 +42,7 @@ constexpr int kComparatorCount = kInputs * (kInputs - 1) / 2;
 // resulting target-length child.
 constexpr int kIdentityComparator = kComparatorCount;
 constexpr int kComparatorAlphabetSize = kComparatorCount + 1;
+constexpr std::uint32_t kParentArchiveFailures = 3;
 constexpr int kThreads = kWords;
 constexpr int kWarps = (kThreads + 31) / 32;
 
@@ -835,7 +836,8 @@ void save_checkpoint(const std::filesystem::path& path,
 std::uint64_t load_checkpoint(const std::filesystem::path& path,
                               std::mt19937_64& random,
                               std::vector<Individual>& population,
-                              bool& needs_rescore) {
+                              bool& needs_rescore,
+                              bool allow_identity = false) {
   std::ifstream input(path);
   if (!input) {
     throw std::runtime_error("cannot open checkpoint: " + path.string());
@@ -881,7 +883,11 @@ std::uint64_t load_checkpoint(const std::filesystem::path& path,
     for (std::uint8_t& comparator : individual.candidate) {
       unsigned value = 0;
       input >> value;
-      if (value >= kComparatorCount) {
+      const unsigned alphabet_size =
+          allow_identity
+              ? kComparatorAlphabetSize
+              : kComparatorCount;
+      if (value >= alphabet_size) {
         throw std::runtime_error("invalid comparator in checkpoint");
       }
       comparator = static_cast<std::uint8_t>(value);
@@ -1314,11 +1320,15 @@ void scan_parent_deletions(
     GpuEvaluator& evaluator,
     const std::vector<Individual>& parents,
     std::vector<Individual>& child_frontier,
+    std::unordered_map<std::uint64_t, Individual>& mask_archive,
+    std::unordered_map<std::uint64_t, Individual>& promising_parents,
     const Options& options, std::mt19937_64& random,
     std::uint64_t generation, std::uint64_t& evaluated,
     double& kernel_seconds, bool& found_record) {
   std::vector<Candidate> batch;
   batch.reserve(options.batch);
+  std::vector<Individual> batch_parents;
+  batch_parents.reserve(options.batch);
   std::unordered_set<Candidate, CandidateHash> unique_children;
   unique_children.reserve(parents.size() * kNetworkLength);
 
@@ -1338,6 +1348,19 @@ void scan_parent_deletions(
                     0, 0, 0, 0, 0, 0};
     for (std::size_t index = 0;
          index < evaluated_batch.first.size(); ++index) {
+      if (evaluated_batch.first[index].failing_inputs <=
+          kParentArchiveFailures) {
+        const Individual archived{
+            batch[index], evaluated_batch.first[index]};
+        auto found = mask_archive.find(
+            archived.score.failure_hash);
+        if (found == mask_archive.end() ||
+            individual_less(archived, found->second)) {
+          mask_archive[archived.score.failure_hash] = archived;
+          promising_parents[archived.score.failure_hash] =
+              batch_parents[index];
+        }
+      }
       if (evaluated_batch.first[index].failing_inputs == 0) {
         const Individual record{
             batch[index], evaluated_batch.first[index]};
@@ -1369,6 +1392,7 @@ void scan_parent_deletions(
           evaluated);
     }
     batch.clear();
+    batch_parents.clear();
   };
 
   for (const Individual& parent : parents) {
@@ -1381,6 +1405,7 @@ void scan_parent_deletions(
           static_cast<std::uint8_t>(kIdentityComparator);
       if (unique_children.insert(child).second) {
         batch.push_back(child);
+        batch_parents.push_back(parent);
         if (batch.size() == options.batch) {
           flush();
         }
@@ -1388,6 +1413,69 @@ void scan_parent_deletions(
     }
   }
   flush();
+}
+
+std::vector<Individual> sorted_mask_archive(
+    const std::unordered_map<std::uint64_t, Individual>& archive) {
+  std::vector<Individual> result;
+  result.reserve(archive.size());
+  for (const auto& entry : archive) {
+    result.push_back(entry.second);
+  }
+  std::sort(result.begin(), result.end(), individual_less);
+  return result;
+}
+
+std::vector<Individual> retain_promising_parents(
+    const std::vector<Individual>& population,
+    const std::unordered_map<std::uint64_t, Individual>& promising,
+    std::size_t population_size) {
+  std::vector<std::pair<std::uint64_t, Individual>> ordered(
+      promising.begin(), promising.end());
+  std::sort(
+      ordered.begin(), ordered.end(),
+      [](const auto& left, const auto& right) {
+        if (left.first != right.first) {
+          return left.first < right.first;
+        }
+        return left.second.candidate < right.second.candidate;
+      });
+
+  std::vector<Individual> result;
+  result.reserve(population_size);
+  std::unordered_set<Candidate, CandidateHash> seen;
+  seen.reserve(population_size * 2);
+  for (const auto& entry : ordered) {
+    if (result.size() == population_size) {
+      break;
+    }
+    if (seen.insert(entry.second.candidate).second) {
+      result.push_back(entry.second);
+    }
+  }
+  for (const Individual& individual : population) {
+    if (result.size() == population_size) {
+      break;
+    }
+    if (seen.insert(individual.candidate).second) {
+      result.push_back(individual);
+    }
+  }
+  std::sort(result.begin(), result.end(), individual_less);
+  return result;
+}
+
+std::vector<Individual> serialized_promising_parents(
+    const std::unordered_map<std::uint64_t, Individual>& promising) {
+  std::vector<Individual> result;
+  result.reserve(promising.size());
+  for (const auto& entry : promising) {
+    Individual encoded = entry.second;
+    encoded.score.failure_hash = entry.first;
+    result.push_back(encoded);
+  }
+  std::sort(result.begin(), result.end(), individual_less);
+  return result;
 }
 
 int run_parent_walk(
@@ -1400,6 +1488,9 @@ int run_parent_walk(
   double kernel_seconds = 0.0;
   bool found_record = false;
   std::vector<Individual> initial_scan_parents;
+  std::vector<Individual> child_frontier;
+  std::unordered_map<std::uint64_t, Individual> mask_archive;
+  std::unordered_map<std::uint64_t, Individual> promising_parents;
 
   if (!options.resume.empty()) {
     bool needs_rescore = false;
@@ -1464,6 +1555,64 @@ int run_parent_walk(
     }
   }
 
+  if (!options.resume.empty()) {
+    const auto load_identity_frontier =
+        [&](const std::filesystem::path& path,
+            std::vector<Individual>& destination) {
+          if (!std::filesystem::exists(path)) {
+            return;
+          }
+          std::mt19937_64 saved_random = random;
+          bool needs_rescore = false;
+          load_checkpoint(
+              path, saved_random, destination,
+              needs_rescore, true);
+          if (needs_rescore) {
+            std::vector<Candidate> candidates;
+            candidates.reserve(destination.size());
+            for (const Individual& individual : destination) {
+              candidates.push_back(individual.candidate);
+            }
+            auto rescored = evaluator.evaluate(candidates);
+            kernel_seconds += rescored.second / 1000.0;
+            evaluated += candidates.size();
+            for (std::size_t index = 0;
+                 index < destination.size(); ++index) {
+              destination[index].score = rescored.first[index];
+            }
+            std::sort(
+                destination.begin(), destination.end(),
+                individual_less);
+          }
+        };
+    load_identity_frontier(
+        options.output / "deletion_checkpoint.txt",
+        child_frontier);
+    std::vector<Individual> archived_masks;
+    load_identity_frontier(
+        options.output / "mask_archive_checkpoint.txt",
+        archived_masks);
+    for (const Individual& individual : archived_masks) {
+      mask_archive[individual.score.failure_hash] = individual;
+    }
+    std::vector<Individual> archived_promising;
+    load_identity_frontier(
+        options.output / "promising_parent_checkpoint.txt",
+        archived_promising);
+    for (Individual individual : archived_promising) {
+      const std::uint64_t failure_hash =
+          individual.score.failure_hash;
+      individual.score.failure_hash = 0;
+      promising_parents[failure_hash] = individual;
+    }
+    std::cout << "parent-walk restored deletion_frontier="
+              << child_frontier.size()
+              << " archived_masks=" << mask_archive.size()
+              << " promising_parents="
+              << promising_parents.size()
+              << "\n";
+  }
+
   for (const Individual& parent : population) {
     if (parent.score.failing_inputs != 0) {
       throw std::runtime_error(
@@ -1491,13 +1640,14 @@ int run_parent_walk(
           }),
       population.end());
 
-  std::vector<Individual> child_frontier;
   const std::vector<Individual>& parents_to_scan =
       initial_scan_parents.empty()
           ? population
           : initial_scan_parents;
   scan_parent_deletions(
-      evaluator, parents_to_scan, child_frontier, options, random,
+      evaluator, parents_to_scan, child_frontier, mask_archive,
+      promising_parents,
+      options, random,
       generation, evaluated, kernel_seconds, found_record);
   if (child_frontier.empty()) {
     throw std::runtime_error(
@@ -1506,6 +1656,8 @@ int run_parent_walk(
   if (found_record) {
     return 10;
   }
+  population = retain_promising_parents(
+      population, promising_parents, options.population);
 
   std::uint64_t accepted_total = 0;
   std::uint64_t stagnation = 0;
@@ -1551,8 +1703,12 @@ int run_parent_walk(
           population, new_candidates, new_scores,
           options.population, random, 0.50);
       scan_parent_deletions(
-          evaluator, new_parents, child_frontier, options, random,
+          evaluator, new_parents, child_frontier, mask_archive,
+          promising_parents,
+          options, random,
           generation, evaluated, kernel_seconds, found_record);
+      population = retain_promising_parents(
+          population, promising_parents, options.population);
     }
 
     if (generation % options.checkpoint_every == 0 ||
@@ -1567,6 +1723,13 @@ int run_parent_walk(
       save_checkpoint(
           options.output / "deletion_checkpoint.txt",
           generation, random, child_frontier);
+      save_checkpoint(
+          options.output / "mask_archive_checkpoint.txt",
+          generation, random, sorted_mask_archive(mask_archive));
+      save_checkpoint(
+          options.output / "promising_parent_checkpoint.txt",
+          generation, random,
+          serialized_promising_parents(promising_parents));
       write_status(
           options.output, child_frontier.front(), generation,
           found_record ? "parent-walk-record" : "parent-walk",
@@ -1576,6 +1739,9 @@ int run_parent_walk(
                 << " parents=" << population.size()
                 << " new_valid=" << new_parents.size()
                 << " accepted_total=" << accepted_total
+                << " archived_masks=" << mask_archive.size()
+                << " promising_parents="
+                << promising_parents.size()
                 << " deletion_best=("
                 << child_frontier.front().score.failing_inputs
                 << ","
@@ -1597,6 +1763,13 @@ int run_parent_walk(
   save_checkpoint(
       options.output / "deletion_checkpoint.txt", generation,
       random, child_frontier);
+  save_checkpoint(
+      options.output / "mask_archive_checkpoint.txt", generation,
+      random, sorted_mask_archive(mask_archive));
+  save_checkpoint(
+      options.output / "promising_parent_checkpoint.txt",
+      generation, random,
+      serialized_promising_parents(promising_parents));
   write_status(
       options.output, child_frontier.front(), generation,
       found_record ? "parent-walk-record" : "parent-walk-stopped",
