@@ -94,3 +94,7 @@ checkpoints must also be copied off the instance periodically.
 `derive_n13_projection_seeds.py` supplies a second n=13 search family. It removes
 an outer wire from each thesis n=14 network, then retains the best
 45-comparator candidates obtained by exhaustive two-comparator deletion.
+
+`collect_sorterhunter_seeds.py` closes the hybrid loop by extracting,
+deduplicating, and independently verifying valid size-51 networks from the CPU
+walk logs so they can seed new fixed-size GPU islands.
