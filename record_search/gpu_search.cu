@@ -97,6 +97,7 @@ struct Options {
   bool genotype_centers = false;
   bool parent_walk = false;
   std::size_t parent_contract_samples = 0;
+  std::size_t parent_guided_samples = 0;
 };
 
 std::array<std::uint8_t, kComparatorAlphabetSize> g_left{};
@@ -1245,6 +1246,59 @@ void apply_guided_repair(Candidate& candidate, const Score& score,
   }
 }
 
+bool apply_guided_child_repair(
+    Candidate& candidate, const Score& score,
+    std::mt19937_64& random) {
+  std::array<int, kComparatorCount> repairs{};
+  int repair_count = 0;
+  for (int comparator = 0; comparator < kComparatorCount;
+       ++comparator) {
+    const bool present =
+        comparator < 64
+            ? ((score.bad_pair_mask_low >> comparator) & 1ULL) != 0
+            : ((score.bad_pair_mask_high >> (comparator - 64)) &
+               1ULL) != 0;
+    if (present) {
+      repairs[repair_count++] = comparator;
+    }
+  }
+  if (repair_count == 0) {
+    for (int channel = 0; channel < kInputs - 1; ++channel) {
+      if (score.bad_channels & (1u << channel)) {
+        repairs[repair_count++] =
+            g_pair_to_id[channel][channel + 1];
+      }
+    }
+  }
+  if (repair_count == 0) {
+    return false;
+  }
+
+  std::uniform_int_distribution<int> repair_distribution(
+      0, repair_count - 1);
+  const std::uint8_t repair = static_cast<std::uint8_t>(
+      repairs[repair_distribution(random)]);
+  std::uniform_int_distribution<int> position_distribution(
+      0, kNetworkLength - 1);
+  int deleted = position_distribution(random);
+  while (candidate[deleted] == kIdentityComparator) {
+    deleted = position_distribution(random);
+  }
+  const int inserted = position_distribution(random);
+
+  candidate[deleted] = repair;
+  if (deleted < inserted) {
+    std::rotate(candidate.begin() + deleted,
+                candidate.begin() + deleted + 1,
+                candidate.begin() + inserted + 1);
+  } else if (inserted < deleted) {
+    std::rotate(candidate.begin() + inserted,
+                candidate.begin() + deleted,
+                candidate.begin() + deleted + 1);
+  }
+  return true;
+}
+
 std::vector<Candidate> make_offspring(
     const std::vector<Individual>& population, std::size_t count,
     std::uint64_t stagnation, std::mt19937_64& random) {
@@ -1330,6 +1384,13 @@ void scan_parent_deletions(
   batch.reserve(options.batch);
   std::vector<Individual> batch_parents;
   batch_parents.reserve(options.batch);
+  struct GuidedSource {
+    Candidate candidate;
+    Individual parent;
+    Score score;
+  };
+  std::vector<GuidedSource> guided_sources;
+  bool capture_guided_sources = true;
   std::unordered_set<Candidate, CandidateHash> unique_children;
   unique_children.reserve(parents.size() * kNetworkLength);
 
@@ -1360,6 +1421,12 @@ void scan_parent_deletions(
           mask_archive[archived.score.failure_hash] = archived;
           promising_parents[archived.score.failure_hash] =
               batch_parents[index];
+        }
+        if (capture_guided_sources &&
+            evaluated_batch.first[index].failing_inputs > 0) {
+          guided_sources.push_back(
+              {batch[index], batch_parents[index],
+               evaluated_batch.first[index]});
         }
       }
       if (evaluated_batch.first[index].failing_inputs == 0) {
@@ -1455,6 +1522,21 @@ void scan_parent_deletions(
       child[kNetworkLength - 1] =
           static_cast<std::uint8_t>(kIdentityComparator);
       enqueue_child(child, parent);
+    }
+  }
+  flush();
+
+  capture_guided_sources = false;
+  for (const GuidedSource& source : guided_sources) {
+    for (std::size_t sample = 0;
+         sample < options.parent_guided_samples &&
+         !found_record && !g_stop_requested;
+         ++sample) {
+      Candidate repaired = source.candidate;
+      if (apply_guided_child_repair(
+              repaired, source.score, random)) {
+        enqueue_child(repaired, source.parent);
+      }
     }
   }
   flush();
@@ -2297,6 +2379,9 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--parent-contract-samples") {
       options.parent_contract_samples = parse_u64(
           next_value(), "--parent-contract-samples");
+    } else if (argument == "--parent-guided-samples") {
+      options.parent_guided_samples = parse_u64(
+          next_value(), "--parent-guided-samples");
     } else if (argument == "--help" || argument == "-h") {
       std::cout
           << "Usage: gpu_search (--seeds FILE | --candidates FILE) "
@@ -2318,6 +2403,7 @@ Options parse_options(int argc, char** argv) {
           << "  --genotype-centers\n"
           << "  --parent-walk (valid L parents, test every L-1 deletion)\n"
           << "  --parent-contract-samples N\n"
+          << "  --parent-guided-samples N\n"
           << "  --skip-radius1\n";
       std::exit(0);
     } else {
@@ -2352,9 +2438,10 @@ Options parse_options(int argc, char** argv) {
       throw std::runtime_error(
           "--parent-walk cannot be combined with contraction or radius three");
     }
-  } else if (options.parent_contract_samples != 0) {
+  } else if (options.parent_contract_samples != 0 ||
+             options.parent_guided_samples != 0) {
     throw std::runtime_error(
-        "--parent-contract-samples requires --parent-walk");
+        "parent sampling options require --parent-walk");
   }
   if (options.contraction_block != 0) {
     if (options.seeds.empty()) {
