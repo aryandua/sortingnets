@@ -83,7 +83,7 @@ sample_policy() {
     --seed "$((219268642 + salt * 7919 + slot * 101))"
 }
 
-for milestone in 5 10 15 20 25 30; do
+for milestone in 12 15 20 25 30 40; do
   train_args=(
     "${dataset}"
     "${model_dir}"
