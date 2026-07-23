@@ -1,0 +1,22 @@
+NVCC ?= nvcc
+TARGETS := gpu_search gpu_search_n13
+
+NVCCFLAGS ?= -O3 -std=c++17 -lineinfo
+ARCH ?= sm_80
+
+.PHONY: all clean test
+
+all: $(TARGETS)
+
+gpu_search: gpu_search.cu
+	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) $< -o $@
+
+gpu_search_n13: gpu_search.cu
+	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) \
+		-DSORTINGNET_INPUTS=13 -DSORTINGNET_LENGTH=44 $< -o $@
+
+test:
+	python3 -m unittest -v test_verifier.py
+
+clean:
+	rm -f $(TARGETS)

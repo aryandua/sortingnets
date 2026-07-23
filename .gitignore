@@ -5,3 +5,8 @@ logs/
 .venv*
 *pycache*
 n14_chkpts_51run/
+record_search/gpu_search
+record_search/gpu_search_n13
+record_search/run*/
+record_search/*_run*/
+record_search/benchmark*/

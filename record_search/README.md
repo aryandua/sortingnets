@@ -1,0 +1,85 @@
+# Exact GPU search for sorting-network records
+
+This directory is intentionally isolated from the thesis training scripts.  It
+uses the 138 independently recovered 51-comparator networks as seeds, but it
+does not require the missing DQN checkpoint or PyTorch.
+
+Both compiled targets would improve published size bounds:
+
+| Binary | Target | Published size bound | Seed |
+| --- | --- | --- | --- |
+| `gpu_search` | 14 inputs, 50 comparators | 48...51 | 138 thesis networks of size 51 |
+| `gpu_search_n13` | 13 inputs, 44 comparators | 44...45 | published size-45 network |
+
+A valid n=13 result would meet the lower bound; a valid n=14 result would lower
+its upper bound.
+
+## Correctness boundary
+
+Every GPU fitness evaluation checks all `2**n` Boolean inputs (16,384 for n=14
+and 8,192 for n=13). The search uses the same comparator orientation as
+`sorting_network_env.py`: for `(i,j)` with `i < j`, wire `i` receives OR and
+wire `j` receives AND.
+
+`verifier.py` is independent of the CUDA implementation. It has both a scalar
+zero-one simulation and a Python-integer bit-parallel implementation:
+
+```bash
+python3 verifier.py \
+  ../eval_results/n14_ep70000_fixed2/unique_networks_len51.json \
+  --n 14 --expect-length 51
+
+python3 verifier.py run/best_candidate.json \
+  --n 14 --expect-length 50 --scalar
+
+python3 verifier.py seeds/n13_45.json \
+  --n 13 --expect-length 45 --scalar
+```
+
+The scalar verifier is required before treating a GPU hit as a record
+candidate.
+
+## Search
+
+Build for the rented A100 (compute capability 8.0):
+
+```bash
+make
+./gpu_search \
+  --seeds ../eval_results/n14_ep70000_fixed2/unique_networks_len51.json \
+  --output run
+
+./gpu_search_n13 \
+  --seeds seeds/n13_45.json \
+  --output run_n13
+```
+
+The search first adds the mirror-dual of every thesis seed, deletes every
+possible comparator, then exhaustively evaluates every one-comparator
+replacement around those size-50 candidates. It retains a diverse elite
+population and continues with fixed-length evolutionary mutations. Selection
+deduplicates exact output behavior, not just comparator text. Mutation combines
+SorterHunter-style operators, all-inverted-pair repair, and a learned
+position-specific comparator distribution. Near-working candidates receive
+exhaustive two-comparator replacement passes. Unlike SorterHunter's valid-only
+walk, this search can traverse invalid fixed-length networks using exact
+failure count and inversion count as its objective.
+
+`status.json`, `checkpoint.txt`, and `best_candidate.json` are updated
+periodically. Runs can be resumed by passing `--resume run/checkpoint.txt`.
+
+Useful options:
+
+```text
+--population N          retained candidates (default 8192)
+--batch N               candidates per GPU launch (default 131072)
+--generations N         evolutionary generations; 0 means unlimited
+--skip-radius1          skip exhaustive single-replacement initialization
+--seed N                reproducible PRNG seed
+--checkpoint-every N    generation interval (default 25)
+--intensify-centers N   exact radius-two centers per start/resume (default 4)
+```
+
+The `run_*a100.sh` scripts and corresponding Supervisor configs keep sustained
+runs alive across SSH disconnects. The Vast workspace is not volume-backed, so
+checkpoints must also be copied off the instance periodically.

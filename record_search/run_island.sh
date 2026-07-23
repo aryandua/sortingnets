@@ -1,0 +1,52 @@
+#!/bin/bash
+set -euo pipefail
+
+utils=/opt/supervisor-scripts/utils
+. "${utils}/environment.sh"
+
+target="${1:?target must be n13 or n14}"
+island="${2:?island id is required}"
+search_dir=/workspace/sortingnets-record-search/record_search
+
+case "${target}" in
+  n13)
+    binary=./gpu_search_n13
+    seeds="${search_dir}/seeds/n13_45.json"
+    numeric_target=13
+    ;;
+  n14)
+    binary=./gpu_search
+    seeds=/workspace/sortingnets-record-search/eval_results/n14_ep70000_fixed2/unique_networks_len51.json
+    numeric_target=14
+    ;;
+  *)
+    echo "unsupported target: ${target}" >&2
+    exit 2
+    ;;
+esac
+
+run_dir="${search_dir}/${target}_island_${island}"
+checkpoint="${run_dir}/checkpoint.txt"
+random_seed=$((numeric_target * 1000000 + island * 7919 + 20260723))
+
+cd "${search_dir}"
+mkdir -p "${run_dir}"
+
+common_args=(
+  --output "${run_dir}"
+  --population 8192
+  --batch 131072
+  --generations 0
+  --checkpoint-every 25
+)
+
+if [[ -s "${checkpoint}" ]]; then
+  exec stdbuf -oL -eL "${binary}" \
+    --resume "${checkpoint}" \
+    "${common_args[@]}"
+else
+  exec stdbuf -oL -eL "${binary}" \
+    --seeds "${seeds}" \
+    --seed "${random_seed}" \
+    "${common_args[@]}"
+fi
