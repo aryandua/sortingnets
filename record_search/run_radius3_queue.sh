@@ -80,6 +80,12 @@ sat_g4_jobs=(
   "02|2|0,1,2,5,9,18,21,27,28,31"
   "03|3|0,1,9,11,22,23,26,28,34,37"
 )
+sat_g4_equivalent_jobs=(
+  "00|0|0,1,2,3,17,21,22,30,36,38"
+  "01|1|0,1,2,3,4,16,21,22,29,32"
+  "02|2|0,1,2,4,7,8,17,21,30,32"
+  "03|3|0,1,2,5,9,18,21,27,28,31"
+)
 
 child_pid=
 stop_child() {
@@ -516,6 +522,49 @@ for entry in "${sat_g4_jobs[@]}"; do
   fi
   touch "${completed}"
   echo "radius3 queue completed sat_g4=${label}"
+done
+
+for entry in "${sat_g4_equivalent_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/sat_g4_equivalent_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue sat_g4_equivalent=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting sat_g4_equivalent=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/candidates/n14_sat_g4_equivalent_g1_new_mask_basins.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((165000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD sat_g4_equivalent=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed sat_g4_equivalent=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed sat_g4_equivalent=${label}"
 done
 
 echo "radius3 all queued basin families exhausted without a record"

@@ -325,7 +325,10 @@ new masks enter the radius-three queue.
 Those genotypes have 1,242 valid one-comparator completions, none shared with
 the first recovered-parent lineage. Their first exact-identity expansion has
 48,484 verified networks and is deletion-screened separately before exact
-follow-up is selected.
+follow-up is selected. That screen adds another four masks and 60 genotypes;
+all 60 receive radius-two coverage and the new masks enter the radius-three
+queue. The larger second expansion of the first lineage adds no masks but 25
+new genotypes, so its 88 representatives are also scanned through radius two.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
