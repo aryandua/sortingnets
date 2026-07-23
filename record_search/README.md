@@ -277,7 +277,9 @@ eventually proves UNSAT.
 `run_sat_intermediate_a100.sh` loads such a model as a fixed-length GPU seed,
 exhausts its one- and two-replacement neighborhoods, and then evolves it as a
 separate island. `run_sat_intermediate_n13_a100.sh` applies the same hybrid
-cycle to the n=13/44 target.
+cycle to the n=13/44 target. Its first new eight-failure genotype also gets a
+complete sensitivity-ranked radius-three scan through
+`run_n13_radius3_a100.sh`.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
 supports exact sliding-window rewrites:
 
