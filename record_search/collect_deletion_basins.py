@@ -7,7 +7,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 from verifier import load_networks, score_bit_parallel, verify_scalar
 
@@ -20,7 +20,7 @@ def main() -> int:
     parser.add_argument("--target-length", type=int, required=True)
     args = parser.parse_args()
 
-    best: Tuple[int, int] | None = None
+    best: Optional[Tuple[int, int]] = None
     representatives: Dict[int, Tuple[int, int, list]] = {}
     evaluated = 0
     for parent_index, parent in enumerate(

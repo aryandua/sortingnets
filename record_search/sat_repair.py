@@ -14,7 +14,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from typing import Dict, Iterable, List, Sequence, Set, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from pysat.card import CardEnc, EncType
 from pysat.formula import IDPool
@@ -67,7 +67,7 @@ class SatRepairProblem:
         max_changes: int,
         mutable_start: int,
         mutable_stop: int,
-        mutable_positions: Sequence[int] | None,
+        mutable_positions: Optional[Sequence[int]],
         solver_name: str,
     ) -> None:
         if mutable_positions is None:
