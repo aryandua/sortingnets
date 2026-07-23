@@ -266,6 +266,9 @@ candidate hash and the exact SAT or UNSAT neighborhood parameters.
 intermediate CEGIS model. This lets a stochastic GPU island continue from a
 useful SAT-designed near miss even when the complete symbolic neighborhood
 eventually proves UNSAT.
+`run_sat_intermediate_a100.sh` loads such a model as a fixed-length GPU seed,
+exhausts its one- and two-replacement neighborhoods, and then evolves it as a
+separate island.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
 supports exact sliding-window rewrites:
 
