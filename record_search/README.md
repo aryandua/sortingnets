@@ -218,6 +218,11 @@ emits one scalar-verified representative per minimum-failure mask.
 checkpoints and restores global fitness ordering. A cross-island run can
 therefore recombine old valid-parent neighborhoods with SAT-hybrid genotypes
 instead of evolving the two populations in isolation.
+`merge_candidate_corpora.py` performs the analogous operation on JSON
+artifacts and independently scalar-verifies every retained network. The
+current all-lineage corpus contains 321 distinct score-3 genotypes;
+`run_all_lineages_a100.sh` evolves them together so crossovers are no longer
+confined to their discovery lineage.
 `rank_repair_positions.py` exhaustively scores all one-comparator
 replacements at every position of those representatives. Its top-position
 sets drive both bounded radius-three scans and noncontiguous SAT repairs,

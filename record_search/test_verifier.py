@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from complete_candidate_insertions import enumerate_source
+from merge_candidate_corpora import mask_values
 from verifier import load_networks, score_bit_parallel, verify_scalar
 
 
@@ -42,6 +43,9 @@ class VerifierTests(unittest.TestCase):
             for item in completions
         }
         self.assertIn(tuple(OPTIMAL_N4), recovered)
+
+    def test_failure_mask_values(self):
+        self.assertEqual([1, 4, 7], mask_values((1 << 1) | (1 << 4) | (1 << 7)))
 
 
 if __name__ == "__main__":
