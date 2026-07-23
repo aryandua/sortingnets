@@ -23,50 +23,64 @@ if [[ ! -s "${dataset}" ]]; then
     --seed 217268642
 fi
 
-train_args=(
-  "${dataset}"
-  "${model_dir}"
-  --device cuda
-  --embed-dim 512
-  --hidden-dims 512,512
-  --epochs 30
-  --save-every 5
-  --batch-size 64
-  --learning-rate 0.0003
-  --policy-weight 1.0
-  --seed 218268642
-)
-if [[ -s "${model_dir}/latest.pt" ]]; then
-  train_args+=(--resume "${model_dir}/latest.pt")
-fi
-"${python_bin}" record_search/q_policy_search.py train "${train_args[@]}"
-
 epsilons=(0 0.02 0.05 0.10)
 temperatures=(0 0.05 0.15 0.30)
+
+sample_policy() {
+  label="$1"
+  slot="$2"
+  episodes="$3"
+  salt="$4"
+  output="${run_dir}/samples/${label}.json"
+  near_output="${run_dir}/near/${label}.json"
+  if [[ -e "${output}" ]]; then
+    return
+  fi
+  "${python_bin}" record_search/q_policy_search.py sample \
+    "${model_dir}/latest.pt" \
+    "${output}" \
+    record_search/seeds/n15_multilevel_56.json \
+    --near-output "${near_output}" \
+    --n 15 \
+    --parent-length 56 \
+    --record-length 55 \
+    --episodes "${episodes}" \
+    --max-steps 56 \
+    --prefix-mode mixed \
+    --prefix-max 16 \
+    --epsilon "${epsilons[slot]}" \
+    --temperature "${temperatures[slot]}" \
+    --top-k 8 \
+    --device cuda \
+    --log-every 16 \
+    --seed "$((219268642 + salt * 7919 + slot * 101))"
+}
+
+for milestone in 5 10 15 20 25 30; do
+  train_args=(
+    "${dataset}"
+    "${model_dir}"
+    --device cuda
+    --embed-dim 512
+    --hidden-dims 512,512
+    --epochs "${milestone}"
+    --save-every 5
+    --batch-size 64
+    --learning-rate 0.0003
+    --policy-weight 1.0
+    --seed 218268642
+  )
+  if [[ -s "${model_dir}/latest.pt" ]]; then
+    train_args+=(--resume "${model_dir}/latest.pt")
+  fi
+  "${python_bin}" record_search/q_policy_search.py train "${train_args[@]}"
+  slot=$(((milestone / 5 - 1) % ${#epsilons[@]}))
+  sample_policy "milestone_${milestone}" "${slot}" 128 "${milestone}"
+done
+
 run=0
 while true; do
   slot=$((run % ${#epsilons[@]}))
-  output="${run_dir}/samples/run_${run}.json"
-  near_output="${run_dir}/near/run_${run}.json"
-  if [[ ! -e "${output}" ]]; then
-    "${python_bin}" record_search/q_policy_search.py sample \
-      "${model_dir}/latest.pt" \
-      "${output}" \
-      record_search/seeds/n15_multilevel_56.json \
-      --near-output "${near_output}" \
-      --n 15 \
-      --parent-length 56 \
-      --record-length 55 \
-      --episodes 256 \
-      --max-steps 56 \
-      --prefix-mode mixed \
-      --prefix-max 16 \
-      --epsilon "${epsilons[slot]}" \
-      --temperature "${temperatures[slot]}" \
-      --top-k 8 \
-      --device cuda \
-      --log-every 16 \
-      --seed "$((219268642 + run * 7919))"
-  fi
+  sample_policy "run_${run}" "${slot}" 256 "$((1000 + run))"
   run=$((run + 1))
 done
