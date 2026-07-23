@@ -174,6 +174,12 @@ blocks on up to four wires and substitutes every same-length sequence with the
 identical function. These rewrites preserve the complete network function
 while changing which deletion and repair neighborhoods are exposed to the
 search.
+`compress_equivalent_blocks.py` performs the complementary deterministic
+test: a breadth-first truth-table search finds a shortest representative for
+each local block function and replaces any corpus block having a shorter exact
+representative. Every emitted network is independently verified both
+bit-parallel and scalar, so a size-50 output is already a record candidate
+rather than a heuristic lead.
 The equivalence island screens all resulting deletions, skips the prohibitively
 redundant radius-one pass, and then applies the usual exact radius-two and
 evolutionary search to its best distinct defect masks.
