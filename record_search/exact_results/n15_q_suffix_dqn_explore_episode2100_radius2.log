@@ -1,0 +1,6 @@
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=259268642
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(26,44)
+generation=1 evaluated=131074 best=(17,22)
+checkpoint generation=1 stagnation=0 rate=222558 candidates/s
