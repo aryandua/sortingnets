@@ -400,6 +400,9 @@ masks, all retained for exact radius-two scans.
 An exact SAT run in the expanded G4 lineage has also produced an
 independently verified 80-failure intermediate; a third SAT-to-GPU island
 continues from that structurally distinct point.
+A separate G4 mask has since yielded a 59-failure, 66-inversion SAT
+intermediate. `run_sat_intermediate_g4m3_a100.sh` preserves it as a fourth
+hybrid island instead of waiting for the enclosing exact proof to terminate.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
