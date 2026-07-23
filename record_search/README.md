@@ -167,6 +167,15 @@ python3 merge_seed_corpora.py n14-multilevel.json \
 a valid corpus and archives one scalar-verified representative of each
 distinct globally best failure mask.
 
+`expand_equivalent_seeds.py` enumerates the truth tables of short comparator
+blocks on up to four wires and substitutes every same-length sequence with the
+identical function. These rewrites preserve the complete network function
+while changing which deletion and repair neighborhoods are exposed to the
+search.
+The equivalence island screens all resulting deletions, skips the prohibitively
+redundant radius-one pass, and then applies the usual exact radius-two and
+evolutionary search to its best distinct defect masks.
+
 The hybrid Supervisor configuration also runs independent valid-network walks
 from the published n=13 size-45, n=15 size-56, and n=16 size-60 seeds. These
 complement the GPU search by attempting comparator removal while remaining
