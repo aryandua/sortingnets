@@ -336,7 +336,8 @@ queue. The larger second expansion of the first lineage adds no masks but 25
 new genotypes, so its 88 representatives are also scanned through radius two.
 Completing the second SAT lineage's expanded defects contributes 553 more
 valid parents; their 21,694-network identity expansion is screened as another
-contextual-completion delta.
+contextual-completion delta. It contributes 19 further genotypes for known
+masks, all retained for exact radius-two scans.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
