@@ -31,6 +31,8 @@ sample_policy() {
   slot="$2"
   episodes="$3"
   salt="$4"
+  prefix_mode="$5"
+  perturb_probability="$6"
   output="${run_dir}/samples/${label}.json"
   near_output="${run_dir}/near/${label}.json"
   if [[ -e "${output}" ]]; then
@@ -46,8 +48,9 @@ sample_policy() {
     --record-length 55 \
     --episodes "${episodes}" \
     --max-steps 56 \
-    --prefix-mode mixed \
+    --prefix-mode "${prefix_mode}" \
     --prefix-max 16 \
+    --prefix-perturb-probability "${perturb_probability}" \
     --epsilon "${epsilons[slot]}" \
     --temperature "${temperatures[slot]}" \
     --top-k 8 \
@@ -75,12 +78,25 @@ for milestone in 5 10 15 20 25 30; do
   fi
   "${python_bin}" record_search/q_policy_search.py train "${train_args[@]}"
   slot=$(((milestone / 5 - 1) % ${#epsilons[@]}))
-  sample_policy "milestone_${milestone}" "${slot}" 128 "${milestone}"
+  if [[ "${milestone}" -le 10 ]]; then
+    prefix_mode=parent
+    perturb_probability=0
+  elif [[ "${milestone}" -le 20 ]]; then
+    prefix_mode=parent
+    perturb_probability=0.25
+  else
+    prefix_mode=mixed
+    perturb_probability=0.75
+  fi
+  sample_policy \
+    "milestone_${milestone}" "${slot}" 128 "${milestone}" \
+    "${prefix_mode}" "${perturb_probability}"
 done
 
 run=0
 while true; do
   slot=$((run % ${#epsilons[@]}))
-  sample_policy "run_${run}" "${slot}" 256 "$((1000 + run))"
+  sample_policy \
+    "run_${run}" "${slot}" 256 "$((1000 + run))" mixed 0.75
   run=$((run + 1))
 done

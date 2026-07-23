@@ -440,6 +440,7 @@ def initial_prefix(
     comparators: Sequence[Comparator],
     rng: np.random.Generator,
     prefix_max: int,
+    perturb_probability: float,
 ) -> list[Comparator]:
     selected_mode = mode
     if mode == "mixed":
@@ -458,7 +459,7 @@ def initial_prefix(
     parent = parents[int(rng.integers(len(parents)))]
     length = int(rng.integers(min(prefix_max, len(parent)) + 1))
     prefix = list(parent[:length])
-    if prefix and rng.random() < 0.75:
+    if prefix and rng.random() < perturb_probability:
         prefix[int(rng.integers(len(prefix)))] = comparators[
             int(rng.integers(action_count))
         ]
@@ -493,6 +494,7 @@ def sample_policy(args: argparse.Namespace) -> int:
             comparators,
             rng,
             args.prefix_max,
+            args.prefix_perturb_probability,
         )
         network = []
         state = initial
@@ -683,6 +685,11 @@ def parse_args() -> argparse.Namespace:
         default="mixed",
     )
     sample.add_argument("--prefix-max", type=int, default=12)
+    sample.add_argument(
+        "--prefix-perturb-probability",
+        type=float,
+        default=0.75,
+    )
     sample.add_argument("--epsilon", type=float, default=0.05)
     sample.add_argument("--temperature", type=float, default=0.15)
     sample.add_argument("--top-k", type=int, default=8)
