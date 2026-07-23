@@ -228,6 +228,10 @@ seven-failure masks. All receive exact radius-two coverage, and exhaustive
 one-comparator insertion recovers 360 valid size-56 parents. A second
 eight-failure-aware parent island keeps those record-adjacent lineages from
 being diluted by the broad multilevel walk.
+Its later archive adds 13 unseen seven-failure masks and changes the retained
+genotype for 41 shared masks.  Those 54 scalar-verified novel centers run as
+a separate exact radius-two service so mask-level deduplication cannot hide
+their distinct comparator neighborhoods.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`
