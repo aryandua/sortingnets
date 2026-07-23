@@ -1,0 +1,148 @@
+{
+  "n": 15,
+  "target_length": 55,
+  "result": "all_unsat",
+  "result_counts": {
+    "unsat": 6
+  },
+  "method": "cnf-cegis-cadical195",
+  "templates": 6,
+  "source_networks": 1,
+  "group_field": "prefix_length",
+  "group_counts": {
+    "48": 1,
+    "49": 1,
+    "50": 1,
+    "51": 1,
+    "52": 1,
+    "53": 1
+  },
+  "total_iterations": 6,
+  "maximum_constrained_inputs": 64,
+  "corpus_sha256": "caa8e3724b9959b201dcc58fe5d7937b6fb1fd4d351aed73e2981e42fb906b7a",
+  "reports": [
+    {
+      "n": 15,
+      "length": 55,
+      "network_index": 0,
+      "result": "unsat",
+      "method": "cnf-cegis-cadical195",
+      "candidate_sha256": "a975ebd2f7c493f9f3b447b6cdbbe0cd9639a7a1b48e2877b2b6b0065f690caf",
+      "initial_failing_input_count": 1447,
+      "max_changes": 2,
+      "mutable_start": 53,
+      "mutable_stop": 55,
+      "mutable_positions": [
+        53,
+        54
+      ],
+      "iterations": 1,
+      "constrained_input_count": 64
+    },
+    {
+      "n": 15,
+      "length": 55,
+      "network_index": 1,
+      "result": "unsat",
+      "method": "cnf-cegis-cadical195",
+      "candidate_sha256": "ea24429805326cf07066edc359551838d07f0511a8980c6ff2ba9367712705d0",
+      "initial_failing_input_count": 1531,
+      "max_changes": 3,
+      "mutable_start": 52,
+      "mutable_stop": 55,
+      "mutable_positions": [
+        52,
+        53,
+        54
+      ],
+      "iterations": 1,
+      "constrained_input_count": 64
+    },
+    {
+      "n": 15,
+      "length": 55,
+      "network_index": 2,
+      "result": "unsat",
+      "method": "cnf-cegis-cadical195",
+      "candidate_sha256": "a17afe07820e32b2dee2138ceb5a01ce752ce1c54e6cefc5b82b2fe1bdc6c1eb",
+      "initial_failing_input_count": 1855,
+      "max_changes": 4,
+      "mutable_start": 51,
+      "mutable_stop": 55,
+      "mutable_positions": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "iterations": 1,
+      "constrained_input_count": 64
+    },
+    {
+      "n": 15,
+      "length": 55,
+      "network_index": 3,
+      "result": "unsat",
+      "method": "cnf-cegis-cadical195",
+      "candidate_sha256": "5d947bd3437f3f26d7636d3291aae041e77b3e7dcac1f8859d5ed73f43783934",
+      "initial_failing_input_count": 1892,
+      "max_changes": 5,
+      "mutable_start": 50,
+      "mutable_stop": 55,
+      "mutable_positions": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "iterations": 1,
+      "constrained_input_count": 64
+    },
+    {
+      "n": 15,
+      "length": 55,
+      "network_index": 4,
+      "result": "unsat",
+      "method": "cnf-cegis-cadical195",
+      "candidate_sha256": "ad21da7649d3fabd5a8e0c89b2992ea4b5c2e597d3ebe8584160a5ae8c98aac5",
+      "initial_failing_input_count": 2324,
+      "max_changes": 6,
+      "mutable_start": 49,
+      "mutable_stop": 55,
+      "mutable_positions": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "iterations": 1,
+      "constrained_input_count": 64
+    },
+    {
+      "n": 15,
+      "length": 55,
+      "network_index": 5,
+      "result": "unsat",
+      "method": "cnf-cegis-cadical195",
+      "candidate_sha256": "1c47f934ab4b9d5a359daae0a7237dc7c501ed31c9e9a6fce1c1989482ba1ee7",
+      "initial_failing_input_count": 4284,
+      "max_changes": 7,
+      "mutable_start": 48,
+      "mutable_stop": 55,
+      "mutable_positions": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "iterations": 1,
+      "constrained_input_count": 64
+    }
+  ]
+}
