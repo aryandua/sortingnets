@@ -23,7 +23,7 @@ lower an upper bound, as does the n=16 target.
 MLP Q head to n=15. It replaces padded embedding tensors with a fused
 `EmbeddingBag` mean and sparse embedding updates, preserving the model while
 removing the dominant memory-bandwidth and optimizer costs identified in the
-thesis. The policy is warm-started from every prefix of all 379 verified
+thesis. The policy is warm-started from every prefix of all 462 verified
 size-56 parents and their wire mirrors rather than relearning valid
 trajectories from a uniformly random policy. Its mixed rollouts combine the
 thesis's arbitrary fixed-prefix robustness test with perturbed parent prefixes;
@@ -63,6 +63,35 @@ frontiers while the primary service continues training.
 That ensemble contributes 21 canonical score-seven genotypes absent from the
 two individual-policy corpora; they are assigned a separate exact
 genotype-centered radius-two queue.
+
+`q_suffix_dqn.py` adds the thesis's online reinforcement-learning loop back
+after this demonstration warm start. It seeds variable-length replay with
+verified parent suffixes, then explores perturbed parent states with sparse
+step rewards, a separately synchronized Double-DQN target network, epsilon
+decay, conservative action regularization, and Monte-Carlo anchors on the
+demonstrated transitions. Comparator actions that leave a reachable-state set
+unchanged are masked in both behavior and Bellman targets. Every valid
+completion is scalar-verified and retained as a new parent; every invalid
+record-length state is exact-scored and archived by failure mask. The first
+n=15 checkpoint produced 282 valid size-56 parents, 201 outside the
+demonstration corpus, and those parents feed a separate GPU parent walk.
+
+The same two-stage pipeline runs independently at n=16. The imitation
+curriculum starts from 74 verified size-60 parents and targets size 59; its
+epoch-10 checkpoint warm-starts a separate replay learner. This keeps the
+higher-n experiment genuinely learned rather than treating n=16 only as a
+blind mutation island.
+
+`build_frontier_suffix_templates.py` freezes any learned record-length prefix
+and makes the remaining suffix fully symbolic. `run_n15_suffix_sat_remote.sh`
+then gives each template to the incremental CNF/CEGIS verifier. This tests
+arbitrary suffix replacement, not only local comparator mutations.
+`analyze_mutation_positions.py` complements it by ranking every position by
+deletion damage, best single replacement, and activity on the exact failing
+inputs. `run_exact_radius3_window_a100.sh` exhausts selected triple-replacement
+windows on the A100. Full report sets are validated and hashed by
+`consolidate_sat_reports.py`.
+
 The epoch-12 deterministic grid already adds 43 mirror-canonical
 seven-failure genotypes across 40 known masks, primarily at cut 48.  A
 genotype-centered service gives every one its own exact radius-two scan,
