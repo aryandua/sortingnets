@@ -249,6 +249,12 @@ three masks plus 54 genotypes beyond its starting population.
 `run_cross_checkpoint_centers_a100.sh` exhausts one radius-two neighborhood
 per mirror pair, while the three new masks enter the ranked radius-three
 queue.
+`complete_candidate_insertions.py` then exhausts every insertion position and
+comparator around those representatives, accepting outputs only when the
+bit-parallel and scalar verifiers agree. The cross-island snapshot has 1,467
+distinct valid size-51 completions; these form a new exact-equivalence
+lineage whose deletion neighborhoods can differ from the original thesis
+seeds.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.

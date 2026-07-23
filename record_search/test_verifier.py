@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from complete_candidate_insertions import enumerate_source
 from verifier import load_networks, score_bit_parallel, verify_scalar
 
 
@@ -32,6 +33,15 @@ class VerifierTests(unittest.TestCase):
             path = Path(directory) / "candidate.json"
             path.write_text(json.dumps({"n": 4, "actions": OPTIMAL_N4}))
             self.assertEqual([OPTIMAL_N4], load_networks(path, 4))
+
+    def test_one_insertion_recovers_known_network(self):
+        source = tuple(OPTIMAL_N4[:-1])
+        _, completions = enumerate_source((0, 4, source))
+        recovered = {
+            tuple(tuple(comparator) for comparator in item["actions"])
+            for item in completions
+        }
+        self.assertIn(tuple(OPTIMAL_N4), recovered)
 
 
 if __name__ == "__main__":
