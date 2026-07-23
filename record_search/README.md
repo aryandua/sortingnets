@@ -65,6 +65,9 @@ seven-failure genotypes across 40 known masks, primarily at cut 48.  A
 genotype-centered service gives every one its own exact radius-two scan,
 rather than collapsing them back to the previously searched mask
 representatives.
+After multi-action training reaches epoch 15, cut 53 contributes another 15
+novel canonical score-seven genotypes.  They are archived separately and
+receive the same exact genotype-centered radius-two treatment.
 Demonstration construction groups identical set-valued states and records
 every next action observed across the parent corpus.  The policy loss trains
 against that full action set rather than treating another demonstrated action
