@@ -269,6 +269,12 @@ def main() -> int:
     parser.add_argument("candidate", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--n", type=int, default=14)
+    parser.add_argument(
+        "--network-index",
+        type=int,
+        default=0,
+        help="zero-based network in a candidate corpus",
+    )
     parser.add_argument("--max-changes", type=int, default=3)
     parser.add_argument("--mutable-start", type=int, default=0)
     parser.add_argument(
@@ -290,7 +296,14 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    original = load_networks(args.candidate, args.n)[0]
+    networks = load_networks(args.candidate, args.n)
+    if args.network_index < 0 or args.network_index >= len(networks):
+        raise SystemExit(
+            "--network-index {} is outside corpus of size {}".format(
+                args.network_index, len(networks)
+            )
+        )
+    original = networks[args.network_index]
     mutable_positions = None
     if args.mutable_positions is not None:
         try:
@@ -322,6 +335,7 @@ def main() -> int:
         report = {
             "n": args.n,
             "length": len(original),
+            "network_index": args.network_index,
             "result": result,
             "method": "cnf-cegis-{}".format(args.solver),
             "candidate_sha256": hashlib.sha256(
