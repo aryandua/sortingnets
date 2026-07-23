@@ -1,0 +1,1157 @@
+{
+  "n": 15,
+  "length": 55,
+  "network_index": 0,
+  "candidate_sha256": "5dce94b535c7bf92d933d6c9493267ed91b145515972eac8fb561393763e9ab0",
+  "baseline_failing_inputs": 7,
+  "baseline_inversion_events": 12,
+  "scalar_failing_inputs": [
+    29679,
+    29695,
+    30703,
+    30719,
+    31727,
+    31743,
+    32751
+  ],
+  "window_size": 10,
+  "recommended_failure_active_positions": [
+    4,
+    5,
+    21,
+    34,
+    35,
+    36,
+    42,
+    44,
+    49,
+    51
+  ],
+  "recommended_mixed_positions": [
+    4,
+    10,
+    27,
+    35,
+    36,
+    42,
+    44,
+    49,
+    51,
+    54
+  ],
+  "positions": [
+    {
+      "position": 0,
+      "comparator": [
+        0,
+        2
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8192,
+      "deletion_failing_inputs": 170,
+      "deletion_inversion_events": 187,
+      "best_replacement_failing_inputs": 80,
+      "best_replacement_inversion_events": 85,
+      "best_replacements": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "position": 1,
+      "comparator": [
+        1,
+        5
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8192,
+      "deletion_failing_inputs": 170,
+      "deletion_inversion_events": 187,
+      "best_replacement_failing_inputs": 74,
+      "best_replacement_inversion_events": 79,
+      "best_replacements": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "position": 2,
+      "comparator": [
+        3,
+        8
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8192,
+      "deletion_failing_inputs": 170,
+      "deletion_inversion_events": 187,
+      "best_replacement_failing_inputs": 74,
+      "best_replacement_inversion_events": 79,
+      "best_replacements": [
+        [
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "position": 3,
+      "comparator": [
+        1,
+        3
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 6144,
+      "deletion_failing_inputs": 343,
+      "deletion_inversion_events": 367,
+      "best_replacement_failing_inputs": 156,
+      "best_replacement_inversion_events": 167,
+      "best_replacements": [
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 4,
+      "comparator": [
+        4,
+        10
+      ],
+      "failing_input_swaps": 2,
+      "all_input_swaps": 8192,
+      "deletion_failing_inputs": 163,
+      "deletion_inversion_events": 168,
+      "best_replacement_failing_inputs": 72,
+      "best_replacement_inversion_events": 73,
+      "best_replacements": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 5,
+      "comparator": [
+        4,
+        11
+      ],
+      "failing_input_swaps": 1,
+      "all_input_swaps": 4096,
+      "deletion_failing_inputs": 179,
+      "deletion_inversion_events": 184,
+      "best_replacement_failing_inputs": 86,
+      "best_replacement_inversion_events": 88,
+      "best_replacements": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 6,
+      "comparator": [
+        5,
+        8
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 6144,
+      "deletion_failing_inputs": 495,
+      "deletion_inversion_events": 593,
+      "best_replacement_failing_inputs": 130,
+      "best_replacement_inversion_events": 179,
+      "best_replacements": [
+        [
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "position": 7,
+      "comparator": [
+        6,
+        12
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8192,
+      "deletion_failing_inputs": 170,
+      "deletion_inversion_events": 187,
+      "best_replacement_failing_inputs": 76,
+      "best_replacement_inversion_events": 81,
+      "best_replacements": [
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 8,
+      "comparator": [
+        7,
+        14
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8192,
+      "deletion_failing_inputs": 170,
+      "deletion_inversion_events": 187,
+      "best_replacement_failing_inputs": 88,
+      "best_replacement_inversion_events": 93,
+      "best_replacements": [
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 9,
+      "comparator": [
+        0,
+        7
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 6144,
+      "deletion_failing_inputs": 339,
+      "deletion_inversion_events": 363,
+      "best_replacement_failing_inputs": 114,
+      "best_replacement_inversion_events": 121,
+      "best_replacements": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "position": 10,
+      "comparator": [
+        0,
+        4
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 1792,
+      "deletion_failing_inputs": 290,
+      "deletion_inversion_events": 337,
+      "best_replacement_failing_inputs": 14,
+      "best_replacement_inversion_events": 24,
+      "best_replacements": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "position": 11,
+      "comparator": [
+        2,
+        14
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 6144,
+      "deletion_failing_inputs": 499,
+      "deletion_inversion_events": 597,
+      "best_replacement_failing_inputs": 55,
+      "best_replacement_inversion_events": 60,
+      "best_replacements": [
+        [
+          10,
+          14
+        ]
+      ]
+    },
+    {
+      "position": 12,
+      "comparator": [
+        2,
+        10
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 4608,
+      "deletion_failing_inputs": 327,
+      "deletion_inversion_events": 342,
+      "best_replacement_failing_inputs": 137,
+      "best_replacement_inversion_events": 142,
+      "best_replacements": [
+        [
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "position": 13,
+      "comparator": [
+        7,
+        11
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 5376,
+      "deletion_failing_inputs": 397,
+      "deletion_inversion_events": 410,
+      "best_replacement_failing_inputs": 136,
+      "best_replacement_inversion_events": 145,
+      "best_replacements": [
+        [
+          5,
+          11
+        ]
+      ]
+    },
+    {
+      "position": 14,
+      "comparator": [
+        8,
+        14
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 1920,
+      "deletion_failing_inputs": 266,
+      "deletion_inversion_events": 320,
+      "best_replacement_failing_inputs": 62,
+      "best_replacement_inversion_events": 69,
+      "best_replacements": [
+        [
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "position": 15,
+      "comparator": [
+        9,
+        13
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8192,
+      "deletion_failing_inputs": 170,
+      "deletion_inversion_events": 187,
+      "best_replacement_failing_inputs": 76,
+      "best_replacement_inversion_events": 81,
+      "best_replacements": [
+        [
+          9,
+          12
+        ]
+      ]
+    },
+    {
+      "position": 16,
+      "comparator": [
+        6,
+        9
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 6144,
+      "deletion_failing_inputs": 343,
+      "deletion_inversion_events": 367,
+      "best_replacement_failing_inputs": 169,
+      "best_replacement_inversion_events": 174,
+      "best_replacements": [
+        [
+          6,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 17,
+      "comparator": [
+        1,
+        6
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 1920,
+      "deletion_failing_inputs": 290,
+      "deletion_inversion_events": 349,
+      "best_replacement_failing_inputs": 22,
+      "best_replacement_inversion_events": 44,
+      "best_replacements": [
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "position": 18,
+      "comparator": [
+        0,
+        1
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 255,
+      "deletion_failing_inputs": 262,
+      "deletion_inversion_events": 1036,
+      "best_replacement_failing_inputs": 37,
+      "best_replacement_inversion_events": 76,
+      "best_replacements": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "position": 19,
+      "comparator": [
+        3,
+        9
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8064,
+      "deletion_failing_inputs": 698,
+      "deletion_inversion_events": 736,
+      "best_replacement_failing_inputs": 132,
+      "best_replacement_inversion_events": 145,
+      "best_replacements": [
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "position": 20,
+      "comparator": [
+        3,
+        7
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 4557,
+      "deletion_failing_inputs": 820,
+      "deletion_inversion_events": 1000,
+      "best_replacement_failing_inputs": 298,
+      "best_replacement_inversion_events": 328,
+      "best_replacements": [
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    {
+      "position": 21,
+      "comparator": [
+        4,
+        6
+      ],
+      "failing_input_swaps": 1,
+      "all_input_swaps": 5175,
+      "deletion_failing_inputs": 994,
+      "deletion_inversion_events": 1233,
+      "best_replacement_failing_inputs": 603,
+      "best_replacement_inversion_events": 731,
+      "best_replacements": [
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "position": 22,
+      "comparator": [
+        3,
+        4
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 1572,
+      "deletion_failing_inputs": 859,
+      "deletion_inversion_events": 1292,
+      "best_replacement_failing_inputs": 187,
+      "best_replacement_inversion_events": 212,
+      "best_replacements": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "position": 23,
+      "comparator": [
+        9,
+        11
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 4725,
+      "deletion_failing_inputs": 655,
+      "deletion_inversion_events": 772,
+      "best_replacement_failing_inputs": 155,
+      "best_replacement_inversion_events": 178,
+      "best_replacements": [
+        [
+          5,
+          11
+        ]
+      ]
+    },
+    {
+      "position": 24,
+      "comparator": [
+        12,
+        13
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 6144,
+      "deletion_failing_inputs": 495,
+      "deletion_inversion_events": 593,
+      "best_replacement_failing_inputs": 118,
+      "best_replacement_inversion_events": 167,
+      "best_replacements": [
+        [
+          5,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 25,
+      "comparator": [
+        5,
+        12
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8064,
+      "deletion_failing_inputs": 712,
+      "deletion_inversion_events": 760,
+      "best_replacement_failing_inputs": 219,
+      "best_replacement_inversion_events": 229,
+      "best_replacements": [
+        [
+          2,
+          12
+        ]
+      ]
+    },
+    {
+      "position": 26,
+      "comparator": [
+        2,
+        5
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 9450,
+      "deletion_failing_inputs": 1446,
+      "deletion_inversion_events": 1706,
+      "best_replacement_failing_inputs": 439,
+      "best_replacement_inversion_events": 524,
+      "best_replacements": [
+        [
+          2,
+          9
+        ]
+      ]
+    },
+    {
+      "position": 27,
+      "comparator": [
+        1,
+        2
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 249,
+      "deletion_failing_inputs": 136,
+      "deletion_inversion_events": 197,
+      "best_replacement_failing_inputs": 14,
+      "best_replacement_inversion_events": 19,
+      "best_replacements": [
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "position": 28,
+      "comparator": [
+        1,
+        3
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 118,
+      "deletion_failing_inputs": 125,
+      "deletion_inversion_events": 230,
+      "best_replacement_failing_inputs": 49,
+      "best_replacement_inversion_events": 54,
+      "best_replacements": [
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "position": 29,
+      "comparator": [
+        2,
+        4
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 3902,
+      "deletion_failing_inputs": 3261,
+      "deletion_inversion_events": 6026,
+      "best_replacement_failing_inputs": 893,
+      "best_replacement_inversion_events": 1162,
+      "best_replacements": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "position": 30,
+      "comparator": [
+        2,
+        3
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 600,
+      "deletion_failing_inputs": 607,
+      "deletion_inversion_events": 861,
+      "best_replacement_failing_inputs": 415,
+      "best_replacement_inversion_events": 477,
+      "best_replacements": [
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "position": 31,
+      "comparator": [
+        5,
+        9
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 8193,
+      "deletion_failing_inputs": 2200,
+      "deletion_inversion_events": 2589,
+      "best_replacement_failing_inputs": 1098,
+      "best_replacement_inversion_events": 1219,
+      "best_replacements": [
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    {
+      "position": 32,
+      "comparator": [
+        4,
+        5
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 1942,
+      "deletion_failing_inputs": 1070,
+      "deletion_inversion_events": 1111,
+      "best_replacement_failing_inputs": 422,
+      "best_replacement_inversion_events": 463,
+      "best_replacements": [
+        [
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "position": 33,
+      "comparator": [
+        8,
+        13
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 1800,
+      "deletion_failing_inputs": 274,
+      "deletion_inversion_events": 328,
+      "best_replacement_failing_inputs": 117,
+      "best_replacement_inversion_events": 121,
+      "best_replacements": [
+        [
+          10,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 34,
+      "comparator": [
+        6,
+        8
+      ],
+      "failing_input_swaps": 1,
+      "all_input_swaps": 1351,
+      "deletion_failing_inputs": 389,
+      "deletion_inversion_events": 450,
+      "best_replacement_failing_inputs": 181,
+      "best_replacement_inversion_events": 203,
+      "best_replacements": [
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "position": 35,
+      "comparator": [
+        8,
+        9
+      ],
+      "failing_input_swaps": 1,
+      "all_input_swaps": 4979,
+      "deletion_failing_inputs": 1574,
+      "deletion_inversion_events": 1788,
+      "best_replacement_failing_inputs": 822,
+      "best_replacement_inversion_events": 892,
+      "best_replacements": [
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    {
+      "position": 36,
+      "comparator": [
+        10,
+        12
+      ],
+      "failing_input_swaps": 6,
+      "all_input_swaps": 5586,
+      "deletion_failing_inputs": 963,
+      "deletion_inversion_events": 1219,
+      "best_replacement_failing_inputs": 482,
+      "best_replacement_inversion_events": 644,
+      "best_replacements": [
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "position": 37,
+      "comparator": [
+        7,
+        10
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 3041,
+      "deletion_failing_inputs": 768,
+      "deletion_inversion_events": 885,
+      "best_replacement_failing_inputs": 370,
+      "best_replacement_inversion_events": 415,
+      "best_replacements": [
+        [
+          5,
+          10
+        ]
+      ]
+    },
+    {
+      "position": 38,
+      "comparator": [
+        6,
+        7
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 3748,
+      "deletion_failing_inputs": 1683,
+      "deletion_inversion_events": 1742,
+      "best_replacement_failing_inputs": 1123,
+      "best_replacement_inversion_events": 1128,
+      "best_replacements": [
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "position": 39,
+      "comparator": [
+        4,
+        6
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 2589,
+      "deletion_failing_inputs": 2596,
+      "deletion_inversion_events": 3595,
+      "best_replacement_failing_inputs": 1851,
+      "best_replacement_inversion_events": 2105,
+      "best_replacements": [
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "position": 40,
+      "comparator": [
+        5,
+        7
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 4875,
+      "deletion_failing_inputs": 3767,
+      "deletion_inversion_events": 4517,
+      "best_replacement_failing_inputs": 3022,
+      "best_replacement_inversion_events": 3027,
+      "best_replacements": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "position": 41,
+      "comparator": [
+        5,
+        6
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 3748,
+      "deletion_failing_inputs": 3755,
+      "deletion_inversion_events": 4048,
+      "best_replacement_failing_inputs": 3611,
+      "best_replacement_inversion_events": 3760,
+      "best_replacements": [
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ]
+    },
+    {
+      "position": 42,
+      "comparator": [
+        11,
+        12
+      ],
+      "failing_input_swaps": 1,
+      "all_input_swaps": 561,
+      "deletion_failing_inputs": 447,
+      "deletion_inversion_events": 744,
+      "best_replacement_failing_inputs": 35,
+      "best_replacement_inversion_events": 40,
+      "best_replacements": [
+        [
+          9,
+          12
+        ]
+      ]
+    },
+    {
+      "position": 43,
+      "comparator": [
+        13,
+        14
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 120,
+      "deletion_failing_inputs": 127,
+      "deletion_inversion_events": 448,
+      "best_replacement_failing_inputs": 35,
+      "best_replacement_inversion_events": 73,
+      "best_replacements": [
+        [
+          11,
+          14
+        ]
+      ]
+    },
+    {
+      "position": 44,
+      "comparator": [
+        11,
+        13
+      ],
+      "failing_input_swaps": 4,
+      "all_input_swaps": 268,
+      "deletion_failing_inputs": 199,
+      "deletion_inversion_events": 319,
+      "best_replacement_failing_inputs": 60,
+      "best_replacement_inversion_events": 65,
+      "best_replacements": [
+        [
+          9,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 45,
+      "comparator": [
+        10,
+        11
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 1503,
+      "deletion_failing_inputs": 394,
+      "deletion_inversion_events": 417,
+      "best_replacement_failing_inputs": 255,
+      "best_replacement_inversion_events": 278,
+      "best_replacements": [
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "position": 46,
+      "comparator": [
+        8,
+        10
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 3364,
+      "deletion_failing_inputs": 1390,
+      "deletion_inversion_events": 1539,
+      "best_replacement_failing_inputs": 451,
+      "best_replacement_inversion_events": 456,
+      "best_replacements": [
+        [
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "position": 47,
+      "comparator": [
+        6,
+        8
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 432,
+      "deletion_failing_inputs": 439,
+      "deletion_inversion_events": 444,
+      "best_replacement_failing_inputs": 432,
+      "best_replacement_inversion_events": 432,
+      "best_replacements": [
+        [
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "position": 48,
+      "comparator": [
+        7,
+        8
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 2715,
+      "deletion_failing_inputs": 2722,
+      "deletion_inversion_events": 3063,
+      "best_replacement_failing_inputs": 2498,
+      "best_replacement_inversion_events": 2615,
+      "best_replacements": [
+        [
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "position": 49,
+      "comparator": [
+        9,
+        11
+      ],
+      "failing_input_swaps": 1,
+      "all_input_swaps": 1032,
+      "deletion_failing_inputs": 1038,
+      "deletion_inversion_events": 1420,
+      "best_replacement_failing_inputs": 738,
+      "best_replacement_inversion_events": 820,
+      "best_replacements": [
+        [
+          10,
+          11
+        ]
+      ]
+    },
+    {
+      "position": 50,
+      "comparator": [
+        9,
+        10
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 2327,
+      "deletion_failing_inputs": 2334,
+      "deletion_inversion_events": 2563,
+      "best_replacement_failing_inputs": 2110,
+      "best_replacement_inversion_events": 2115,
+      "best_replacements": [
+        [
+          8,
+          10
+        ]
+      ]
+    },
+    {
+      "position": 51,
+      "comparator": [
+        12,
+        13
+      ],
+      "failing_input_swaps": 3,
+      "all_input_swaps": 87,
+      "deletion_failing_inputs": 91,
+      "deletion_inversion_events": 129,
+      "best_replacement_failing_inputs": 61,
+      "best_replacement_inversion_events": 69,
+      "best_replacements": [
+        [
+          11,
+          13
+        ]
+      ]
+    },
+    {
+      "position": 52,
+      "comparator": [
+        8,
+        9
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 336,
+      "deletion_failing_inputs": 343,
+      "deletion_inversion_events": 348,
+      "best_replacement_failing_inputs": 339,
+      "best_replacement_inversion_events": 339,
+      "best_replacements": [
+        [
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "position": 53,
+      "comparator": [
+        3,
+        4
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 285,
+      "deletion_failing_inputs": 292,
+      "deletion_inversion_events": 297,
+      "best_replacement_failing_inputs": 288,
+      "best_replacement_inversion_events": 288,
+      "best_replacements": [
+        [
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "position": 54,
+      "comparator": [
+        11,
+        12
+      ],
+      "failing_input_swaps": 0,
+      "all_input_swaps": 94,
+      "deletion_failing_inputs": 101,
+      "deletion_inversion_events": 106,
+      "best_replacement_failing_inputs": 98,
+      "best_replacement_inversion_events": 98,
+      "best_replacements": [
+        [
+          12,
+          14
+        ]
+      ]
+    }
+  ]
+}
