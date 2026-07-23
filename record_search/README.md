@@ -95,6 +95,7 @@ Useful options:
 --radius3-start N       first mutable position for radius three
 --radius3-stop N        exclusive mutable-position bound
 --radius3-positions LIST explicit comma-separated mutable positions
+--contract-block N      exact contiguous N-to-(N-1) contraction scan
 --objective MODE        failures (default) or inversions
 ```
 
@@ -104,6 +105,12 @@ n=14 set contains 87,480,000 such candidates per center, making a
 neighborhood that is too awkward for a general SAT solver practical on the
 A100. Explicit positions can be ranked by their best one-change score to
 concentrate the enumeration on the candidate's sensitive comparators.
+The contraction mode takes valid source networks one comparator longer than
+the target and exhaustively replaces every contiguous block of `N`
+comparators with every possible block of `N-1` comparators. For example,
+`--contract-block 3` checks all 3-to-2 contextual rewrites; unlike local
+function equivalence, the replacement only needs to sort after the fixed
+prefix and suffix, so it covers a strictly larger exact neighborhood.
 `run_radius3_queue.sh` applies that strategy reproducibly to twelve distinct
 n=14 defect basins, using independently verified valid parents and a separate
 checkpoint/artifact directory for each basin.

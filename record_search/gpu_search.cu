@@ -85,6 +85,7 @@ struct Options {
   int radius3_start = -1;
   int radius3_stop = -1;
   std::vector<int> radius3_positions;
+  int contraction_block = 0;
   Objective objective = Objective::kFailingInputs;
   bool exhaustive_radius1 = true;
 };
@@ -459,7 +460,7 @@ std::vector<unsigned> extract_unsigned_integers(const std::string& text) {
 using SeedNetwork = std::array<std::uint8_t, kNetworkLength + 1>;
 
 std::vector<SeedNetwork> load_seed_networks(
-    const std::filesystem::path& path) {
+    const std::filesystem::path& path, bool add_mirrors = true) {
   std::ifstream input(path);
   if (!input) {
     throw std::runtime_error("cannot open seed file: " + path.string());
@@ -520,17 +521,20 @@ std::vector<SeedNetwork> load_seed_networks(
     throw std::runtime_error("seed JSON contains no actions fields");
   }
 
-  const std::size_t original_count = seeds.size();
-  for (std::size_t index = 0; index < original_count; ++index) {
-    SeedNetwork mirror{};
-    for (int position = 0; position < kNetworkLength + 1; ++position) {
-      const int old_id = seeds[index][position];
-      const int left = kInputs - 1 - g_right[old_id];
-      const int right = kInputs - 1 - g_left[old_id];
-      mirror[position] =
-          static_cast<std::uint8_t>(g_pair_to_id[left][right]);
+  if (add_mirrors) {
+    const std::size_t original_count = seeds.size();
+    for (std::size_t index = 0; index < original_count; ++index) {
+      SeedNetwork mirror{};
+      for (int position = 0; position < kNetworkLength + 1;
+           ++position) {
+        const int old_id = seeds[index][position];
+        const int left = kInputs - 1 - g_right[old_id];
+        const int right = kInputs - 1 - g_left[old_id];
+        mirror[position] =
+            static_cast<std::uint8_t>(g_pair_to_id[left][right]);
+      }
+      seeds.push_back(mirror);
     }
-    seeds.push_back(mirror);
   }
 
   std::sort(seeds.begin(), seeds.end());
@@ -1262,6 +1266,108 @@ std::vector<Individual> score_and_merge(
                           options.population, random, elite_fraction);
 }
 
+std::vector<Individual> search_contiguous_contractions(
+    GpuEvaluator& evaluator, const std::vector<SeedNetwork>& seeds,
+    const Options& options, std::mt19937_64& random,
+    std::uint64_t& evaluated, double& kernel_seconds,
+    bool& found_record) {
+  const int source_length = kNetworkLength + 1;
+  const int block_length = options.contraction_block;
+  const int replacement_length = block_length - 1;
+  std::uint64_t replacements_per_window = 1;
+  for (int position = 0; position < replacement_length; ++position) {
+    if (replacements_per_window >
+        std::numeric_limits<std::uint64_t>::max() /
+            kComparatorCount) {
+      throw std::runtime_error(
+          "contraction neighborhood exceeds 64-bit indexing");
+    }
+    replacements_per_window *= kComparatorCount;
+  }
+
+  std::vector<Individual> population;
+  std::vector<Candidate> batch;
+  batch.reserve(options.batch);
+  std::uint64_t local_evaluated = 0;
+  std::uint64_t next_progress = 10000000;
+
+  auto flush = [&]() {
+    if (batch.empty() || found_record || g_stop_requested) {
+      return;
+    }
+    const Score old_best =
+        population.empty()
+            ? Score{std::numeric_limits<std::uint32_t>::max(),
+                    std::numeric_limits<std::uint32_t>::max(),
+                    0, 0, 0, 0, 0, 0}
+            : population.front().score;
+    const std::size_t batch_size = batch.size();
+    population = score_and_merge(
+        evaluator, std::move(population), batch, options, random,
+        evaluated, kernel_seconds, found_record, 0.995);
+    local_evaluated += batch_size;
+    batch.clear();
+    if (!population.empty() &&
+        score_less(population.front().score, old_best)) {
+      write_best(options.output, population.front(), 0,
+                 "contiguous-contraction", evaluated);
+    }
+    if (local_evaluated >= next_progress) {
+      std::cout << "contraction evaluated=" << local_evaluated
+                << " best=("
+                << population.front().score.failing_inputs << ","
+                << population.front().score.inversion_events << ")\n";
+      next_progress += 10000000;
+    }
+  };
+
+  for (const SeedNetwork& seed : seeds) {
+    for (int start = 0;
+         start + block_length <= source_length &&
+         !found_record && !g_stop_requested;
+         ++start) {
+      for (std::uint64_t code = 0;
+           code < replacements_per_window &&
+           !found_record && !g_stop_requested;
+           ++code) {
+        Candidate candidate{};
+        for (int position = 0; position < start; ++position) {
+          candidate[position] = seed[position];
+        }
+        std::uint64_t digits = code;
+        for (int offset = 0; offset < replacement_length; ++offset) {
+          candidate[start + offset] = static_cast<std::uint8_t>(
+              digits % kComparatorCount);
+          digits /= kComparatorCount;
+        }
+        for (int source = start + block_length;
+             source < source_length; ++source) {
+          candidate[source - 1] = seed[source];
+        }
+        batch.push_back(candidate);
+        if (batch.size() == options.batch) {
+          flush();
+        }
+      }
+    }
+  }
+  flush();
+
+  std::cout << "contiguous contraction "
+            << (g_stop_requested ? "interrupted" : "complete")
+            << " sources=" << seeds.size()
+            << " block=" << block_length << "->"
+            << replacement_length
+            << " evaluated=" << local_evaluated;
+  if (!population.empty()) {
+    std::cout << " best=(" << population.front().score.failing_inputs
+              << "," << population.front().score.inversion_events
+              << ")";
+  }
+  std::cout << "\n";
+  return population;
+}
+
 std::vector<Individual> intensify_best_candidate(
     GpuEvaluator& evaluator, std::vector<Individual> population,
     const Individual& center_individual,
@@ -1568,6 +1674,9 @@ Options parse_options(int argc, char** argv) {
           static_cast<int>(parse_u64(next_value(), "--radius3-stop"));
     } else if (argument == "--radius3-positions") {
       options.radius3_positions = parse_positions(next_value());
+    } else if (argument == "--contract-block") {
+      options.contraction_block = static_cast<int>(
+          parse_u64(next_value(), "--contract-block"));
     } else if (argument == "--objective") {
       const std::string objective = next_value();
       if (objective == "failures") {
@@ -1596,6 +1705,7 @@ Options parse_options(int argc, char** argv) {
           << "  --radius3-centers N\n"
           << "  --radius3-start N --radius3-stop N\n"
           << "  --radius3-positions P0,P1,...\n"
+          << "  --contract-block N\n"
           << "  --objective failures|inversions\n"
           << "  --skip-radius1\n";
       std::exit(0);
@@ -1617,6 +1727,17 @@ Options parse_options(int argc, char** argv) {
   if (options.candidate_index >= 0 && options.candidates.empty()) {
     throw std::runtime_error(
         "--candidate-index requires --candidates");
+  }
+  if (options.contraction_block != 0) {
+    if (options.seeds.empty()) {
+      throw std::runtime_error(
+          "--contract-block requires --seeds");
+    }
+    if (options.contraction_block < 2 ||
+        options.contraction_block > kNetworkLength + 1) {
+      throw std::runtime_error(
+          "--contract-block is outside the source network");
+    }
   }
   if (options.population == 0 || options.batch == 0 ||
       options.checkpoint_every == 0) {
@@ -1676,6 +1797,35 @@ int main(int argc, char** argv) {
     double kernel_seconds = 0.0;
     bool found_record = false;
     const auto started = std::chrono::steady_clock::now();
+
+    if (options.contraction_block != 0) {
+      // Mirroring is unnecessary here: every contraction of a mirrored
+      // source maps back to an equal-size contraction of the source.
+      const std::vector<SeedNetwork> seeds =
+          load_seed_networks(options.seeds, false);
+      population = search_contiguous_contractions(
+          evaluator, seeds, options, random, evaluated,
+          kernel_seconds, found_record);
+      if (population.empty()) {
+        throw std::runtime_error(
+            "contraction search produced an empty population");
+      }
+      const double elapsed =
+          std::chrono::duration<double>(
+              std::chrono::steady_clock::now() - started)
+              .count();
+      save_checkpoint(options.output / "checkpoint.txt", 0, random,
+                      population);
+      write_status(
+          options.output, population.front(), 0,
+          found_record ? "record-found" : "contraction-complete",
+          evaluated, elapsed, kernel_seconds);
+      write_best(
+          options.output, population.front(), 0,
+          found_record ? "record-found" : "contraction-complete",
+          evaluated);
+      return found_record ? 10 : 0;
+    }
 
     if (!options.resume.empty()) {
       bool needs_rescore = false;
