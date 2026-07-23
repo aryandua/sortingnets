@@ -99,6 +99,12 @@ all_merge2_jobs=(
   "03|3|0,1,2,8,14,15,25,40,41,42"
   "04|4|0,1,2,4,11,14,15,20,25,33"
 )
+all_merge3_jobs=(
+  "00|0|0,1,11,18,20,28,32,37,38,47"
+  "01|1|4,8,10,14,17,21,29,33,37,47"
+  "02|2|2,8,12,14,15,18,25,33,40,42"
+  "03|3|1,2,4,8,9,12,14,25,40,49"
+)
 
 child_pid=
 stop_child() {
@@ -664,6 +670,49 @@ for entry in "${all_merge2_jobs[@]}"; do
   fi
   touch "${completed}"
   echo "radius3 queue completed all_merge2=${label}"
+done
+
+for entry in "${all_merge3_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/all_merge3_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue all_merge3=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting all_merge3=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/candidates/n14_all_merge3_new_mask_basins.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((189000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD all_merge3=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed all_merge3=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed all_merge3=${label}"
 done
 
 echo "radius3 all queued basin families exhausted without a record"

@@ -320,6 +320,12 @@ including five new masks and another 54 previously unseen comparator
 sequences after the completion-delta overlap is removed. The new masks enter
 their independently ranked radius-three and SAT queues, while every new
 sequence is covered by a mirror-canonical radius-two scan.
+A subsequent consolidation of eight live target-length islands reaches 132
+masks. It adds four masks and 65 genotypes beyond every tracked corpus; all
+65 get exact radius-two coverage and the four masks enter the ranked
+radius-three and SAT queues. Only one of those masks has a valid
+one-insertion completion, yielding 23 parents for a separate contraction
+walk. The merged checkpoint then replaces the subsumed evolution workers.
 
 Exact center selection defaults to failure-mask diversity for broad evolved
 archives. Corpora whose novelty is specifically their comparator sequence
