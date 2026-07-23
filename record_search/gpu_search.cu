@@ -752,11 +752,35 @@ std::vector<Individual> merge_population(
   result.reserve(target_size);
   result.insert(result.end(), pool.begin(), pool.begin() + elite_count);
 
-  // Preserve some less-fit genotypes instead of collapsing the entire
-  // population onto one sequence-equivalence neighborhood.
-  std::vector<std::size_t> tail_indices(pool.size() - elite_count);
-  for (std::size_t index = 0; index < tail_indices.size(); ++index) {
-    tail_indices[index] = elite_count + index;
+  // Keep best representatives of distinct failure sets in half of the
+  // non-elite slots. Near the record boundary many different output
+  // behaviors can have exactly the same few counterexamples; selecting only
+  // by score otherwise collapses the population onto one defect basin.
+  std::vector<bool> selected(pool.size(), false);
+  std::unordered_set<std::uint64_t> seen_failure_sets;
+  seen_failure_sets.reserve(target_size);
+  for (std::size_t index = 0; index < elite_count; ++index) {
+    selected[index] = true;
+    seen_failure_sets.insert(pool[index].score.failure_hash);
+  }
+  const std::size_t novelty_limit =
+      elite_count + (target_size - elite_count) / 2;
+  for (std::size_t index = elite_count;
+       index < pool.size() && result.size() < novelty_limit; ++index) {
+    if (seen_failure_sets.insert(pool[index].score.failure_hash).second) {
+      selected[index] = true;
+      result.push_back(pool[index]);
+    }
+  }
+
+  // Fill the remainder randomly from distinct semantic behaviors instead of
+  // collapsing onto one sequence-equivalence neighborhood.
+  std::vector<std::size_t> tail_indices;
+  tail_indices.reserve(pool.size() - result.size());
+  for (std::size_t index = elite_count; index < pool.size(); ++index) {
+    if (!selected[index]) {
+      tail_indices.push_back(index);
+    }
   }
   std::shuffle(tail_indices.begin(), tail_indices.end(), random);
   for (std::size_t index : tail_indices) {
