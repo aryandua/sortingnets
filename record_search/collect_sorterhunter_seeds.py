@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect and verify size-51 networks printed by SorterHunter logs."""
+"""Collect and independently verify networks printed by SorterHunter logs."""
 
 from __future__ import annotations
 
@@ -11,28 +11,30 @@ from pathlib import Path
 
 from verifier import normalize_network, score_bit_parallel
 
-NETWORK_PATTERN = re.compile(
-    r"'N':14,'L':51,.*?'nw':(\[\(.*\)\])\}",
-)
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("logs", type=Path, nargs="+")
+    parser.add_argument("--n", type=int, default=14)
+    parser.add_argument("--length", type=int, default=51)
     args = parser.parse_args()
+    network_pattern = re.compile(
+        r"'N':{},'L':{},.*?'nw':(\[\(.*\)\])\}}".format(
+            args.n, args.length
+        )
+    )
 
     networks = set()
     matches = 0
     for path in args.logs:
         for line in path.read_text(errors="replace").splitlines():
-            match = NETWORK_PATTERN.search(line)
+            match = network_pattern.search(line)
             if match is None:
                 continue
             matches += 1
             parsed = ast.literal_eval(match.group(1))
-            network = tuple(normalize_network(parsed, 14))
-            if len(network) != 51:
+            network = tuple(normalize_network(parsed, args.n))
+            if len(network) != args.length:
                 raise RuntimeError(
                     "{} yielded length {}".format(path, len(network))
                 )
@@ -40,7 +42,7 @@ def main() -> int:
 
     output = []
     for identifier, network in enumerate(sorted(networks), start=1):
-        score = score_bit_parallel(14, network)
+        score = score_bit_parallel(args.n, network)
         if not score["valid"]:
             raise RuntimeError(
                 "SorterHunter network {} failed verification".format(
@@ -49,7 +51,8 @@ def main() -> int:
             )
         output.append(
             {
-                "length": 51,
+                "n": args.n,
+                "length": args.length,
                 "source": "SorterHunter hybrid walk",
                 "id": identifier,
                 "actions": [list(comparator) for comparator in network],

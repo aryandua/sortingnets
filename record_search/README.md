@@ -98,7 +98,9 @@ an outer wire from each thesis n=14 network, then retains the best
 
 `collect_sorterhunter_seeds.py` closes the hybrid loop by extracting,
 deduplicating, and independently verifying valid size-51 networks from the CPU
-walk logs so they can seed new fixed-size GPU islands.
+walk logs so they can seed new fixed-size GPU islands. Its `--n` and
+`--length` options also provide the independent acceptance path for any
+13/44, 14/50, or 15/55 CPU hit.
 `make_sorterhunter_config.py --network-index` can in turn launch independent
 valid-network walks directly from different members of that corpus. Its
 escape rate, restart rate, mutation count, and removal-versus-balanced
