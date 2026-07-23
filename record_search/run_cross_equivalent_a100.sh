@@ -11,7 +11,7 @@ cd "${search_dir}"
 
 # The valid parents recovered from evolved defects expose different deletion
 # neighborhoods after exact identity rewrites. Screen every deletion, then
-# exhaust radius two around one representative of each of the best 64 masks.
+# exhaust radius two around one representative of each of the best 88 masks.
 exec stdbuf -oL -eL ./gpu_search \
   --seeds "${search_dir}/generated_seeds/n14_cross_completed_equivalent_g1_51.json" \
   --output "${run_dir}" \
@@ -20,5 +20,5 @@ exec stdbuf -oL -eL ./gpu_search \
   --generations 0 \
   --checkpoint-every 25 \
   --skip-radius1 \
-  --intensify-centers 64 \
+  --intensify-centers 88 \
   --seed 156268642
