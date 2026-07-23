@@ -174,10 +174,13 @@ __global__ void score_networks_kernel(const std::uint8_t* candidates,
         initial_wire_word(wire, thread);
 #endif
   }
-  __syncthreads();
 
   const std::uint8_t* network =
       candidates + candidate_index * kNetworkLength;
+  // Each thread owns one 64-input word at every wire index. Comparator
+  // updates never communicate between threads, so a block-wide barrier
+  // between comparators is unnecessary. The first required barrier is the
+  // one below that combines per-warp reductions.
 #pragma unroll 1
   for (int position = 0; position < kNetworkLength; ++position) {
     const std::uint8_t comparator = network[position];
@@ -188,7 +191,6 @@ __global__ void score_networks_kernel(const std::uint8_t* candidates,
     // This is the orientation used by sorting_network_env.py.
     wires[left * kWords + thread] = old_left | old_right;
     wires[right * kWords + thread] = old_left & old_right;
-    __syncthreads();
   }
 
   std::uint64_t failing_mask = 0;
