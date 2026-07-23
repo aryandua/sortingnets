@@ -127,6 +127,10 @@ sequences for known three-input masks. Their deletion itself was already
 tested by construction; `run_parent_delta_centers_a100.sh` additionally
 exhausts the distinct mirror-canonical radius-two neighborhood of every
 sequence.
+Focusing half of the parent mutations on record-adjacent anchors adds another
+99 scalar-verified sequences for known masks. A separate genotype-center
+service gives each of those a complete radius-two scan without delaying the
+earlier 43-sequence queue.
 Each persistent parent island also samples 16 two-delete/one-insert
 contractions from every newly accepted valid parent. This covers a controlled
 stochastic slice of the 5,801,250-member contraction neighborhood per parent
