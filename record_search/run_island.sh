@@ -101,7 +101,10 @@ common_args=(
 )
 
 if [[ "${island}" -eq 2 ]]; then
-  common_args+=(--objective inversions)
+  # Island one already exhausts every one-comparator replacement from the
+  # shared seed corpus. Avoid duplicating that expensive deterministic pass;
+  # island two specializes immediately in the inversion-event objective.
+  common_args+=(--objective inversions --skip-radius1)
 fi
 
 if [[ "${target}" == n14r3 ]]; then
