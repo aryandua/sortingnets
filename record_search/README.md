@@ -322,6 +322,10 @@ basin. It reaches the three-failure frontier through a different trajectory,
 contributing four masks and 49 genotypes absent from the earlier SAT and
 cross-island archives. All 49 receive exact radius-two coverage and the four
 new masks enter the radius-three queue.
+Those genotypes have 1,242 valid one-comparator completions, none shared with
+the first recovered-parent lineage. Their first exact-identity expansion has
+48,484 verified networks and is deletion-screened separately before exact
+follow-up is selected.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
