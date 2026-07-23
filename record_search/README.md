@@ -60,6 +60,9 @@ without merging or retraining either checkpoint.
 The `sortingnets_n15_q_ensemble` service combines the archived epoch-12 and
 epoch-15 policies at cuts 53, 50, and 48, retaining broad exact-scored
 frontiers while the primary service continues training.
+That ensemble contributes 21 canonical score-seven genotypes absent from the
+two individual-policy corpora; they are assigned a separate exact
+genotype-centered radius-two queue.
 The epoch-12 deterministic grid already adds 43 mirror-canonical
 seven-failure genotypes across 40 known masks, primarily at cut 48.  A
 genotype-centered service gives every one its own exact radius-two scan,
