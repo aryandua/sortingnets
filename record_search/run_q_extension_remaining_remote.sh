@@ -10,6 +10,10 @@ fi
 repo_dir=/workspace/sortingnets-record-search
 result_root=/workspace/sortingnets-q-extension-results
 tag="n15_q_extension${length}_remaining"
+workers=4
+if [[ "${length}" -eq 55 ]]; then
+  workers=8
+fi
 
 exec env \
   SORTINGNETS_REPO="${repo_dir}" \
@@ -17,6 +21,6 @@ exec env \
   SAT_PYTHON="${repo_dir}/.venv-sat/bin/python" \
   Q_EXTENSION_LENGTH="${length}" \
   Q_EXTENSION_TAG="${tag}" \
-  Q_EXTENSION_WORKERS=6 \
+  Q_EXTENSION_WORKERS="${workers}" \
   Q_EXTENSION_NICE=10 \
   "${repo_dir}/record_search/run_q_extension_sat_queue.sh"
