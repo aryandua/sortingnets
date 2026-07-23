@@ -86,6 +86,7 @@ struct Options {
       0x5eed00ULL + static_cast<std::uint64_t>(kInputs);
   std::uint64_t checkpoint_every = 25;
   std::size_t intensify_centers = 4;
+  std::uint32_t intensify_max_failures = 16;
   std::size_t radius3_centers = 0;
   int radius3_start = -1;
   int radius3_stop = -1;
@@ -2366,6 +2367,10 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--intensify-centers") {
       options.intensify_centers =
           parse_u64(next_value(), "--intensify-centers");
+    } else if (argument == "--intensify-max-failures") {
+      options.intensify_max_failures =
+          static_cast<std::uint32_t>(
+              parse_u64(next_value(), "--intensify-max-failures"));
     } else if (argument == "--radius3-centers") {
       options.radius3_centers =
           parse_u64(next_value(), "--radius3-centers");
@@ -2427,6 +2432,7 @@ Options parse_options(int argc, char** argv) {
           << "  --seed N\n"
           << "  --checkpoint-every N\n"
           << "  --intensify-centers N\n"
+          << "  --intensify-max-failures N\n"
           << "  --radius3-centers N\n"
           << "  --radius3-start N --radius3-stop N\n"
           << "  --radius3-positions P0,P1,...\n"
@@ -2722,7 +2728,8 @@ int main(int argc, char** argv) {
     }
 
     if (!population.empty() && !found_record &&
-        population.front().score.failing_inputs <= 16) {
+        population.front().score.failing_inputs <=
+            options.intensify_max_failures) {
       std::vector<Individual> centers;
       std::unordered_set<std::uint64_t> center_failure_hashes;
       std::unordered_set<Candidate, CandidateHash> center_genotypes;

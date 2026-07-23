@@ -9,12 +9,18 @@ corpus="${2:?candidate corpus filename is required}"
 run_tag="${3:?run tag is required}"
 center_count="${4:?center count is required}"
 random_seed="${5:?random seed is required}"
+intensify_max_failures="${6:-}"
 if ! [[ "${center_count}" =~ ^[1-9][0-9]*$ ]]; then
   echo "center count must be a positive integer" >&2
   exit 2
 fi
 if ! [[ "${random_seed}" =~ ^[1-9][0-9]*$ ]]; then
   echo "random seed must be a positive integer" >&2
+  exit 2
+fi
+if [[ -n "${intensify_max_failures}" ]] &&
+   ! [[ "${intensify_max_failures}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "intensify max failures must be a positive integer" >&2
   exit 2
 fi
 if [[ "${binary}" == */* || "${corpus}" == */* || "${run_tag}" == */* ]]; then
@@ -27,6 +33,13 @@ run_dir="${search_dir}/${run_tag}"
 mkdir -p "${run_dir}"
 cd "${search_dir}"
 
+extra_args=()
+if [[ -n "${intensify_max_failures}" ]]; then
+  extra_args+=(
+    --intensify-max-failures "${intensify_max_failures}"
+  )
+fi
+
 exec stdbuf -oL -eL "./${binary}" \
   --candidates "${search_dir}/candidates/${corpus}" \
   --output "${run_dir}" \
@@ -37,4 +50,5 @@ exec stdbuf -oL -eL "./${binary}" \
   --skip-radius1 \
   --intensify-centers "${center_count}" \
   --genotype-centers \
-  --seed "${random_seed}"
+  --seed "${random_seed}" \
+  "${extra_args[@]}"
