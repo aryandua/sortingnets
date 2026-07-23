@@ -403,6 +403,11 @@ continues from that structurally distinct point.
 A separate G4 mask has since yielded a 59-failure, 66-inversion SAT
 intermediate. `run_sat_intermediate_g4m3_a100.sh` preserves it as a fourth
 hybrid island instead of waiting for the enclosing exact proof to terminate.
+That island reaches the three-failure frontier in its first generation and
+contributes 34 new scalar-verified genotypes. All 34 receive exact
+mirror-canonical radius-two scans. Their 975 valid one-insertion completions
+also seed a dedicated parent walk with deterministic deletions and sampled
+two-delete/one-insert contractions.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
