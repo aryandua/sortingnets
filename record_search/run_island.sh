@@ -4,7 +4,7 @@ set -euo pipefail
 utils=/opt/supervisor-scripts/utils
 . "${utils}/environment.sh"
 
-target="${1:?target must be n13, n13p, n13h, n14, n14p, n14m, n14h, n15, n15p, n15s, n15m, or n16}"
+target="${1:?target must be n13, n13p, n13h, n14, n14p, n14m, n14h, n14r3, n15, n15p, n15s, n15m, or n16}"
 island="${2:?island id is required}"
 search_dir=/workspace/sortingnets-record-search/record_search
 
@@ -43,6 +43,11 @@ case "${target}" in
     binary=./gpu_search
     seeds="${search_dir}/seeds/n14_hybrid_51.json"
     numeric_target=141
+    ;;
+  n14r3)
+    binary=./gpu_search
+    seeds="${search_dir}/seeds/n14_basin00_parent_51.json"
+    numeric_target=144
     ;;
   n15)
     binary=./gpu_search_n15
@@ -92,6 +97,15 @@ common_args=(
 
 if [[ "${island}" -eq 2 ]]; then
   common_args+=(--objective inversions)
+fi
+
+if [[ "${target}" == n14r3 ]]; then
+  common_args+=(
+    --intensify-centers 1
+    --radius3-centers 1
+    --radius3-start 26
+    --radius3-stop 36
+  )
 fi
 
 if [[ -s "${checkpoint}" ]]; then

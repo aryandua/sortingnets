@@ -79,6 +79,9 @@ struct Options {
       0x5eed00ULL + static_cast<std::uint64_t>(kInputs);
   std::uint64_t checkpoint_every = 25;
   std::size_t intensify_centers = 4;
+  std::size_t radius3_centers = 0;
+  int radius3_start = -1;
+  int radius3_stop = -1;
   Objective objective = Objective::kFailingInputs;
   bool exhaustive_radius1 = true;
 };
@@ -1281,6 +1284,103 @@ std::vector<Individual> intensify_best_candidate(
   return population;
 }
 
+std::vector<Individual> intensify_radius3_window(
+    GpuEvaluator& evaluator, std::vector<Individual> population,
+    const Individual& center_individual, const Options& options,
+    std::mt19937_64& random, std::uint64_t generation,
+    std::uint64_t& evaluated, double& kernel_seconds,
+    bool& found_record) {
+  const Candidate center = center_individual.candidate;
+  const Score center_score = center_individual.score;
+  const Score global_starting_score = population.front().score;
+  std::vector<Candidate> batch;
+  batch.reserve(options.batch);
+  std::uint64_t local_evaluated = 0;
+  std::uint64_t next_progress = 10000000;
+
+  auto flush = [&]() {
+    if (batch.empty() || found_record || g_stop_requested) {
+      return;
+    }
+    const std::size_t batch_size = batch.size();
+    population = score_and_merge(
+        evaluator, std::move(population), batch, options, random,
+        evaluated, kernel_seconds, found_record, 0.995);
+    local_evaluated += batch_size;
+    batch.clear();
+    if (local_evaluated >= next_progress) {
+      std::cout << "radius3-window generation=" << generation
+                << " evaluated=" << local_evaluated << " best=("
+                << population.front().score.failing_inputs << ","
+                << population.front().score.inversion_events << ")\n";
+      next_progress += 10000000;
+    }
+  };
+
+  for (int first = options.radius3_start;
+       first < options.radius3_stop - 2 &&
+       !found_record && !g_stop_requested;
+       ++first) {
+    for (int second = first + 1;
+         second < options.radius3_stop - 1 &&
+         !found_record && !g_stop_requested;
+         ++second) {
+      for (int third = second + 1;
+           third < options.radius3_stop &&
+           !found_record && !g_stop_requested;
+           ++third) {
+        for (int first_replacement = 0;
+             first_replacement < kComparatorCount;
+             ++first_replacement) {
+          if (first_replacement == center[first]) {
+            continue;
+          }
+          for (int second_replacement = 0;
+               second_replacement < kComparatorCount;
+               ++second_replacement) {
+            if (second_replacement == center[second]) {
+              continue;
+            }
+            for (int third_replacement = 0;
+                 third_replacement < kComparatorCount;
+                 ++third_replacement) {
+              if (third_replacement == center[third]) {
+                continue;
+              }
+              Candidate candidate = center;
+              candidate[first] =
+                  static_cast<std::uint8_t>(first_replacement);
+              candidate[second] =
+                  static_cast<std::uint8_t>(second_replacement);
+              candidate[third] =
+                  static_cast<std::uint8_t>(third_replacement);
+              batch.push_back(candidate);
+              if (batch.size() == options.batch) {
+                flush();
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  flush();
+
+  std::cout << "radius3-window complete generation=" << generation
+            << " range=[" << options.radius3_start << ","
+            << options.radius3_stop << ") evaluated="
+            << local_evaluated << " start=("
+            << center_score.failing_inputs << ","
+            << center_score.inversion_events << ") best=("
+            << population.front().score.failing_inputs << ","
+            << population.front().score.inversion_events << ")\n";
+  if (score_less(population.front().score, global_starting_score)) {
+    write_best(options.output, population.front(), generation,
+               "radius3-window", evaluated);
+  }
+  return population;
+}
+
 void signal_handler(int) { g_stop_requested = 1; }
 
 std::uint64_t parse_u64(const std::string& value, const char* option) {
@@ -1322,6 +1422,15 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--intensify-centers") {
       options.intensify_centers =
           parse_u64(next_value(), "--intensify-centers");
+    } else if (argument == "--radius3-centers") {
+      options.radius3_centers =
+          parse_u64(next_value(), "--radius3-centers");
+    } else if (argument == "--radius3-start") {
+      options.radius3_start =
+          static_cast<int>(parse_u64(next_value(), "--radius3-start"));
+    } else if (argument == "--radius3-stop") {
+      options.radius3_stop =
+          static_cast<int>(parse_u64(next_value(), "--radius3-stop"));
     } else if (argument == "--objective") {
       const std::string objective = next_value();
       if (objective == "failures") {
@@ -1345,6 +1454,8 @@ Options parse_options(int argc, char** argv) {
           << "  --seed N\n"
           << "  --checkpoint-every N\n"
           << "  --intensify-centers N\n"
+          << "  --radius3-centers N\n"
+          << "  --radius3-start N --radius3-stop N\n"
           << "  --objective failures|inversions\n"
           << "  --skip-radius1\n";
       std::exit(0);
@@ -1358,6 +1469,18 @@ Options parse_options(int argc, char** argv) {
   if (options.population == 0 || options.batch == 0 ||
       options.checkpoint_every == 0) {
     throw std::runtime_error("population, batch, and checkpoint interval must be positive");
+  }
+  const bool radius3_range_set =
+      options.radius3_start >= 0 || options.radius3_stop >= 0;
+  if (options.radius3_centers > 0 || radius3_range_set) {
+    if (options.radius3_centers == 0 ||
+        options.radius3_start < 0 ||
+        options.radius3_stop - options.radius3_start < 3 ||
+        options.radius3_stop > kNetworkLength) {
+      throw std::runtime_error(
+          "radius-three search requires centers > 0 and a valid "
+          "[start, stop) window of at least three positions");
+    }
   }
   return options;
 }
@@ -1518,6 +1641,30 @@ int main(int argc, char** argv) {
           break;
         }
         population = intensify_best_candidate(
+            evaluator, std::move(population), center, options, random,
+            generation, evaluated, kernel_seconds, found_record);
+      }
+    }
+
+    if (!population.empty() && !found_record &&
+        options.radius3_centers > 0) {
+      std::vector<Individual> centers;
+      std::unordered_set<std::uint64_t> center_failure_hashes;
+      for (const Individual& individual : population) {
+        if (centers.size() == options.radius3_centers) {
+          break;
+        }
+        if (center_failure_hashes
+                .insert(individual.score.failure_hash)
+                .second) {
+          centers.push_back(individual);
+        }
+      }
+      for (const Individual& center : centers) {
+        if (found_record || g_stop_requested) {
+          break;
+        }
+        population = intensify_radius3_window(
             evaluator, std::move(population), center, options, random,
             generation, evaluated, kernel_seconds, found_record);
       }
