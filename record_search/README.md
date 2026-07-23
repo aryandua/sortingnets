@@ -312,6 +312,9 @@ separate island. `run_sat_intermediate_n13_a100.sh` applies the same hybrid
 cycle to the n=13/44 target. Its first new eight-failure genotype also gets a
 complete sensitivity-ranked radius-three scan through
 `run_n13_radius3_a100.sh`.
+`run_sat_intermediate_g4_a100.sh` starts a second n=14 hybrid lineage from an
+independently generated 107-failure intermediate in an exact-equivalence
+basin.
 The two archived n=13 sensitivity reports further prove that no assignment
 to either genotype's ten ranked comparator positions is a sorting network.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
