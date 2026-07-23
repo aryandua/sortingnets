@@ -180,6 +180,11 @@ class without materializing every reachable sequence at once.
 Every fresh GPU run persists its selected deletion-baseline population before
 any repair pass, preserving new failure masks and genotypes for offline
 analysis even after the island evolves away from them.
+`analyze_gpu_checkpoint.py` independently re-scores that V3 checkpoint and
+emits one scalar-verified representative per minimum-failure mask.
+The current evolved n=14 archive in
+`candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
+best observed score of three failing inputs and four inversion events.
 
 The hybrid Supervisor configuration also runs independent valid-network walks
 from the published n=13 size-45, n=15 size-56, and n=16 size-60 seeds. These
