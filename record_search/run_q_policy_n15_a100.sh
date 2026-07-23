@@ -8,7 +8,7 @@ repo_dir=/workspace/sortingnets-record-search
 search_dir="${repo_dir}/record_search"
 python_bin="${repo_dir}/.venv-rl/bin/python"
 run_dir="${search_dir}/n15_q_policy"
-dataset="${run_dir}/n15_demonstrations_v3.npz"
+dataset="${run_dir}/n15_demonstrations_v4.npz"
 model_dir="${run_dir}/model"
 mkdir -p "${run_dir}/samples" "${run_dir}/near" "${run_dir}/frontier"
 cd "${repo_dir}"
@@ -16,8 +16,9 @@ cd "${repo_dir}"
 parent_corpora=(
   record_search/seeds/n15_multilevel_56.json
   record_search/seeds/n15_parent_walk_promising_latest_56.json
+  record_search/seeds/n15_q_suffix_dqn_episode600_56.json
 )
-parent_count=462
+parent_count=663
 
 if [[ ! -s "${dataset}" ]]; then
   "${python_bin}" record_search/q_policy_search.py \
