@@ -150,6 +150,10 @@ comparators that can directly resolve an observed defect.
 Scheduled broad generations periodically apply 4–24 mutations to the valid
 parents, accepting only globally verified sorting networks, so a steady flow
 of local valid moves cannot indefinitely suppress component-level escapes.
+A later consolidated parent snapshot contributes 194 more scalar-verified
+genotypes in the same already-known 132 masks and 5,582 valid insertions.
+These corpora are archived for reproducibility, while new compute moves to
+the less saturated n=15 target.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`
