@@ -11,6 +11,7 @@ are added to the same incremental SAT instance.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Dict, Iterable, List, Sequence, Set, Tuple
@@ -217,12 +218,43 @@ def main() -> int:
     parser.add_argument("--counterexamples", type=int, default=32)
     parser.add_argument("--iterations", type=int, default=100)
     parser.add_argument("--solver", default="cadical195")
+    parser.add_argument(
+        "--report",
+        type=Path,
+        help="optional machine-readable SAT/UNSAT run report",
+    )
     args = parser.parse_args()
 
     original = load_networks(args.candidate, args.n)[0]
     initial = verify_scalar(args.n, original)
     if initial["valid"]:
         raise SystemExit("candidate is already valid")
+    canonical_network = json.dumps(
+        [list(comparator) for comparator in original],
+        separators=(",", ":"),
+    ).encode()
+
+    def write_report(result: str, iteration: int, constrained: int) -> None:
+        if args.report is None:
+            return
+        report = {
+            "n": args.n,
+            "length": len(original),
+            "result": result,
+            "method": "cnf-cegis-{}".format(args.solver),
+            "candidate_sha256": hashlib.sha256(
+                canonical_network
+            ).hexdigest(),
+            "initial_failing_input_count": initial[
+                "failing_input_count"
+            ],
+            "max_changes": args.max_changes,
+            "mutable_start": args.mutable_start,
+            "iterations": iteration,
+            "constrained_input_count": constrained,
+        }
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report, indent=2) + "\n")
 
     problem = SatRepairProblem(
         args.n,
@@ -240,6 +272,11 @@ def main() -> int:
         for iteration in range(1, args.iterations + 1):
             result, network = problem.solve()
             if result != "sat":
+                write_report(
+                    result,
+                    iteration,
+                    len(problem.constrained_inputs),
+                )
                 print(
                     "iteration={} result={} constrained_inputs={}".format(
                         iteration, result, len(problem.constrained_inputs)
@@ -278,6 +315,11 @@ def main() -> int:
                     ],
                 }
                 args.output.write_text(json.dumps(output, indent=2) + "\n")
+                write_report(
+                    "valid",
+                    iteration,
+                    len(problem.constrained_inputs),
+                )
                 print(
                     "VALID NETWORK WRITTEN TO {}".format(args.output),
                     flush=True,
@@ -296,6 +338,11 @@ def main() -> int:
     finally:
         problem.close()
 
+    write_report(
+        "iteration-limit",
+        args.iterations,
+        len(problem.constrained_inputs),
+    )
     print("iteration limit reached", flush=True)
     return 3
 

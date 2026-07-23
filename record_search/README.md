@@ -133,8 +133,10 @@ backend (CaDiCaL by default):
 ```bash
 python3 -m pip install python-sat
 python3 sat_repair.py run/best_candidate.json repaired.json \
-  --n 14 --max-changes 5 --mutable-start 30
+  --n 14 --max-changes 5 --mutable-start 30 \
+  --report repair-report.json
 ```
 
 It uses the same counterexample loop and independent exhaustive acceptance
-check as the Z3 implementation.
+check as the Z3 implementation. The optional report records the canonical
+candidate hash and the exact SAT or UNSAT neighborhood parameters.
