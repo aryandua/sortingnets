@@ -11,6 +11,7 @@ from pathlib import Path
 
 from verifier import normalize_network, score_bit_parallel
 
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -60,7 +61,9 @@ def main() -> int:
         )
 
     if not output:
-        raise SystemExit("no size-51 networks found")
+        raise SystemExit(
+            "no size-{} networks found".format(args.length)
+        )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, indent=2) + "\n")
     print(

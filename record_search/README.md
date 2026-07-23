@@ -132,6 +132,22 @@ Periodic valid-walk snapshots are retained in
 deduplicated with the direct n=14 snapshots in
 `seeds/n14_multilevel_51.json`, giving GPU islands a multilevel structural
 lineage rather than a single published parent.
+`project_valid_seeds.py` makes this cascade reproducible for arbitrary
+adjacent input counts and independently verifies both the source and projected
+networks:
+
+```bash
+python3 project_valid_seeds.py n14-from-n15.json n15-snapshots.json \
+  --source-n 15 --target-length 51
+```
+
+`merge_seed_corpora.py` then provides a verified, deterministic union for a
+GPU island:
+
+```bash
+python3 merge_seed_corpora.py n14-multilevel.json \
+  n14-snapshots.json n14-from-n15.json --n 14 --length 51
+```
 
 The hybrid Supervisor configuration also runs independent valid-network walks
 from the published n=13 size-45, n=15 size-56, and n=16 size-60 seeds. These
