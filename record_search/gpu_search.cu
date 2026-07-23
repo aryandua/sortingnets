@@ -98,6 +98,7 @@ struct Options {
   bool parent_walk = false;
   std::size_t parent_contract_samples = 0;
   std::size_t parent_guided_samples = 0;
+  std::uint64_t parent_broad_every = 0;
 };
 
 std::array<std::uint8_t, kComparatorAlphabetSize> g_left{};
@@ -1792,7 +1793,13 @@ int run_parent_walk(
           generation < options.generations)) {
     ++generation;
     std::vector<Candidate> offspring;
-    if (promising_parents.empty()) {
+    const bool broad_generation =
+        options.parent_broad_every != 0 &&
+        generation % options.parent_broad_every == 0;
+    if (broad_generation) {
+      offspring = make_broad_offspring(
+          population, options.batch, random);
+    } else if (promising_parents.empty()) {
       offspring = make_offspring(
           population, options.batch, stagnation, random);
     } else {
@@ -1853,6 +1860,10 @@ int run_parent_walk(
           generation, evaluated, kernel_seconds, found_record);
       population = retain_promising_parents(
           population, promising_parents, options.population);
+    }
+    if (broad_generation) {
+      std::cout << "parent-walk broad generation=" << generation
+                << " new_valid=" << new_parents.size() << "\n";
     }
 
     if (generation % options.checkpoint_every == 0 ||
@@ -2382,6 +2393,9 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--parent-guided-samples") {
       options.parent_guided_samples = parse_u64(
           next_value(), "--parent-guided-samples");
+    } else if (argument == "--parent-broad-every") {
+      options.parent_broad_every = parse_u64(
+          next_value(), "--parent-broad-every");
     } else if (argument == "--help" || argument == "-h") {
       std::cout
           << "Usage: gpu_search (--seeds FILE | --candidates FILE) "
@@ -2404,6 +2418,7 @@ Options parse_options(int argc, char** argv) {
           << "  --parent-walk (valid L parents, test every L-1 deletion)\n"
           << "  --parent-contract-samples N\n"
           << "  --parent-guided-samples N\n"
+          << "  --parent-broad-every N\n"
           << "  --skip-radius1\n";
       std::exit(0);
     } else {
@@ -2439,7 +2454,8 @@ Options parse_options(int argc, char** argv) {
           "--parent-walk cannot be combined with contraction or radius three");
     }
   } else if (options.parent_contract_samples != 0 ||
-             options.parent_guided_samples != 0) {
+             options.parent_guided_samples != 0 ||
+             options.parent_broad_every != 0) {
     throw std::runtime_error(
         "parent sampling options require --parent-walk");
   }

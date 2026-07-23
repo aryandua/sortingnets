@@ -99,6 +99,7 @@ Useful options:
 --parent-walk           evolve valid L parents and test every L-1 deletion
 --parent-contract-samples N stochastic two-delete/one-insert probes per parent
 --parent-guided-samples N defect-guided repairs per frontier child
+--parent-broad-every N schedule a 4-to-24-mutation parent escape
 --contract-block N      exact contiguous N-to-(N-1) contraction scan
 --objective MODE        failures (default) or inversions
 ```
@@ -139,6 +140,9 @@ in addition to all 51 deterministic single deletions.
 Every resulting three-failure child also gets 16 repair samples drawn from
 its exact inverted output-pair mask, concentrating another search stage on
 comparators that can directly resolve an observed defect.
+Scheduled broad generations periodically apply 4–24 mutations to the valid
+parents, accepting only globally verified sorting networks, so a steady flow
+of local valid moves cannot indefinitely suppress component-level escapes.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`

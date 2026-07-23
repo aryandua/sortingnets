@@ -19,6 +19,7 @@ common_args=(
   --checkpoint-every 25
   --parent-contract-samples 64
   --parent-guided-samples 16
+  --parent-broad-every 75
   --seed 186268642
 )
 
