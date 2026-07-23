@@ -255,6 +255,9 @@ bit-parallel and scalar verifiers agree. The cross-island snapshot has 1,467
 distinct valid size-51 completions; these form a new exact-equivalence
 lineage whose deletion neighborhoods can differ from the original thesis
 seeds.
+Its first bounded identity expansion contains 29,786 verified parents.
+`run_cross_equivalent_a100.sh` screens all of their deletions and exhausts
+radius two around the best 64 distinct masks before continuing evolution.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.
