@@ -1613,6 +1613,11 @@ int main(int argc, char** argv) {
       std::cout << "deletion baseline best=("
                 << population.front().score.failing_inputs << ","
                 << population.front().score.inversion_events << ")\n";
+      save_checkpoint(
+          options.output / "deletion_baseline_checkpoint.txt",
+          0, random, population);
+      write_best(options.output, population.front(), 0,
+                 "deletion-baseline", evaluated);
 
       if (options.exhaustive_radius1 && !found_record) {
         std::cout << "starting exhaustive one-comparator replacement "

@@ -177,6 +177,9 @@ redundant radius-one pass, and then applies the usual exact radius-two and
 evolutionary search to its best distinct defect masks.
 `--max-new-per-source` allows bounded repeated expansion of the equivalence
 class without materializing every reachable sequence at once.
+Every fresh GPU run persists its selected deletion-baseline population before
+any repair pass, preserving new failure masks and genotypes for offline
+analysis even after the island evolves away from them.
 
 The hybrid Supervisor configuration also runs independent valid-network walks
 from the published n=13 size-45, n=15 size-56, and n=16 size-60 seeds. These
