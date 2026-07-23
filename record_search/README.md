@@ -200,3 +200,9 @@ python3 sat_repair.py run/best_candidate.json repaired.json \
   --n 14 --max-changes 8 --mutable-start 16 --mutable-stop 24 \
   --report window-16-24.json
 ```
+
+The nine best deletion-defect behaviors found in the n=14 snapshot corpus are
+archived in `candidates/n14_snapshot_best3_basins.json`. The six completed
+ten-position UNSAT searches are in `sat_results/`; each report includes the
+canonical SHA-256 of its candidate and the exact mutable interval, change
+bound, iteration count, and accumulated counterexample count.

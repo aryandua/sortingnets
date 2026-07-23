@@ -1366,7 +1366,9 @@ std::vector<Individual> intensify_radius3_window(
   }
   flush();
 
-  std::cout << "radius3-window complete generation=" << generation
+  std::cout << "radius3-window "
+            << (g_stop_requested ? "interrupted" : "complete")
+            << " generation=" << generation
             << " range=[" << options.radius3_start << ","
             << options.radius3_stop << ") evaluated="
             << local_evaluated << " start=("
