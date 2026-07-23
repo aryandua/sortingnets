@@ -104,7 +104,7 @@ n=14 set contains 87,480,000 such candidates per center, making a
 neighborhood that is too awkward for a general SAT solver practical on the
 A100. Explicit positions can be ranked by their best one-change score to
 concentrate the enumeration on the candidate's sensitive comparators.
-`run_radius3_queue.sh` applies that strategy reproducibly to eight distinct
+`run_radius3_queue.sh` applies that strategy reproducibly to twelve distinct
 n=14 defect basins, using independently verified valid parents and a separate
 checkpoint/artifact directory for each basin.
 
@@ -162,6 +162,10 @@ GPU island:
 python3 merge_seed_corpora.py n14-multilevel.json \
   n14-snapshots.json n14-from-n15.json --n 14 --length 51
 ```
+
+`collect_deletion_basins.py` exhausts every one-comparator deletion from such
+a valid corpus and archives one scalar-verified representative of each
+distinct globally best failure mask.
 
 The hybrid Supervisor configuration also runs independent valid-network walks
 from the published n=13 size-45, n=15 size-56, and n=16 size-60 seeds. These

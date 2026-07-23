@@ -9,11 +9,14 @@ queue_dir="${search_dir}/n14_radius3_queue"
 mkdir -p "${queue_dir}"
 cd "${search_dir}"
 
-# Basin 01 is run separately before this queue. The first three queued basins
-# have a score-preserving one-change neighbor; the rest are ordered by their
-# best one-change score.
+# Basin 01 is run separately before this queue. Basins with a
+# score-preserving one-change neighbor are prioritized near the front.
 jobs=(
   "06|1,7,12,13,16,21,25,32,35,44"
+  "09|0,11,20,21,23,25,27,32,41,48"
+  "11|0,2,8,13,14,15,19,26,27,28"
+  "12|0,1,2,4,6,7,13,25,27,32"
+  "10|4,12,17,21,22,24,29,32,34,49"
   "07|1,5,16,22,23,26,27,28,32,47"
   "08|0,3,4,6,16,18,27,29,31,46"
   "02|0,14,16,19,20,21,29,30,36,43"
