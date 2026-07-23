@@ -48,6 +48,11 @@ Starting at epoch 15, four additional passes replace one comparator inside
 each retained parent prefix at cuts 52, 50, and 48 before beam completion.
 These controlled off-demonstration states test whether the policy can rejoin
 a good basin through a genuinely different genotype.
+The epoch-12 deterministic grid already adds 43 mirror-canonical
+seven-failure genotypes across 40 known masks, primarily at cut 48.  A
+genotype-centered service gives every one its own exact radius-two scan,
+rather than collapsing them back to the previously searched mask
+representatives.
 Demonstration construction groups identical set-valued states and records
 every next action observed across the parent corpus.  The policy loss trains
 against that full action set rather than treating another demonstrated action
