@@ -273,7 +273,8 @@ useful SAT-designed near miss even when the complete symbolic neighborhood
 eventually proves UNSAT.
 `run_sat_intermediate_a100.sh` loads such a model as a fixed-length GPU seed,
 exhausts its one- and two-replacement neighborhoods, and then evolves it as a
-separate island.
+separate island. `run_sat_intermediate_n13_a100.sh` applies the same hybrid
+cycle to the n=13/44 target.
 Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
 supports exact sliding-window rewrites:
 
