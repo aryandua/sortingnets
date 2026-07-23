@@ -1,0 +1,646 @@
+#!/usr/bin/env python3
+"""Fine-tune a warm-started Q network by replaying n=15 suffix searches."""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Sequence
+
+import numpy as np
+import torch
+from torch import nn
+
+from q_policy_search import (
+    Comparator,
+    Network,
+    SetQNetwork,
+    apply_comparator,
+    comparator_table,
+    load_model,
+    mirror_network,
+    network_sha256,
+    sorted_state,
+    verified_parent_networks,
+)
+from verifier import score_bit_parallel, verify_scalar
+
+
+@dataclass
+class Transition:
+    state: np.ndarray
+    action: int
+    reward: float
+    next_state: np.ndarray
+    done: bool
+    anchor_return: float = math.nan
+
+
+class ReplayBuffer:
+    """A compact ring buffer for late, variable-length reachable-state sets."""
+
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.items: list[Transition | None] = [None] * capacity
+        self.size = 0
+        self.position = 0
+
+    def add(self, transition: Transition) -> None:
+        self.items[self.position] = transition
+        self.position = (self.position + 1) % self.capacity
+        self.size = min(self.size + 1, self.capacity)
+
+    def sample(
+        self, batch_size: int, rng: np.random.Generator
+    ) -> list[Transition]:
+        indices = rng.integers(0, self.size, size=batch_size)
+        return [self.items[int(index)] for index in indices]  # type: ignore[misc]
+
+    def __len__(self) -> int:
+        return self.size
+
+
+def pack_states(
+    states: Sequence[np.ndarray], device: torch.device
+) -> tuple[torch.Tensor, torch.Tensor]:
+    lengths = np.asarray([len(state) for state in states], dtype=np.int64)
+    offsets = np.zeros(len(states), dtype=np.int64)
+    if len(states) > 1:
+        offsets[1:] = np.cumsum(lengths[:-1])
+    tokens = np.concatenate(states).astype(np.int64, copy=False)
+    return (
+        torch.as_tensor(tokens, device=device, dtype=torch.long),
+        torch.as_tensor(offsets, device=device, dtype=torch.long),
+    )
+
+
+class EffectiveActionCache:
+    """Cache which comparators change each reachable-state set."""
+
+    def __init__(
+        self,
+        comparators: Sequence[Comparator],
+        state_dtype: np.dtype,
+        capacity: int = 100_000,
+    ):
+        self.left = np.asarray(
+            [comparator[0] for comparator in comparators], dtype=np.uint8
+        )
+        self.right = np.asarray(
+            [comparator[1] for comparator in comparators], dtype=np.uint8
+        )
+        self.state_dtype = state_dtype
+        self.capacity = capacity
+        self.cache: dict[bytes, np.ndarray] = {}
+
+    def get(self, state: np.ndarray) -> np.ndarray:
+        key = state.tobytes()
+        cached = self.cache.get(key)
+        if cached is not None:
+            return cached
+        values = np.frombuffer(key, dtype=self.state_dtype)
+        mask = np.any(
+            (((values[:, None] >> self.left) & 1) == 0)
+            & (((values[:, None] >> self.right) & 1) == 1),
+            axis=0,
+        )
+        if len(self.cache) >= self.capacity:
+            self.cache.clear()
+        self.cache[key] = mask
+        return mask
+
+
+def seed_demonstrations(
+    replay: ReplayBuffer,
+    parents: Sequence[Network],
+    comparators: Sequence[Comparator],
+    n: int,
+    minimum_position: int,
+) -> int:
+    action_ids = {
+        comparator: index
+        for index, comparator in enumerate(comparators)
+    }
+    state_dtype = np.uint16 if n <= 15 else np.uint32
+    initial = np.arange(1 << n, dtype=state_dtype)
+    added = 0
+    for parent in parents:
+        state = initial
+        states = [state]
+        for comparator in parent:
+            state = apply_comparator(state, comparator)
+            states.append(state)
+        if not sorted_state(n, states[-1]):
+            raise RuntimeError("replay seed parent is not a sorting network")
+        for position in range(minimum_position, len(parent)):
+            remaining = len(parent) - position
+            replay.add(
+                Transition(
+                    state=states[position],
+                    action=action_ids[parent[position]],
+                    reward=-1.0,
+                    next_state=states[position + 1],
+                    done=position + 1 == len(parent),
+                    anchor_return=-float(remaining),
+                )
+            )
+            added += 1
+    return added
+
+
+def update_q_network(
+    online: SetQNetwork,
+    target: SetQNetwork,
+    replay: ReplayBuffer,
+    effective_actions: EffectiveActionCache,
+    embedding_optimizer: torch.optim.Optimizer,
+    dense_optimizer: torch.optim.Optimizer,
+    dense_parameters: Sequence[nn.Parameter],
+    batch_size: int,
+    gamma: float,
+    anchor_weight: float,
+    conservative_weight: float,
+    grad_clip: float,
+    device: torch.device,
+    rng: np.random.Generator,
+) -> tuple[float, float, float]:
+    batch = replay.sample(batch_size, rng)
+    state_tokens, state_offsets = pack_states(
+        [transition.state for transition in batch], device
+    )
+    next_tokens, next_offsets = pack_states(
+        [transition.next_state for transition in batch], device
+    )
+    actions = torch.as_tensor(
+        [transition.action for transition in batch],
+        device=device,
+        dtype=torch.long,
+    )
+    rewards = torch.as_tensor(
+        [transition.reward for transition in batch],
+        device=device,
+        dtype=torch.float32,
+    )
+    dones = torch.as_tensor(
+        [transition.done for transition in batch],
+        device=device,
+        dtype=torch.float32,
+    )
+    anchors = torch.as_tensor(
+        [transition.anchor_return for transition in batch],
+        device=device,
+        dtype=torch.float32,
+    )
+
+    embedding_optimizer.zero_grad(set_to_none=True)
+    dense_optimizer.zero_grad(set_to_none=True)
+    with torch.autocast(
+        device_type=device.type,
+        dtype=torch.bfloat16,
+        enabled=device.type == "cuda",
+    ):
+        q_values = online(state_tokens, state_offsets)
+        chosen = q_values.gather(1, actions.unsqueeze(1)).squeeze(1)
+        with torch.no_grad():
+            next_online = online(next_tokens, next_offsets).float()
+            next_target = target(next_tokens, next_offsets).float()
+            masks = np.stack(
+                [
+                    effective_actions.get(transition.next_state)
+                    for transition in batch
+                ]
+            )
+            # Terminal states have no effective comparator.  Action zero is
+            # harmless because its bootstrapped value is multiplied by zero.
+            empty = ~masks.any(axis=1)
+            masks[empty, 0] = True
+            mask_tensor = torch.as_tensor(
+                masks, device=device, dtype=torch.bool
+            )
+            next_online.masked_fill_(~mask_tensor, -torch.inf)
+            next_actions = next_online.argmax(dim=1)
+            bootstrap = next_target.gather(
+                1, next_actions.unsqueeze(1)
+            ).squeeze(1)
+            bellman_target = rewards + gamma * bootstrap * (1.0 - dones)
+        td_loss = nn.functional.smooth_l1_loss(
+            chosen.float(), bellman_target
+        )
+        anchor_mask = torch.isfinite(anchors)
+        if bool(anchor_mask.any()):
+            anchor_loss = nn.functional.smooth_l1_loss(
+                chosen.float()[anchor_mask], anchors[anchor_mask]
+            )
+        else:
+            anchor_loss = chosen.float().sum() * 0.0
+        conservative_loss = (
+            torch.logsumexp(q_values.float(), dim=1) - chosen.float()
+        ).mean()
+        loss = (
+            td_loss
+            + anchor_weight * anchor_loss
+            + conservative_weight * conservative_loss
+        )
+    loss.backward()
+    nn.utils.clip_grad_norm_(dense_parameters, grad_clip)
+    embedding_optimizer.step()
+    dense_optimizer.step()
+    return (
+        float(loss.item()),
+        float(td_loss.item()),
+        float(anchor_loss.item()),
+    )
+
+
+def save_checkpoint(
+    path: Path,
+    model: SetQNetwork,
+    source_checkpoint: Path,
+    episode: int,
+    updates: int,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    torch.save(
+        {
+            "n": model.n,
+            "embed_dim": model.embed_dim,
+            "hidden_dims": model.hidden_dims,
+            "model_state_dict": model.state_dict(),
+            "epoch": 0,
+            "training_mode": "suffix-double-dqn",
+            "source_checkpoint": str(source_checkpoint),
+            "dqn_episode": episode,
+            "dqn_updates": updates,
+        },
+        temporary,
+    )
+    temporary.replace(path)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("output_dir", type=Path)
+    parser.add_argument("parents", nargs="+", type=Path)
+    parser.add_argument("--n", type=int, required=True)
+    parser.add_argument("--parent-length", type=int, required=True)
+    parser.add_argument("--record-length", type=int, required=True)
+    parser.add_argument("--episodes", type=int, default=10_000)
+    parser.add_argument("--prefix-min", type=int, default=40)
+    parser.add_argument("--prefix-max", type=int, default=54)
+    parser.add_argument("--prefix-perturb-probability", type=float, default=0.25)
+    parser.add_argument("--prefix-perturbations", type=int, default=1)
+    parser.add_argument("--max-total-length", type=int, default=56)
+    parser.add_argument("--failure-penalty", type=float, default=8.0)
+    parser.add_argument("--epsilon-start", type=float, default=0.35)
+    parser.add_argument("--epsilon-end", type=float, default=0.05)
+    parser.add_argument("--replay-capacity", type=int, default=200_000)
+    parser.add_argument("--replay-seed-cut", type=int, default=40)
+    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--warmup-updates", type=int, default=1000)
+    parser.add_argument("--updates-per-step", type=int, default=1)
+    parser.add_argument("--target-update-every", type=int, default=1000)
+    parser.add_argument("--gamma", type=float, default=1.0)
+    parser.add_argument("--learning-rate", type=float, default=3e-5)
+    parser.add_argument("--anchor-weight", type=float, default=0.25)
+    parser.add_argument("--conservative-weight", type=float, default=0.01)
+    parser.add_argument("--grad-clip", type=float, default=10.0)
+    parser.add_argument("--frontier-limit", type=int, default=16_384)
+    parser.add_argument("--save-every", type=int, default=250)
+    parser.add_argument("--log-every", type=int, default=25)
+    parser.add_argument("--scalar-parents", action="store_true")
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--seed", type=int, default=231268642)
+    args = parser.parse_args()
+
+    if not 0 <= args.prefix_min <= args.prefix_max < args.parent_length:
+        raise SystemExit("invalid prefix range")
+    if args.record_length + 1 != args.max_total_length:
+        raise SystemExit(
+            "max-total-length must leave exactly one parent-length step"
+        )
+    if args.replay_seed_cut < 0 or args.replay_seed_cut >= args.parent_length:
+        raise SystemExit("invalid replay seed cut")
+
+    device = torch.device(args.device)
+    online, source_metadata = load_model(args.checkpoint, device)
+    if online.n != args.n:
+        raise SystemExit("checkpoint n does not match --n")
+    target = copy.deepcopy(online).to(device).eval()
+    online.train()
+    embedding_optimizer = torch.optim.SparseAdam(
+        online.embedding.parameters(), lr=args.learning_rate
+    )
+    dense_parameters = list(online.mlp.parameters()) + list(
+        online.linear_proj.parameters()
+    )
+    dense_optimizer = torch.optim.AdamW(
+        dense_parameters, lr=args.learning_rate
+    )
+
+    loaded_parents = verified_parent_networks(
+        args.parents,
+        args.n,
+        args.parent_length,
+        args.scalar_parents,
+    )
+    parents = sorted(
+        {
+            orientation
+            for parent in loaded_parents
+            for orientation in (parent, mirror_network(args.n, parent))
+        }
+    )
+    comparators = comparator_table(args.n)
+    state_dtype = np.uint16 if args.n <= 15 else np.uint32
+    initial = np.arange(1 << args.n, dtype=state_dtype)
+    action_ids = {
+        comparator: index
+        for index, comparator in enumerate(comparators)
+    }
+    replay = ReplayBuffer(args.replay_capacity)
+    seeded = seed_demonstrations(
+        replay,
+        parents,
+        comparators,
+        args.n,
+        args.replay_seed_cut,
+    )
+    effective_actions = EffectiveActionCache(comparators, state_dtype)
+    rng = np.random.default_rng(args.seed)
+    print(
+        "parents={} orientations={} replay_seeded={} checkpoint_epoch={} "
+        "device={}".format(
+            len(loaded_parents),
+            len(parents),
+            seeded,
+            source_metadata.get("epoch"),
+            device,
+        ),
+        flush=True,
+    )
+
+    updates = 0
+    recent_losses: list[tuple[float, float, float]] = []
+    for _ in range(args.warmup_updates):
+        recent_losses.append(
+            update_q_network(
+                online,
+                target,
+                replay,
+                effective_actions,
+                embedding_optimizer,
+                dense_optimizer,
+                dense_parameters,
+                args.batch_size,
+                args.gamma,
+                args.anchor_weight,
+                args.conservative_weight,
+                args.grad_clip,
+                device,
+                rng,
+            )
+        )
+        updates += 1
+        if updates % args.target_update_every == 0:
+            target.load_state_dict(online.state_dict())
+
+    successes: dict[Network, dict] = {}
+    frontier: dict[int, tuple[tuple[int, int], Network]] = {}
+    best_frontier: tuple[int, int] | None = None
+    best_success_length: int | None = None
+
+    def write_artifacts(episode: int) -> None:
+        success_output = sorted(
+            successes.values(),
+            key=lambda item: (item["length"], item["actions"]),
+        )
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        (args.output_dir / "successes.json").write_text(
+            json.dumps(success_output, indent=2) + "\n"
+        )
+        ordered_frontier = sorted(
+            frontier.values(), key=lambda item: (item[0], item[1])
+        )[: args.frontier_limit]
+        frontier_output = [
+            {
+                "n": args.n,
+                "length": len(network),
+                "valid": False,
+                "source": "suffix Double-DQN record-length frontier",
+                "candidate_sha256": network_sha256(network),
+                "failing_input_count": objective[0],
+                "inversion_events": objective[1],
+                "actions": [list(action) for action in network],
+            }
+            for objective, network in ordered_frontier
+        ]
+        (args.output_dir / "frontier.json").write_text(
+            json.dumps(frontier_output, indent=2) + "\n"
+        )
+        save_checkpoint(
+            args.output_dir / "latest.pt",
+            online,
+            args.checkpoint,
+            episode,
+            updates,
+        )
+
+    for episode in range(args.episodes):
+        progress = episode / max(1, args.episodes - 1)
+        curriculum_min = max(
+            args.prefix_min,
+            args.prefix_max
+            - int(
+                progress * (args.prefix_max - args.prefix_min)
+            ),
+        )
+        parent = parents[int(rng.integers(len(parents)))]
+        cut = int(rng.integers(curriculum_min, args.prefix_max + 1))
+        prefix = list(parent[:cut])
+        if (
+            prefix
+            and args.prefix_perturbations > 0
+            and rng.random() < args.prefix_perturb_probability
+        ):
+            count = min(args.prefix_perturbations, len(prefix))
+            positions = rng.choice(len(prefix), size=count, replace=False)
+            for position in positions:
+                prefix[int(position)] = comparators[
+                    int(rng.integers(len(comparators)))
+                ]
+
+        state = initial
+        network: list[Comparator] = []
+        for comparator in prefix:
+            next_state = apply_comparator(state, comparator)
+            if not np.array_equal(next_state, state):
+                network.append(comparator)
+                state = next_state
+
+        epsilon = args.epsilon_end + (
+            args.epsilon_start - args.epsilon_end
+        ) * (1.0 - progress)
+        success = False
+        while len(network) < args.max_total_length:
+            if len(network) == args.record_length:
+                score = score_bit_parallel(args.n, network)
+                objective = (
+                    score["failing_input_count"],
+                    score["inversion_events"],
+                )
+                old = frontier.get(score["failure_mask"])
+                candidate = tuple(network)
+                if old is None or (objective, candidate) < (old[0], old[1]):
+                    frontier[score["failure_mask"]] = (
+                        objective,
+                        candidate,
+                    )
+                if best_frontier is None or objective < best_frontier:
+                    best_frontier = objective
+
+            with torch.no_grad():
+                tokens, offsets = pack_states([state], device)
+                values = online(tokens, offsets)[0].float().cpu().numpy()
+            action_mask = effective_actions.get(state)
+            available = np.flatnonzero(action_mask)
+            if not len(available):
+                raise RuntimeError("unsorted state has no effective comparator")
+            if rng.random() < epsilon:
+                action = int(rng.choice(available))
+            else:
+                action = int(
+                    available[np.argmax(values[available])]
+                )
+            next_state = apply_comparator(state, comparators[action])
+            network.append(comparators[action])
+            done = sorted_state(args.n, next_state)
+            truncated = (
+                not done and len(network) >= args.max_total_length
+            )
+            reward = -1.0 - (
+                args.failure_penalty if truncated else 0.0
+            )
+            replay.add(
+                Transition(
+                    state=state,
+                    action=action,
+                    reward=reward,
+                    next_state=next_state,
+                    done=done or truncated,
+                )
+            )
+            state = next_state
+
+            for _ in range(args.updates_per_step):
+                recent_losses.append(
+                    update_q_network(
+                        online,
+                        target,
+                        replay,
+                        effective_actions,
+                        embedding_optimizer,
+                        dense_optimizer,
+                        dense_parameters,
+                        args.batch_size,
+                        args.gamma,
+                        args.anchor_weight,
+                        args.conservative_weight,
+                        args.grad_clip,
+                        device,
+                        rng,
+                    )
+                )
+                if len(recent_losses) > 1000:
+                    del recent_losses[:500]
+                updates += 1
+                if updates % args.target_update_every == 0:
+                    target.load_state_dict(online.state_dict())
+
+            if done:
+                candidate = tuple(network)
+                scalar = verify_scalar(args.n, candidate)
+                if not scalar["valid"]:
+                    raise RuntimeError(
+                        "DQN environment and scalar verifier disagree"
+                    )
+                successes.setdefault(
+                    candidate,
+                    {
+                        "n": args.n,
+                        "length": len(candidate),
+                        "valid": True,
+                        "source": "suffix Double-DQN completion",
+                        "candidate_sha256": network_sha256(candidate),
+                        "actions": [
+                            list(comparator) for comparator in candidate
+                        ],
+                    },
+                )
+                if (
+                    best_success_length is None
+                    or len(candidate) < best_success_length
+                ):
+                    best_success_length = len(candidate)
+                success = True
+                if len(candidate) <= args.record_length:
+                    write_artifacts(episode + 1)
+                    print(
+                        "RECORD CANDIDATE FOUND "
+                        f"episode={episode + 1} length={len(candidate)} "
+                        f"hash={network_sha256(candidate)}",
+                        flush=True,
+                    )
+                    return 10
+                break
+            if truncated:
+                break
+
+        if (episode + 1) % args.log_every == 0:
+            means = (
+                np.mean(np.asarray(recent_losses), axis=0)
+                if recent_losses
+                else np.zeros(3)
+            )
+            print(
+                "episode={} curriculum_min={} epsilon={:.4f} "
+                "replay={} updates={} successes={} best_success={} "
+                "frontier_masks={} best_frontier={} "
+                "loss={:.5f} td={:.5f} anchor={:.5f} last_success={}".format(
+                    episode + 1,
+                    curriculum_min,
+                    epsilon,
+                    len(replay),
+                    updates,
+                    len(successes),
+                    best_success_length,
+                    len(frontier),
+                    best_frontier,
+                    means[0],
+                    means[1],
+                    means[2],
+                    success,
+                ),
+                flush=True,
+            )
+        if (episode + 1) % args.save_every == 0:
+            write_artifacts(episode + 1)
+
+    write_artifacts(args.episodes)
+    print(
+        f"episodes={args.episodes} successes={len(successes)} "
+        f"best_success={best_success_length} frontier_masks={len(frontier)} "
+        f"best_frontier={best_frontier} updates={updates}",
+        flush=True,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
