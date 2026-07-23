@@ -333,6 +333,10 @@ comparators with every possible block of `N-1` comparators. For example,
 `--contract-block 3` checks all 3-to-2 contextual rewrites; unlike local
 function equivalence, the replacement only needs to sort after the fixed
 prefix and suffix, so it covers a strictly larger exact neighborhood.
+`--contract-start A --contract-stop B` restricts this enumeration to the
+half-open interval of block-start positions `[A,B)`, which supports deeper
+exact scans when shallower contractions identify a specific productive
+region.
 `run_contraction_queue.sh` first checks every 3-to-2 contraction in the
 verified multilevel n=14 corpus, applies the same inexpensive exact scan to
 the n=13, n=15, and n=16 open-size targets, then checks the much larger n=14

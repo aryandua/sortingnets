@@ -91,6 +91,8 @@ struct Options {
   int radius3_stop = -1;
   std::vector<int> radius3_positions;
   int contraction_block = 0;
+  int contraction_start = -1;
+  int contraction_stop = -1;
   Objective objective = Objective::kFailingInputs;
   bool exhaustive_radius1 = true;
   bool genotype_centers = false;
@@ -1968,6 +1970,13 @@ std::vector<Individual> search_contiguous_contractions(
   const int source_length = kNetworkLength + 1;
   const int block_length = options.contraction_block;
   const int replacement_length = block_length - 1;
+  const int window_count = source_length - block_length + 1;
+  const int start_begin =
+      options.contraction_start >= 0 ? options.contraction_start : 0;
+  const int start_end =
+      options.contraction_stop >= 0
+          ? options.contraction_stop
+          : window_count;
   std::uint64_t replacements_per_window = 1;
   for (int position = 0; position < replacement_length; ++position) {
     if (replacements_per_window >
@@ -2016,8 +2025,8 @@ std::vector<Individual> search_contiguous_contractions(
   };
 
   for (const SeedNetwork& seed : seeds) {
-    for (int start = 0;
-         start + block_length <= source_length &&
+    for (int start = start_begin;
+         start < start_end &&
          !found_record && !g_stop_requested;
          ++start) {
       for (std::uint64_t code = 0;
@@ -2371,6 +2380,12 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--contract-block") {
       options.contraction_block = static_cast<int>(
           parse_u64(next_value(), "--contract-block"));
+    } else if (argument == "--contract-start") {
+      options.contraction_start = static_cast<int>(
+          parse_u64(next_value(), "--contract-start"));
+    } else if (argument == "--contract-stop") {
+      options.contraction_stop = static_cast<int>(
+          parse_u64(next_value(), "--contract-stop"));
     } else if (argument == "--objective") {
       const std::string objective = next_value();
       if (objective == "failures") {
@@ -2416,6 +2431,7 @@ Options parse_options(int argc, char** argv) {
           << "  --radius3-start N --radius3-stop N\n"
           << "  --radius3-positions P0,P1,...\n"
           << "  --contract-block N\n"
+          << "  --contract-start N --contract-stop N\n"
           << "  --objective failures|inversions\n"
           << "  --genotype-centers\n"
           << "  --parent-walk (valid L parents, test every L-1 deletion)\n"
@@ -2474,6 +2490,23 @@ Options parse_options(int argc, char** argv) {
       throw std::runtime_error(
           "--contract-block is outside the source network");
     }
+    const int window_count =
+        kNetworkLength + 2 - options.contraction_block;
+    const bool contraction_range_set =
+        options.contraction_start >= 0 ||
+        options.contraction_stop >= 0;
+    const bool valid_contraction_range =
+        options.contraction_start >= 0 &&
+        options.contraction_stop > options.contraction_start &&
+        options.contraction_stop <= window_count;
+    if (contraction_range_set && !valid_contraction_range) {
+      throw std::runtime_error(
+          "contraction range must be a nonempty window-start interval");
+    }
+  } else if (options.contraction_start >= 0 ||
+             options.contraction_stop >= 0) {
+    throw std::runtime_error(
+        "--contract-start/--contract-stop require --contract-block");
   }
   if (options.population == 0 || options.batch == 0 ||
       options.checkpoint_every == 0) {
