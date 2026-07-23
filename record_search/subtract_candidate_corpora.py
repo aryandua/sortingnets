@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 from pathlib import Path
 from typing import Sequence, Tuple
 
@@ -28,6 +29,15 @@ def network_key(
     return min(original, mirror_network(n, original))
 
 
+def score_network(
+    task: tuple[int, Network],
+) -> tuple[Network, dict, dict]:
+    n, network = task
+    bit_parallel = score_bit_parallel(n, network)
+    scalar = verify_scalar(n, network)
+    return network, bit_parallel, scalar
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -37,7 +47,15 @@ def main() -> int:
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--max-failures", type=int, default=3)
     parser.add_argument("--mirror-canonical", action="store_true")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="parallel scalar-verification processes",
+    )
     args = parser.parse_args()
+    if args.workers < 1:
+        raise SystemExit("--workers must be positive")
 
     excluded = set()
     excluded_loaded = 0
@@ -60,10 +78,13 @@ def main() -> int:
         if key not in excluded:
             retained.setdefault(key, tuple(network))
 
-    scored = []
-    for network in retained.values():
-        bit_parallel = score_bit_parallel(args.n, network)
-        scalar = verify_scalar(args.n, network)
+    tasks = [(args.n, network) for network in retained.values()]
+    if args.workers == 1:
+        scored = [score_network(task) for task in tasks]
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            scored = list(pool.imap(score_network, tasks, chunksize=1))
+    for _, bit_parallel, scalar in scored:
         if (
             bit_parallel["valid"] != scalar["valid"]
             or bit_parallel["failing_input_count"]
@@ -74,7 +95,6 @@ def main() -> int:
             )
         if bit_parallel["failing_input_count"] > args.max_failures:
             raise RuntimeError("candidate exceeds --max-failures")
-        scored.append((network, bit_parallel, scalar))
 
     scored.sort(
         key=lambda item: (
