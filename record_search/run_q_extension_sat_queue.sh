@@ -11,24 +11,42 @@ log_dir="${research_dir}/logs/n15_q_extension55"
 mkdir -p "${result_dir}" "${report_dir}" "${log_dir}"
 cd "${repo_dir}"
 
-jobs=(
-  "00|0,18,36,54"
-  "01|0,24,40,54"
-  "02|6,20,34,48"
-  "07|0,18,36,54"
-  "08|0,24,40,54"
-  "09|6,20,34,48"
-  "14|0,18,36,54"
-  "21|0,18,36,54"
+mapfile -t jobs < <(
+  "${python_bin}" - "${corpus}" <<'PY'
+import json
+import sys
+
+for index, candidate in enumerate(json.load(open(sys.argv[1]))):
+    positions = ",".join(map(str, candidate["mutable_positions"]))
+    print(f"{index:02d}|{positions}")
+PY
 )
 
 children=()
+queue_status=0
 stop_children() {
   if [[ "${#children[@]}" -gt 0 ]]; then
     kill -TERM "${children[@]}" 2>/dev/null || true
   fi
 }
 trap stop_children TERM INT
+
+wait_batch() {
+  for child in "${children[@]}"; do
+    wait "${child}"
+    child_status=$?
+    if [[ "${child_status}" -ne 0 && "${child_status}" -ne 1 &&
+          "${child_status}" -ne 3 ]]; then
+      queue_status="${child_status}"
+    fi
+  done
+  children=()
+  if find "${result_dir}" -maxdepth 1 -name '*_valid55.json' \
+      -type f -size +0c | grep -q .; then
+    echo "Q-EXTENSION RECORD CANDIDATE FOUND"
+    exit 10
+  fi
+}
 
 for entry in "${jobs[@]}"; do
   index="${entry%%|*}"
@@ -54,22 +72,13 @@ for entry in "${jobs[@]}"; do
     > "${log}" 2>&1 &
   children+=("$!")
   echo "q-extension template=${index} pid=$!"
-done
-
-queue_status=0
-for child in "${children[@]}"; do
-  wait "${child}"
-  child_status=$?
-  if [[ "${child_status}" -ne 0 && "${child_status}" -ne 1 &&
-        "${child_status}" -ne 3 ]]; then
-    queue_status="${child_status}"
+  if [[ "${#children[@]}" -eq 4 ]]; then
+    wait_batch
   fi
 done
 
-if find "${result_dir}" -maxdepth 1 -name '*_valid55.json' \
-    -type f -size +0c | grep -q .; then
-  echo "Q-EXTENSION RECORD CANDIDATE FOUND"
-  exit 10
+if [[ "${#children[@]}" -gt 0 ]]; then
+  wait_batch
 fi
 echo "q-extension SAT queue completed without a record"
 exit "${queue_status}"
