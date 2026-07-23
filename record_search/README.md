@@ -180,6 +180,9 @@ python3 merge_seed_corpora.py n14-multilevel.json \
 `subtract_seed_corpora.py` creates independently verified incremental corpora
 when the CPU walks grow. Exact GPU scans can then cover only newly discovered
 valid parents instead of repeating the older corpus.
+`select_seed_networks.py` extracts scalar-verified indexed representatives,
+which makes a newly discovered defect basin reproducibly usable by a focused
+contraction queue.
 
 `collect_deletion_basins.py` exhausts every one-comparator deletion from such
 a valid corpus and archives one scalar-verified representative of each

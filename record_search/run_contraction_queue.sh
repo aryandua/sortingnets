@@ -107,8 +107,10 @@ run_contraction \
   3
 
 # A 4-to-3 scan is much larger, so target one representative valid parent
-# for each of the distinct best deletion-defect basins first.
-for basin in $(seq -w 0 12); do
+# for each of the distinct best deletion-defect basins first. Basin 13 is
+# the new low-side mask contributed by the expanded multilevel corpus; its
+# mirror is covered by the same scan.
+for basin in $(seq -w 0 13); do
   run_contraction \
     "basin_${basin}_4to3" \
     ./gpu_search \
