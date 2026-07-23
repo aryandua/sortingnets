@@ -98,8 +98,10 @@ runs alive across SSH disconnects. The Vast workspace is not volume-backed, so
 checkpoints must also be copied off the instance periodically.
 
 `derive_n13_projection_seeds.py` supplies a second n=13 search family. It removes
-an outer wire from each thesis n=14 network, then retains the best
-45-comparator candidates obtained by exhaustive two-comparator deletion.
+an outer wire from valid n=14 networks, then retains the best size-45
+candidates obtained by exhaustive deletion. Running it on the thesis corpus
+and on the independent SorterHunter size-51 corpus supplies two structurally
+different n=13 projection families.
 
 `collect_sorterhunter_seeds.py` closes the hybrid loop by extracting,
 deduplicating, and independently verifying valid size-51 networks from the CPU
