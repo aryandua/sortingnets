@@ -107,6 +107,8 @@ concentrate the enumeration on the candidate's sensitive comparators.
 `run_radius3_queue.sh` applies that strategy reproducibly to twelve distinct
 n=14 defect basins, using independently verified valid parents and a separate
 checkpoint/artifact directory for each basin.
+It then continues directly from selected members of the 96-mask evolved
+candidate corpus.
 
 The `run_*a100.sh` scripts and corresponding Supervisor configs keep sustained
 runs alive across SSH disconnects. The Vast workspace is not volume-backed, so
