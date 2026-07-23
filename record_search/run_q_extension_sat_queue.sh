@@ -4,10 +4,12 @@ set -uo pipefail
 repo_dir="${SORTINGNETS_REPO:-/home/aryan/sortingnets}"
 research_dir="${SORTINGNETS_RESEARCH:-/home/aryan/research/sortingnets}"
 python_bin="${SAT_PYTHON:-${research_dir}/.venv-sat/bin/python}"
-corpus="${repo_dir}/record_search/candidates/n15_q_extension55_templates.json"
-result_dir="${research_dir}/candidates/n15_q_extension55"
-report_dir="${research_dir}/sat_reports/n15_q_extension55"
-log_dir="${research_dir}/logs/n15_q_extension55"
+extension_length="${Q_EXTENSION_LENGTH:-55}"
+max_changes=$((extension_length - 51))
+corpus="${repo_dir}/record_search/candidates/n15_q_extension${extension_length}_templates.json"
+result_dir="${research_dir}/candidates/n15_q_extension${extension_length}"
+report_dir="${research_dir}/sat_reports/n15_q_extension${extension_length}"
+log_dir="${research_dir}/logs/n15_q_extension${extension_length}"
 mkdir -p "${result_dir}" "${report_dir}" "${log_dir}"
 cd "${repo_dir}"
 
@@ -41,7 +43,8 @@ wait_batch() {
     fi
   done
   children=()
-  if find "${result_dir}" -maxdepth 1 -name '*_valid55.json' \
+  if [[ "${extension_length}" -eq 55 ]] &&
+      find "${result_dir}" -maxdepth 1 -name '*_valid55.json' \
       -type f -size +0c | grep -q .; then
     echo "Q-EXTENSION RECORD CANDIDATE FOUND"
     exit 10
@@ -51,7 +54,7 @@ wait_batch() {
 for entry in "${jobs[@]}"; do
   index="${entry%%|*}"
   positions="${entry#*|}"
-  output="${result_dir}/template${index}_valid55.json"
+  output="${result_dir}/template${index}_valid${extension_length}.json"
   report="${report_dir}/template${index}.json"
   intermediate="${result_dir}/template${index}_intermediate.json"
   log="${log_dir}/template${index}.log"
@@ -63,7 +66,7 @@ for entry in "${jobs[@]}"; do
     "${corpus}" "${output}" \
     --n 15 \
     --network-index "$((10#${index}))" \
-    --max-changes 4 \
+    --max-changes "${max_changes}" \
     --mutable-positions "${positions}" \
     --counterexamples 64 \
     --iterations 200 \
