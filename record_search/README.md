@@ -168,3 +168,11 @@ python3 sat_repair.py run/best_candidate.json repaired.json \
 It uses the same counterexample loop and independent exhaustive acceptance
 check as the Z3 implementation. The optional report records the canonical
 candidate hash and the exact SAT or UNSAT neighborhood parameters.
+Supplying an exclusive `--mutable-stop` keeps the suffix fixed as well, which
+supports exact sliding-window rewrites:
+
+```bash
+python3 sat_repair.py run/best_candidate.json repaired.json \
+  --n 14 --max-changes 8 --mutable-start 16 --mutable-stop 24 \
+  --report window-16-24.json
+```

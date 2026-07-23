@@ -66,13 +66,19 @@ class SatRepairProblem:
         original: Sequence[Comparator],
         max_changes: int,
         mutable_start: int,
+        mutable_stop: int,
         solver_name: str,
     ) -> None:
-        if mutable_start < 0 or mutable_start > len(original):
-            raise ValueError("mutable_start is outside the network")
+        if (
+            mutable_start < 0
+            or mutable_stop < mutable_start
+            or mutable_stop > len(original)
+        ):
+            raise ValueError("mutable range is outside the network")
         self.n = n
         self.original = list(original)
         self.mutable_start = mutable_start
+        self.mutable_stop = mutable_stop
         self.comparators, pair_to_id = comparator_table(n)
         self.pool = IDPool(start_from=1)
         self.solver = Solver(name=solver_name)
@@ -80,7 +86,7 @@ class SatRepairProblem:
         self.constrained_inputs: Set[int] = set()
 
         changed_literals: List[int] = []
-        for position in range(mutable_start, len(original)):
+        for position in range(mutable_start, mutable_stop):
             choices = [
                 self.pool.id(("select", position, comparator))
                 for comparator in range(len(self.comparators))
@@ -132,6 +138,16 @@ class SatRepairProblem:
         self.solver.add_clause([-selection, right, -output])
         self.solver.add_clause([-selection, -left, -right, output])
 
+    def _add_or(self, left: int, right: int, output: int) -> None:
+        self.solver.add_clause([-left, output])
+        self.solver.add_clause([-right, output])
+        self.solver.add_clause([left, right, -output])
+
+    def _add_and(self, left: int, right: int, output: int) -> None:
+        self.solver.add_clause([left, -output])
+        self.solver.add_clause([right, -output])
+        self.solver.add_clause([-left, -right, output])
+
     def add_input(self, value: int) -> None:
         if value in self.constrained_inputs:
             return
@@ -148,38 +164,63 @@ class SatRepairProblem:
 
         for position in range(self.mutable_start, len(self.original)):
             output = self._new_state(value, position + 1)
-            choices = self.selections[position]
-            for wire in range(self.n):
-                incident_choices: List[int] = []
-                for comparator, (left, right) in enumerate(self.comparators):
-                    if wire != left and wire != right:
-                        continue
-                    selection = choices[comparator]
-                    incident_choices.append(selection)
+            if position < self.mutable_stop:
+                choices = self.selections[position]
+                for wire in range(self.n):
+                    incident_choices: List[int] = []
+                    for comparator, (left, right) in enumerate(
+                        self.comparators
+                    ):
+                        if wire != left and wire != right:
+                            continue
+                        selection = choices[comparator]
+                        incident_choices.append(selection)
+                        if wire == left:
+                            self._add_conditional_or(
+                                selection,
+                                current[left],
+                                current[right],
+                                output[wire],
+                            )
+                        else:
+                            self._add_conditional_and(
+                                selection,
+                                current[left],
+                                current[right],
+                                output[wire],
+                            )
+
+                    # If the selected comparator does not touch this wire, its
+                    # value passes through unchanged. Exactly-one selection
+                    # makes incident_choices the "touched" disjunction.
+                    self.solver.add_clause(
+                        incident_choices + [-current[wire], output[wire]]
+                    )
+                    self.solver.add_clause(
+                        incident_choices + [current[wire], -output[wire]]
+                    )
+            else:
+                left, right = self.original[position]
+                for wire in range(self.n):
                     if wire == left:
-                        self._add_conditional_or(
-                            selection,
+                        self._add_or(
+                            current[left],
+                            current[right],
+                            output[wire],
+                        )
+                    elif wire == right:
+                        self._add_and(
                             current[left],
                             current[right],
                             output[wire],
                         )
                     else:
-                        self._add_conditional_and(
-                            selection,
-                            current[left],
-                            current[right],
-                            output[wire],
+                        self.solver.add_clause(
+                            [-current[wire], output[wire]]
                         )
-
-                # If the selected comparator does not touch this wire, its
-                # value passes through unchanged. Exactly-one selection makes
-                # the disjunction of incident choices the "touched" signal.
-                self.solver.add_clause(
-                    incident_choices + [-current[wire], output[wire]]
-                )
-                self.solver.add_clause(
-                    incident_choices + [current[wire], -output[wire]]
-                )
+                        self.solver.add_clause(
+                            [current[wire], -output[wire]]
+                        )
             current = output
 
         # Wires are sorted descending from index 0 upward: forbid 0,1.
@@ -190,8 +231,8 @@ class SatRepairProblem:
         if not self.solver.solve():
             return "unsat", []
         model = set(literal for literal in self.solver.get_model() if literal > 0)
-        network = list(self.original[: self.mutable_start])
-        for position in range(self.mutable_start, len(self.original)):
+        network = list(self.original)
+        for position in range(self.mutable_start, self.mutable_stop):
             choices = self.selections[position]
             selected = [
                 identifier
@@ -204,7 +245,7 @@ class SatRepairProblem:
                         position, len(selected)
                     )
                 )
-            network.append(self.comparators[selected[0]])
+            network[position] = self.comparators[selected[0]]
         return "sat", network
 
 
@@ -215,6 +256,11 @@ def main() -> int:
     parser.add_argument("--n", type=int, default=14)
     parser.add_argument("--max-changes", type=int, default=3)
     parser.add_argument("--mutable-start", type=int, default=0)
+    parser.add_argument(
+        "--mutable-stop",
+        type=int,
+        help="exclusive end of mutable range; defaults to network length",
+    )
     parser.add_argument("--counterexamples", type=int, default=32)
     parser.add_argument("--iterations", type=int, default=100)
     parser.add_argument("--solver", default="cadical195")
@@ -226,6 +272,9 @@ def main() -> int:
     args = parser.parse_args()
 
     original = load_networks(args.candidate, args.n)[0]
+    mutable_stop = (
+        len(original) if args.mutable_stop is None else args.mutable_stop
+    )
     initial = verify_scalar(args.n, original)
     if initial["valid"]:
         raise SystemExit("candidate is already valid")
@@ -250,6 +299,7 @@ def main() -> int:
             ],
             "max_changes": args.max_changes,
             "mutable_start": args.mutable_start,
+            "mutable_stop": mutable_stop,
             "iterations": iteration,
             "constrained_input_count": constrained,
         }
@@ -261,6 +311,7 @@ def main() -> int:
         original,
         args.max_changes,
         args.mutable_start,
+        mutable_stop,
         args.solver,
     )
     try:
