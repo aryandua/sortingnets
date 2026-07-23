@@ -202,6 +202,10 @@ any repair pass, preserving new failure masks and genotypes for offline
 analysis even after the island evolves away from them.
 `analyze_gpu_checkpoint.py` independently re-scores that V3 checkpoint and
 emits one scalar-verified representative per minimum-failure mask.
+`rank_repair_positions.py` exhaustively scores all one-comparator
+replacements at every position of those representatives. Its top-position
+sets drive both bounded radius-three scans and noncontiguous SAT repairs,
+replacing manual guesses with reproducible exact sensitivity data.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.
