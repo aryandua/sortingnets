@@ -258,6 +258,8 @@ seeds.
 Its first bounded identity expansion contains 29,786 verified parents.
 `run_cross_equivalent_a100.sh` screens all of their deletions and exhausts
 radius two around all 88 best-score masks before continuing evolution.
+That first screen contributes four more previously unseen masks; each also
+enters the sensitivity-ranked radius-three queue.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.

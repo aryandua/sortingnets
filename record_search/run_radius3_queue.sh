@@ -68,6 +68,12 @@ cross_new_mask_jobs=(
   "01|1|0,1,4,8,10,17,29,34,37,47"
   "02|2|0,1,4,8,10,17,29,34,37,47"
 )
+cross_equivalent_g1_jobs=(
+  "00|0|1,2,4,8,10,17,29,34,37,47"
+  "01|1|0,1,4,8,10,17,29,34,37,47"
+  "02|2|0,1,4,8,10,17,29,34,37,47"
+  "03|3|0,1,4,8,9,17,29,34,37,47"
+)
 
 child_pid=
 stop_child() {
@@ -418,6 +424,49 @@ for entry in "${cross_new_mask_jobs[@]}"; do
   fi
   touch "${completed}"
   echo "radius3 queue completed cross_new_mask=${label}"
+done
+
+for entry in "${cross_equivalent_g1_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/cross_equivalent_g1_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue cross_equivalent_g1=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting cross_equivalent_g1=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/candidates/n14_cross_equivalent_g1_new_mask_basins.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((157000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD cross_equivalent_g1=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed cross_equivalent_g1=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed cross_equivalent_g1=${label}"
 done
 
 echo "radius3 all queued basin families exhausted without a record"
