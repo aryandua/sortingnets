@@ -34,10 +34,11 @@ networks into n=15/55 symbolic templates by inserting four unconstrained
 comparators at reproducible boundary patterns. The SAT queue checks these
 templates directly, so the earlier policy contributes to a record-length
 search even though its original episode-70k checkpoint is unavailable.
-The first eight such n=15/55 templates span four distinct Q-generated parents
-and three insertion-boundary families. Their exact four-comparator CEGIS
-neighborhoods are UNSAT; the candidate hashes, positions, and accumulated
-counterexamples are archived under `sat_results/`.
+The first complete n=15/55 extension batch contains 56 templates spanning
+eight distinct Q-generated parents and seven insertion-boundary patterns per
+parent. All 56 exact four-comparator CEGIS neighborhoods are UNSAT; the
+candidate hashes, positions, and accumulated counterexamples are archived
+under `sat_results/`.
 
 ## Correctness boundary
 
