@@ -32,6 +32,7 @@ exec "${python_bin}" record_search/q_suffix_dqn.py \
   --max-total-length 56 \
   --failure-penalty 4 \
   --failure-score-weight 1 \
+  --truncated-repair-threshold 16 \
   --epsilon-start 0.5 \
   --epsilon-end 0.08 \
   --replay-capacity 300000 \

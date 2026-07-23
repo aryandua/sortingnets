@@ -81,8 +81,10 @@ parents, samples earlier cuts, applies two prefix mutations, and uses a wider
 epsilon schedule. Its terminal reward also includes the logarithm of the
 exact failed-input count, so failures close to a sorter train a better value
 than distant failures while successful record-length completions retain the
-sparse objective. Its separate output directory keeps the exploratory replay
-distribution and checkpoints independently auditable.
+sparse objective. It archives those truncated near-sorters separately and
+tests every one-comparator deletion when they fail at most 16 inputs. Its
+separate output directory keeps the exploratory replay distribution and
+checkpoints independently auditable.
 
 The same two-stage pipeline runs independently at n=16. The imitation
 curriculum starts from 74 verified size-60 parents and targets size 59; its

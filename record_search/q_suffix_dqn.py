@@ -307,6 +307,15 @@ def main() -> int:
             "zero preserves the thesis's sparse reward"
         ),
     )
+    parser.add_argument(
+        "--truncated-repair-threshold",
+        type=int,
+        default=0,
+        help=(
+            "try every one-comparator deletion when a truncated network "
+            "has at most this many failing inputs; zero disables repair"
+        ),
+    )
     parser.add_argument("--epsilon-start", type=float, default=0.35)
     parser.add_argument("--epsilon-end", type=float, default=0.05)
     parser.add_argument("--replay-capacity", type=int, default=200_000)
@@ -338,6 +347,8 @@ def main() -> int:
         raise SystemExit("invalid replay seed cut")
     if args.failure_score_weight < 0:
         raise SystemExit("failure-score-weight must be nonnegative")
+    if args.truncated_repair_threshold < 0:
+        raise SystemExit("truncated-repair-threshold must be nonnegative")
 
     device = torch.device(args.device)
     online, source_metadata = load_model(args.checkpoint, device)
@@ -492,6 +503,38 @@ def main() -> int:
         else None
     )
     best_truncated: tuple[int, int] | None = None
+    truncated_frontier: dict[
+        int, tuple[tuple[int, int], Network]
+    ] = {}
+    previous_truncated_path = (
+        args.output_dir / "truncated_frontier.json"
+    )
+    if previous_truncated_path.exists():
+        for item in json.loads(previous_truncated_path.read_text()):
+            network = tuple(
+                tuple(comparator) for comparator in item["actions"]
+            )
+            if len(network) != args.max_total_length:
+                raise RuntimeError(
+                    "saved truncated frontier has the wrong length"
+                )
+            score = score_bit_parallel(args.n, network)
+            if score["valid"]:
+                raise RuntimeError(
+                    "saved truncated frontier unexpectedly contains a sorter"
+                )
+            objective = (
+                score["failing_input_count"],
+                score["inversion_events"],
+            )
+            old = truncated_frontier.get(score["failure_mask"])
+            if old is None or (objective, network) < (old[0], old[1]):
+                truncated_frontier[score["failure_mask"]] = (
+                    objective,
+                    network,
+                )
+            if best_truncated is None or objective < best_truncated:
+                best_truncated = objective
 
     def write_artifacts(episode: int) -> None:
         success_output = sorted(
@@ -520,6 +563,26 @@ def main() -> int:
         ]
         (args.output_dir / "frontier.json").write_text(
             json.dumps(frontier_output, indent=2) + "\n"
+        )
+        ordered_truncated = sorted(
+            truncated_frontier.values(),
+            key=lambda item: (item[0], item[1]),
+        )[: args.frontier_limit]
+        truncated_output = [
+            {
+                "n": args.n,
+                "length": len(network),
+                "valid": False,
+                "source": "suffix Double-DQN truncated frontier",
+                "candidate_sha256": network_sha256(network),
+                "failing_input_count": objective[0],
+                "inversion_events": objective[1],
+                "actions": [list(action) for action in network],
+            }
+            for objective, network in ordered_truncated
+        ]
+        previous_truncated_path.write_text(
+            json.dumps(truncated_output, indent=2) + "\n"
         )
         save_checkpoint(
             args.output_dir / "latest.pt",
@@ -613,11 +676,99 @@ def main() -> int:
                     terminal_score["failing_input_count"],
                     terminal_score["inversion_events"],
                 )
+                terminal_candidate = tuple(network)
+                old = truncated_frontier.get(
+                    terminal_score["failure_mask"]
+                )
+                if (
+                    old is None
+                    or (terminal_objective, terminal_candidate)
+                    < (old[0], old[1])
+                ):
+                    truncated_frontier[
+                        terminal_score["failure_mask"]
+                    ] = (terminal_objective, terminal_candidate)
                 if (
                     best_truncated is None
                     or terminal_objective < best_truncated
                 ):
                     best_truncated = terminal_objective
+                if (
+                    args.truncated_repair_threshold
+                    and terminal_objective[0]
+                    <= args.truncated_repair_threshold
+                ):
+                    for removed in range(len(network)):
+                        repaired = tuple(
+                            network[:removed] + network[removed + 1 :]
+                        )
+                        repaired_score = score_bit_parallel(
+                            args.n, repaired
+                        )
+                        if repaired_score["valid"]:
+                            scalar = verify_scalar(args.n, repaired)
+                            if not scalar["valid"]:
+                                raise RuntimeError(
+                                    "DQN deletion repair and scalar "
+                                    "verifier disagree"
+                                )
+                            record_item = {
+                                "n": args.n,
+                                "length": len(repaired),
+                                "valid": True,
+                                "source": (
+                                    "suffix Double-DQN truncated "
+                                    "one-deletion repair"
+                                ),
+                                "removed_position": removed,
+                                "candidate_sha256": network_sha256(
+                                    repaired
+                                ),
+                                "actions": [
+                                    list(comparator)
+                                    for comparator in repaired
+                                ],
+                            }
+                            args.output_dir.mkdir(
+                                parents=True, exist_ok=True
+                            )
+                            (
+                                args.output_dir
+                                / "record_candidate.json"
+                            ).write_text(
+                                json.dumps(record_item, indent=2) + "\n"
+                            )
+                            write_artifacts(episode + 1)
+                            print(
+                                "RECORD CANDIDATE FOUND "
+                                f"episode={episode + 1} "
+                                f"length={len(repaired)} "
+                                f"hash={network_sha256(repaired)} "
+                                f"repair=delete:{removed}",
+                                flush=True,
+                            )
+                            return 10
+                        repaired_objective = (
+                            repaired_score["failing_input_count"],
+                            repaired_score["inversion_events"],
+                        )
+                        repaired_old = frontier.get(
+                            repaired_score["failure_mask"]
+                        )
+                        if (
+                            repaired_old is None
+                            or (repaired_objective, repaired)
+                            < (repaired_old[0], repaired_old[1])
+                        ):
+                            frontier[repaired_score["failure_mask"]] = (
+                                repaired_objective,
+                                repaired,
+                            )
+                        if (
+                            best_frontier is None
+                            or repaired_objective < best_frontier
+                        ):
+                            best_frontier = repaired_objective
                 score_penalty = (
                     args.failure_score_weight
                     * math.log2(1.0 + terminal_objective[0])
