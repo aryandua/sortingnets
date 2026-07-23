@@ -264,6 +264,9 @@ A second bounded expansion contains 327,999 verified parents.
 `run_cross_equivalent_g2_screen_a100.sh` deliberately performs only its
 complete deletion screen first, so exact follow-up can be allocated to masks
 and genotypes absent from generation one.
+Completing the generation-one deletion defects recovers another 526 valid
+parents outside both large corpora; their 10,809-network identity expansion
+is screened as a separate contextual-completion delta.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.
