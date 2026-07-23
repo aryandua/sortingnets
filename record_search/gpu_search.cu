@@ -1461,7 +1461,6 @@ std::vector<Individual> retain_promising_parents(
       result.push_back(individual);
     }
   }
-  std::sort(result.begin(), result.end(), individual_less);
   return result;
 }
 
@@ -1665,8 +1664,26 @@ int run_parent_walk(
          (options.generations == 0 ||
           generation < options.generations)) {
     ++generation;
-    std::vector<Candidate> offspring = make_offspring(
-        population, options.batch, stagnation, random);
+    std::vector<Candidate> offspring;
+    if (promising_parents.empty()) {
+      offspring = make_offspring(
+          population, options.batch, stagnation, random);
+    } else {
+      const std::size_t focused_size =
+          std::min<std::size_t>(2048, population.size());
+      std::vector<Individual> focused_population =
+          retain_promising_parents(
+              population, promising_parents, focused_size);
+      const std::size_t focused_offspring = options.batch / 2;
+      offspring = make_offspring(
+          focused_population, focused_offspring,
+          stagnation, random);
+      std::vector<Candidate> exploratory = make_offspring(
+          population, options.batch - focused_offspring,
+          stagnation, random);
+      offspring.insert(
+          offspring.end(), exploratory.begin(), exploratory.end());
+    }
     auto scored = evaluator.evaluate(offspring);
     kernel_seconds += scored.second / 1000.0;
     evaluated += offspring.size();
