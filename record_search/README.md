@@ -201,6 +201,9 @@ each local block function and replaces any corpus block having a shorter exact
 representative. Every emitted network is independently verified both
 bit-parallel and scalar, so a size-50 output is already a record candidate
 rather than a heuristic lead.
+The archived sixth-generation exclusion covers 917,432 equivalent networks
+and 70,931,503 local blocks on at most five wires without finding a
+compressible block.
 The equivalence island screens all resulting deletions, skips the prohibitively
 redundant radius-one pass, and then applies the usual exact radius-two and
 evolutionary search to its best distinct defect masks.

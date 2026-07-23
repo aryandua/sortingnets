@@ -1,0 +1,23 @@
+{
+  "n": 14,
+  "source_length": 51,
+  "target_length": 50,
+  "result": "no-shorter-equivalent-block",
+  "method": "breadth-first-local-truth-table",
+  "source": "n14_equivalent_g6_51.json",
+  "source_sha256": "437622f5e61d23c2af5f76914481494254be4ec8ba9c07c727ee5a146cb419ed",
+  "source_bytes": 1923695875,
+  "source_network_count": 917432,
+  "minimum_block_length": 2,
+  "maximum_block_length": 10,
+  "maximum_block_wires": 5,
+  "behavior_table_sizes": {
+    "2": 2,
+    "3": 11,
+    "4": 261,
+    "5": 43337
+  },
+  "inspected_block_count": 70931503,
+  "compressible_block_count": 0,
+  "output_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}
