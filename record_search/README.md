@@ -58,6 +58,10 @@ every next action observed across the parent corpus.  The policy loss trains
 against that full action set rather than treating another demonstrated action
 as a negative label; logs report both exact trajectory-action accuracy and
 the more meaningful acceptable-action accuracy.
+Large model and dataset binaries stay outside Git, but
+`q_policy_artifacts/` records their hashes, architecture, curriculum, metrics,
+and durable local/remote paths.  The epoch-15 checkpoint is backed up off the
+rented instance before subsequent training continues.
 `extract_valid_parent_checkpoint.py` closes the loop in the other direction:
 it independently verifies valid parents retained by the GPU walks and emits
 them in the common JSON corpus format.  In particular, the compact
