@@ -229,7 +229,8 @@ sensitivity-ranked neighborhoods as the targeted GPU search.
 corpus without copying it into a temporary file.
 
 The nine best deletion-defect behaviors found in the n=14 snapshot corpus are
-archived in `candidates/n14_snapshot_best3_basins.json`. The six completed
-ten-position UNSAT searches are in `sat_results/`; each report includes the
-canonical SHA-256 of its candidate and the exact mutable interval, change
-bound, iteration count, and accumulated counterexample count.
+archived in `candidates/n14_snapshot_best3_basins.json`. Completed contiguous
+and sensitivity-ranked UNSAT searches are in `sat_results/`; each report
+includes the canonical SHA-256 of its candidate and the exact mutable
+interval, change bound, iteration count, and accumulated counterexample
+count.
