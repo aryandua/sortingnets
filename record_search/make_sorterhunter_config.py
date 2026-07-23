@@ -34,10 +34,23 @@ def main() -> int:
         default=[],
         help="repair comparator LEFT,RIGHT; may be repeated",
     )
+    parser.add_argument(
+        "--network-index",
+        type=int,
+        default=0,
+        help="zero-based network to select when the candidate file is a corpus",
+    )
     parser.add_argument("--seed", type=int, default=20260723)
     args = parser.parse_args()
 
-    network: List[Comparator] = load_networks(args.candidate, args.n)[0]
+    networks = load_networks(args.candidate, args.n)
+    if args.network_index < 0 or args.network_index >= len(networks):
+        raise SystemExit(
+            "network index {} is outside corpus of size {}".format(
+                args.network_index, len(networks)
+            )
+        )
+    network: List[Comparator] = list(networks[args.network_index])
     network.extend(args.append)
     verification = verify_scalar(args.n, network)
     if not verification["valid"]:
