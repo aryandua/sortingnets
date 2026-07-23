@@ -34,6 +34,9 @@ sample_policy() {
   prefix_mode="$5"
   perturb_probability="$6"
   beam_width="$7"
+  beam_actions="$8"
+  prefix_min="${9:-0}"
+  prefix_max="${10:-16}"
   output="${run_dir}/samples/${label}.json"
   near_output="${run_dir}/near/${label}.json"
   if [[ -e "${output}" ]]; then
@@ -50,13 +53,14 @@ sample_policy() {
     --episodes "${episodes}" \
     --max-steps 56 \
     --prefix-mode "${prefix_mode}" \
-    --prefix-max 16 \
+    --prefix-min "${prefix_min}" \
+    --prefix-max "${prefix_max}" \
     --prefix-perturb-probability "${perturb_probability}" \
     --epsilon "${epsilons[slot]}" \
     --temperature "${temperatures[slot]}" \
     --top-k 8 \
     --beam-width "${beam_width}" \
-    --beam-actions 4 \
+    --beam-actions "${beam_actions}" \
     --device cuda \
     --log-every 16 \
     --seed "$((219268642 + salt * 7919 + slot * 101))"
@@ -93,13 +97,28 @@ for milestone in 5 10 15 20 25 30; do
   fi
   sample_policy \
     "milestone_${milestone}" "${slot}" 16 "${milestone}" \
-    "${prefix_mode}" "${perturb_probability}" 64
+    "${prefix_mode}" "${perturb_probability}" 64 4
+
+  # The demonstrations include every prefix of every parent.  Systematically
+  # preserve deep prefixes and ask the Q policy whether each known
+  # six-to-eight-comparator tail has a shorter replacement.  The grid begins
+  # at cut 54 and descends so even an interrupted milestone covers all
+  # parents in the most record-relevant suffix neighborhoods first.
+  if [[ "${milestone}" -ge 10 ]]; then
+    parent_count=379
+    prefix_min=48
+    prefix_max=54
+    episodes=$((parent_count * (prefix_max - prefix_min + 1)))
+    sample_policy \
+      "deep_suffix_${milestone}" 0 "${episodes}" "$((500 + milestone))" \
+      parent-grid 0 64 8 "${prefix_min}" "${prefix_max}"
+  fi
 done
 
 run=0
 while true; do
   slot=$((run % ${#epsilons[@]}))
   sample_policy \
-    "run_${run}" "${slot}" 256 "$((1000 + run))" mixed 0.75 1
+    "run_${run}" "${slot}" 256 "$((1000 + run))" mixed 0.75 1 4
   run=$((run + 1))
 done

@@ -28,6 +28,11 @@ size-56 parents and their wire mirrors rather than relearning valid
 trajectories from a uniformly random policy. Its mixed rollouts combine the
 thesis's arbitrary fixed-prefix robustness test with perturbed parent prefixes;
 every claimed success crosses the independent scalar verifier.
+At each training milestone, a deterministic deep-prefix grid also preserves
+48 through 54 comparators of every parent and performs batched Q-guided beam
+completion.  This directly asks whether the demonstrated six-to-eight
+comparator suffixes can be replaced within the 55-comparator record target,
+while still allowing the learned policy to splice onto a different suffix.
 
 `build_q_extension_templates.py` also turns the 138 Q-generated n=14/51
 networks into n=15/55 symbolic templates by inserting four unconstrained

@@ -465,6 +465,7 @@ def initial_prefix(
     parents: Sequence[Network],
     comparators: Sequence[Comparator],
     rng: np.random.Generator,
+    prefix_min: int,
     prefix_max: int,
     perturb_probability: float,
 ) -> list[Comparator]:
@@ -477,13 +478,23 @@ def initial_prefix(
             comparators[episode % action_count],
         ]
     if selected_mode == "random":
-        length = int(rng.integers(prefix_max + 1))
+        length = int(rng.integers(prefix_min, prefix_max + 1))
         return [
             comparators[int(rng.integers(action_count))]
             for _ in range(length)
         ]
-    parent = parents[int(rng.integers(len(parents)))]
-    length = int(rng.integers(min(prefix_max, len(parent)) + 1))
+    if selected_mode == "parent-grid":
+        parent = parents[episode % len(parents)]
+        maximum = min(prefix_max, len(parent))
+        span = maximum - prefix_min + 1
+        # Sweep from the deepest prefix down.  This tests the cheapest and
+        # most constrained suffix replacements first, and makes partial runs
+        # useful even when a large grid is interrupted.
+        length = maximum - ((episode // len(parents)) % span)
+    else:
+        parent = parents[int(rng.integers(len(parents)))]
+        maximum = min(prefix_max, len(parent))
+        length = int(rng.integers(prefix_min, maximum + 1))
     prefix = list(parent[:length])
     if prefix and rng.random() < perturb_probability:
         prefix[int(rng.integers(len(prefix)))] = comparators[
@@ -582,6 +593,7 @@ def sample_policy(args: argparse.Namespace) -> int:
             parents,
             comparators,
             rng,
+            args.prefix_min,
             args.prefix_max,
             args.prefix_perturb_probability,
         )
@@ -782,9 +794,10 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--max-steps", type=int, default=56)
     sample.add_argument(
         "--prefix-mode",
-        choices=("fixed2", "parent", "random", "mixed"),
+        choices=("fixed2", "parent", "parent-grid", "random", "mixed"),
         default="mixed",
     )
+    sample.add_argument("--prefix-min", type=int, default=0)
     sample.add_argument("--prefix-max", type=int, default=12)
     sample.add_argument(
         "--prefix-perturb-probability",
@@ -805,4 +818,12 @@ def parse_args() -> argparse.Namespace:
 
 if __name__ == "__main__":
     arguments = parse_args()
+    if (
+        arguments.command == "sample"
+        and (
+            arguments.prefix_min < 0
+            or arguments.prefix_min > arguments.prefix_max
+        )
+    ):
+        raise SystemExit("--prefix-min must be between zero and --prefix-max")
     raise SystemExit(arguments.function(arguments))
