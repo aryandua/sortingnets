@@ -207,6 +207,10 @@ python3 sat_repair.py run/best_candidate.json repaired.json \
   --report window-16-24.json
 ```
 
+`--mutable-positions 0,8,9,14,21,26,31,32,36,40` instead makes only those
+noncontiguous positions symbolic, allowing the exact solver to check the same
+sensitivity-ranked neighborhoods as the targeted GPU search.
+
 The nine best deletion-defect behaviors found in the n=14 snapshot corpus are
 archived in `candidates/n14_snapshot_best3_basins.json`. The six completed
 ten-position UNSAT searches are in `sat_results/`; each report includes the

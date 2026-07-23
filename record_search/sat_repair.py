@@ -67,18 +67,33 @@ class SatRepairProblem:
         max_changes: int,
         mutable_start: int,
         mutable_stop: int,
+        mutable_positions: Sequence[int] | None,
         solver_name: str,
     ) -> None:
-        if (
-            mutable_start < 0
-            or mutable_stop < mutable_start
-            or mutable_stop > len(original)
-        ):
-            raise ValueError("mutable range is outside the network")
+        if mutable_positions is None:
+            if (
+                mutable_start < 0
+                or mutable_stop < mutable_start
+                or mutable_stop > len(original)
+            ):
+                raise ValueError("mutable range is outside the network")
+            selected_positions = tuple(range(mutable_start, mutable_stop))
+        else:
+            selected_positions = tuple(sorted(set(mutable_positions)))
+            if (
+                len(selected_positions) != len(mutable_positions)
+                or not selected_positions
+                or selected_positions[0] < 0
+                or selected_positions[-1] >= len(original)
+            ):
+                raise ValueError("mutable positions are invalid")
+            mutable_start = selected_positions[0]
+            mutable_stop = selected_positions[-1] + 1
         self.n = n
         self.original = list(original)
         self.mutable_start = mutable_start
         self.mutable_stop = mutable_stop
+        self.mutable_positions = selected_positions
         self.comparators, pair_to_id = comparator_table(n)
         self.pool = IDPool(start_from=1)
         self.solver = Solver(name=solver_name)
@@ -86,7 +101,7 @@ class SatRepairProblem:
         self.constrained_inputs: Set[int] = set()
 
         changed_literals: List[int] = []
-        for position in range(mutable_start, mutable_stop):
+        for position in selected_positions:
             choices = [
                 self.pool.id(("select", position, comparator))
                 for comparator in range(len(self.comparators))
@@ -164,7 +179,7 @@ class SatRepairProblem:
 
         for position in range(self.mutable_start, len(self.original)):
             output = self._new_state(value, position + 1)
-            if position < self.mutable_stop:
+            if position in self.selections:
                 choices = self.selections[position]
                 for wire in range(self.n):
                     incident_choices: List[int] = []
@@ -232,7 +247,7 @@ class SatRepairProblem:
             return "unsat", []
         model = set(literal for literal in self.solver.get_model() if literal > 0)
         network = list(self.original)
-        for position in range(self.mutable_start, self.mutable_stop):
+        for position in self.mutable_positions:
             choices = self.selections[position]
             selected = [
                 identifier
@@ -261,6 +276,10 @@ def main() -> int:
         type=int,
         help="exclusive end of mutable range; defaults to network length",
     )
+    parser.add_argument(
+        "--mutable-positions",
+        help="comma-separated positions; overrides the contiguous range",
+    )
     parser.add_argument("--counterexamples", type=int, default=32)
     parser.add_argument("--iterations", type=int, default=100)
     parser.add_argument("--solver", default="cadical195")
@@ -272,9 +291,23 @@ def main() -> int:
     args = parser.parse_args()
 
     original = load_networks(args.candidate, args.n)[0]
+    mutable_positions = None
+    if args.mutable_positions is not None:
+        try:
+            mutable_positions = [
+                int(field) for field in args.mutable_positions.split(",")
+            ]
+        except ValueError as error:
+            raise SystemExit(
+                "--mutable-positions must contain integers"
+            ) from error
     mutable_stop = (
         len(original) if args.mutable_stop is None else args.mutable_stop
     )
+    mutable_start = args.mutable_start
+    if mutable_positions:
+        mutable_start = min(mutable_positions)
+        mutable_stop = max(mutable_positions) + 1
     initial = verify_scalar(args.n, original)
     if initial["valid"]:
         raise SystemExit("candidate is already valid")
@@ -298,8 +331,9 @@ def main() -> int:
                 "failing_input_count"
             ],
             "max_changes": args.max_changes,
-            "mutable_start": args.mutable_start,
+            "mutable_start": mutable_start,
             "mutable_stop": mutable_stop,
+            "mutable_positions": mutable_positions,
             "iterations": iteration,
             "constrained_input_count": constrained,
         }
@@ -310,8 +344,9 @@ def main() -> int:
         args.n,
         original,
         args.max_changes,
-        args.mutable_start,
+        mutable_start,
         mutable_stop,
+        mutable_positions,
         args.solver,
     )
     try:
