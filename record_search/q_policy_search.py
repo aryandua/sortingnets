@@ -1,0 +1,698 @@
+#!/usr/bin/env python3
+"""Warm-start a set-valued Q policy and use it to complete sorting networks."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+from pathlib import Path
+from typing import Iterable, Sequence, Tuple
+
+import numpy as np
+import torch
+from torch import nn
+
+from verifier import load_networks, score_bit_parallel, verify_scalar
+
+Comparator = Tuple[int, int]
+Network = Tuple[Comparator, ...]
+
+
+def comparator_table(n: int) -> list[Comparator]:
+    return [
+        (left, right)
+        for left in range(n)
+        for right in range(left + 1, n)
+    ]
+
+
+def apply_comparator(
+    state: np.ndarray, comparator: Comparator
+) -> np.ndarray:
+    left, right = comparator
+    swap = (((state >> left) & 1) == 0) & (
+        ((state >> right) & 1) == 1
+    )
+    if not np.any(swap):
+        return state
+    output = state.copy()
+    output[swap] ^= (1 << left) | (1 << right)
+    return np.unique(output)
+
+
+def sorted_state(n: int, state: np.ndarray) -> bool:
+    return len(state) == n + 1 and bool(
+        np.all((state & (state + 1)) == 0)
+    )
+
+
+def mirror_network(n: int, network: Sequence[Comparator]) -> Network:
+    return tuple(
+        (n - 1 - right, n - 1 - left) for left, right in network
+    )
+
+
+def commute_variant(
+    network: Sequence[Comparator], rng: random.Random, attempts: int
+) -> Network:
+    variant = list(network)
+    for _ in range(attempts):
+        position = rng.randrange(len(variant) - 1)
+        first = variant[position]
+        second = variant[position + 1]
+        if set(first).isdisjoint(second):
+            variant[position], variant[position + 1] = second, first
+    return tuple(variant)
+
+
+def network_sha256(network: Sequence[Comparator]) -> str:
+    encoded = json.dumps(
+        [list(comparator) for comparator in network],
+        separators=(",", ":"),
+    ).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+class SetQNetwork(nn.Module):
+    """The thesis mean-pooled Q-network with fused variable-length pooling."""
+
+    def __init__(
+        self,
+        n: int,
+        embed_dim: int,
+        hidden_dims: Sequence[int],
+    ):
+        super().__init__()
+        self.n = n
+        self.embed_dim = embed_dim
+        self.hidden_dims = list(hidden_dims)
+        self.embedding = nn.EmbeddingBag(
+            (1 << n) + 1,
+            embed_dim,
+            mode="mean",
+            sparse=True,
+        )
+        layers: list[nn.Module] = []
+        width = embed_dim
+        for hidden in hidden_dims:
+            layers.extend((nn.Linear(width, hidden), nn.ReLU()))
+            width = hidden
+        self.mlp = nn.Sequential(*layers) if layers else nn.Identity()
+        self.linear_proj = nn.Linear(width, math.comb(n, 2))
+
+    def forward(
+        self, tokens: torch.Tensor, offsets: torch.Tensor
+    ) -> torch.Tensor:
+        pooled = self.embedding(tokens, offsets)
+        return self.linear_proj(self.mlp(pooled))
+
+
+def verified_parent_networks(
+    paths: Iterable[Path],
+    n: int,
+    length: int,
+    scalar: bool = False,
+) -> list[Network]:
+    unique = set()
+    for path in paths:
+        for network in load_networks(path, n):
+            candidate = tuple(network)
+            if len(candidate) != length:
+                raise RuntimeError(
+                    f"{path} contains a length-{len(candidate)} network"
+                )
+            score = score_bit_parallel(n, candidate)
+            if not score["valid"]:
+                raise RuntimeError(f"{path} contains an invalid network")
+            if scalar and not verify_scalar(n, candidate)["valid"]:
+                raise RuntimeError(
+                    f"{path} fails independent scalar verification"
+                )
+            unique.add(candidate)
+    return sorted(unique)
+
+
+def build_demonstrations(args: argparse.Namespace) -> int:
+    parents = verified_parent_networks(
+        args.parents,
+        args.n,
+        args.parent_length,
+        args.scalar_parents,
+    )
+    if args.source_count:
+        parents = parents[: args.source_count]
+    rng = random.Random(args.seed)
+    variants = set()
+    for parent in parents:
+        for orientation in (parent, mirror_network(args.n, parent)):
+            variants.add(orientation)
+            for _ in range(args.commuted_variants):
+                variants.add(
+                    commute_variant(
+                        orientation,
+                        rng,
+                        args.commutation_attempts,
+                    )
+                )
+
+    comparators = comparator_table(args.n)
+    comparator_ids = {
+        comparator: identifier
+        for identifier, comparator in enumerate(comparators)
+    }
+    state_dtype = np.uint16 if args.n <= 15 else np.uint32
+    initial = np.arange(1 << args.n, dtype=state_dtype)
+    chunks = []
+    offsets = [0]
+    actions = []
+    returns = []
+    trajectories = []
+
+    for network in sorted(variants):
+        state = initial
+        first_sample = len(actions)
+        for position, comparator in enumerate(network):
+            chunks.append(state)
+            offsets.append(offsets[-1] + len(state))
+            actions.append(comparator_ids[comparator])
+            returns.append(-(len(network) - position))
+            state = apply_comparator(state, comparator)
+        if not sorted_state(args.n, state):
+            raise RuntimeError("demonstration stopped before a sorted state")
+        trajectories.append((first_sample, len(network)))
+
+    flat_states = np.concatenate(chunks)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(
+        args.output,
+        states=flat_states,
+        offsets=np.asarray(offsets, dtype=np.uint64),
+        actions=np.asarray(actions, dtype=np.uint16),
+        returns=np.asarray(returns, dtype=np.float32),
+        trajectories=np.asarray(trajectories, dtype=np.uint32),
+        n=np.asarray([args.n], dtype=np.uint8),
+        parent_length=np.asarray(
+            [args.parent_length], dtype=np.uint16
+        ),
+    )
+    print(
+        "parents={} variants={} transitions={} state_tokens={} "
+        "dataset_mib={:.1f} output={}".format(
+            len(parents),
+            len(variants),
+            len(actions),
+            len(flat_states),
+            args.output.stat().st_size / (1024 * 1024),
+            args.output,
+        ),
+        flush=True,
+    )
+    return 0
+
+
+def pack_samples(
+    states: np.ndarray,
+    offsets: np.ndarray,
+    indices: np.ndarray,
+    device: torch.device,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    pieces = [
+        states[offsets[index] : offsets[index + 1]]
+        for index in indices
+    ]
+    lengths = np.fromiter(
+        (len(piece) for piece in pieces),
+        dtype=np.int64,
+        count=len(pieces),
+    )
+    batch_offsets = np.zeros(len(pieces), dtype=np.int64)
+    if len(pieces) > 1:
+        batch_offsets[1:] = np.cumsum(lengths[:-1])
+    tokens = np.concatenate(pieces).astype(np.int64, copy=False)
+    return (
+        torch.as_tensor(tokens, device=device, dtype=torch.long),
+        torch.as_tensor(
+            batch_offsets, device=device, dtype=torch.long
+        ),
+    )
+
+
+def save_model(
+    path: Path,
+    model: SetQNetwork,
+    embedding_optimizer: torch.optim.Optimizer,
+    dense_optimizer: torch.optim.Optimizer,
+    epoch: int,
+    args: argparse.Namespace,
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(
+        {
+            "n": model.n,
+            "embed_dim": model.embed_dim,
+            "hidden_dims": model.hidden_dims,
+            "model_state_dict": model.state_dict(),
+            "embedding_optimizer_state_dict":
+                embedding_optimizer.state_dict(),
+            "dense_optimizer_state_dict":
+                dense_optimizer.state_dict(),
+            "epoch": epoch,
+            "source_dataset": str(args.dataset),
+        },
+        path,
+    )
+
+
+def train_policy(args: argparse.Namespace) -> int:
+    device = torch.device(args.device)
+    data = np.load(args.dataset, mmap_mode="r")
+    n = int(data["n"][0])
+    states = data["states"]
+    offsets = data["offsets"]
+    actions = data["actions"]
+    returns = data["returns"]
+    hidden_dims = [int(value) for value in args.hidden_dims.split(",")]
+    model = SetQNetwork(n, args.embed_dim, hidden_dims).to(device)
+    embedding_optimizer = torch.optim.SparseAdam(
+        model.embedding.parameters(), lr=args.learning_rate
+    )
+    dense_parameters = list(model.mlp.parameters()) + list(
+        model.linear_proj.parameters()
+    )
+    dense_optimizer = torch.optim.AdamW(
+        dense_parameters, lr=args.learning_rate
+    )
+    first_epoch = 1
+    if args.resume:
+        checkpoint = torch.load(args.resume, map_location=device)
+        model.load_state_dict(checkpoint["model_state_dict"])
+        if "embedding_optimizer_state_dict" in checkpoint:
+            embedding_optimizer.load_state_dict(
+                checkpoint["embedding_optimizer_state_dict"]
+            )
+        if "dense_optimizer_state_dict" in checkpoint:
+            dense_optimizer.load_state_dict(
+                checkpoint["dense_optimizer_state_dict"]
+            )
+        first_epoch = int(checkpoint.get("epoch", 0)) + 1
+
+    rng = np.random.default_rng(args.seed)
+    all_indices = np.arange(len(actions))
+    for epoch in range(first_epoch, args.epochs + 1):
+        rng.shuffle(all_indices)
+        model.train()
+        total_loss = 0.0
+        total_correct = 0
+        total = 0
+        for start in range(0, len(all_indices), args.batch_size):
+            indices = all_indices[start : start + args.batch_size]
+            tokens, batch_offsets = pack_samples(
+                states, offsets, indices, device
+            )
+            targets = torch.as_tensor(
+                actions[indices].astype(np.int64),
+                device=device,
+            )
+            target_returns = torch.as_tensor(
+                returns[indices],
+                device=device,
+            )
+            embedding_optimizer.zero_grad(set_to_none=True)
+            dense_optimizer.zero_grad(set_to_none=True)
+            with torch.autocast(
+                device_type=device.type,
+                dtype=torch.bfloat16,
+                enabled=device.type == "cuda",
+            ):
+                q_values = model(tokens, batch_offsets)
+                chosen = q_values.gather(
+                    1, targets.unsqueeze(1)
+                ).squeeze(1)
+                return_loss = nn.functional.smooth_l1_loss(
+                    chosen.float(), target_returns
+                )
+                policy_loss = nn.functional.cross_entropy(
+                    q_values.float(), targets
+                )
+                loss = return_loss + args.policy_weight * policy_loss
+            loss.backward()
+            nn.utils.clip_grad_norm_(dense_parameters, args.grad_clip)
+            embedding_optimizer.step()
+            dense_optimizer.step()
+            total_loss += float(loss.item()) * len(indices)
+            total_correct += int(
+                (q_values.argmax(dim=1) == targets).sum().item()
+            )
+            total += len(indices)
+
+        print(
+            "epoch={} loss={:.6f} demonstration_accuracy={:.4f}".format(
+                epoch, total_loss / total, total_correct / total
+            ),
+            flush=True,
+        )
+        if epoch % args.save_every == 0 or epoch == args.epochs:
+            save_model(
+                args.output_dir / f"checkpoint_epoch{epoch}.pt",
+                model,
+                embedding_optimizer,
+                dense_optimizer,
+                epoch,
+                args,
+            )
+        save_model(
+            args.output_dir / "latest.pt",
+            model,
+            embedding_optimizer,
+            dense_optimizer,
+            epoch,
+            args,
+        )
+    return 0
+
+
+def load_model(
+    path: Path, device: torch.device
+) -> tuple[SetQNetwork, dict]:
+    checkpoint = torch.load(path, map_location=device)
+    model = SetQNetwork(
+        int(checkpoint["n"]),
+        int(checkpoint["embed_dim"]),
+        checkpoint["hidden_dims"],
+    ).to(device)
+    model.load_state_dict(checkpoint["model_state_dict"])
+    model.eval()
+    return model, checkpoint
+
+
+@torch.no_grad()
+def policy_values(
+    model: SetQNetwork, state: np.ndarray, device: torch.device
+) -> np.ndarray:
+    tokens = torch.as_tensor(
+        state.astype(np.int64, copy=False),
+        device=device,
+        dtype=torch.long,
+    )
+    offsets = torch.zeros(1, device=device, dtype=torch.long)
+    with torch.autocast(
+        device_type=device.type,
+        dtype=torch.bfloat16,
+        enabled=device.type == "cuda",
+    ):
+        values = model(tokens, offsets)[0]
+    return values.float().cpu().numpy()
+
+
+def choose_action(
+    values: np.ndarray,
+    rng: np.random.Generator,
+    epsilon: float,
+    temperature: float,
+    top_k: int,
+) -> int:
+    available = np.flatnonzero(np.isfinite(values))
+    if not len(available):
+        raise RuntimeError("no policy actions remain")
+    if rng.random() < epsilon:
+        return int(rng.choice(available))
+    if temperature <= 0:
+        return int(np.argmax(values))
+    top_k = min(top_k, len(available))
+    available_values = values[available]
+    top = available[
+        np.argpartition(available_values, -top_k)[-top_k:]
+    ]
+    logits = values[top] / temperature
+    weights = np.exp(logits - logits.max())
+    weights /= weights.sum()
+    return int(rng.choice(top, p=weights))
+
+
+def initial_prefix(
+    episode: int,
+    mode: str,
+    action_count: int,
+    parents: Sequence[Network],
+    comparators: Sequence[Comparator],
+    rng: np.random.Generator,
+    prefix_max: int,
+) -> list[Comparator]:
+    selected_mode = mode
+    if mode == "mixed":
+        selected_mode = "fixed2" if episode % 2 == 0 else "parent"
+    if selected_mode == "fixed2":
+        return [
+            comparators[(episode // action_count) % action_count],
+            comparators[episode % action_count],
+        ]
+    if selected_mode == "random":
+        length = int(rng.integers(prefix_max + 1))
+        return [
+            comparators[int(rng.integers(action_count))]
+            for _ in range(length)
+        ]
+    parent = parents[int(rng.integers(len(parents)))]
+    length = int(rng.integers(min(prefix_max, len(parent)) + 1))
+    prefix = list(parent[:length])
+    if prefix and rng.random() < 0.75:
+        prefix[int(rng.integers(len(prefix)))] = comparators[
+            int(rng.integers(action_count))
+        ]
+    return prefix
+
+
+def sample_policy(args: argparse.Namespace) -> int:
+    device = torch.device(args.device)
+    model, _ = load_model(args.checkpoint, device)
+    if model.n != args.n:
+        raise SystemExit("checkpoint n does not match --n")
+    parents = verified_parent_networks(
+        args.parents,
+        args.n,
+        args.parent_length,
+        args.scalar_parents,
+    )
+    comparators = comparator_table(args.n)
+    rng = np.random.default_rng(args.seed)
+    state_dtype = np.uint16 if args.n <= 15 else np.uint32
+    initial = np.arange(1 << args.n, dtype=state_dtype)
+    successes: dict[Network, dict] = {}
+    best_near = None
+    length_histogram: dict[int, int] = {}
+
+    for episode in range(args.episodes):
+        prefix = initial_prefix(
+            episode,
+            args.prefix_mode,
+            len(comparators),
+            parents,
+            comparators,
+            rng,
+            args.prefix_max,
+        )
+        network = []
+        state = initial
+        for comparator in prefix:
+            next_state = apply_comparator(state, comparator)
+            if not np.array_equal(next_state, state):
+                network.append(comparator)
+                state = next_state
+        while (
+            len(network) < args.max_steps
+            and not sorted_state(args.n, state)
+        ):
+            values = policy_values(model, state, device)
+            tried = set()
+            while True:
+                action = choose_action(
+                    values,
+                    rng,
+                    args.epsilon,
+                    args.temperature,
+                    min(args.top_k, len(values)),
+                )
+                if action in tried:
+                    values[action] = -np.inf
+                    continue
+                tried.add(action)
+                next_state = apply_comparator(
+                    state, comparators[action]
+                )
+                if (
+                    not np.array_equal(next_state, state)
+                    or len(tried) == len(values)
+                ):
+                    break
+                values[action] = -np.inf
+            network.append(comparators[action])
+            state = next_state
+
+        candidate = tuple(network)
+        if sorted_state(args.n, state):
+            scalar = verify_scalar(args.n, candidate)
+            if not scalar["valid"]:
+                raise RuntimeError("policy/environment verifier disagreement")
+            successes.setdefault(
+                candidate,
+                {
+                    "n": args.n,
+                    "length": len(candidate),
+                    "valid": True,
+                    "source": "Q-policy completion",
+                    "candidate_sha256": network_sha256(candidate),
+                    "actions": [list(action) for action in candidate],
+                },
+            )
+            length_histogram[len(candidate)] = (
+                length_histogram.get(len(candidate), 0) + 1
+            )
+            if len(candidate) <= args.record_length:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(
+                    json.dumps(
+                        sorted(
+                            successes.values(),
+                            key=lambda item: (
+                                item["length"],
+                                item["actions"],
+                            ),
+                        ),
+                        indent=2,
+                    )
+                    + "\n"
+                )
+                print(
+                    f"RECORD CANDIDATE FOUND episode={episode} "
+                    f"length={len(candidate)} hash={network_sha256(candidate)}",
+                    flush=True,
+                )
+                return 10
+        else:
+            score = score_bit_parallel(args.n, candidate)
+            objective = (
+                score["failing_input_count"],
+                score["inversion_events"],
+            )
+            if best_near is None or objective < best_near[0]:
+                best_near = (objective, candidate, score)
+        if (episode + 1) % args.log_every == 0:
+            print(
+                "episode={} unique_successes={} lengths={} best_near={}".format(
+                    episode + 1,
+                    len(successes),
+                    sorted(length_histogram.items()),
+                    None if best_near is None else best_near[0],
+                ),
+                flush=True,
+            )
+
+    output = sorted(
+        successes.values(),
+        key=lambda item: (item["length"], item["actions"]),
+    )
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(output, indent=2) + "\n")
+    if best_near is not None and args.near_output:
+        objective, candidate, score = best_near
+        args.near_output.parent.mkdir(parents=True, exist_ok=True)
+        args.near_output.write_text(
+            json.dumps(
+                {
+                    "n": args.n,
+                    "length": len(candidate),
+                    "valid": False,
+                    "source": "best Q-policy incomplete rollout",
+                    "candidate_sha256": network_sha256(candidate),
+                    "failing_inputs": verify_scalar(
+                        args.n, candidate
+                    )["failing_inputs"],
+                    "inversion_events": score["inversion_events"],
+                    "actions": [list(action) for action in candidate],
+                },
+                indent=2,
+            )
+            + "\n"
+        )
+    print(
+        "episodes={} unique_successes={} lengths={} best_near={} output={}".format(
+            args.episodes,
+            len(successes),
+            sorted(length_histogram.items()),
+            None if best_near is None else best_near[0],
+            args.output,
+        ),
+        flush=True,
+    )
+    return 0
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    build = subparsers.add_parser("build-demonstrations")
+    build.add_argument("output", type=Path)
+    build.add_argument("parents", nargs="+", type=Path)
+    build.add_argument("--n", type=int, required=True)
+    build.add_argument("--parent-length", type=int, required=True)
+    build.add_argument("--commuted-variants", type=int, default=3)
+    build.add_argument("--commutation-attempts", type=int, default=256)
+    build.add_argument(
+        "--source-count",
+        type=int,
+        help="optional deterministic limit for smoke tests",
+    )
+    build.add_argument("--scalar-parents", action="store_true")
+    build.add_argument("--seed", type=int, default=20260723)
+    build.set_defaults(function=build_demonstrations)
+
+    train = subparsers.add_parser("train")
+    train.add_argument("dataset", type=Path)
+    train.add_argument("output_dir", type=Path)
+    train.add_argument("--device", default="cuda")
+    train.add_argument("--embed-dim", type=int, default=384)
+    train.add_argument("--hidden-dims", default="512,512")
+    train.add_argument("--epochs", type=int, default=20)
+    train.add_argument("--save-every", type=int, default=5)
+    train.add_argument("--batch-size", type=int, default=64)
+    train.add_argument("--learning-rate", type=float, default=3e-4)
+    train.add_argument("--policy-weight", type=float, default=1.0)
+    train.add_argument("--grad-clip", type=float, default=10.0)
+    train.add_argument("--resume", type=Path)
+    train.add_argument("--seed", type=int, default=20260723)
+    train.set_defaults(function=train_policy)
+
+    sample = subparsers.add_parser("sample")
+    sample.add_argument("checkpoint", type=Path)
+    sample.add_argument("output", type=Path)
+    sample.add_argument("parents", nargs="+", type=Path)
+    sample.add_argument("--near-output", type=Path)
+    sample.add_argument("--n", type=int, required=True)
+    sample.add_argument("--parent-length", type=int, required=True)
+    sample.add_argument("--scalar-parents", action="store_true")
+    sample.add_argument("--record-length", type=int, required=True)
+    sample.add_argument("--episodes", type=int, default=1024)
+    sample.add_argument("--max-steps", type=int, default=56)
+    sample.add_argument(
+        "--prefix-mode",
+        choices=("fixed2", "parent", "random", "mixed"),
+        default="mixed",
+    )
+    sample.add_argument("--prefix-max", type=int, default=12)
+    sample.add_argument("--epsilon", type=float, default=0.05)
+    sample.add_argument("--temperature", type=float, default=0.15)
+    sample.add_argument("--top-k", type=int, default=8)
+    sample.add_argument("--device", default="cuda")
+    sample.add_argument("--log-every", type=int, default=25)
+    sample.add_argument("--seed", type=int, default=20260723)
+    sample.set_defaults(function=sample_policy)
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    arguments = parse_args()
+    raise SystemExit(arguments.function(arguments))

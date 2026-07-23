@@ -1,0 +1,72 @@
+#!/bin/bash
+set -euo pipefail
+
+utils=/opt/supervisor-scripts/utils
+. "${utils}/environment.sh"
+
+repo_dir=/workspace/sortingnets-record-search
+search_dir="${repo_dir}/record_search"
+python_bin="${repo_dir}/.venv-rl/bin/python"
+run_dir="${search_dir}/n15_q_policy"
+dataset="${run_dir}/n15_demonstrations.npz"
+model_dir="${run_dir}/model"
+mkdir -p "${run_dir}/samples" "${run_dir}/near"
+cd "${repo_dir}"
+
+if [[ ! -s "${dataset}" ]]; then
+  "${python_bin}" record_search/q_policy_search.py \
+    build-demonstrations "${dataset}" \
+    record_search/seeds/n15_multilevel_56.json \
+    --n 15 \
+    --parent-length 56 \
+    --commuted-variants 0 \
+    --seed 217268642
+fi
+
+train_args=(
+  "${dataset}"
+  "${model_dir}"
+  --device cuda
+  --embed-dim 512
+  --hidden-dims 512,512
+  --epochs 30
+  --save-every 5
+  --batch-size 64
+  --learning-rate 0.0003
+  --policy-weight 1.0
+  --seed 218268642
+)
+if [[ -s "${model_dir}/latest.pt" ]]; then
+  train_args+=(--resume "${model_dir}/latest.pt")
+fi
+"${python_bin}" record_search/q_policy_search.py train "${train_args[@]}"
+
+epsilons=(0 0.02 0.05 0.10)
+temperatures=(0 0.05 0.15 0.30)
+run=0
+while true; do
+  slot=$((run % ${#epsilons[@]}))
+  output="${run_dir}/samples/run_${run}.json"
+  near_output="${run_dir}/near/run_${run}.json"
+  if [[ ! -e "${output}" ]]; then
+    "${python_bin}" record_search/q_policy_search.py sample \
+      "${model_dir}/latest.pt" \
+      "${output}" \
+      record_search/seeds/n15_multilevel_56.json \
+      --near-output "${near_output}" \
+      --n 15 \
+      --parent-length 56 \
+      --record-length 55 \
+      --episodes 256 \
+      --max-steps 56 \
+      --prefix-mode mixed \
+      --prefix-max 16 \
+      --epsilon "${epsilons[slot]}" \
+      --temperature "${temperatures[slot]}" \
+      --top-k 8 \
+      --device cuda \
+      --log-every 16 \
+      --seed "$((219268642 + run * 7919))"
+  fi
+  run=$((run + 1))
+done

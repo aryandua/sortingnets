@@ -17,6 +17,24 @@ A valid n=13 result would meet the lower bound; a valid n=14 result would lower
 its upper bound. The n=15 target provides another independent opportunity to
 lower an upper bound, as does the n=16 target.
 
+## Q-policy search
+
+`q_policy_search.py` carries the thesis's learned set-state representation and
+MLP Q head to n=15. It replaces padded embedding tensors with a fused
+`EmbeddingBag` mean and sparse embedding updates, preserving the model while
+removing the dominant memory-bandwidth and optimizer costs identified in the
+thesis. The policy is warm-started from every prefix of all 379 verified
+size-56 parents and their wire mirrors rather than relearning valid
+trajectories from a uniformly random policy. Its mixed rollouts combine the
+thesis's arbitrary fixed-prefix robustness test with perturbed parent prefixes;
+every claimed success crosses the independent scalar verifier.
+
+`build_q_extension_templates.py` also turns the 138 Q-generated n=14/51
+networks into n=15/55 symbolic templates by inserting four unconstrained
+comparators at reproducible boundary patterns. The SAT queue checks these
+templates directly, so the earlier policy contributes to a record-length
+search even though its original episode-70k checkpoint is unavailable.
+
 ## Correctness boundary
 
 Every GPU fitness evaluation checks all `2**n` Boolean inputs (8,192 for n=13
@@ -100,6 +118,7 @@ Useful options:
 --parent-contract-samples N stochastic two-delete/one-insert probes per parent
 --parent-guided-samples N defect-guided repairs per frontier child
 --parent-broad-every N schedule a 4-to-24-mutation parent escape
+--parent-archive-failures N retain and guide from defects up to this score
 --contract-block N      exact contiguous N-to-(N-1) contraction scan
 --objective MODE        failures (default) or inversions
 ```
@@ -111,11 +130,12 @@ neighborhood that is too awkward for a general SAT solver practical on the
 A100. Explicit positions can be ranked by their best one-change score to
 concentrate the enumeration on the candidate's sensitive comparators.
 
-`gpu_parent_walk_n14` is compiled at length 51 and uses an internal identity
-symbol to score a one-comparator deletion with the same kernel. Its
-`--parent-walk` mode keeps only exhaustively valid size-51 mutations, tests
+The parent-walk binaries are compiled one comparator above their corresponding
+record targets and use an internal identity symbol to score a one-comparator
+deletion with the same kernel. Their
+`--parent-walk` mode keeps only exhaustively valid parent mutations, tests
 every deletion from each newly accepted mirror-canonical parent, and retains
-a diverse size-50 deletion frontier. This moves the search globally across
+a diverse one-comparator-shorter frontier. This moves the search globally across
 the valid parent manifold instead of repeatedly editing only one invalid
 child. `run_parent_walk_a100.sh` reconstructs its 6,674 verified starting
 parents from the tracked unified score-three corpus when necessary, so the
@@ -154,6 +174,10 @@ A later consolidated parent snapshot contributes 194 more scalar-verified
 genotypes in the same already-known 132 masks and 5,582 valid insertions.
 These corpora are archived for reproducibility, while new compute moves to
 the less saturated n=15 target.
+`gpu_parent_walk_n15` applies the same exact valid-parent strategy at size 56.
+It starts from all 379 verified multilevel n=15 parents and tests size-55
+deletions plus guided and stochastic contractions while the Q-policy pipeline
+learns completions from those trajectories.
 
 The contraction mode takes valid source networks one comparator longer than
 the target and exhaustively replaces every contiguous block of `N`

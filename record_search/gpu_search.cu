@@ -42,7 +42,6 @@ constexpr int kComparatorCount = kInputs * (kInputs - 1) / 2;
 // resulting target-length child.
 constexpr int kIdentityComparator = kComparatorCount;
 constexpr int kComparatorAlphabetSize = kComparatorCount + 1;
-constexpr std::uint32_t kParentArchiveFailures = 3;
 constexpr int kThreads = kWords;
 constexpr int kWarps = (kThreads + 31) / 32;
 
@@ -99,6 +98,7 @@ struct Options {
   std::size_t parent_contract_samples = 0;
   std::size_t parent_guided_samples = 0;
   std::uint64_t parent_broad_every = 0;
+  std::uint32_t parent_archive_failures = 3;
 };
 
 std::array<std::uint8_t, kComparatorAlphabetSize> g_left{};
@@ -1412,7 +1412,7 @@ void scan_parent_deletions(
     for (std::size_t index = 0;
          index < evaluated_batch.first.size(); ++index) {
       if (evaluated_batch.first[index].failing_inputs <=
-          kParentArchiveFailures) {
+          options.parent_archive_failures) {
         const Individual archived{
             batch[index], evaluated_batch.first[index]};
         auto found = mask_archive.find(
@@ -2396,6 +2396,9 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--parent-broad-every") {
       options.parent_broad_every = parse_u64(
           next_value(), "--parent-broad-every");
+    } else if (argument == "--parent-archive-failures") {
+      options.parent_archive_failures = static_cast<std::uint32_t>(
+          parse_u64(next_value(), "--parent-archive-failures"));
     } else if (argument == "--help" || argument == "-h") {
       std::cout
           << "Usage: gpu_search (--seeds FILE | --candidates FILE) "
@@ -2419,6 +2422,7 @@ Options parse_options(int argc, char** argv) {
           << "  --parent-contract-samples N\n"
           << "  --parent-guided-samples N\n"
           << "  --parent-broad-every N\n"
+          << "  --parent-archive-failures N\n"
           << "  --skip-radius1\n";
       std::exit(0);
     } else {
@@ -2455,7 +2459,8 @@ Options parse_options(int argc, char** argv) {
     }
   } else if (options.parent_contract_samples != 0 ||
              options.parent_guided_samples != 0 ||
-             options.parent_broad_every != 0) {
+             options.parent_broad_every != 0 ||
+             options.parent_archive_failures != 3) {
     throw std::runtime_error(
         "parent sampling options require --parent-walk");
   }
