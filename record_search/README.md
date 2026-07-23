@@ -225,6 +225,9 @@ radius-three repair and its mirror cover both exactly.
 The SAT-to-GPU island contributes four further failure masks not present in
 either the original 96-mask evolved archive or that expanded parent corpus;
 their sensitivity-ranked radius-three neighborhoods are queued separately.
+Its first broad reheat contributes ten more minimum-score masks; those exact
+radius-three neighborhoods are preserved in a separate corpus so earlier
+candidate indices remain stable.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.

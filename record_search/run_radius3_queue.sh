@@ -48,6 +48,18 @@ sat_hybrid_jobs=(
   "20|20|1,6,7,8,19,21,23,27,38,42"
   "26|26|0,3,5,10,12,17,23,26,32,42"
 )
+sat_reheat_jobs=(
+  "07|7|0,1,4,15,17,21,29,33,37,47"
+  "09|9|3,9,20,25,30,32,37,38,40,47"
+  "15|15|0,1,4,15,17,21,29,33,37,47"
+  "19|19|0,3,9,15,23,27,30,32,40,46"
+  "21|21|1,6,7,9,13,21,29,33,37,47"
+  "23|23|1,6,7,10,13,21,29,33,37,47"
+  "25|25|0,1,3,4,19,21,29,33,37,47"
+  "29|29|1,6,7,10,15,21,29,35,36,47"
+  "30|30|3,7,9,12,23,27,30,32,40,47"
+  "32|32|1,3,4,8,15,24,40,41,42,49"
+)
 
 child_pid=
 stop_child() {
@@ -271,4 +283,47 @@ for entry in "${sat_hybrid_jobs[@]}"; do
   echo "radius3 queue completed sat_hybrid=${label}"
 done
 
-echo "radius3 parent, evolved, equivalent, expanded-multilevel, and SAT-hybrid queues exhausted without a record"
+for entry in "${sat_reheat_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/sat_reheat_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue sat_reheat=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting sat_reheat=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/n14_sat_hybrid_reheat_best3_basins.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((151000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD sat_reheat=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed sat_reheat=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed sat_reheat=${label}"
+done
+
+echo "radius3 all queued basin families exhausted without a record"
