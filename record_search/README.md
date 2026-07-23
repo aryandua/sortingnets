@@ -232,6 +232,9 @@ their sensitivity-ranked radius-three neighborhoods are queued separately.
 Its first broad reheat contributes ten more minimum-score masks; those exact
 radius-three neighborhoods are preserved in a separate corpus so earlier
 candidate indices remain stable.
+A later reheat contributes one further minimum-score mask,
+`[2, 4096, 4098]`; its sensitivity-ranked ten-position radius-three
+neighborhood is queued independently.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.

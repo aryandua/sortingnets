@@ -60,6 +60,9 @@ sat_reheat_jobs=(
   "30|30|3,7,9,12,23,27,30,32,40,47"
   "32|32|1,3,4,8,15,24,40,41,42,49"
 )
+sat_reheat3_jobs=(
+  "19|19|0,1,5,6,19,21,29,34,37,47"
+)
 
 child_pid=
 stop_child() {
@@ -324,6 +327,49 @@ for entry in "${sat_reheat_jobs[@]}"; do
   fi
   touch "${completed}"
   echo "radius3 queue completed sat_reheat=${label}"
+done
+
+for entry in "${sat_reheat3_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/sat_reheat3_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue sat_reheat3=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting sat_reheat3=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/candidates/n14_sat_hybrid_reheat3_best3_basins.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((152000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD sat_reheat3=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed sat_reheat3=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed sat_reheat3=${label}"
 done
 
 echo "radius3 all queued basin families exhausted without a record"
