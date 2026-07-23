@@ -10,7 +10,7 @@ python_bin="${repo_dir}/.venv-rl/bin/python"
 run_dir="${search_dir}/n15_q_policy"
 dataset="${run_dir}/n15_demonstrations.npz"
 model_dir="${run_dir}/model"
-mkdir -p "${run_dir}/samples" "${run_dir}/near"
+mkdir -p "${run_dir}/samples" "${run_dir}/near" "${run_dir}/frontier"
 cd "${repo_dir}"
 
 if [[ ! -s "${dataset}" ]]; then
@@ -39,6 +39,7 @@ sample_policy() {
   prefix_max="${10:-16}"
   output="${run_dir}/samples/${label}.json"
   near_output="${run_dir}/near/${label}.json"
+  frontier_output="${run_dir}/frontier/${label}.json"
   if [[ -e "${output}" ]]; then
     return
   fi
@@ -47,6 +48,7 @@ sample_policy() {
     "${output}" \
     record_search/seeds/n15_multilevel_56.json \
     --near-output "${near_output}" \
+    --frontier-output "${frontier_output}" \
     --n 15 \
     --parent-length 56 \
     --record-length 55 \
@@ -61,6 +63,9 @@ sample_policy() {
     --top-k 8 \
     --beam-width "${beam_width}" \
     --beam-actions "${beam_actions}" \
+    --frontier-per-episode 8 \
+    --frontier-limit 4096 \
+    --frontier-save-every 128 \
     --device cuda \
     --log-every 16 \
     --seed "$((219268642 + salt * 7919 + slot * 101))"
@@ -106,12 +111,12 @@ for milestone in 5 10 15 20 25 30; do
   # parents in the most record-relevant suffix neighborhoods first.
   if [[ "${milestone}" -ge 10 ]]; then
     parent_count=379
-    prefix_min=48
-    prefix_max=54
-    episodes=$((parent_count * (prefix_max - prefix_min + 1)))
-    sample_policy \
-      "deep_suffix_${milestone}" 0 "${episodes}" "$((500 + milestone))" \
-      parent-grid 0 64 8 "${prefix_min}" "${prefix_max}"
+    for cut in 54 53 52 51 50 49 48; do
+      sample_policy \
+        "deep_suffix_${milestone}_cut_${cut}" 0 "${parent_count}" \
+        "$((500 + milestone * 10 + cut))" \
+        parent-grid 0 64 8 "${cut}" "${cut}"
+    done
   fi
 done
 

@@ -33,6 +33,10 @@ At each training milestone, a deterministic deep-prefix grid also preserves
 completion.  This directly asks whether the demonstrated six-to-eight
 comparator suffixes can be replaced within the 55-comparator record target,
 while still allowing the learned policy to splice onto a different suffix.
+Each cut is independently resumable, and the top record-length beam states
+are scored exactly and archived by failing-input mask so they can seed the
+fixed-length GPU and SAT repair stages instead of being discarded when the
+policy subsequently reaches a valid length-56 completion.
 
 `build_q_extension_templates.py` also turns the 138 Q-generated n=14/51
 networks into n=15/55 symbolic templates by inserting four unconstrained

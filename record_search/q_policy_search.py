@@ -512,7 +512,9 @@ def beam_complete(
     beam_width: int,
     beam_actions: int,
     device: torch.device,
-) -> tuple[Network, np.ndarray]:
+    capture_length: int | None = None,
+    capture_count: int = 0,
+) -> tuple[Network, np.ndarray, list[Network]]:
     state = initial_state
     effective_prefix = []
     for comparator in prefix:
@@ -521,6 +523,7 @@ def beam_complete(
             effective_prefix.append(comparator)
             state = next_state
     beam = [(0.0, tuple(effective_prefix), state)]
+    captured: list[Network] = []
     while beam and len(beam[0][1]) < max_steps:
         values_batch = batch_policy_values(
             model, [item[2] for item in beam], device
@@ -554,16 +557,26 @@ def beam_complete(
                 if old is None or next_score > old[0]:
                     expanded[key] = candidate
         if completed:
-            return max(completed, key=lambda item: item[0])[1:]
+            best = max(completed, key=lambda item: item[0])
+            return best[1], best[2], captured
         beam = sorted(
             expanded.values(),
             key=lambda item: item[0],
             reverse=True,
         )[:beam_width]
+        if (
+            capture_count > 0
+            and capture_length is not None
+            and beam
+            and len(beam[0][1]) == capture_length
+        ):
+            captured = [
+                item[1] for item in beam[:capture_count]
+            ]
     if not beam:
-        return tuple(effective_prefix), state
+        return tuple(effective_prefix), state, captured
     best = beam[0]
-    return best[1], best[2]
+    return best[1], best[2], captured
 
 
 def sample_policy(args: argparse.Namespace) -> int:
@@ -584,6 +597,56 @@ def sample_policy(args: argparse.Namespace) -> int:
     successes: dict[Network, dict] = {}
     best_near = None
     length_histogram: dict[int, int] = {}
+    frontier_by_mask: dict[int, tuple[tuple[int, int], Network, dict]] = {}
+
+    def retain_frontier(
+        candidate: Network, score: dict
+    ) -> None:
+        nonlocal best_near
+        objective = (
+            score["failing_input_count"],
+            score["inversion_events"],
+        )
+        if best_near is None or objective < best_near[0]:
+            best_near = (objective, candidate, score)
+        failure_mask = score["failure_mask"]
+        old = frontier_by_mask.get(failure_mask)
+        if old is None or (objective, candidate) < (old[0], old[1]):
+            frontier_by_mask[failure_mask] = (
+                objective,
+                candidate,
+                score,
+            )
+
+    def write_frontier() -> None:
+        if not args.frontier_output:
+            return
+        ordered = sorted(
+            frontier_by_mask.values(),
+            key=lambda item: (item[0], item[1]),
+        )[: args.frontier_limit]
+        output = []
+        for objective, candidate, _ in ordered:
+            output.append(
+                {
+                    "n": args.n,
+                    "length": len(candidate),
+                    "valid": False,
+                    "source": "Q-guided record-length beam frontier",
+                    "candidate_sha256": network_sha256(candidate),
+                    "failing_input_count": objective[0],
+                    "inversion_events": objective[1],
+                    "actions": [
+                        list(action) for action in candidate
+                    ],
+                }
+            )
+        args.frontier_output.parent.mkdir(
+            parents=True, exist_ok=True
+        )
+        args.frontier_output.write_text(
+            json.dumps(output, indent=2) + "\n"
+        )
 
     for episode in range(args.episodes):
         prefix = initial_prefix(
@@ -598,7 +661,7 @@ def sample_policy(args: argparse.Namespace) -> int:
             args.prefix_perturb_probability,
         )
         if args.beam_width > 1:
-            network, state = beam_complete(
+            network, state, captured = beam_complete(
                 model,
                 initial,
                 prefix,
@@ -607,7 +670,17 @@ def sample_policy(args: argparse.Namespace) -> int:
                 args.beam_width,
                 args.beam_actions,
                 device,
+                args.record_length,
+                args.frontier_per_episode,
             )
+            for frontier_candidate in captured:
+                frontier_score = score_bit_parallel(
+                    args.n, frontier_candidate
+                )
+                if not frontier_score["valid"]:
+                    retain_frontier(
+                        frontier_candidate, frontier_score
+                    )
         else:
             network = []
             state = initial
@@ -680,6 +753,7 @@ def sample_policy(args: argparse.Namespace) -> int:
                     )
                     + "\n"
                 )
+                write_frontier()
                 print(
                     f"RECORD CANDIDATE FOUND episode={episode} "
                     f"length={len(candidate)} hash={network_sha256(candidate)}",
@@ -688,22 +762,24 @@ def sample_policy(args: argparse.Namespace) -> int:
                 return 10
         else:
             score = score_bit_parallel(args.n, candidate)
-            objective = (
-                score["failing_input_count"],
-                score["inversion_events"],
-            )
-            if best_near is None or objective < best_near[0]:
-                best_near = (objective, candidate, score)
+            retain_frontier(candidate, score)
         if (episode + 1) % args.log_every == 0:
             print(
-                "episode={} unique_successes={} lengths={} best_near={}".format(
+                "episode={} unique_successes={} lengths={} "
+                "frontier_masks={} best_near={}".format(
                     episode + 1,
                     len(successes),
                     sorted(length_histogram.items()),
+                    len(frontier_by_mask),
                     None if best_near is None else best_near[0],
                 ),
                 flush=True,
             )
+            if (
+                args.frontier_save_every > 0
+                and (episode + 1) % args.frontier_save_every == 0
+            ):
+                write_frontier()
 
     output = sorted(
         successes.values(),
@@ -711,6 +787,7 @@ def sample_policy(args: argparse.Namespace) -> int:
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, indent=2) + "\n")
+    write_frontier()
     if best_near is not None and args.near_output:
         objective, candidate, score = best_near
         args.near_output.parent.mkdir(parents=True, exist_ok=True)
@@ -733,10 +810,12 @@ def sample_policy(args: argparse.Namespace) -> int:
             + "\n"
         )
     print(
-        "episodes={} unique_successes={} lengths={} best_near={} output={}".format(
+        "episodes={} unique_successes={} lengths={} frontier_masks={} "
+        "best_near={} output={}".format(
             args.episodes,
             len(successes),
             sorted(length_histogram.items()),
+            len(frontier_by_mask),
             None if best_near is None else best_near[0],
             args.output,
         ),
@@ -786,6 +865,7 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("output", type=Path)
     sample.add_argument("parents", nargs="+", type=Path)
     sample.add_argument("--near-output", type=Path)
+    sample.add_argument("--frontier-output", type=Path)
     sample.add_argument("--n", type=int, required=True)
     sample.add_argument("--parent-length", type=int, required=True)
     sample.add_argument("--scalar-parents", action="store_true")
@@ -809,6 +889,9 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--top-k", type=int, default=8)
     sample.add_argument("--beam-width", type=int, default=1)
     sample.add_argument("--beam-actions", type=int, default=4)
+    sample.add_argument("--frontier-per-episode", type=int, default=0)
+    sample.add_argument("--frontier-limit", type=int, default=4096)
+    sample.add_argument("--frontier-save-every", type=int, default=0)
     sample.add_argument("--device", default="cuda")
     sample.add_argument("--log-every", type=int, default=25)
     sample.add_argument("--seed", type=int, default=20260723)
