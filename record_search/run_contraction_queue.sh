@@ -57,7 +57,7 @@ run_contraction() {
   echo "contraction queue completed ${label}"
 }
 
-# This is 344 * 49 * 91^2 = 139,567,096 exact candidates. Mirrored
+# This is 344 * 49 * 91^2 = 139,584,536 exact candidates. Mirrored
 # sources need not be repeated because contraction commutes with mirroring.
 run_contraction \
   multilevel_3to2 \
