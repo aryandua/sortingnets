@@ -40,6 +40,14 @@ def main() -> int:
         default=0,
         help="zero-based network to select when the candidate file is a corpus",
     )
+    parser.add_argument("--escape-rate", type=int, default=1000)
+    parser.add_argument("--max-mutations", type=int, default=3)
+    parser.add_argument("--restart-rate", type=int, default=10000000)
+    parser.add_argument(
+        "--mutation-profile",
+        choices=("removal", "balanced"),
+        default="removal",
+    )
     parser.add_argument("--seed", type=int, default=20260723)
     args = parser.parse_args()
 
@@ -63,25 +71,48 @@ def main() -> int:
     serialized = ",".join(
         "({},{})".format(left, right) for left, right in network
     )
+    if min(
+        args.escape_rate,
+        args.max_mutations,
+        args.restart_rate,
+    ) < 0:
+        raise SystemExit("rates and maximum mutations must be non-negative")
+    if args.max_mutations == 0:
+        raise SystemExit("maximum mutations must be positive")
+    if args.mutation_profile == "balanced":
+        weights = (1, 1, 0, 1, 1, 1)
+    else:
+        weights = (8, 4, 1, 2, 4, 2)
     config = """\
 Ninputs={n}
 Symmetric=0
 RandomSeed={seed}
-EscapeRate=1000
+EscapeRate={escape_rate}
 ForceValidUphillStep=1
-MaxMutations=3
-WeigthRemovePair=8
-WeigthSwapPairs=4
-WeigthReplacePair=1
-WeightCrossPairs=2
-WeightSwapIntersectingPairs=4
-WeightReplaceHalfPair=2
+MaxMutations={max_mutations}
+WeigthRemovePair={remove_weight}
+WeigthSwapPairs={swap_weight}
+WeigthReplacePair={replace_weight}
+WeightCrossPairs={cross_weight}
+WeightSwapIntersectingPairs={intersect_weight}
+WeightReplaceHalfPair={half_weight}
 PrefixType=0
 InitialNetwork={network}
-RestartRate=10000000
+RestartRate={restart_rate}
 Verbosity=2
 """.format(
-        n=args.n, seed=args.seed, network=serialized
+        n=args.n,
+        seed=args.seed,
+        escape_rate=args.escape_rate,
+        max_mutations=args.max_mutations,
+        remove_weight=weights[0],
+        swap_weight=weights[1],
+        replace_weight=weights[2],
+        cross_weight=weights[3],
+        intersect_weight=weights[4],
+        half_weight=weights[5],
+        network=serialized,
+        restart_rate=args.restart_rate,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(config)
