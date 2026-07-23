@@ -33,6 +33,7 @@ sample_policy() {
   salt="$4"
   prefix_mode="$5"
   perturb_probability="$6"
+  beam_width="$7"
   output="${run_dir}/samples/${label}.json"
   near_output="${run_dir}/near/${label}.json"
   if [[ -e "${output}" ]]; then
@@ -54,6 +55,8 @@ sample_policy() {
     --epsilon "${epsilons[slot]}" \
     --temperature "${temperatures[slot]}" \
     --top-k 8 \
+    --beam-width "${beam_width}" \
+    --beam-actions 4 \
     --device cuda \
     --log-every 16 \
     --seed "$((219268642 + salt * 7919 + slot * 101))"
@@ -89,14 +92,14 @@ for milestone in 5 10 15 20 25 30; do
     perturb_probability=0.75
   fi
   sample_policy \
-    "milestone_${milestone}" "${slot}" 128 "${milestone}" \
-    "${prefix_mode}" "${perturb_probability}"
+    "milestone_${milestone}" "${slot}" 16 "${milestone}" \
+    "${prefix_mode}" "${perturb_probability}" 64
 done
 
 run=0
 while true; do
   slot=$((run % ${#epsilons[@]}))
   sample_policy \
-    "run_${run}" "${slot}" 256 "$((1000 + run))" mixed 0.75
+    "run_${run}" "${slot}" 256 "$((1000 + run))" mixed 0.75 1
   run=$((run + 1))
 done

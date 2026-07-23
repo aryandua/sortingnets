@@ -407,6 +407,32 @@ def policy_values(
     return values.float().cpu().numpy()
 
 
+@torch.no_grad()
+def batch_policy_values(
+    model: SetQNetwork,
+    states: Sequence[np.ndarray],
+    device: torch.device,
+) -> np.ndarray:
+    lengths = np.asarray([len(state) for state in states], dtype=np.int64)
+    offsets = np.zeros(len(states), dtype=np.int64)
+    if len(states) > 1:
+        offsets[1:] = np.cumsum(lengths[:-1])
+    tokens = np.concatenate(states).astype(np.int64, copy=False)
+    token_tensor = torch.as_tensor(
+        tokens, device=device, dtype=torch.long
+    )
+    offset_tensor = torch.as_tensor(
+        offsets, device=device, dtype=torch.long
+    )
+    with torch.autocast(
+        device_type=device.type,
+        dtype=torch.bfloat16,
+        enabled=device.type == "cuda",
+    ):
+        values = model(token_tensor, offset_tensor)
+    return values.float().cpu().numpy()
+
+
 def choose_action(
     values: np.ndarray,
     rng: np.random.Generator,
@@ -466,6 +492,69 @@ def initial_prefix(
     return prefix
 
 
+def beam_complete(
+    model: SetQNetwork,
+    initial_state: np.ndarray,
+    prefix: Sequence[Comparator],
+    comparators: Sequence[Comparator],
+    max_steps: int,
+    beam_width: int,
+    beam_actions: int,
+    device: torch.device,
+) -> tuple[Network, np.ndarray]:
+    state = initial_state
+    effective_prefix = []
+    for comparator in prefix:
+        next_state = apply_comparator(state, comparator)
+        if not np.array_equal(next_state, state):
+            effective_prefix.append(comparator)
+            state = next_state
+    beam = [(0.0, tuple(effective_prefix), state)]
+    while beam and len(beam[0][1]) < max_steps:
+        values_batch = batch_policy_values(
+            model, [item[2] for item in beam], device
+        )
+        expanded = {}
+        completed = []
+        for (score, network, state), values in zip(
+            beam, values_batch
+        ):
+            action_count = min(beam_actions, len(values))
+            top_actions = np.argpartition(
+                values, -action_count
+            )[-action_count:]
+            maximum = float(values[top_actions].max())
+            for action in top_actions:
+                next_state = apply_comparator(
+                    state, comparators[int(action)]
+                )
+                if np.array_equal(next_state, state):
+                    continue
+                next_network = network + (comparators[int(action)],)
+                next_score = score + float(values[action]) - maximum
+                if sorted_state(model.n, next_state):
+                    completed.append(
+                        (next_score, next_network, next_state)
+                    )
+                    continue
+                key = next_state.tobytes()
+                old = expanded.get(key)
+                candidate = (next_score, next_network, next_state)
+                if old is None or next_score > old[0]:
+                    expanded[key] = candidate
+        if completed:
+            return max(completed, key=lambda item: item[0])[1:]
+        beam = sorted(
+            expanded.values(),
+            key=lambda item: item[0],
+            reverse=True,
+        )[:beam_width]
+    if not beam:
+        return tuple(effective_prefix), state
+    best = beam[0]
+    return best[1], best[2]
+
+
 def sample_policy(args: argparse.Namespace) -> int:
     device = torch.device(args.device)
     model, _ = load_model(args.checkpoint, device)
@@ -496,42 +585,54 @@ def sample_policy(args: argparse.Namespace) -> int:
             args.prefix_max,
             args.prefix_perturb_probability,
         )
-        network = []
-        state = initial
-        for comparator in prefix:
-            next_state = apply_comparator(state, comparator)
-            if not np.array_equal(next_state, state):
-                network.append(comparator)
-                state = next_state
-        while (
-            len(network) < args.max_steps
-            and not sorted_state(args.n, state)
-        ):
-            values = policy_values(model, state, device)
-            tried = set()
-            while True:
-                action = choose_action(
-                    values,
-                    rng,
-                    args.epsilon,
-                    args.temperature,
-                    min(args.top_k, len(values)),
-                )
-                if action in tried:
+        if args.beam_width > 1:
+            network, state = beam_complete(
+                model,
+                initial,
+                prefix,
+                comparators,
+                args.max_steps,
+                args.beam_width,
+                args.beam_actions,
+                device,
+            )
+        else:
+            network = []
+            state = initial
+            for comparator in prefix:
+                next_state = apply_comparator(state, comparator)
+                if not np.array_equal(next_state, state):
+                    network.append(comparator)
+                    state = next_state
+            while (
+                len(network) < args.max_steps
+                and not sorted_state(args.n, state)
+            ):
+                values = policy_values(model, state, device)
+                tried = set()
+                while True:
+                    action = choose_action(
+                        values,
+                        rng,
+                        args.epsilon,
+                        args.temperature,
+                        min(args.top_k, len(values)),
+                    )
+                    if action in tried:
+                        values[action] = -np.inf
+                        continue
+                    tried.add(action)
+                    next_state = apply_comparator(
+                        state, comparators[action]
+                    )
+                    if (
+                        not np.array_equal(next_state, state)
+                        or len(tried) == len(values)
+                    ):
+                        break
                     values[action] = -np.inf
-                    continue
-                tried.add(action)
-                next_state = apply_comparator(
-                    state, comparators[action]
-                )
-                if (
-                    not np.array_equal(next_state, state)
-                    or len(tried) == len(values)
-                ):
-                    break
-                values[action] = -np.inf
-            network.append(comparators[action])
-            state = next_state
+                network.append(comparators[action])
+                state = next_state
 
         candidate = tuple(network)
         if sorted_state(args.n, state):
@@ -693,6 +794,8 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--epsilon", type=float, default=0.05)
     sample.add_argument("--temperature", type=float, default=0.15)
     sample.add_argument("--top-k", type=int, default=8)
+    sample.add_argument("--beam-width", type=int, default=1)
+    sample.add_argument("--beam-actions", type=int, default=4)
     sample.add_argument("--device", default="cuda")
     sample.add_argument("--log-every", type=int, default=25)
     sample.add_argument("--seed", type=int, default=20260723)
