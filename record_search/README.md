@@ -78,7 +78,10 @@ demonstration corpus, and those parents feed a separate GPU parent walk.
 `run_q_suffix_dqn_n15_explore_a100.sh` is a diversity-oriented companion
 lineage. It starts from the epoch-20 policy, includes replay-generated
 parents, samples earlier cuts, applies two prefix mutations, and uses a wider
-epsilon schedule. Its separate output directory keeps the exploratory replay
+epsilon schedule. Its terminal reward also includes the logarithm of the
+exact failed-input count, so failures close to a sorter train a better value
+than distant failures while successful record-length completions retain the
+sparse objective. Its separate output directory keeps the exploratory replay
 distribution and checkpoints independently auditable.
 
 The same two-stage pipeline runs independently at n=16. The imitation

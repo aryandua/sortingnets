@@ -298,6 +298,15 @@ def main() -> int:
     parser.add_argument("--prefix-perturbations", type=int, default=1)
     parser.add_argument("--max-total-length", type=int, default=56)
     parser.add_argument("--failure-penalty", type=float, default=8.0)
+    parser.add_argument(
+        "--failure-score-weight",
+        type=float,
+        default=0.0,
+        help=(
+            "additional terminal penalty times log2(1 + failing inputs); "
+            "zero preserves the thesis's sparse reward"
+        ),
+    )
     parser.add_argument("--epsilon-start", type=float, default=0.35)
     parser.add_argument("--epsilon-end", type=float, default=0.05)
     parser.add_argument("--replay-capacity", type=int, default=200_000)
@@ -327,6 +336,8 @@ def main() -> int:
         )
     if args.replay_seed_cut < 0 or args.replay_seed_cut >= args.parent_length:
         raise SystemExit("invalid replay seed cut")
+    if args.failure_score_weight < 0:
+        raise SystemExit("failure-score-weight must be nonnegative")
 
     device = torch.device(args.device)
     online, source_metadata = load_model(args.checkpoint, device)
@@ -480,6 +491,7 @@ def main() -> int:
         if successes
         else None
     )
+    best_truncated: tuple[int, int] | None = None
 
     def write_artifacts(episode: int) -> None:
         success_output = sorted(
@@ -589,8 +601,31 @@ def main() -> int:
             truncated = (
                 not done and len(network) >= args.max_total_length
             )
+            terminal_objective: tuple[int, int] | None = None
+            score_penalty = 0.0
+            if truncated:
+                terminal_score = score_bit_parallel(args.n, network)
+                if terminal_score["valid"]:
+                    raise RuntimeError(
+                        "truncated DQN state unexpectedly sorts"
+                    )
+                terminal_objective = (
+                    terminal_score["failing_input_count"],
+                    terminal_score["inversion_events"],
+                )
+                if (
+                    best_truncated is None
+                    or terminal_objective < best_truncated
+                ):
+                    best_truncated = terminal_objective
+                score_penalty = (
+                    args.failure_score_weight
+                    * math.log2(1.0 + terminal_objective[0])
+                )
             reward = -1.0 - (
-                args.failure_penalty if truncated else 0.0
+                args.failure_penalty + score_penalty
+                if truncated
+                else 0.0
             )
             replay.add(
                 Transition(
@@ -683,7 +718,7 @@ def main() -> int:
             print(
                 "episode={} curriculum_min={} epsilon={:.4f} "
                 "replay={} updates={} successes={} best_success={} "
-                "frontier_masks={} best_frontier={} "
+                "frontier_masks={} best_frontier={} best_truncated={} "
                 "loss={:.5f} td={:.5f} anchor={:.5f} last_success={}".format(
                     episode + 1,
                     curriculum_min,
@@ -694,6 +729,7 @@ def main() -> int:
                     best_success_length,
                     len(frontier),
                     best_frontier,
+                    best_truncated,
                     means[0],
                     means[1],
                     means[2],

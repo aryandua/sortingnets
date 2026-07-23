@@ -31,6 +31,7 @@ exec "${python_bin}" record_search/q_suffix_dqn.py \
   --prefix-perturbations 2 \
   --max-total-length 56 \
   --failure-penalty 4 \
+  --failure-score-weight 1 \
   --epsilon-start 0.5 \
   --epsilon-end 0.08 \
   --replay-capacity 300000 \
