@@ -90,3 +90,7 @@ Useful options:
 The `run_*a100.sh` scripts and corresponding Supervisor configs keep sustained
 runs alive across SSH disconnects. The Vast workspace is not volume-backed, so
 checkpoints must also be copied off the instance periodically.
+
+`derive_n13_projection_seeds.py` supplies a second n=13 search family. It removes
+an outer wire from each thesis n=14 network, then retains the best
+45-comparator candidates obtained by exhaustive two-comparator deletion.
