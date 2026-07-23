@@ -133,6 +133,9 @@ Focusing half of the parent mutations on record-adjacent anchors adds another
 99 scalar-verified sequences for known masks. A separate genotype-center
 service gives each of those a complete radius-two scan without delaying the
 earlier 43-sequence queue.
+The fourth SAT component and four-mask merged component subsequently add 70
+more scalar-verified parent-deletion genotypes; their exact radius-two queue
+is kept separate so the earlier exclusions remain immutable.
 Each persistent parent island also samples 64 two-delete/one-insert
 contractions from every newly accepted valid parent. This covers a controlled
 stochastic slice of the 5,801,250-member contraction neighborhood per parent
