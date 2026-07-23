@@ -206,6 +206,10 @@ emits one scalar-verified representative per minimum-failure mask.
 replacements at every position of those representatives. Its top-position
 sets drive both bounded radius-three scans and noncontiguous SAT repairs,
 replacing manual guesses with reproducible exact sensitivity data.
+The radius-three queue includes distinct size-50 genotypes recovered from the
+fourth exact-equivalence expansion even when their three-input failure masks
+were seen before; repair neighborhoods depend on genotype, not only on the
+failure mask.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.

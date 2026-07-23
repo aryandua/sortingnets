@@ -32,6 +32,13 @@ evolved_jobs=(
   "03|3|0,1,2,3,9,14,20,29,37,47"
   "05|5|0,1,4,10,12,28,33,37,38,47"
 )
+equivalent_g4_jobs=(
+  "00|0|0,1,8,13,14,15,19,26,27,28"
+  "03|3|0,1,2,4,13,15,20,23,29,34"
+  "05|5|0,1,4,5,6,11,17,20,30,32"
+  "13|13|18,22,24,28,30,31,35,36,40,46"
+  "27|27|17,18,19,26,27,30,32,35,37,47"
+)
 
 child_pid=
 stop_child() {
@@ -126,4 +133,47 @@ for entry in "${evolved_jobs[@]}"; do
   echo "radius3 queue completed evolved=${label}"
 done
 
-echo "radius3 parent and evolved queues exhausted without a record"
+for entry in "${equivalent_g4_jobs[@]}"; do
+  label="${entry%%|*}"
+  remainder="${entry#*|}"
+  candidate_index="${remainder%%|*}"
+  positions="${remainder#*|}"
+  run_dir="${queue_dir}/equivalent_g4_${label}"
+  completed="${run_dir}/radius3.completed"
+  if [[ -e "${completed}" ]]; then
+    echo "radius3 queue equivalent_g4=${label} already complete"
+    continue
+  fi
+
+  mkdir -p "${run_dir}"
+  echo "radius3 queue starting equivalent_g4=${label} index=${candidate_index} positions=${positions}"
+  stdbuf -oL -eL ./gpu_search \
+    --candidates "${search_dir}/n14_equivalent_g4_best_basins.json" \
+    --candidate-index "${candidate_index}" \
+    --output "${run_dir}" \
+    --population 8192 \
+    --batch 131072 \
+    --generations 1 \
+    --checkpoint-every 25 \
+    --intensify-centers 1 \
+    --radius3-centers 1 \
+    --radius3-positions "${positions}" \
+    --seed "$((148000000 + candidate_index * 7919 + 20260723))" &
+  child_pid=$!
+  wait "${child_pid}"
+  result=$?
+  child_pid=
+
+  if [[ "${result}" -eq 10 ]]; then
+    echo "radius3 queue RECORD equivalent_g4=${label}"
+    exit 10
+  fi
+  if [[ "${result}" -ne 0 ]]; then
+    echo "radius3 queue failed equivalent_g4=${label} status=${result}" >&2
+    exit "${result}"
+  fi
+  touch "${completed}"
+  echo "radius3 queue completed equivalent_g4=${label}"
+done
+
+echo "radius3 parent, evolved, and equivalent queues exhausted without a record"
