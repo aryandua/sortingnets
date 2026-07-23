@@ -111,6 +111,9 @@ comparators with every possible block of `N-1` comparators. For example,
 `--contract-block 3` checks all 3-to-2 contextual rewrites; unlike local
 function equivalence, the replacement only needs to sort after the fixed
 prefix and suffix, so it covers a strictly larger exact neighborhood.
+`run_contraction_queue.sh` first checks every 3-to-2 contraction in the
+verified multilevel n=14 corpus, then checks the much larger 4-to-3
+neighborhood around one valid parent for each archived best defect basin.
 `run_radius3_queue.sh` applies that strategy reproducibly to twelve distinct
 n=14 defect basins, using independently verified valid parents and a separate
 checkpoint/artifact directory for each basin.
