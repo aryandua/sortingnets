@@ -286,9 +286,9 @@ their sensitivity-ranked radius-three neighborhoods are queued separately.
 Exact CNF checks have also excluded the ranked ten-position neighborhoods of
 two of those masks and the island's current best genotype; the reproducible
 reports are archived under `sat_results/`.
-The later cross-equivalence and G4 lineages add eight more completed UNSAT
-reports: all three cross-new masks, three expanded cross-equivalence masks,
-one G4 mask, and one expanded G4 mask. Each report records the exact ten
+The later cross-equivalence and G4 lineages add ten more completed UNSAT
+reports: all three cross-new masks, all four expanded cross-equivalence masks,
+two G4 masks, and one expanded G4 mask. Each report records the exact ten
 mutable positions, candidate hash, CEGIS iteration count, and final
 counterexample-set size.
 Its first broad reheat contributes ten more minimum-score masks; those exact
