@@ -115,6 +115,12 @@ escape rate, restart rate, mutation count, and removal-versus-balanced
 mutation profile are configurable so parallel workers can explore genuinely
 different walk dynamics.
 
+`sorterhunter_snapshots.patch` adds bounded periodic reporting of accepted
+valid networks to upstream SorterHunter. `make_sorterhunter_config.py` enables
+those snapshots by default and limits them to the seed size, allowing
+`collect_sorterhunter_seeds.py` to feed structurally new networks back into the
+GPU search even when their size/depth pair is not a new Pareto improvement.
+
 The alternate n=15 corpus contains the two valid size-56 networks obtained by
 removing an outer wire from the published n=16 size-60 network.
 Projecting the published and derived size-56 n=15 networks once more supplies

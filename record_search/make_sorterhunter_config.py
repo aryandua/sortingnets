@@ -44,6 +44,17 @@ def main() -> int:
     parser.add_argument("--max-mutations", type=int, default=3)
     parser.add_argument("--restart-rate", type=int, default=10000000)
     parser.add_argument(
+        "--snapshot-rate",
+        type=int,
+        default=100000,
+        help="report every N accepted valid networks; zero disables",
+    )
+    parser.add_argument(
+        "--snapshot-max-size",
+        type=int,
+        help="largest periodic snapshot to report; defaults to seed size",
+    )
+    parser.add_argument(
         "--mutation-profile",
         choices=("removal", "balanced"),
         default="removal",
@@ -75,6 +86,7 @@ def main() -> int:
         args.escape_rate,
         args.max_mutations,
         args.restart_rate,
+        args.snapshot_rate,
     ) < 0:
         raise SystemExit("rates and maximum mutations must be non-negative")
     if args.max_mutations == 0:
@@ -83,6 +95,13 @@ def main() -> int:
         weights = (1, 1, 0, 1, 1, 1)
     else:
         weights = (8, 4, 1, 2, 4, 2)
+    snapshot_max_size = (
+        len(network)
+        if args.snapshot_max_size is None
+        else args.snapshot_max_size
+    )
+    if snapshot_max_size < 0:
+        raise SystemExit("snapshot maximum size must be non-negative")
     config = """\
 Ninputs={n}
 Symmetric=0
@@ -99,6 +118,8 @@ WeightReplaceHalfPair={half_weight}
 PrefixType=0
 InitialNetwork={network}
 RestartRate={restart_rate}
+SnapshotRate={snapshot_rate}
+SnapshotMaxSize={snapshot_max_size}
 Verbosity=2
 """.format(
         n=args.n,
@@ -113,6 +134,8 @@ Verbosity=2
         half_weight=weights[5],
         network=serialized,
         restart_rate=args.restart_rate,
+        snapshot_rate=args.snapshot_rate,
+        snapshot_max_size=snapshot_max_size,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(config)
