@@ -45,6 +45,13 @@ parent. All 56 exact four-comparator CEGIS neighborhoods are UNSAT; the
 candidate hashes, positions, and accumulated counterexamples are archived
 under `sat_results/`.
 
+A companion n=15/56 parent-generation batch inserts five symbolic
+comparators into the same 56 Q-derived templates.  All 56 of those exact
+neighborhoods are also UNSAT after 173 total CEGIS iterations (at most 320
+accumulated input constraints per template).  These exclusions are archived
+as `n15_q_extension56_template*.json`; they rule out those structured parent
+extensions before spending GPU time on their deletion neighborhoods.
+
 ## Correctness boundary
 
 Every GPU fitness evaluation checks all `2**n` Boolean inputs (8,192 for n=13
