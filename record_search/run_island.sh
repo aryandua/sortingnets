@@ -103,8 +103,7 @@ if [[ "${target}" == n14r3 ]]; then
   common_args+=(
     --intensify-centers 1
     --radius3-centers 1
-    --radius3-start 40
-    --radius3-stop 50
+    --radius3-positions 0,8,9,14,21,26,31,32,36,40
   )
 fi
 

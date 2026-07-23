@@ -82,6 +82,7 @@ struct Options {
   std::size_t radius3_centers = 0;
   int radius3_start = -1;
   int radius3_stop = -1;
+  std::vector<int> radius3_positions;
   Objective objective = Objective::kFailingInputs;
   bool exhaustive_radius1 = true;
 };
@@ -1297,6 +1298,13 @@ std::vector<Individual> intensify_radius3_window(
   batch.reserve(options.batch);
   std::uint64_t local_evaluated = 0;
   std::uint64_t next_progress = 10000000;
+  std::vector<int> positions = options.radius3_positions;
+  if (positions.empty()) {
+    for (int position = options.radius3_start;
+         position < options.radius3_stop; ++position) {
+      positions.push_back(position);
+    }
+  }
 
   auto flush = [&]() {
     if (batch.empty() || found_record || g_stop_requested) {
@@ -1317,18 +1325,21 @@ std::vector<Individual> intensify_radius3_window(
     }
   };
 
-  for (int first = options.radius3_start;
-       first < options.radius3_stop - 2 &&
+  for (std::size_t first_index = 0;
+       first_index + 2 < positions.size() &&
        !found_record && !g_stop_requested;
-       ++first) {
-    for (int second = first + 1;
-         second < options.radius3_stop - 1 &&
+       ++first_index) {
+    const int first = positions[first_index];
+    for (std::size_t second_index = first_index + 1;
+         second_index + 1 < positions.size() &&
          !found_record && !g_stop_requested;
-         ++second) {
-      for (int third = second + 1;
-           third < options.radius3_stop &&
+         ++second_index) {
+      const int second = positions[second_index];
+      for (std::size_t third_index = second_index + 1;
+           third_index < positions.size() &&
            !found_record && !g_stop_requested;
-           ++third) {
+           ++third_index) {
+        const int third = positions[third_index];
         for (int first_replacement = 0;
              first_replacement < kComparatorCount;
              ++first_replacement) {
@@ -1368,10 +1379,11 @@ std::vector<Individual> intensify_radius3_window(
 
   std::cout << "radius3-window "
             << (g_stop_requested ? "interrupted" : "complete")
-            << " generation=" << generation
-            << " range=[" << options.radius3_start << ","
-            << options.radius3_stop << ") evaluated="
-            << local_evaluated << " start=("
+            << " generation=" << generation << " positions=[";
+  for (std::size_t index = 0; index < positions.size(); ++index) {
+    std::cout << (index == 0 ? "" : ",") << positions[index];
+  }
+  std::cout << "] evaluated=" << local_evaluated << " start=("
             << center_score.failing_inputs << ","
             << center_score.inversion_events << ") best=("
             << population.front().score.failing_inputs << ","
@@ -1392,6 +1404,27 @@ std::uint64_t parse_u64(const std::string& value, const char* option) {
     throw std::runtime_error(std::string("invalid value for ") + option);
   }
   return parsed;
+}
+
+std::vector<int> parse_positions(const std::string& value) {
+  std::vector<int> positions;
+  std::istringstream input(value);
+  std::string field;
+  while (std::getline(input, field, ',')) {
+    if (field.empty()) {
+      throw std::runtime_error(
+          "--radius3-positions contains an empty field");
+    }
+    positions.push_back(
+        static_cast<int>(parse_u64(field, "--radius3-positions")));
+  }
+  std::sort(positions.begin(), positions.end());
+  if (std::adjacent_find(positions.begin(), positions.end()) !=
+      positions.end()) {
+    throw std::runtime_error(
+        "--radius3-positions contains a duplicate");
+  }
+  return positions;
 }
 
 Options parse_options(int argc, char** argv) {
@@ -1433,6 +1466,8 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--radius3-stop") {
       options.radius3_stop =
           static_cast<int>(parse_u64(next_value(), "--radius3-stop"));
+    } else if (argument == "--radius3-positions") {
+      options.radius3_positions = parse_positions(next_value());
     } else if (argument == "--objective") {
       const std::string objective = next_value();
       if (objective == "failures") {
@@ -1458,6 +1493,7 @@ Options parse_options(int argc, char** argv) {
           << "  --intensify-centers N\n"
           << "  --radius3-centers N\n"
           << "  --radius3-start N --radius3-stop N\n"
+          << "  --radius3-positions P0,P1,...\n"
           << "  --objective failures|inversions\n"
           << "  --skip-radius1\n";
       std::exit(0);
@@ -1474,14 +1510,24 @@ Options parse_options(int argc, char** argv) {
   }
   const bool radius3_range_set =
       options.radius3_start >= 0 || options.radius3_stop >= 0;
-  if (options.radius3_centers > 0 || radius3_range_set) {
+  const bool radius3_positions_set =
+      !options.radius3_positions.empty();
+  if (options.radius3_centers > 0 || radius3_range_set ||
+      radius3_positions_set) {
+    const bool valid_range =
+        !radius3_positions_set &&
+        options.radius3_start >= 0 &&
+        options.radius3_stop - options.radius3_start >= 3 &&
+        options.radius3_stop <= kNetworkLength;
+    const bool valid_positions =
+        !radius3_range_set &&
+        options.radius3_positions.size() >= 3 &&
+        options.radius3_positions.back() < kNetworkLength;
     if (options.radius3_centers == 0 ||
-        options.radius3_start < 0 ||
-        options.radius3_stop - options.radius3_start < 3 ||
-        options.radius3_stop > kNetworkLength) {
+        (!valid_range && !valid_positions)) {
       throw std::runtime_error(
-          "radius-three search requires centers > 0 and a valid "
-          "[start, stop) window of at least three positions");
+          "radius-three search requires centers > 0 and either a valid "
+          "[start, stop) window or at least three explicit positions");
     }
   }
   return options;

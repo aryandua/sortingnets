@@ -94,13 +94,16 @@ Useful options:
 --radius3-centers N     exact bounded radius-three centers (default 0)
 --radius3-start N       first mutable position for radius three
 --radius3-stop N        exclusive mutable-position bound
+--radius3-positions LIST explicit comma-separated mutable positions
 --objective MODE        failures (default) or inversions
 ```
 
 The optional radius-three pass exhausts exactly three comparator replacements
-inside a bounded window. A ten-position n=14 window contains 87,480,000 such
-candidates per center, making a neighborhood that is too awkward for a
-general SAT solver practical on the A100.
+inside either a bounded window or an explicit position set. A ten-position
+n=14 set contains 87,480,000 such candidates per center, making a
+neighborhood that is too awkward for a general SAT solver practical on the
+A100. Explicit positions can be ranked by their best one-change score to
+concentrate the enumeration on the candidate's sensitive comparators.
 
 The `run_*a100.sh` scripts and corresponding Supervisor configs keep sustained
 runs alive across SSH disconnects. The Vast workspace is not volume-backed, so
