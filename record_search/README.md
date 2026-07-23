@@ -244,6 +244,11 @@ neighborhood is queued independently.
 `run_checkpoint_centers_a100.sh` also exhausts the full radius-two
 neighborhood around all 39 representatives from a later reheat, covering 25
 new genotypes that evolution produced after the island's initial exact pass.
+The merged equivalence/SAT checkpoint has since reached 109 masks and adds
+three masks plus 54 genotypes beyond its starting population.
+`run_cross_checkpoint_centers_a100.sh` exhausts one radius-two neighborhood
+per mirror pair, while the three new masks enter the ranked radius-three
+queue.
 The current evolved n=14 archive in
 `candidates/n14_evolved_best3_basins.json` contains 96 distinct masks at the
 best observed score of three failing inputs and four inversion events.
