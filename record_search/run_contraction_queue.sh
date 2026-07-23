@@ -106,6 +106,27 @@ run_contraction \
   "${search_dir}/seeds/n16_increment_60.json" \
   3
 
+run_contraction \
+  n13_increment2_3to2 \
+  ./gpu_search_n13 \
+  "${search_dir}/seeds/n13_increment2_45.json" \
+  3
+run_contraction \
+  n14_increment2_3to2 \
+  ./gpu_search \
+  "${search_dir}/seeds/n14_increment2_51.json" \
+  3
+run_contraction \
+  n15_increment2_3to2 \
+  ./gpu_search_n15 \
+  "${search_dir}/seeds/n15_increment2_56.json" \
+  3
+run_contraction \
+  n16_increment2_3to2 \
+  ./gpu_search_n16 \
+  "${search_dir}/seeds/n16_increment2_60.json" \
+  3
+
 # A 4-to-3 scan is much larger, so target one representative valid parent
 # for each of the distinct best deletion-defect basins first. Basin 13 is
 # the new low-side mask contributed by the expanded multilevel corpus; its
