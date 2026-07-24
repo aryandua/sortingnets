@@ -8,6 +8,7 @@ import copy
 import hashlib
 import json
 import math
+import multiprocessing
 import random
 from dataclasses import dataclass
 from pathlib import Path
@@ -24,6 +25,7 @@ from q_policy_search import (
     apply_comparator,
     commute_variant,
     comparator_table,
+    demonstration_trajectory,
     load_model,
     mirror_network,
     network_sha256,
@@ -135,35 +137,49 @@ def seed_demonstrations(
     comparators: Sequence[Comparator],
     n: int,
     minimum_position: int,
+    workers: int,
 ) -> int:
     action_ids = {
         comparator: index
         for index, comparator in enumerate(comparators)
     }
-    state_dtype = np.uint16 if n <= 15 else np.uint32
-    initial = np.arange(1 << n, dtype=state_dtype)
     added = 0
-    for parent in parents:
-        state = initial
-        states = [state]
-        for comparator in parent:
-            state = apply_comparator(state, comparator)
-            states.append(state)
-        if not sorted_state(n, states[-1]):
-            raise RuntimeError("replay seed parent is not a sorting network")
-        for position in range(minimum_position, len(parent)):
+
+    def append_trajectory(
+        result: tuple[Network, list[np.ndarray]],
+    ) -> None:
+        nonlocal added
+        parent, states = result
+        for offset, state in enumerate(states):
+            position = minimum_position + offset
+            next_state = apply_comparator(
+                state, parent[position]
+            )
             remaining = len(parent) - position
             replay.add(
                 Transition(
-                    state=states[position],
+                    state=state,
                     action=action_ids[parent[position]],
                     reward=-1.0,
-                    next_state=states[position + 1],
+                    next_state=next_state,
                     done=position + 1 == len(parent),
                     anchor_return=-float(remaining),
                 )
             )
             added += 1
+
+    tasks = [
+        (n, parent, minimum_position) for parent in parents
+    ]
+    if workers == 1:
+        for task in tasks:
+            append_trajectory(demonstration_trajectory(task))
+    else:
+        with multiprocessing.Pool(workers) as pool:
+            for result in pool.imap(
+                demonstration_trajectory, tasks, chunksize=1
+            ):
+                append_trajectory(result)
     return added
 
 
@@ -403,6 +419,12 @@ def main() -> int:
     parser.add_argument("--epsilon-end", type=float, default=0.05)
     parser.add_argument("--replay-capacity", type=int, default=200_000)
     parser.add_argument("--replay-seed-cut", type=int, default=40)
+    parser.add_argument(
+        "--replay-seed-workers",
+        type=int,
+        default=1,
+        help="parallel deterministic parent replay processes",
+    )
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--warmup-updates", type=int, default=1000)
     parser.add_argument("--updates-per-step", type=int, default=1)
@@ -444,6 +466,8 @@ def main() -> int:
         )
     if args.replay_seed_cut < 0 or args.replay_seed_cut >= args.parent_length:
         raise SystemExit("invalid replay seed cut")
+    if args.replay_seed_workers < 1:
+        raise SystemExit("--replay-seed-workers must be positive")
     if args.failure_score_weight < 0:
         raise SystemExit("failure-score-weight must be nonnegative")
     if args.truncated_repair_threshold < 0:
@@ -521,6 +545,7 @@ def main() -> int:
         comparators,
         args.n,
         args.replay_seed_cut,
+        args.replay_seed_workers,
     )
     effective_actions = EffectiveActionCache(comparators, state_dtype)
     inversion_counts = (

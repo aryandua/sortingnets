@@ -40,6 +40,7 @@ exec stdbuf -oL -eL .venv-rl/bin/python \
   --epsilon-end 0.02 \
   --replay-capacity 300000 \
   --replay-seed-cut 40 \
+  --replay-seed-workers 16 \
   --batch-size 128 \
   --warmup-updates 750 \
   --updates-per-step 1 \
