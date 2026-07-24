@@ -36,6 +36,7 @@ if [[ ! -s "${template_path}" ]]; then
     --positions 12 \
     --exact-positions 6 \
     --actions 16 \
+    --exact-actions 8 \
     --minimum-position 32 \
     "${source_args[@]}" \
     --device cuda

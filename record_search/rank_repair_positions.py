@@ -27,9 +27,16 @@ def candidate_hash(network: List[Comparator]) -> str:
 
 
 def rank_candidate(
-    task: Tuple[int, int, List[Comparator], int, str],
+    task: Tuple[int, int, List[Comparator], int, str, int],
 ) -> Tuple[int, Dict[str, object]]:
-    candidate_index, n, network, top, objective_name = task
+    (
+        candidate_index,
+        n,
+        network,
+        top,
+        objective_name,
+        actions_per_position,
+    ) = task
     comparators = comparator_table(n)
     original_score = score_bit_parallel(n, network)
     position_scores: List[Tuple[Tuple[int, int], int]] = []
@@ -37,7 +44,8 @@ def rank_candidate(
     for position, original in enumerate(network):
         best: Optional[Tuple[int, int]] = None
         best_replacements = 0
-        for replacement in comparators:
+        replacement_scores = []
+        for action_id, replacement in enumerate(comparators):
             if replacement == original:
                 continue
             mutated = list(network)
@@ -49,6 +57,9 @@ def rank_candidate(
             )
             if objective_name == "inversions":
                 pair = (pair[1], pair[0])
+            replacement_scores.append(
+                (pair, action_id, replacement)
+            )
             if best is None or pair < best:
                 best = pair
                 best_replacements = 1
@@ -59,14 +70,33 @@ def rank_candidate(
         if objective_name == "inversions":
             failures, inversions = inversions, failures
         position_scores.append((best, position))
-        details.append(
-            {
-                "position": position,
-                "best_failing_inputs": failures,
-                "best_inversion_events": inversions,
-                "tied_replacements": best_replacements,
-            }
-        )
+        detail = {
+            "position": position,
+            "best_failing_inputs": failures,
+            "best_inversion_events": inversions,
+            "tied_replacements": best_replacements,
+        }
+        if actions_per_position:
+            replacement_scores.sort()
+            detail["ranked_replacements"] = [
+                {
+                    "action_id": action_id,
+                    "comparator": list(replacement),
+                    "failing_input_count": (
+                        pair[1]
+                        if objective_name == "inversions"
+                        else pair[0]
+                    ),
+                    "inversion_events": (
+                        pair[0]
+                        if objective_name == "inversions"
+                        else pair[1]
+                    ),
+                }
+                for pair, action_id, replacement
+                in replacement_scores[:actions_per_position]
+            ]
+        details.append(detail)
 
     position_scores.sort()
     ranked_positions = [
@@ -111,11 +141,23 @@ def main() -> int:
         default="failures",
     )
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument(
+        "--actions-per-position",
+        type=int,
+        default=0,
+        help="retain this many exact replacement actions per position",
+    )
     args = parser.parse_args()
     if args.top < 1 or args.top > args.length:
         raise SystemExit("--top is outside the network length")
     if args.workers < 1:
         raise SystemExit("--workers must be positive")
+    if not 0 <= args.actions_per_position < len(
+        comparator_table(args.n)
+    ):
+        raise SystemExit(
+            "--actions-per-position is outside the comparator alphabet"
+        )
 
     candidates = load_networks(args.candidates, args.n)
     tasks = []
@@ -129,6 +171,7 @@ def main() -> int:
                 list(network),
                 args.top,
                 args.objective,
+                args.actions_per_position,
             )
         )
     if args.workers == 1:

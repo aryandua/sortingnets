@@ -73,6 +73,15 @@ def main() -> int:
     parser.add_argument("--positions", type=int, default=12)
     parser.add_argument("--exact-positions", type=int, default=6)
     parser.add_argument("--actions", type=int, default=16)
+    parser.add_argument(
+        "--exact-actions",
+        type=int,
+        default=8,
+        help=(
+            "seed each pool with retained exact replacement actions "
+            "before filling it by Q-value"
+        ),
+    )
     parser.add_argument("--minimum-position", type=int, default=24)
     parser.add_argument("--source-count", type=int)
     parser.add_argument("--device", default="cuda")
@@ -84,6 +93,8 @@ def main() -> int:
         raise SystemExit("--exact-positions must lie in [0, positions]")
     if args.actions < 1:
         raise SystemExit("--actions must be positive")
+    if not 0 <= args.exact_actions <= args.actions:
+        raise SystemExit("--exact-actions must lie in [0, actions]")
     if not 0 <= args.minimum_position < args.length:
         raise SystemExit("--minimum-position is outside the network")
 
@@ -178,12 +189,18 @@ def main() -> int:
             )
         ]
         selected: list[int] = []
-        for position in ranked_exact_positions[: args.exact_positions]:
+        exact_positions_added = 0
+        for position in (
+            ranked_exact_positions if args.exact_positions else []
+        ):
             if (
                 position in pools_by_position
                 and position not in selected
             ):
                 selected.append(position)
+                exact_positions_added += 1
+                if exact_positions_added == args.exact_positions:
+                    break
         for position in ranked_q_positions:
             if position not in selected:
                 selected.append(position)
@@ -213,6 +230,37 @@ def main() -> int:
             )
         selected.sort()
 
+        exact_actions_by_position = {}
+        for row in item_metadata.get("position_scores", []):
+            exact_actions_by_position[int(row["position"])] = [
+                int(replacement["action_id"])
+                for replacement in row.get(
+                    "ranked_replacements", []
+                )
+            ]
+        combined_pools = {}
+        exact_action_counts = {}
+        for position in selected:
+            combined = []
+            for action in exact_actions_by_position.get(
+                position, []
+            )[: args.exact_actions]:
+                if action in combined:
+                    continue
+                next_state = apply_comparator(
+                    states[position], comparators[action]
+                )
+                if np.array_equal(next_state, states[position]):
+                    continue
+                combined.append(action)
+            exact_action_counts[position] = len(combined)
+            for action in pools_by_position[position]:
+                if action not in combined:
+                    combined.append(action)
+                if len(combined) == args.actions:
+                    break
+            combined_pools[position] = combined
+
         pool_path = args.pool_dir / f"template{candidate_index}.pool"
         with pool_path.open("w") as output:
             output.write(
@@ -228,7 +276,7 @@ def main() -> int:
                         position,
                         " ".join(
                             str(action)
-                            for action in pools_by_position[position]
+                            for action in combined_pools[position]
                         ),
                     )
                 )
@@ -253,10 +301,13 @@ def main() -> int:
                 "q_action_pools": [
                     {
                         **selected_rows[position],
-                        "action_ids": pools_by_position[position],
+                        "exact_seeded_actions": exact_action_counts[
+                            position
+                        ],
+                        "action_ids": combined_pools[position],
                         "comparators": [
                             list(comparators[action])
-                            for action in pools_by_position[position]
+                            for action in combined_pools[position]
                         ],
                     }
                     for position in selected
@@ -275,9 +326,9 @@ def main() -> int:
                 score["inversion_events"],
                 ",".join(str(position) for position in selected),
                 sum(
-                    len(pools_by_position[first])
-                    * len(pools_by_position[second])
-                    * len(pools_by_position[third])
+                    len(combined_pools[first])
+                    * len(combined_pools[second])
+                    * len(combined_pools[third])
                     for first_index, first in enumerate(selected[:-2])
                     for second_index, second in enumerate(
                         selected[first_index + 1 : -1],
@@ -301,6 +352,7 @@ def main() -> int:
         "positions_per_template": args.positions,
         "exact_positions_per_template": args.exact_positions,
         "actions_per_position": args.actions,
+        "exact_actions_per_position": args.exact_actions,
         "minimum_q_position": args.minimum_position,
         "output": str(args.output),
     }
