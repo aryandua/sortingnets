@@ -34,6 +34,7 @@ if [[ ! -s "${template_path}" ]]; then
     --n 17 \
     --length 70 \
     --positions 12 \
+    --radius 4 \
     --exact-positions 6 \
     --actions 8 \
     --exact-actions 4 \

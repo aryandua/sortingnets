@@ -5,9 +5,17 @@ binary="${1:?GPU binary is required}"
 corpus_name="${2:?template corpus filename is required}"
 run_tag="${3:?run tag is required}"
 seed_base="${4:?seed base is required}"
+shard_count="${5:-1}"
+shard_index="${6:-0}"
 if [[ "${binary}" == */* || "${corpus_name}" == */* ||
       "${run_tag}" == */* ]]; then
   echo "arguments must be plain filename components" >&2
+  exit 2
+fi
+if [[ ! "${shard_count}" =~ ^[1-9][0-9]*$ ||
+      ! "${shard_index}" =~ ^[0-9]+$ ||
+      "${shard_index}" -ge "${shard_count}" ]]; then
+  echo "shard count must be positive and shard index must be in range" >&2
   exit 2
 fi
 
@@ -19,16 +27,20 @@ pool_root="${search_dir}/${run_tag}_pools"
 mkdir -p "${run_root}" "${pool_root}"
 cd "${search_dir}"
 
-template_count="$(
-  python3 - "${corpus}" <<'PY'
+mapfile -t jobs < <(
+  python3 - "${corpus}" "${shard_count}" "${shard_index}" <<'PY'
 import json
 import sys
 
-print(len(json.load(open(sys.argv[1]))))
+shard_count = int(sys.argv[2])
+shard_index = int(sys.argv[3])
+for index, _candidate in enumerate(json.load(open(sys.argv[1]))):
+    if index % shard_count == shard_index:
+        print(index)
 PY
-)"
+)
 
-for ((index = 0; index < template_count; ++index)); do
+for index in "${jobs[@]}"; do
   pool_file="${pool_root}/template${index}.pool"
   if [[ ! -s "${pool_file}" ]]; then
     python3 - "${corpus}" "${index}" "${pool_file}" <<'PY'
@@ -97,4 +109,4 @@ PY
   fi
 done
 
-echo "Q-guided radius4 queue completed without a record"
+echo "Q-guided radius4 queue shard=${shard_index}/${shard_count} completed without a record"

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Build compact learned action pools for exact GPU radius-three search."""
+"""Build compact learned action pools for exact Q-guided GPU search."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+from itertools import combinations
+from math import prod
 from pathlib import Path
 from typing import Any
 
@@ -71,6 +73,12 @@ def main() -> int:
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--positions", type=int, default=12)
+    parser.add_argument(
+        "--radius",
+        type=int,
+        default=3,
+        help="number of positions replaced by the consuming exact search",
+    )
     parser.add_argument("--exact-positions", type=int, default=6)
     parser.add_argument("--actions", type=int, default=16)
     parser.add_argument(
@@ -87,8 +95,10 @@ def main() -> int:
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
 
-    if args.positions < 3 or args.positions > args.length:
-        raise SystemExit("--positions must lie in [3, length]")
+    if args.radius < 1:
+        raise SystemExit("--radius must be positive")
+    if args.positions < args.radius or args.positions > args.length:
+        raise SystemExit("--positions must lie in [radius, length]")
     if not 0 <= args.exact_positions <= args.positions:
         raise SystemExit("--exact-positions must lie in [0, positions]")
     if args.actions < 1:
@@ -124,7 +134,7 @@ def main() -> int:
             raise RuntimeError("candidate has unexpected length")
         score = score_bit_parallel(args.n, network)
         if score["valid"]:
-            raise RuntimeError("radius-three source is already valid")
+            raise RuntimeError("exact-search source is already valid")
 
         states = []
         state = initial
@@ -326,15 +336,13 @@ def main() -> int:
                 score["inversion_events"],
                 ",".join(str(position) for position in selected),
                 sum(
-                    len(combined_pools[first])
-                    * len(combined_pools[second])
-                    * len(combined_pools[third])
-                    for first_index, first in enumerate(selected[:-2])
-                    for second_index, second in enumerate(
-                        selected[first_index + 1 : -1],
-                        start=first_index + 1,
+                    prod(
+                        len(combined_pools[position])
+                        for position in selected_positions
                     )
-                    for third in selected[second_index + 1 :]
+                    for selected_positions in combinations(
+                        selected, args.radius
+                    )
                 ),
             ),
             flush=True,
@@ -349,6 +357,7 @@ def main() -> int:
         "source": str(args.candidates),
         "source_sha256": file_sha256(args.candidates),
         "templates": len(results),
+        "search_radius": args.radius,
         "positions_per_template": args.positions,
         "exact_positions_per_template": args.exact_positions,
         "actions_per_position": args.actions,

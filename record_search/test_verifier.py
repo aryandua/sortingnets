@@ -6,6 +6,7 @@ from pathlib import Path
 from complete_candidate_insertions import enumerate_source
 from compare_q_guided_radius3 import (
     action_pools,
+    combination_count,
     intersection_count,
     triple_count,
 )
@@ -109,6 +110,10 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(20, triple_count(left))
         self.assertEqual(20, triple_count(right))
         self.assertEqual(1, intersection_count(left, right))
+        self.assertEqual(8, combination_count(left, 4))
+        self.assertEqual(0, intersection_count(left, right, radius=4))
+        with self.assertRaises(ValueError):
+            combination_count(left, 0)
         self.assertEqual(
             {4: {2, 3}},
             action_pools(

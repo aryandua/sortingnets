@@ -971,6 +971,19 @@ Cumulative source-indexed Q-guided coverage reaches 501,841,042 combinations
 across 803 basins. The 11,251-parent delta is queued as another downstream
 attention feedback curriculum.
 
+The same attention-v2 and attention-v3 checkpoints also define exact
+radius-four neighborhoods around the newest 100 basins. Twelve mutable
+positions per source retain up to eight learned/exact-seeded alternatives.
+The v2 pools contain 162,828,576 four-position replacements and the v3 pools
+contain 160,287,072. `compare_q_guided_radius4.py` derives an exact
+94,380,292-combination intersection directly from the source-indexed action
+sets, leaving a 228,735,356-combination policy union. Both four-shard GPU
+queues are negative, and all 200 saved winners independently agree under the
+bit-parallel and scalar verifiers at `(2,2)`. The compact queue summaries
+retain 175,935,876 and 173,394,372 raw evaluations; each is its exact pool
+count plus 100 source baselines and 100 final 131,072-candidate evolutionary
+batches. Those runner extras are excluded from the radius-four union.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position

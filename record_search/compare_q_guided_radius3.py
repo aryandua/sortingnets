@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 from itertools import combinations
+from math import prod
 from pathlib import Path
 from typing import Dict, Set
 
@@ -30,16 +31,23 @@ def action_pools(template: dict) -> Dict[int, Set[int]]:
     return pools
 
 
-def triple_count(pools: Dict[int, Set[int]]) -> int:
+def combination_count(pools: Dict[int, Set[int]], radius: int) -> int:
+    if radius < 1:
+        raise ValueError("radius must be positive")
     return sum(
-        len(pools[first]) * len(pools[second]) * len(pools[third])
-        for first, second, third in combinations(sorted(pools), 3)
+        prod(len(pools[position]) for position in positions)
+        for positions in combinations(sorted(pools), radius)
     )
+
+
+def triple_count(pools: Dict[int, Set[int]]) -> int:
+    return combination_count(pools, 3)
 
 
 def intersection_count(
     left: Dict[int, Set[int]],
     right: Dict[int, Set[int]],
+    radius: int = 3,
 ) -> int:
     shared = {
         position: left[position] & right[position]
@@ -50,7 +58,7 @@ def intersection_count(
         for position, actions in shared.items()
         if actions
     }
-    return triple_count(shared)
+    return combination_count(shared, radius)
 
 
 def keyed_templates(path: Path) -> Dict[str, dict]:
@@ -66,7 +74,7 @@ def keyed_templates(path: Path) -> Dict[str, dict]:
     return keyed
 
 
-def compare(left_path: Path, right_path: Path) -> dict:
+def compare(left_path: Path, right_path: Path, radius: int = 3) -> dict:
     left = keyed_templates(left_path)
     right = keyed_templates(right_path)
     if left.keys() != right.keys():
@@ -76,9 +84,9 @@ def compare(left_path: Path, right_path: Path) -> dict:
     for candidate_sha256 in sorted(left):
         left_pools = action_pools(left[candidate_sha256])
         right_pools = action_pools(right[candidate_sha256])
-        left_total = triple_count(left_pools)
-        right_total = triple_count(right_pools)
-        overlap = intersection_count(left_pools, right_pools)
+        left_total = combination_count(left_pools, radius)
+        right_total = combination_count(right_pools, radius)
+        overlap = intersection_count(left_pools, right_pools, radius)
         rows.append(
             {
                 "candidate_sha256": candidate_sha256,
@@ -105,6 +113,7 @@ def compare(left_path: Path, right_path: Path) -> dict:
     return {
         "left": str(left_path),
         "right": str(right_path),
+        "radius": radius,
         "templates": len(rows),
         **totals,
         "per_template": rows,
@@ -118,7 +127,7 @@ def main() -> int:
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
 
-    report = compare(args.left, args.right)
+    report = compare(args.left, args.right, radius=3)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(
