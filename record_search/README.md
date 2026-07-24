@@ -928,6 +928,27 @@ verification. Cumulative source-indexed Q-guided coverage is therefore
 392,147,671 combinations across 642 basins, subject to the same cross-source
 genotype-overlap caveat above.
 
+The completed rich-v3 cut-64 frontier contains 61 further mirror-novel,
+independently verified `(2,2)` genotypes after subtraction against all 642
+preceding basins. Their 6,889 one-comparator completions are also disjoint
+from the previous parent pool, raising the closed-loop corpus to 703 basins
+and 79,345 exact-verified size-71 parents.
+
+Global pivot deduplication retains 3,859 failure-mask-diverse first edits for
+this wave. Their mirrored second-edit shell exhausts 72,935,100 candidates,
+and the 61 top-16 neighborhoods exhaust another 135,552,736 intended edits.
+Both searches are negative: the pivot best and all 61 targeted bests
+independently rescore to `(2,2)`. Cumulative learned-basin pivot and top-16
+coverage reaches 1,096,672,500 and 1,562,189,728 candidates.
+
+Attention-v2 and attention-v3 respectively select 30,179,337 and 29,823,468
+exact radius-three combinations around these 61 basins. Their intersection
+contains 22,121,675 combinations, leaving a 37,881,130-combination union.
+Neither finds a sorter, and all 122 GPU bests independently rescore to
+`(2,2)`. Cumulative source-indexed Q-guided coverage is therefore 430,028,801
+combinations across 703 basins. The 6,889-parent delta is queued for another
+attention-v2/v3 feedback replay after the preceding incremental curricula.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
@@ -957,6 +978,9 @@ network this reduces the independent verification time from about 1.20
 seconds to 0.013 seconds on the local host while producing the same result.
 The 4,015-parent cut-66 feedback wave consequently completes in 39 seconds
 instead of spending many minutes in pure-Python scalar loops.
+`extract_novel_frontier.py` uses the same independent verifier after exact
+frontier filtering; the 32,768-entry rich-v3 cut-64 archive was scored,
+deduplicated, and its 61 novel survivors independently checked in 42 seconds.
 
 `rank_repair_positions.py` similarly caches the exact bit-parallel wire state
 before every comparator. Each hypothetical replacement now replays only the
