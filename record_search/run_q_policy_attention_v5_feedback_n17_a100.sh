@@ -15,81 +15,12 @@ if [[ ! "${shards}" =~ ^[1-9][0-9]*$ ||
   exit 2
 fi
 
-repo_dir=/workspace/sortingnets-record-search
-parents="record_search/seeds/${parent_corpus}"
-python_bin="${repo_dir}/.venv-rl/bin/python"
 checkpoint="record_search/n17_q_policy_attention_v5/model/best_validation.pt"
-run_dir="record_search/n17_q_policy_attention_v5_${run_label}"
-output="${run_dir}/samples/deleted_cut${cut}_sharded${shards}.json"
-near="${run_dir}/near/deleted_cut${cut}_sharded${shards}.json"
-frontier="${run_dir}/frontier/deleted_cut${cut}_sharded${shards}.json"
 
-cd "${repo_dir}"
-if [[ ! -s "${checkpoint}" ]]; then
-  echo "validated attention-v5 checkpoint is missing" >&2
-  exit 2
-fi
-episodes="$(
-  "${python_bin}" - "${parents}" <<'PY'
-import json
-import sys
-
-print(len(json.load(open(sys.argv[1]))))
-PY
-)"
-if [[ "${episodes}" -lt 1 ]]; then
-  echo "feedback parent corpus is empty" >&2
-  exit 2
-fi
-mkdir -p "${run_dir}/samples" "${run_dir}/near" "${run_dir}/frontier"
-
-if [[ ! -s "${output}" || ! -s "${frontier}" ]]; then
-  record_search/run_q_policy_sample_shards.sh \
-    "${checkpoint}" \
-    "${output}" \
-    "${parents}" \
-    "${near}" \
-    "${frontier}" \
-    "${episodes}" \
-    "${shards}" \
-    "$((496268710 + cut))" \
-    --trusted-parents \
-    --n 17 \
-    --parent-length 71 \
-    --record-length 70 \
-    --max-steps 70 \
-    --prefix-mode parent-grid \
-    --prefix-min "${cut}" \
-    --prefix-max "${cut}" \
-    --prefix-perturb-probability 0 \
-    --prefix-deletion-probability 1 \
-    --prefix-deletions 1 \
-    --parent-commutations 16 \
-    --beam-width 64 \
-    --beam-actions 8 \
-    --beam-score-mode q-value \
-    --frontier-per-episode 64 \
-    --frontier-limit 32768 \
-    --frontier-save-every 64 \
-    --stop-at-record-length \
-    --device cuda \
-    --log-every 16
-fi
-
-if "${python_bin}" - "${output}" <<'PY'
-import json
-import sys
-
-raise SystemExit(0 if json.load(open(sys.argv[1])) else 1)
-PY
-then
-  if "${python_bin}" record_search/verifier.py "${output}" \
-      --n 17 --expect-length 70 --scalar; then
-    echo "Q-POLICY RECORD CANDIDATE FOUND attention_v5 ${run_label} cut=${cut}"
-    exit 10
-  fi
-  echo "Q-policy/scalar disagreement on non-empty success corpus" >&2
-  exit 3
-fi
-
-echo "n17 attention-v5 feedback exhausted without a record"
+exec record_search/run_q_policy_checkpoint_feedback_n17_a100.sh \
+  "${checkpoint}" \
+  "${parent_corpus}" \
+  "n17_q_policy_attention_v5_${run_label}" \
+  "${shards}" \
+  "${cut}" \
+  "$((496268710 + cut))"

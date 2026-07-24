@@ -1195,6 +1195,11 @@ checkpoint over an arbitrary verified parent corpus while retaining a larger
 32,768-state frontier. Its A100 default is 16 deterministic shards: on the
 23,682-parent v5 replay this raises measured throughput from about 15 to 26
 episodes per second compared with four shards. Both stages are restart-safe.
+The sampling mechanics live in
+`run_q_policy_checkpoint_feedback_n17_a100.sh`, so a validated checkpoint or
+ensemble can reuse the same verifier boundary and artifact layout.
+`run_q_policy_attention_v5_v4_ensemble_feedback_n17_a100.sh` averages the
+selected v5 and v4 action values for a separate consensus/diversity replay.
 
 The v5 curriculum contains 1,847,196 replay transitions and 25,710 distinct
 reachable-state sets. On its fixed 1,286-state holdout, acceptable-action
