@@ -1,0 +1,17 @@
+{
+  "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+  "checkpoint_sha256": "ecdaf1b2025136e9faee894b1f7c87c1edf2197d91ad1c4bb2209cfb2d2dc0b9",
+  "checkpoint_epoch": 0,
+  "source": "/workspace/sortingnets-record-search/record_search/candidates/n17_q_suffix_dqn_attention_v5_post1059_feedback_replay_new_novel_best2.json",
+  "source_sha256": "37d8d0da73aa99c22eb04eb1e3cf077c6aab5ab8e2433addbdc7dc70297f700d",
+  "excluded_corpora": [],
+  "excluded_source_candidates": 0,
+  "templates": 10,
+  "search_radius": 6,
+  "positions_per_template": 10,
+  "exact_positions_per_template": 6,
+  "actions_per_position": 6,
+  "exact_actions_per_position": 3,
+  "minimum_q_position": 32,
+  "output": "/workspace/sortingnets-record-search/record_search/candidates/n17_q_suffix_dqn_attention_v5_post1059_feedback_replay_new_novel_best2_q_guided_radius6_dqn_latest_templates.json"
+}

@@ -1286,6 +1286,25 @@ independently rescore to `(2,2)`. The GPU counters are 7,332,734 and
 14,119,500 after mirrored pivots and queue overhead. Cumulative pivot and
 top-16 coverage is now 1,591,380,000 and 3,168,822,976 intended candidates.
 
+The completed 12,000-episode DQN run retains 8,535 distinct failure-mask
+frontier entries and no direct completion. Seventeen entries reach `(2,2)`;
+after canonicalization against the interim aggregate, ten are new. Their
+1,168 independently verified size-71 completions raise the DQN aggregate to
+1,436 basins and 163,811 parents. The final feedback wave closes 6,048,000
+intended pivot second edits and 22,221,760 intended top-16 pairs without a
+record. The corresponding GPU counters are 12,228,352 and 23,532,500, and
+the pivot winner plus all ten targeted winners independently rescore to
+`(2,2)`. Cumulative pivot and top-16 coverage is therefore 1,597,428,000 and
+3,191,044,736 intended candidates.
+
+Late-horizon validation selects DQN episode 9,600 rather than the terminal
+checkpoint: both score 96.875% acceptable-action accuracy on the 128 cached
+position-64-through-70 states, but episode 9,600 has loss 0.849603 versus
+0.887217 at episode 12,000. The selected model's final exact queues close
+19,595,520 radius-five and 97,977,600 radius-six combinations across the ten
+new basins. Their raw counters are 20,906,250 and 99,288,330; every saved
+winner independently agrees at `(2,2)`.
+
 `run_n17_dqn_feedback_checkpoint.sh` makes those online checkpoints
 repeatable. It waits for a saved episode milestone, filters the frontier to
 its claimed two-failure entries before independent rescoring, and reuses the
