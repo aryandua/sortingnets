@@ -1092,6 +1092,20 @@ pivot and top-16 coverage therefore reaches 1,370,750,850 and 2,353,284,384
 intended candidates. The corresponding raw GPU counters are 114,609,600 and
 225,912,000.
 
+The next serialized job replays attention-v2 and attention-v3 over the 11,251
+parents contributed by the earlier post-703 feedback delta. Sequential exact
+subtraction yields 53 v2-only and 52 v3-exclusive canonical `(2,2)` basins.
+Their 5,934 and 5,942 verified one-comparator completions are all new, growing
+the aggregate to 1,164 basins and 132,284 independently verified size-71
+parents.
+
+The 105-basin repair pass retains 6,691 diverse pivots and exhausts 63,229,950
+intended second edits, followed by 233,328,480 intended top-16 candidates.
+Both passes are negative; the pivot winner and all 105 targeted winners
+independently rescore to `(2,2)`. Cumulative learned-basin pivot and top-16
+coverage rises to 1,433,980,800 and 2,586,612,864 intended candidates. The
+raw GPU counters are 126,459,900 and 247,091,250.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
