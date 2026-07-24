@@ -1235,6 +1235,14 @@ coverage to 1,587,020,258 combinations across 861 learned basins. The compact
 summary records 104,398,962 raw evaluations after including the source and
 final evolutionary batch for each queue.
 
+`gpu_search` also accepts `--radius6-centers` and
+`--radius6-action-pools`. The generic learned-pool enumerator then changes
+exactly six of the Q-ranked positions while retaining batched GPU scoring,
+early record termination, and the existing independent-verifier boundary.
+`run_q_guided_radius6_n17_a100.sh` builds the corresponding attention-policy
+templates and `run_q_guided_radius6_queue.sh` provides a restart-safe,
+shardable exact queue.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume

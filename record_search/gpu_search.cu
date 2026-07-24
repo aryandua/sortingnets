@@ -102,6 +102,8 @@ struct Options {
   std::filesystem::path radius4_action_pools;
   std::size_t radius5_centers = 0;
   std::filesystem::path radius5_action_pools;
+  std::size_t radius6_centers = 0;
+  std::filesystem::path radius6_action_pools;
   int contraction_block = 0;
   int contraction_start = -1;
   int contraction_stop = -1;
@@ -2614,6 +2616,11 @@ Options parse_options(int argc, char** argv) {
           parse_u64(next_value(), "--radius5-centers");
     } else if (argument == "--radius5-action-pools") {
       options.radius5_action_pools = next_value();
+    } else if (argument == "--radius6-centers") {
+      options.radius6_centers =
+          parse_u64(next_value(), "--radius6-centers");
+    } else if (argument == "--radius6-action-pools") {
+      options.radius6_action_pools = next_value();
     } else if (argument == "--contract-block") {
       options.contraction_block = static_cast<int>(
           parse_u64(next_value(), "--contract-block"));
@@ -2672,6 +2679,7 @@ Options parse_options(int argc, char** argv) {
           << "  --radius3-action-pools FILE\n"
           << "  --radius4-centers N --radius4-action-pools FILE\n"
           << "  --radius5-centers N --radius5-action-pools FILE\n"
+          << "  --radius6-centers N --radius6-action-pools FILE\n"
           << "  --contract-block N\n"
           << "  --contract-start N --contract-stop N\n"
           << "  --objective failures|inversions\n"
@@ -2717,6 +2725,8 @@ Options parse_options(int argc, char** argv) {
         !options.radius4_action_pools.empty() ||
         options.radius5_centers != 0 ||
         !options.radius5_action_pools.empty() ||
+        options.radius6_centers != 0 ||
+        !options.radius6_action_pools.empty() ||
         !options.radius2_positions.empty()) {
       throw std::runtime_error(
           "--parent-walk cannot be combined with contraction or radius three");
@@ -2813,6 +2823,16 @@ Options parse_options(int argc, char** argv) {
   if (options.radius5_centers > 0 && options.candidates.empty()) {
     throw std::runtime_error(
         "radius-five action pools require --candidates");
+  }
+  if ((options.radius6_centers == 0) !=
+      options.radius6_action_pools.empty()) {
+    throw std::runtime_error(
+        "radius-six search requires both centers > 0 and an "
+        "action-pool file");
+  }
+  if (options.radius6_centers > 0 && options.candidates.empty()) {
+    throw std::runtime_error(
+        "radius-six action pools require --candidates");
   }
   return options;
 }
@@ -2916,12 +2936,14 @@ int main(int argc, char** argv) {
             options.candidates, options.candidate_index,
             options.radius3_action_pools.empty() &&
                 options.radius4_action_pools.empty() &&
-                options.radius5_action_pools.empty());
+                options.radius5_action_pools.empty() &&
+                options.radius6_action_pools.empty());
         std::cout << "loaded " << deletion_bases.size()
                   << " unique target-length candidate"
                   << (options.radius3_action_pools.empty() &&
                               options.radius4_action_pools.empty() &&
-                              options.radius5_action_pools.empty()
+                              options.radius5_action_pools.empty() &&
+                              options.radius6_action_pools.empty()
                           ? "+mirror networks\n"
                           : " networks (orientation preserved)\n");
       } else {
@@ -3149,6 +3171,42 @@ int main(int argc, char** argv) {
             evaluator, std::move(population), center, options, random,
             generation, evaluated, kernel_seconds, found_record,
             options.radius5_action_pools, 5, "radius5-guided");
+      }
+    }
+
+    if (!population.empty() && !found_record &&
+        options.radius6_centers > 0) {
+      std::vector<Individual> centers;
+      std::unordered_set<std::uint64_t> center_failure_hashes;
+      std::unordered_set<Candidate, CandidateHash> center_genotypes;
+      for (const Individual& individual : population) {
+        if (centers.size() == options.radius6_centers) {
+          break;
+        }
+        const bool is_new_center = options.genotype_centers
+            ? center_genotypes
+                  .insert(canonical_mirror_candidate(
+                      individual.candidate))
+                  .second
+            : center_failure_hashes
+                  .insert(individual.score.failure_hash)
+                  .second;
+        if (is_new_center) {
+          centers.push_back(individual);
+        }
+      }
+      std::cout << "radius6 centers=" << centers.size()
+                << " diversity="
+                << (options.genotype_centers ? "genotypes" : "masks")
+                << "\n";
+      for (const Individual& center : centers) {
+        if (found_record || g_stop_requested) {
+          break;
+        }
+        population = intensify_radius_guided(
+            evaluator, std::move(population), center, options, random,
+            generation, evaluated, kernel_seconds, found_record,
+            options.radius6_action_pools, 6, "radius6-guided");
       }
     }
 
