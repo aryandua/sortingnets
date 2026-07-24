@@ -1417,6 +1417,14 @@ parent corpus joins the ensemble replay delta with the episode-2,000,
 episode-6,000, and final DQN feedback deltas before the usual deduplicated
 frontier harvest and exact repair boundary.
 
+`merge_q_policy_datasets.py` supports the next closed-loop training round
+without rebuilding every historical trajectory. It deduplicates inputs by
+the exact reachable-state bytes, unions every demonstrated acceptable action,
+retains the action and return from the shortest known continuation, and
+preserves transition-count provenance. This lets a new attention checkpoint
+combine the stable attention-v5 dataset with demonstrations generated only
+from newly verified feedback-parent deltas.
+
 `evaluate_q_policy_checkpoint.py` adds a reproducible validation and atomic
 promotion boundary for online checkpoints. The accompanying
 `run_n17_dqn_late_validation_watcher.sh` evaluates every 500 episodes on the
