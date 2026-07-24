@@ -1425,6 +1425,15 @@ preserves transition-count provenance. This lets a new attention checkpoint
 combine the stable attention-v5 dataset with demonstrations generated only
 from newly verified feedback-parent deltas.
 
+`run_n17_attention_v6_closed_loop_campaign.sh` applies that incremental
+update after the heterogeneous ensemble campaign. It builds demonstrations
+only for the accumulated attention/DQN feedback parents, merges them with
+the attention-v5 state corpus, fine-tunes through epoch 64 with a held-out
+acceptable-action checkpoint, and replays a 128-by-12 beam at cuts 67, 65,
+and 64. Novel basins pass through the standard pivot/top-16 repair, new
+attention-v6 radius-five and radius-six exact queues, and a final
+arbitrary-comparator SAT/CEGIS boundary.
+
 `evaluate_q_policy_checkpoint.py` adds a reproducible validation and atomic
 promotion boundary for online checkpoints. The accompanying
 `run_n17_dqn_late_validation_watcher.sh` evaluates every 500 episodes on the
