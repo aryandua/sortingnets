@@ -949,6 +949,28 @@ Neither finds a sorter, and all 122 GPU bests independently rescore to
 combinations across 703 basins. The 6,889-parent delta is queued for another
 attention-v2/v3 feedback replay after the preceding incremental curricula.
 
+The completed attention-v2 and attention-v3 replays over the earlier
+8,727-parent feedback delta add 53 and 47 mutually novel `(2,2)` basins after
+sequential subtraction against the 703-basin corpus. Their 11,251
+independently verified insertions have no overlap with the preceding parent
+pool, so the closed-loop corpus reaches 803 basins and 90,596 exact-verified
+size-71 parents.
+
+The combined 100-basin exact repair wave retains 6,359 globally distinct
+failure-mask-diverse pivots. Its mirrored shell exhausts 120,185,100 second
+edits and its top-16 neighborhoods exhaust 222,217,600 intended candidates.
+Both passes are negative; the pivot best and all 100 targeted bests
+independently rescore to `(2,2)`. Cumulative learned-basin pivot and top-16
+coverage reaches 1,216,857,600 and 1,784,407,328 candidates.
+
+Attention-v2 covers 55,271,709 exact radius-three combinations over the same
+100 basins and attention-v3 covers 54,670,437. Their intersection contains
+38,129,905 combinations, leaving a 71,812,241-combination union. Neither
+finds a sorter and all 200 GPU bests independently rescore to `(2,2)`.
+Cumulative source-indexed Q-guided coverage reaches 501,841,042 combinations
+across 803 basins. The 11,251-parent delta is queued as another downstream
+attention feedback curriculum.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
