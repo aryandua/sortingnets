@@ -5,9 +5,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 from pathlib import Path
 
 from verifier import load_networks, score_bit_parallel
+
+
+def verify_network(
+    task: tuple[int, tuple[tuple[int, int], ...]],
+) -> tuple[tuple[int, int], ...]:
+    n, network = task
+    if not score_bit_parallel(n, network)["valid"]:
+        raise RuntimeError("merged network is not valid")
+    return network
 
 
 def main() -> int:
@@ -16,7 +26,15 @@ def main() -> int:
     parser.add_argument("inputs", type=Path, nargs="+")
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--length", type=int, required=True)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="parallel exact-verification processes",
+    )
     args = parser.parse_args()
+    if args.workers < 1:
+        raise SystemExit("--workers must be positive")
 
     networks = set()
     loaded = 0
@@ -31,13 +49,23 @@ def main() -> int:
                 )
             networks.add(tuple(network))
 
-    output = []
-    for identifier, network in enumerate(sorted(networks), start=1):
-        score = score_bit_parallel(args.n, network)
-        if not score["valid"]:
-            raise RuntimeError(
-                "merged network {} is not valid".format(identifier)
+    if not networks:
+        raise SystemExit("no networks loaded")
+
+    ordered = sorted(networks)
+    tasks = [(args.n, network) for network in ordered]
+    if args.workers == 1:
+        verified = [verify_network(task) for task in tasks]
+    else:
+        with multiprocessing.Pool(
+            min(args.workers, len(tasks))
+        ) as pool:
+            verified = list(
+                pool.imap(verify_network, tasks, chunksize=1)
             )
+
+    output = []
+    for identifier, network in enumerate(verified, start=1):
         output.append(
             {
                 "n": args.n,
@@ -48,8 +76,6 @@ def main() -> int:
             }
         )
 
-    if not output:
-        raise SystemExit("no networks loaded")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, indent=2) + "\n")
     print(

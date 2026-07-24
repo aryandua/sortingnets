@@ -10,7 +10,13 @@ import multiprocessing
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
 
-from verifier import load_networks, score_bit_parallel, verify_scalar
+from verifier import (
+    apply_scalar,
+    is_sorted_value,
+    load_networks,
+    score_bit_parallel,
+    verify_scalar,
+)
 
 Comparator = Tuple[int, int]
 Network = Tuple[Comparator, ...]
@@ -23,9 +29,25 @@ def network_sha256(network: Sequence[Comparator]) -> str:
 
 
 def enumerate_positions(
-    task: Tuple[int, int, Network, int, int],
+    task: Tuple[
+        int,
+        int,
+        Network,
+        Tuple[int, ...],
+        int,
+        int,
+        bool,
+    ],
 ) -> Tuple[int, List[Dict[str, object]]]:
-    source_index, n, source, position_begin, position_end = task
+    (
+        source_index,
+        n,
+        source,
+        failing_inputs,
+        position_begin,
+        position_end,
+        scalar_verification,
+    ) = task
     comparators = [
         (left, right)
         for left in range(n)
@@ -37,18 +59,28 @@ def enumerate_positions(
             candidate = (
                 source[:position] + (comparator,) + source[position:]
             )
+            if any(
+                not is_sorted_value(apply_scalar(value, candidate))
+                for value in failing_inputs
+            ):
+                continue
             if not score_bit_parallel(n, candidate)["valid"]:
                 continue
-            scalar = verify_scalar(n, candidate)
-            if not scalar["valid"]:
-                raise RuntimeError(
-                    "bit-parallel/scalar disagreement on an insertion"
-                )
+            if scalar_verification:
+                scalar = verify_scalar(n, candidate)
+                if not scalar["valid"]:
+                    raise RuntimeError(
+                        "bit-parallel/scalar disagreement on an insertion"
+                    )
             completions.append(
                 {
                     "n": n,
                     "length": len(candidate),
-                    "source": "scalar-verified one-comparator completion",
+                    "source": (
+                        "scalar-verified one-comparator completion"
+                        if scalar_verification
+                        else "bit-parallel-verified one-comparator completion"
+                    ),
                     "source_network_index": source_index,
                     "source_candidate_sha256": network_sha256(source),
                     "inserted_position": position,
@@ -67,9 +99,28 @@ def enumerate_source(
 ) -> Tuple[int, List[Dict[str, object]]]:
     """Compatibility wrapper used by tests and single-source callers."""
     source_index, n, source = task
+    score = score_bit_parallel(n, source)
+    failing_inputs = failure_mask_values(score["failure_mask"])
     return enumerate_positions(
-        (source_index, n, source, 0, len(source) + 1)
+        (
+            source_index,
+            n,
+            source,
+            failing_inputs,
+            0,
+            len(source) + 1,
+            True,
+        )
     )
+
+
+def failure_mask_values(mask: int) -> Tuple[int, ...]:
+    values = []
+    while mask:
+        lowest = mask & -mask
+        values.append(lowest.bit_length() - 1)
+        mask ^= lowest
+    return tuple(values)
 
 
 def main() -> int:
@@ -79,6 +130,15 @@ def main() -> int:
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument(
+        "--skip-scalar-verification",
+        action="store_true",
+        help=(
+            "use only the exact bit-parallel verifier for generated "
+            "parents; intended when a separate GPU consumer revalidates "
+            "the corpus"
+        ),
+    )
     args = parser.parse_args()
 
     if args.workers < 1:
@@ -89,9 +149,19 @@ def main() -> int:
     tasks = []
     for index, network in enumerate(sources):
         source = tuple(network)
+        score = score_bit_parallel(args.n, source)
+        failing_inputs = failure_mask_values(score["failure_mask"])
         for position in range(len(source) + 1):
             tasks.append(
-                (index, args.n, source, position, position + 1)
+                (
+                    index,
+                    args.n,
+                    source,
+                    failing_inputs,
+                    position,
+                    position + 1,
+                    not args.skip_scalar_verification,
+                )
             )
 
     pool = None
