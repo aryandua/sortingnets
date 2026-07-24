@@ -1265,6 +1265,14 @@ and the pivot winner independently rescore to `(2,2)`. Cumulative pivot and
 top-16 coverage is therefore 1,586,569,950 and 3,151,045,568 intended
 candidates, respectively.
 
+An online-DQN checkpoint at episode 2,000 contributes two further verified
+`(2,2)` basins and 247 size-71 parents, raising the live aggregate to 1,420
+basins and 161,852 parents. Its immediate feedback wave closes 1,209,600
+intended pivot second edits and 4,444,352 intended top-16 pairs without a
+record; all saved winners independently rescore to `(2,2)`. Cumulative pivot
+and top-16 coverage reaches 1,587,779,550 and 3,155,489,920 intended
+candidates.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
