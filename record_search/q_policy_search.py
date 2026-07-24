@@ -536,6 +536,10 @@ def initial_prefix(
     prefix_min: int,
     prefix_max: int,
     perturb_probability: float,
+    perturbations: int,
+    deletion_probability: float,
+    deletions: int,
+    parent_commutations: int,
 ) -> list[Comparator]:
     selected_mode = mode
     if mode == "mixed":
@@ -563,11 +567,41 @@ def initial_prefix(
         parent = parents[int(rng.integers(len(parents)))]
         maximum = min(prefix_max, len(parent))
         length = int(rng.integers(prefix_min, maximum + 1))
+    if parent_commutations:
+        parent = commute_variant(
+            parent,
+            random.Random(int(rng.integers(1 << 63))),
+            parent_commutations,
+        )
     prefix = list(parent[:length])
-    if prefix and rng.random() < perturb_probability:
-        prefix[int(rng.integers(len(prefix)))] = comparators[
-            int(rng.integers(action_count))
+    if (
+        prefix
+        and deletions > 0
+        and rng.random() < deletion_probability
+    ):
+        count = min(deletions, len(prefix))
+        deleted = set(
+            int(position)
+            for position in rng.choice(
+                len(prefix), size=count, replace=False
+            )
+        )
+        prefix = [
+            comparator
+            for position, comparator in enumerate(prefix)
+            if position not in deleted
         ]
+    if (
+        prefix
+        and perturbations > 0
+        and rng.random() < perturb_probability
+    ):
+        count = min(perturbations, len(prefix))
+        positions = rng.choice(len(prefix), size=count, replace=False)
+        for position in positions:
+            prefix[int(position)] = comparators[
+                int(rng.integers(action_count))
+            ]
     return prefix
 
 
@@ -751,6 +785,10 @@ def sample_policy(args: argparse.Namespace) -> int:
             args.prefix_min,
             args.prefix_max,
             args.prefix_perturb_probability,
+            args.prefix_perturbations,
+            args.prefix_deletion_probability,
+            args.prefix_deletions,
+            args.parent_commutations,
         )
         if args.beam_width > 1:
             network, state, captured = beam_complete(
@@ -983,6 +1021,14 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=0.75,
     )
+    sample.add_argument("--prefix-perturbations", type=int, default=1)
+    sample.add_argument(
+        "--prefix-deletion-probability",
+        type=float,
+        default=0.0,
+    )
+    sample.add_argument("--prefix-deletions", type=int, default=1)
+    sample.add_argument("--parent-commutations", type=int, default=0)
     sample.add_argument("--epsilon", type=float, default=0.05)
     sample.add_argument("--temperature", type=float, default=0.15)
     sample.add_argument("--top-k", type=int, default=8)
@@ -1009,4 +1055,15 @@ if __name__ == "__main__":
         )
     ):
         raise SystemExit("--prefix-min must be between zero and --prefix-max")
+    if arguments.command == "sample" and not (
+        0.0 <= arguments.prefix_perturb_probability <= 1.0
+        and 0.0 <= arguments.prefix_deletion_probability <= 1.0
+    ):
+        raise SystemExit("prefix probabilities must lie in [0, 1]")
+    if arguments.command == "sample" and (
+        arguments.prefix_perturbations < 0
+        or arguments.prefix_deletions < 0
+        or arguments.parent_commutations < 0
+    ):
+        raise SystemExit("prefix mutation counts must be nonnegative")
     raise SystemExit(arguments.function(arguments))
