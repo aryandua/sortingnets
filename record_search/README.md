@@ -741,7 +741,8 @@ second-edit candidates, bringing cumulative pivot coverage to 268,323,300,
 and their sensitivity-ranked top-16 sweeps add another 32,945,500 candidates.
 All are negative. Inserting every sorting comparator around those first 14
 basins yields 1,668 distinct, independently verified size-71 parents for the
-next learned-policy feedback round.
+next learned-policy feedback round. The following 21 novel sharded basins
+raise that feedback corpus to 4,171 verified parents.
 
 `run_q_suffix_dqn_deep_n17_a100.sh` complements those offline policies with
 an online Double-DQN curriculum restricted to prefix cuts 64 through 69. It
