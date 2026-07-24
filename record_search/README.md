@@ -1256,3 +1256,11 @@ exact terminal failure scores, Double-DQN targets, and rollout-return anchors
 at the strict size-70 horizon. `q_suffix_dqn.py --trusted-parents` avoids
 rechecking only explicitly certified inputs; the default verifier boundary is
 unchanged.
+
+The fixed-horizon guard also corrects an inherited archival bug: unsuccessful
+one-deletion probes from a length-70 rollout are length 69 and no longer enter
+the size-70 frontier. Auditing the older deep-DQN artifact found and removed
+769 such entries while preserving the original mixed-length file remotely;
+all 10,012 retained entries were exactly rescored as invalid size-70 networks,
+with best objective `(2,2)`. The before/after hashes and counts are in
+`exact_results/n17_q_suffix_dqn_deep_frontier_fixed_horizon_manifest.json`.

@@ -1,0 +1,19 @@
+{
+  "source": "record_search/n17_q_suffix_dqn_deep_record/frontier_mixed_length_pre_fixed_horizon.json",
+  "source_sha256": "6846397aaf26b77822572fd4d9e76dbda1807acb03888d0fe480942fea906286",
+  "output": "record_search/n17_q_suffix_dqn_deep_record/frontier.json",
+  "output_sha256": "51bc7613d2825bac31fad5178075b7805fc527a674480c7d1c08f1ac223f4b97",
+  "expected_length": 70,
+  "input_entries": 10781,
+  "retained_entries": 10012,
+  "dropped_entries": 769,
+  "dropped_lengths": {
+    "69": 769
+  },
+  "exact_bit_parallel_verified_entries": 10012,
+  "all_retained_invalid": true,
+  "best_objective": [
+    2,
+    2
+  ]
+}
