@@ -313,6 +313,7 @@ def save_checkpoint(
             "n": model.n,
             "embed_dim": model.embed_dim,
             "hidden_dims": model.hidden_dims,
+            "state_features": model.state_features,
             "model_state_dict": model.state_dict(),
             "epoch": 0,
             "training_mode": "suffix-double-dqn",

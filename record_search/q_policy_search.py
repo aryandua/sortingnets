@@ -77,26 +77,56 @@ def network_sha256(network: Sequence[Comparator]) -> str:
 
 
 class SetQNetwork(nn.Module):
-    """The thesis mean-pooled Q-network with fused variable-length pooling."""
+    """The thesis set Q-network with optional exact state summary features."""
+
+    supported_state_features = ("cardinality", "inversion")
 
     def __init__(
         self,
         n: int,
         embed_dim: int,
         hidden_dims: Sequence[int],
+        state_features: Sequence[str] = (),
     ):
         super().__init__()
         self.n = n
         self.embed_dim = embed_dim
         self.hidden_dims = list(hidden_dims)
+        self.state_features = list(state_features)
+        unknown = set(self.state_features) - set(
+            self.supported_state_features
+        )
+        if unknown:
+            raise ValueError(
+                f"unsupported state features: {sorted(unknown)}"
+            )
         self.embedding = nn.EmbeddingBag(
             (1 << n) + 1,
             embed_dim,
             mode="mean",
             sparse=True,
         )
+        if "inversion" in self.state_features:
+            values = np.arange(1 << n, dtype=np.uint32)
+            inversion_counts = np.zeros(1 << n, dtype=np.float32)
+            for left in range(n):
+                left_zero = ((values >> left) & 1) == 0
+                for right in range(left + 1, n):
+                    inversion_counts += (
+                        left_zero & (((values >> right) & 1) == 1)
+                    ).astype(np.float32)
+            inversion_counts = np.concatenate(
+                (inversion_counts, np.zeros(1, dtype=np.float32))
+            )
+            self.inversion_pool = nn.EmbeddingBag.from_pretrained(
+                torch.from_numpy(inversion_counts[:, None]),
+                freeze=True,
+                mode="sum",
+            )
+        else:
+            self.inversion_pool = None
         layers: list[nn.Module] = []
-        width = embed_dim
+        width = embed_dim + len(self.state_features)
         for hidden in hidden_dims:
             layers.extend((nn.Linear(width, hidden), nn.ReLU()))
             width = hidden
@@ -107,7 +137,84 @@ class SetQNetwork(nn.Module):
         self, tokens: torch.Tensor, offsets: torch.Tensor
     ) -> torch.Tensor:
         pooled = self.embedding(tokens, offsets)
+        if self.state_features:
+            ends = torch.cat(
+                (
+                    offsets[1:],
+                    offsets.new_tensor([tokens.numel()]),
+                )
+            )
+            lengths = ends - offsets
+            features = []
+            for feature in self.state_features:
+                if feature == "cardinality":
+                    value = torch.log2(
+                        lengths.float() / float(self.n + 1)
+                    ).clamp_min_(0.0) / float(self.n)
+                elif feature == "inversion":
+                    assert self.inversion_pool is not None
+                    inversion_mass = self.inversion_pool(
+                        tokens, offsets
+                    ).squeeze(1)
+                    value = torch.log2(1.0 + inversion_mass) / float(
+                        2 * self.n
+                    )
+                else:  # Guarded in __init__; keeps type checkers honest.
+                    raise RuntimeError(f"unexpected feature {feature}")
+                features.append(value)
+            pooled = torch.cat(
+                (
+                    pooled,
+                    torch.stack(features, dim=1).to(pooled.dtype),
+                ),
+                dim=1,
+            )
         return self.linear_proj(self.mlp(pooled))
+
+
+def parse_state_features(value: str) -> list[str]:
+    features = [item.strip() for item in value.split(",") if item.strip()]
+    if len(features) != len(set(features)):
+        raise ValueError("state features must not be repeated")
+    unknown = set(features) - set(SetQNetwork.supported_state_features)
+    if unknown:
+        raise ValueError(f"unsupported state features: {sorted(unknown)}")
+    return features
+
+
+def load_compatible_model_state(
+    model: SetQNetwork, source_state: dict[str, torch.Tensor]
+) -> list[str]:
+    """Load a checkpoint while allowing appended scalar input features."""
+
+    target_state = model.state_dict()
+    upgraded = []
+    for key, source in source_state.items():
+        target = target_state.get(key)
+        if target is None:
+            continue
+        if target.shape == source.shape:
+            target_state[key] = source
+            continue
+        if (
+            key in ("mlp.0.weight", "linear_proj.weight")
+            and target.ndim == 2
+            and source.ndim == 2
+            and target.shape[0] == source.shape[0]
+            and target.shape[1] >= source.shape[1]
+        ):
+            expanded = target.clone()
+            expanded[:, : source.shape[1]] = source
+            expanded[:, source.shape[1] :] = 0
+            target_state[key] = expanded
+            upgraded.append(key)
+            continue
+        raise RuntimeError(
+            f"incompatible checkpoint tensor {key}: "
+            f"source={tuple(source.shape)} target={tuple(target.shape)}"
+        )
+    model.load_state_dict(target_state)
+    return upgraded
 
 
 def verified_parent_networks(
@@ -175,14 +282,17 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         state = initial
         first_sample = len(actions)
         for position, comparator in enumerate(network):
-            chunks.append(state)
-            offsets.append(offsets[-1] + len(state))
-            actions.append(comparator_ids[comparator])
-            returns.append(-(len(network) - position))
+            if position >= args.minimum_position:
+                chunks.append(state)
+                offsets.append(offsets[-1] + len(state))
+                actions.append(comparator_ids[comparator])
+                returns.append(-(len(network) - position))
             state = apply_comparator(state, comparator)
         if not sorted_state(args.n, state):
             raise RuntimeError("demonstration stopped before a sorted state")
-        trajectories.append((first_sample, len(network)))
+        trajectories.append(
+            (first_sample, len(network) - args.minimum_position)
+        )
 
     flat_states = np.concatenate(chunks)
     state_keys = []
@@ -214,12 +324,16 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         parent_length=np.asarray(
             [args.parent_length], dtype=np.uint16
         ),
+        minimum_position=np.asarray(
+            [args.minimum_position], dtype=np.uint16
+        ),
     )
     print(
-        "parents={} variants={} transitions={} unique_states={} "
+        "parents={} variants={} minimum_position={} transitions={} unique_states={} "
         "state_tokens={} dataset_mib={:.1f} output={}".format(
             len(parents),
             len(variants),
+            args.minimum_position,
             len(actions),
             len(demonstrated_actions),
             len(flat_states),
@@ -272,6 +386,7 @@ def save_model(
             "n": model.n,
             "embed_dim": model.embed_dim,
             "hidden_dims": model.hidden_dims,
+            "state_features": model.state_features,
             "model_state_dict": model.state_dict(),
             "embedding_optimizer_state_dict":
                 embedding_optimizer.state_dict(),
@@ -298,7 +413,10 @@ def train_policy(args: argparse.Namespace) -> int:
         else None
     )
     hidden_dims = [int(value) for value in args.hidden_dims.split(",")]
-    model = SetQNetwork(n, args.embed_dim, hidden_dims).to(device)
+    state_features = parse_state_features(args.state_features)
+    model = SetQNetwork(
+        n, args.embed_dim, hidden_dims, state_features
+    ).to(device)
     embedding_optimizer = torch.optim.SparseAdam(
         model.embedding.parameters(), lr=args.learning_rate
     )
@@ -311,12 +429,33 @@ def train_policy(args: argparse.Namespace) -> int:
     first_epoch = 1
     if args.resume:
         checkpoint = torch.load(args.resume, map_location=device)
-        model.load_state_dict(checkpoint["model_state_dict"])
-        if "embedding_optimizer_state_dict" in checkpoint:
+        checkpoint_features = list(
+            checkpoint.get("state_features", [])
+        )
+        upgraded = load_compatible_model_state(
+            model, checkpoint["model_state_dict"]
+        )
+        feature_upgrade = checkpoint_features != state_features
+        if feature_upgrade:
+            print(
+                "upgraded state features {} -> {} expanded={}".format(
+                    checkpoint_features,
+                    state_features,
+                    upgraded,
+                ),
+                flush=True,
+            )
+        if (
+            not feature_upgrade
+            and "embedding_optimizer_state_dict" in checkpoint
+        ):
             embedding_optimizer.load_state_dict(
                 checkpoint["embedding_optimizer_state_dict"]
             )
-        if "dense_optimizer_state_dict" in checkpoint:
+        if (
+            not feature_upgrade
+            and "dense_optimizer_state_dict" in checkpoint
+        ):
             dense_optimizer.load_state_dict(
                 checkpoint["dense_optimizer_state_dict"]
             )
@@ -441,6 +580,7 @@ def load_model(
         int(checkpoint["n"]),
         int(checkpoint["embed_dim"]),
         checkpoint["hidden_dims"],
+        checkpoint.get("state_features", []),
     ).to(device)
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
@@ -979,6 +1119,12 @@ def parse_args() -> argparse.Namespace:
     build.add_argument("--commuted-variants", type=int, default=3)
     build.add_argument("--commutation-attempts", type=int, default=256)
     build.add_argument(
+        "--minimum-position",
+        type=int,
+        default=0,
+        help="omit demonstration transitions before this comparator index",
+    )
+    build.add_argument(
         "--source-count",
         type=int,
         help="optional deterministic limit for smoke tests",
@@ -993,6 +1139,14 @@ def parse_args() -> argparse.Namespace:
     train.add_argument("--device", default="cuda")
     train.add_argument("--embed-dim", type=int, default=384)
     train.add_argument("--hidden-dims", default="512,512")
+    train.add_argument(
+        "--state-features",
+        default="",
+        help=(
+            "comma-separated exact summaries appended after set pooling: "
+            "cardinality,inversion"
+        ),
+    )
     train.add_argument("--epochs", type=int, default=20)
     train.add_argument("--save-every", type=int, default=5)
     train.add_argument("--batch-size", type=int, default=64)
@@ -1068,6 +1222,13 @@ def parse_args() -> argparse.Namespace:
 
 if __name__ == "__main__":
     arguments = parse_args()
+    if (
+        arguments.command == "build-demonstrations"
+        and not 0 <= arguments.minimum_position < arguments.parent_length
+    ):
+        raise SystemExit(
+            "--minimum-position must lie in [0, parent-length)"
+        )
     if (
         arguments.command == "sample"
         and (
