@@ -59,7 +59,7 @@ def effective_action_pool(
         pool.append(action_id)
         if len(pool) == count:
             return pool
-    raise RuntimeError("state has too few effective alternative actions")
+    return pool
 
 
 def main() -> int:
@@ -137,24 +137,34 @@ def main() -> int:
                 original_action,
                 args.actions,
             )
-            pools_by_position[position] = pool
-            q_rows.append(
-                {
-                    "position": position,
-                    "original_action": original_action,
-                    "original_q": float(values[original_action]),
-                    "best_alternative_action": pool[0],
-                    "best_alternative_q": float(values[pool[0]]),
-                    "alternative_advantage": float(
-                        values[pool[0]] - values[original_action]
-                    ),
-                }
-            )
+            row = {
+                "position": position,
+                "original_action": original_action,
+                "original_q": float(values[original_action]),
+                "effective_alternative_count": len(pool),
+            }
+            if pool:
+                pools_by_position[position] = pool
+                row.update(
+                    {
+                        "best_alternative_action": pool[0],
+                        "best_alternative_q": float(values[pool[0]]),
+                        "alternative_advantage": float(
+                            values[pool[0]]
+                            - values[original_action]
+                        ),
+                    }
+                )
+            q_rows.append(row)
 
         ranked_q_positions = [
             row["position"]
             for row in sorted(
-                q_rows[args.minimum_position :],
+                (
+                    row
+                    for row in q_rows[args.minimum_position :]
+                    if row["effective_alternative_count"] > 0
+                ),
                 key=lambda row: (
                     -row["alternative_advantage"],
                     row["position"],
@@ -169,7 +179,10 @@ def main() -> int:
         ]
         selected: list[int] = []
         for position in ranked_exact_positions[: args.exact_positions]:
-            if position not in selected:
+            if (
+                position in pools_by_position
+                and position not in selected
+            ):
                 selected.append(position)
         for position in ranked_q_positions:
             if position not in selected:
@@ -178,7 +191,11 @@ def main() -> int:
                 break
         if len(selected) < args.positions:
             for row in sorted(
-                q_rows,
+                (
+                    row
+                    for row in q_rows
+                    if row["effective_alternative_count"] > 0
+                ),
                 key=lambda row: (
                     -row["alternative_advantage"],
                     row["position"],
@@ -189,6 +206,11 @@ def main() -> int:
                     selected.append(position)
                 if len(selected) == args.positions:
                     break
+        if len(selected) < args.positions:
+            raise RuntimeError(
+                "candidate has too few positions with effective "
+                "alternative actions"
+            )
         selected.sort()
 
         pool_path = args.pool_dir / f"template{candidate_index}.pool"
