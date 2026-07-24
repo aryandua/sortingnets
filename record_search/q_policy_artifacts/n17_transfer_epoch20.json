@@ -1,0 +1,51 @@
+{
+  "n": 17,
+  "source_n": 16,
+  "source_checkpoint": "record_search/n16_q_policy_features/model/checkpoint_epoch40.pt",
+  "source_checkpoint_sha256": "c36a121825bb74362505c216bbcea4fefb72f0f3aa95cede8d7697f9b469305f",
+  "checkpoint": "record_search/n17_q_policy_transfer/model/checkpoint_epoch20.pt",
+  "checkpoint_bytes": 813000069,
+  "checkpoint_sha256": "b7279704531066d484687eec8107f8279095aef6ca027ace8ff833944b0e9031",
+  "architecture": {
+    "state_encoder": "mean-pooled sparse EmbeddingBag",
+    "embedding_dimension": 512,
+    "hidden_dimensions": [
+      512,
+      512
+    ],
+    "actions": 136,
+    "state_features": [
+      "cardinality",
+      "inversion"
+    ]
+  },
+  "transfer": {
+    "preserved_low_half_state_embeddings": true,
+    "preserved_empty_state_sentinel": true,
+    "action_rows_remapped_by_comparator_pair": true,
+    "shared_action_rows": 120,
+    "shared_action_max_absolute_delta": 0.0
+  },
+  "dataset": {
+    "path": "record_search/n17_q_policy_transfer/demonstrations_suffix32.npz",
+    "bytes": 277309085,
+    "sha256": "2227661822c0297616addfe1eb72d5fab7b6edf9d6aaaf519d8722ceed976be3",
+    "valid_parents": 1,
+    "oriented_and_commuted_variants": 8194,
+    "minimum_demonstration_position": 32,
+    "transitions": 319566,
+    "unique_states": 4114,
+    "state_tokens": 57326586,
+    "multi_action_targets": true
+  },
+  "metrics": {
+    "epoch": 20,
+    "loss": 1.397172,
+    "demonstration_accuracy": 0.2929,
+    "acceptable_action_accuracy": 0.9976
+  },
+  "reproduction_scripts": [
+    "record_search/run_q_policy_transfer_n17_a100.sh",
+    "record_search/run_q_transfer_record_n17_a100.sh"
+  ]
+}
