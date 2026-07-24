@@ -754,8 +754,9 @@ The compact reproducible artifacts are
 `candidates/n17_rl_closed_loop_novel_best2.json` and
 `seeds/n17_rl_closed_loop_verified71_parents.json`.
 
-Exact repair is now complete for all 160 learned basins. The later 100-basin
-wave exhausts 119,882,700 mirrored second replacements from 6,343
+The first closed-loop exact repair milestone covers all 160 learned basins.
+The later 100-basin wave exhausts 119,882,700 mirrored second replacements
+from 6,343
 failure-mask-diverse pivots and 235,325,000 sensitivity-ranked top-16
 candidates. The remaining 46 basins add 55,433,700 mirrored second
 replacements from 2,933 pivots and 108,249,500 targeted candidates. All four
@@ -764,6 +765,14 @@ scalar-rescored. Including the first 14 learned basins, cumulative pivot
 coverage is 443,639,700 candidates and cumulative learned-basin top-16
 coverage is 376,520,000 candidates; these bounded neighborhoods do not imply
 a global size-70 lower bound.
+
+The completed attention-v1 feedback frontier contributes eight further
+mirror-novel `(2,2)` basins and 959 new verified parents, raising the exact
+learned corpus to 168 genotypes and its parent pool to 18,892. Their 512-pivot
+shell checks another 9,676,800 mirrored second replacements, and their
+targeted queue checks 18,826,000 candidates. Both are negative. Cumulative
+learned-basin pivot and top-16 coverage are therefore 453,316,500 and
+395,346,000 candidates, respectively.
 
 `run_n17_exact_repair_wave.sh` serializes the two complementary exact repair
 passes for one learned corpus. It temporarily pauses active Q-policy samplers
