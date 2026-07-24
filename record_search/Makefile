@@ -1,6 +1,7 @@
 NVCC ?= nvcc
 TARGETS := gpu_search gpu_search_n13 gpu_search_n15 gpu_search_n16 \
-	gpu_search_n17 gpu_parent_walk_n14 gpu_parent_walk_n15 \
+	gpu_search_n17 gpu_search_n18 gpu_search_n19 gpu_search_n20 \
+	gpu_parent_walk_n14 gpu_parent_walk_n15 \
 	gpu_parent_walk_n16 gpu_parent_walk_n17
 
 NVCCFLAGS ?= -O3 -std=c++17 -lineinfo
@@ -28,6 +29,18 @@ gpu_search_n16: gpu_search.cu
 gpu_search_n17: gpu_search.cu
 	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) \
 		-DSORTINGNET_INPUTS=17 -DSORTINGNET_LENGTH=70 $< -o $@
+
+gpu_search_n18: gpu_search.cu
+	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) \
+		-DSORTINGNET_INPUTS=18 -DSORTINGNET_LENGTH=76 $< -o $@
+
+gpu_search_n19: gpu_search.cu
+	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) \
+		-DSORTINGNET_INPUTS=19 -DSORTINGNET_LENGTH=84 $< -o $@
+
+gpu_search_n20: gpu_search.cu
+	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) \
+		-DSORTINGNET_INPUTS=20 -DSORTINGNET_LENGTH=90 $< -o $@
 
 gpu_parent_walk_n14: gpu_search.cu
 	$(NVCC) $(NVCCFLAGS) -arch=$(ARCH) \
