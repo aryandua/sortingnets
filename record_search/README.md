@@ -86,6 +86,16 @@ tests every one-comparator deletion when they fail at most 16 inputs. Its
 separate output directory keeps the exploratory replay distribution and
 checkpoints independently auditable.
 
+`run_q_suffix_dqn_n15_record_horizon_a100.sh` removes the extra comparator
+entirely and trains directly against the 55-comparator horizon. It also
+brings back the thesis inversion statistic as potential-based reward shaping:
+the dense terms telescope to a constant on successful trajectories, so they
+improve credit assignment without preferring a longer sorter. Random
+commutations preserve parent semantics, while explicit prefix deletions and
+replacements force the policy to redesign internal structure rather than
+only imitate a known tail. `--reset-training-progress` warm-starts the learned
+weights while giving this distinct curriculum a fresh exploration schedule.
+
 The same two-stage pipeline runs independently at n=16. The imitation
 curriculum starts from 74 verified size-60 parents and targets size 59; its
 epoch-10 checkpoint warm-starts a separate replay learner. This keeps the
@@ -94,8 +104,11 @@ blind mutation island.
 
 `build_frontier_suffix_templates.py` freezes any learned record-length prefix
 and makes the remaining suffix fully symbolic. `run_n15_suffix_sat_remote.sh`
-then gives each template to the incremental CNF/CEGIS verifier. This tests
-arbitrary suffix replacement, not only local comparator mutations.
+and `run_n16_suffix_sat_remote.sh` then give each template to the incremental
+CNF/CEGIS verifier. The shared queue takes its input width and record length
+from explicit environment variables, so record detection is correct at both
+sizes. This tests arbitrary suffix replacement, not only local comparator
+mutations.
 `analyze_mutation_positions.py` complements it by ranking every position by
 deletion damage, best single replacement, and activity on the exact failing
 inputs. `run_exact_radius3_window_a100.sh` exhausts selected triple-replacement

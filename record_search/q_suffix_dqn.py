@@ -8,6 +8,7 @@ import copy
 import hashlib
 import json
 import math
+import random
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
@@ -21,6 +22,7 @@ from q_policy_search import (
     Network,
     SetQNetwork,
     apply_comparator,
+    commute_variant,
     comparator_table,
     load_model,
     mirror_network,
@@ -151,6 +153,34 @@ def seed_demonstrations(
             )
             added += 1
     return added
+
+
+def inversion_count_table(n: int) -> np.ndarray:
+    """Return the thesis dense-reward statistic for every binary output."""
+
+    values = np.arange(1 << n, dtype=np.uint32)
+    counts = np.zeros(1 << n, dtype=np.uint16)
+    for left in range(n):
+        left_zero = ((values >> left) & 1) == 0
+        for right in range(left + 1, n):
+            counts += (
+                left_zero & (((values >> right) & 1) == 1)
+            ).astype(np.uint16)
+    return counts
+
+
+def state_potential(
+    state: np.ndarray,
+    inversion_counts: np.ndarray,
+) -> float:
+    """A zero-at-goal potential derived from the thesis inversion reward."""
+
+    inversion_mass = int(
+        inversion_counts[state.astype(np.int64, copy=False)].sum(
+            dtype=np.uint64
+        )
+    )
+    return -math.log2(1.0 + inversion_mass)
 
 
 def update_q_network(
@@ -316,6 +346,37 @@ def main() -> int:
             "has at most this many failing inputs; zero disables repair"
         ),
     )
+    parser.add_argument(
+        "--potential-shaping-weight",
+        type=float,
+        default=0.0,
+        help=(
+            "weight for potential-based dense inversion shaping; this "
+            "uses the thesis inversion statistic without changing the "
+            "shortest-path ordering of successful trajectories"
+        ),
+    )
+    parser.add_argument(
+        "--prefix-deletion-probability",
+        type=float,
+        default=0.0,
+        help="probability of deleting actions from the sampled parent prefix",
+    )
+    parser.add_argument(
+        "--prefix-deletions",
+        type=int,
+        default=1,
+        help="number of parent-prefix actions deleted when deletion fires",
+    )
+    parser.add_argument(
+        "--parent-commutations",
+        type=int,
+        default=0,
+        help=(
+            "attempt this many adjacent independent swaps on the parent "
+            "before taking its prefix"
+        ),
+    )
     parser.add_argument("--epsilon-start", type=float, default=0.35)
     parser.add_argument("--epsilon-end", type=float, default=0.05)
     parser.add_argument("--replay-capacity", type=int, default=200_000)
@@ -332,6 +393,14 @@ def main() -> int:
     parser.add_argument("--frontier-limit", type=int, default=16_384)
     parser.add_argument("--save-every", type=int, default=250)
     parser.add_argument("--log-every", type=int, default=25)
+    parser.add_argument(
+        "--reset-training-progress",
+        action="store_true",
+        help=(
+            "warm-start model weights but restart the episode schedule and "
+            "update counter for a new search curriculum"
+        ),
+    )
     parser.add_argument("--scalar-parents", action="store_true")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--seed", type=int, default=231268642)
@@ -339,9 +408,9 @@ def main() -> int:
 
     if not 0 <= args.prefix_min <= args.prefix_max < args.parent_length:
         raise SystemExit("invalid prefix range")
-    if args.record_length + 1 != args.max_total_length:
+    if args.max_total_length < args.record_length:
         raise SystemExit(
-            "max-total-length must leave exactly one parent-length step"
+            "max-total-length must be at least record-length"
         )
     if args.replay_seed_cut < 0 or args.replay_seed_cut >= args.parent_length:
         raise SystemExit("invalid replay seed cut")
@@ -349,6 +418,16 @@ def main() -> int:
         raise SystemExit("failure-score-weight must be nonnegative")
     if args.truncated_repair_threshold < 0:
         raise SystemExit("truncated-repair-threshold must be nonnegative")
+    if args.potential_shaping_weight < 0:
+        raise SystemExit("potential-shaping-weight must be nonnegative")
+    if not 0.0 <= args.prefix_deletion_probability <= 1.0:
+        raise SystemExit(
+            "prefix-deletion-probability must lie in [0, 1]"
+        )
+    if args.prefix_deletions < 0:
+        raise SystemExit("prefix-deletions must be nonnegative")
+    if args.parent_commutations < 0:
+        raise SystemExit("parent-commutations must be nonnegative")
 
     device = torch.device(args.device)
     online, source_metadata = load_model(args.checkpoint, device)
@@ -412,12 +491,18 @@ def main() -> int:
         args.replay_seed_cut,
     )
     effective_actions = EffectiveActionCache(comparators, state_dtype)
-    rng = np.random.default_rng(args.seed)
-    starting_episode = (
-        int(source_metadata.get("dqn_episode", 0))
-        if source_metadata.get("training_mode") == "suffix-double-dqn"
-        else 0
+    inversion_counts = (
+        inversion_count_table(args.n)
+        if args.potential_shaping_weight
+        else None
     )
+    rng = np.random.default_rng(args.seed)
+    starting_episode = 0
+    if (
+        not args.reset_training_progress
+        and source_metadata.get("training_mode") == "suffix-double-dqn"
+    ):
+        starting_episode = int(source_metadata.get("dqn_episode", 0))
     updates = (
         int(source_metadata.get("dqn_updates", 0))
         if starting_episode > 0
@@ -602,8 +687,31 @@ def main() -> int:
             ),
         )
         parent = parents[int(rng.integers(len(parents)))]
+        if args.parent_commutations:
+            parent = commute_variant(
+                parent,
+                random.Random(int(rng.integers(1 << 63))),
+                args.parent_commutations,
+            )
         cut = int(rng.integers(curriculum_min, args.prefix_max + 1))
         prefix = list(parent[:cut])
+        if (
+            prefix
+            and args.prefix_deletions > 0
+            and rng.random() < args.prefix_deletion_probability
+        ):
+            count = min(args.prefix_deletions, len(prefix))
+            deleted = set(
+                int(position)
+                for position in rng.choice(
+                    len(prefix), size=count, replace=False
+                )
+            )
+            prefix = [
+                comparator
+                for position, comparator in enumerate(prefix)
+                if position not in deleted
+            ]
         if (
             prefix
             and args.prefix_perturbations > 0
@@ -677,6 +785,24 @@ def main() -> int:
                     terminal_score["inversion_events"],
                 )
                 terminal_candidate = tuple(network)
+                if len(network) == args.record_length:
+                    frontier_old = frontier.get(
+                        terminal_score["failure_mask"]
+                    )
+                    if (
+                        frontier_old is None
+                        or (terminal_objective, terminal_candidate)
+                        < (frontier_old[0], frontier_old[1])
+                    ):
+                        frontier[terminal_score["failure_mask"]] = (
+                            terminal_objective,
+                            terminal_candidate,
+                        )
+                    if (
+                        best_frontier is None
+                        or terminal_objective < best_frontier
+                    ):
+                        best_frontier = terminal_objective
                 old = truncated_frontier.get(
                     terminal_score["failure_mask"]
                 )
@@ -773,7 +899,13 @@ def main() -> int:
                     args.failure_score_weight
                     * math.log2(1.0 + terminal_objective[0])
                 )
-            reward = -1.0 - (
+            potential_reward = 0.0
+            if inversion_counts is not None:
+                potential_reward = args.potential_shaping_weight * (
+                    state_potential(next_state, inversion_counts)
+                    - state_potential(state, inversion_counts)
+                )
+            reward = -1.0 + potential_reward - (
                 args.failure_penalty + score_penalty
                 if truncated
                 else 0.0
