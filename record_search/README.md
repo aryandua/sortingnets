@@ -1249,6 +1249,12 @@ shardable exact queue. The deep-campaign runner scalar-verifies every saved
 winner and preserves the compact summary and GPU log before advancing to
 online DQN.
 
+The first attention-v5 radius-six campaign closes 468,505,296 exact
+six-position mutations across the 58 post-1,302 basins without finding a
+sorter. All 58 winners agree under the bit-parallel and scalar verifiers at
+`(2,2)`. Its compact summary records 476,107,530 raw GPU evaluations after
+including each source and final evolutionary batch.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
