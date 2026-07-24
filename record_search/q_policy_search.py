@@ -1381,7 +1381,9 @@ def sample_policy(args: argparse.Namespace) -> int:
     successes: dict[Network, dict] = {}
     best_near = None
     length_histogram: dict[int, int] = {}
-    frontier_by_mask: dict[int, tuple[tuple[int, int], Network, dict]] = {}
+    frontier_by_mask: dict[
+        int, dict[Network, tuple[tuple[int, int], Network, dict]]
+    ] = {}
 
     def retain_frontier(
         candidate: Network, score: dict
@@ -1394,19 +1396,33 @@ def sample_policy(args: argparse.Namespace) -> int:
         if best_near is None or objective < best_near[0]:
             best_near = (objective, candidate, score)
         failure_mask = score["failure_mask"]
-        old = frontier_by_mask.get(failure_mask)
-        if old is None or (objective, candidate) < (old[0], old[1]):
-            frontier_by_mask[failure_mask] = (
+        bucket = frontier_by_mask.setdefault(failure_mask, {})
+        old = bucket.get(candidate)
+        if old is None or objective < old[0]:
+            bucket[candidate] = (
                 objective,
                 candidate,
                 score,
             )
+        if len(bucket) > args.frontier_per_mask:
+            worst = max(
+                bucket,
+                key=lambda network: (
+                    bucket[network][0],
+                    network,
+                ),
+            )
+            del bucket[worst]
 
     def write_frontier() -> None:
         if not args.frontier_output:
             return
         ordered = sorted(
-            frontier_by_mask.values(),
+            (
+                entry
+                for bucket in frontier_by_mask.values()
+                for entry in bucket.values()
+            ),
             key=lambda item: (item[0], item[1]),
         )[: args.frontier_limit]
         output = []
@@ -1579,12 +1595,17 @@ def sample_policy(args: argparse.Namespace) -> int:
         if (local_episode + 1) % args.log_every == 0:
             print(
                 "episode={} shard_progress={} unique_successes={} "
-                "lengths={} frontier_masks={} best_near={}".format(
+                "lengths={} frontier_masks={} frontier_candidates={} "
+                "best_near={}".format(
                     episode + 1,
                     local_episode + 1,
                     len(successes),
                     sorted(length_histogram.items()),
                     len(frontier_by_mask),
+                    sum(
+                        len(bucket)
+                        for bucket in frontier_by_mask.values()
+                    ),
                     None if best_near is None else best_near[0],
                 ),
                 flush=True,
@@ -1628,13 +1649,16 @@ def sample_policy(args: argparse.Namespace) -> int:
     print(
         "episodes={} episode_offset={} episode_stride={} "
         "unique_successes={} lengths={} frontier_masks={} "
-        "best_near={} output={}".format(
+        "frontier_candidates={} best_near={} output={}".format(
             args.episodes,
             args.episode_offset,
             args.episode_stride,
             len(successes),
             sorted(length_histogram.items()),
             len(frontier_by_mask),
+            sum(
+                len(bucket) for bucket in frontier_by_mask.values()
+            ),
             None if best_near is None else best_near[0],
             args.output,
         ),
@@ -1816,6 +1840,15 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     sample.add_argument("--frontier-per-episode", type=int, default=0)
+    sample.add_argument(
+        "--frontier-per-mask",
+        type=int,
+        default=1,
+        help=(
+            "retain this many distinct network genotypes for each exact "
+            "failure mask"
+        ),
+    )
     sample.add_argument("--frontier-limit", type=int, default=4096)
     sample.add_argument("--frontier-save-every", type=int, default=0)
     sample.add_argument("--stop-at-record-length", action="store_true")
@@ -1867,6 +1900,13 @@ if __name__ == "__main__":
         raise SystemExit(
             "episodes/episode offset must be nonnegative and "
             "episode stride must be positive"
+        )
+    if arguments.command == "sample" and (
+        arguments.frontier_per_mask < 1
+        or arguments.frontier_limit < 1
+    ):
+        raise SystemExit(
+            "frontier per-mask count and limit must be positive"
         )
     if (
         arguments.command == "sample"

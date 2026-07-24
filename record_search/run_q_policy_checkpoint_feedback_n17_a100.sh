@@ -28,6 +28,7 @@ run_dir="record_search/${run_label}"
 output="${run_dir}/samples/deleted_cut${cut}_sharded${shards}.json"
 near="${run_dir}/near/deleted_cut${cut}_sharded${shards}.json"
 frontier="${run_dir}/frontier/deleted_cut${cut}_sharded${shards}.json"
+frontier_per_mask="${Q_POLICY_FRONTIER_PER_MASK:-4}"
 
 cd "${repo_dir}"
 if [[ ! -s "${checkpoint}" || ! -s "${parents}" ]]; then
@@ -44,6 +45,10 @@ PY
 )"
 if [[ "${episodes}" -lt 1 ]]; then
   echo "feedback parent corpus is empty" >&2
+  exit 2
+fi
+if [[ ! "${frontier_per_mask}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Q_POLICY_FRONTIER_PER_MASK must be positive" >&2
   exit 2
 fi
 mkdir -p "${run_dir}/samples" "${run_dir}/near" "${run_dir}/frontier"
@@ -74,6 +79,7 @@ if [[ ! -s "${output}" || ! -s "${frontier}" ]]; then
     --beam-actions 8 \
     --beam-score-mode q-value \
     --frontier-per-episode 64 \
+    --frontier-per-mask "${frontier_per_mask}" \
     --frontier-limit 32768 \
     --frontier-save-every 64 \
     --stop-at-record-length \

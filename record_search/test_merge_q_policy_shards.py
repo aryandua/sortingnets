@@ -104,6 +104,33 @@ class MergeQPolicyShardsTest(unittest.TestCase):
             self.assertEqual(len(frontier), 1)
             self.assertEqual(frontier[0]["candidate_sha256"], "b")
 
+    def test_merge_retains_a_genotype_portfolio_per_mask(self) -> None:
+        from merge_q_policy_shards import merge_frontiers
+
+        items = [
+            {
+                "candidate_sha256": label,
+                "failure_mask_sha256": "same-mask",
+                "failing_input_count": failures,
+                "inversion_events": inversions,
+                "actions": actions,
+            }
+            for label, failures, inversions, actions in (
+                ("a", 2, 3, [[0, 1], [1, 2]]),
+                ("b", 2, 2, [[0, 2], [1, 2]]),
+                ("c", 2, 2, [[0, 1], [0, 2]]),
+            )
+        ]
+        items.append(dict(items[1]))
+
+        merged, masks = merge_frontiers(items, per_mask=2, limit=10)
+
+        self.assertEqual(masks, 1)
+        self.assertEqual(
+            [item["candidate_sha256"] for item in merged],
+            ["c", "b"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

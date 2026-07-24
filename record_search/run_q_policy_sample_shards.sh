@@ -11,6 +11,26 @@ shards="${7:?shard count is required}"
 seed_base="${8:?seed base is required}"
 shift 8
 
+frontier_per_mask=1
+extra_args=("$@")
+for ((index = 0; index < ${#extra_args[@]}; index++)); do
+  argument="${extra_args[index]}"
+  if [[ "${argument}" == "--frontier-per-mask" ]]; then
+    next=$((index + 1))
+    if [[ "${next}" -ge "${#extra_args[@]}" ]]; then
+      echo "--frontier-per-mask requires a value" >&2
+      exit 2
+    fi
+    frontier_per_mask="${extra_args[next]}"
+  elif [[ "${argument}" == --frontier-per-mask=* ]]; then
+    frontier_per_mask="${argument#*=}"
+  fi
+done
+if [[ ! "${frontier_per_mask}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "frontier per-mask count must be positive" >&2
+  exit 2
+fi
+
 if [[ "${episodes}" -lt 1 || "${shards}" -lt 1 ||
       "${shards}" -gt "${episodes}" ]]; then
   echo "episodes/shards must be positive and shards cannot exceed episodes" >&2
@@ -132,4 +152,5 @@ trap - INT TERM
   --success-files "${success_files[@]}" \
   --near-files "${near_files[@]}" \
   --frontier-files "${frontier_files[@]}" \
-  --frontier-limit 32768
+  --frontier-limit 32768 \
+  --frontier-per-mask "${frontier_per_mask}"
