@@ -774,6 +774,12 @@ targeted queue checks 18,826,000 candidates. Both are negative. Cumulative
 learned-basin pivot and top-16 coverage are therefore 453,316,500 and
 395,346,000 candidates, respectively.
 
+Using the attention-v2 Q checkpoint, `build_q_guided_radius3.py` then fuses
+the exact replacement rankings for those eight basins with learned
+comparator values. Its 12-position, 16-action pools exactly cover 5,125,536
+triple-action combinations without a record; all eight GPU bests remain
+`(2,2)` under independent scalar verification.
+
 `run_n17_exact_repair_wave.sh` serializes the two complementary exact repair
 passes for one learned corpus. It temporarily pauses active Q-policy samplers
 and online DQN learners, runs the pivot shell and then the sensitivity-ranked
@@ -788,6 +794,11 @@ candidate neighborhoods:
   PIVOTS.json RANKED_TEMPLATES.json RUN_TAG \
   PIVOT_SEED TARGETED_SEED [TARGETED_SHARDS]
 ```
+
+Other short exact GPU commands can be isolated from the live policy and DQN
+processes with `run_with_paused_learners.sh COMMAND [ARG ...]`. The wrapper
+records only learners that were active, stops them for the child command, and
+resumes that exact set through an exit trap.
 
 `run_q_suffix_dqn_deep_n17_a100.sh` complements those offline policies with
 an online Double-DQN curriculum restricted to prefix cuts 64 through 69. It
