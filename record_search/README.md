@@ -1267,8 +1267,12 @@ candidate neighborhoods:
 for a completed Q-policy frontier. It independently extracts novel
 two-failure basins, completes all valid one-comparator insertions, merges both
 verified aggregate corpora, builds the diverse pivot and top-16 templates,
-and runs both exact GPU repair passes. Empty novel frontiers terminate
-cleanly without creating meaningless repair jobs.
+and runs both exact GPU repair passes. A negative wave is finalized
+automatically: the pivot winner is scalar-checked, every targeted winner is
+cross-checked by both independent verifiers, compact summaries and
+deduplicated best corpora are written under `exact_results/`, and both GPU
+logs are preserved there. Empty novel frontiers terminate cleanly without
+creating meaningless repair jobs.
 
 Other short exact GPU commands can be isolated from the live policy and DQN
 processes with `run_with_paused_learners.sh COMMAND [ARG ...]`. The wrapper

@@ -134,6 +134,44 @@ record_search/run_n17_exact_repair_wave.sh \
   "${targeted_seed}" \
   "${targeted_shards}"
 
+exact_tag="${run_tag}_new_novel_best2"
+exact_results="${search_dir}/exact_results"
+pivot_run="${search_dir}/${exact_tag}_radius2_pivots64_f32"
+targeted_run="${search_dir}/${exact_tag}_targeted_radius2_top16"
+mkdir -p "${exact_results}"
+
+set +e
+pivot_verification="$(
+  "${python_bin}" record_search/verifier.py \
+    "${pivot_run}/best_candidate.json" \
+    --n 17 \
+    --expect-length 70 \
+    --scalar 2>&1
+)"
+pivot_status=$?
+set -e
+printf "%s\n" "${pivot_verification}"
+if [[ "${pivot_status}" -ne 1 ]]; then
+  echo "completed pivot winner did not independently verify as invalid" >&2
+  exit 3
+fi
+cp "${pivot_run}/best_candidate.json" \
+  "${exact_results}/${exact_tag}_radius2_pivots64_f32_scalar_verified_best.json"
+
+"${python_bin}" record_search/summarize_exact_queue.py \
+  "${targeted_run}" \
+  "${ranked}" \
+  "${exact_results}/${exact_tag}_targeted_radius2_top16_summary.json" \
+  "${exact_results}/${exact_tag}_targeted_radius2_top16_scalar_verified_bests.json" \
+  --n 17 \
+  --length 70 \
+  --workers "${workers}"
+
+cp "/var/log/portal/sortingnets_${exact_tag}_radius2_pivots64_f32.log" \
+  "${exact_results}/sortingnets_${exact_tag}_radius2_pivots64_f32.log"
+cp "/var/log/portal/sortingnets_${exact_tag}_targeted_radius2_top16.log" \
+  "${exact_results}/sortingnets_${exact_tag}_targeted_radius2_top16.log"
+
 "${python_bin}" - \
   "${aggregate_basins}" "${aggregate_parents}" <<'PY'
 import json
