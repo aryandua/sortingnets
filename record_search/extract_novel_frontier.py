@@ -6,11 +6,22 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import multiprocessing
 from pathlib import Path
 
 from verifier import load_networks, score_bit_parallel, verify_scalar
 
 Network = tuple[tuple[int, int], ...]
+
+
+def score_network(task: tuple[int, Network]) -> tuple[Network, dict]:
+    n, network = task
+    return network, score_bit_parallel(n, network)
+
+
+def scalar_network(task: tuple[int, Network]) -> tuple[Network, dict]:
+    n, network = task
+    return network, verify_scalar(n, network)
 
 
 def mirror_network(n: int, network: Network) -> Network:
@@ -39,7 +50,15 @@ def main() -> int:
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--failures", type=int, required=True)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="parallel exact-scoring and scalar-verification processes",
+    )
     args = parser.parse_args()
+    if args.workers < 1:
+        raise SystemExit("--workers must be positive")
 
     known = set()
     for path in args.known:
@@ -49,9 +68,7 @@ def main() -> int:
                 raise RuntimeError(f"{path} contains the wrong length")
             known.add(canonical_network(args.n, network))
 
-    selected: dict[Network, dict] = {}
-    matching = 0
-    considered = 0
+    candidate_networks: set[Network] = set()
     for path in args.frontiers:
         data = json.loads(path.read_text())
         entries = data if isinstance(data, list) else [data]
@@ -61,28 +78,55 @@ def main() -> int:
             network = tuple(
                 tuple(comparator) for comparator in entry["actions"]
             )
-            if len(network) != args.length:
-                continue
-            score = score_bit_parallel(args.n, network)
-            if score["failing_input_count"] != args.failures:
-                continue
-            considered += 1
-            canonical = canonical_network(args.n, network)
-            if canonical in known:
-                matching += 1
-                continue
-            selected.setdefault(canonical, score)
+            if len(network) == args.length:
+                candidate_networks.add(network)
 
-    output = []
-    for network, score in sorted(
+    score_tasks = [
+        (args.n, network) for network in candidate_networks
+    ]
+    if args.workers == 1:
+        scored = [score_network(task) for task in score_tasks]
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            scored = list(
+                pool.imap(score_network, score_tasks, chunksize=1)
+            )
+
+    selected: dict[Network, dict] = {}
+    matching = 0
+    considered = 0
+    for network, score in scored:
+        if score["failing_input_count"] != args.failures:
+            continue
+        considered += 1
+        canonical = canonical_network(args.n, network)
+        if canonical in known:
+            matching += 1
+            continue
+        selected.setdefault(canonical, score)
+
+    ordered = sorted(
         selected.items(),
         key=lambda item: (
             item[1]["failing_input_count"],
             item[1]["inversion_events"],
             item[0],
         ),
-    ):
-        scalar = verify_scalar(args.n, network)
+    )
+    scalar_tasks = [(args.n, network) for network, _ in ordered]
+    if args.workers == 1:
+        scalar_scored = [
+            scalar_network(task) for task in scalar_tasks
+        ]
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            scalar_scored = list(
+                pool.imap(scalar_network, scalar_tasks, chunksize=1)
+            )
+    scalar_by_network = dict(scalar_scored)
+    output = []
+    for network, score in ordered:
+        scalar = scalar_by_network[network]
         if len(scalar["failing_inputs"]) != args.failures:
             raise RuntimeError("bit-parallel/scalar verifier disagreement")
         output.append(
