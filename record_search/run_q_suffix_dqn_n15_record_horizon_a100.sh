@@ -48,5 +48,6 @@ exec stdbuf -oL -eL .venv-rl/bin/python \
   --save-every 100 \
   --log-every 10 \
   --reset-training-progress \
+  --rollout-anchors \
   --device cuda \
   --seed 277268642

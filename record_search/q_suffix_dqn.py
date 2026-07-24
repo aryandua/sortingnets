@@ -67,6 +67,18 @@ class ReplayBuffer:
         return self.size
 
 
+def assign_rollout_returns(
+    transitions: Sequence[Transition],
+    gamma: float,
+) -> None:
+    """Attach exact Monte-Carlo returns once a rollout reaches its horizon."""
+
+    rollout_return = 0.0
+    for transition in reversed(transitions):
+        rollout_return = transition.reward + gamma * rollout_return
+        transition.anchor_return = rollout_return
+
+
 def pack_states(
     states: Sequence[np.ndarray], device: torch.device
 ) -> tuple[torch.Tensor, torch.Tensor]:
@@ -399,6 +411,14 @@ def main() -> int:
         help=(
             "warm-start model weights but restart the episode schedule and "
             "update counter for a new search curriculum"
+        ),
+    )
+    parser.add_argument(
+        "--rollout-anchors",
+        action="store_true",
+        help=(
+            "attach exact Monte-Carlo returns to replayed rollout actions "
+            "after each terminal or truncated episode"
         ),
     )
     parser.add_argument("--scalar-parents", action="store_true")
@@ -736,6 +756,7 @@ def main() -> int:
             args.epsilon_start - args.epsilon_end
         ) * (1.0 - progress)
         success = False
+        episode_transitions: list[Transition] = []
         while len(network) < args.max_total_length:
             if len(network) == args.record_length:
                 score = score_bit_parallel(args.n, network)
@@ -910,15 +931,20 @@ def main() -> int:
                 if truncated
                 else 0.0
             )
-            replay.add(
-                Transition(
-                    state=state,
-                    action=action,
-                    reward=reward,
-                    next_state=next_state,
-                    done=done or truncated,
-                )
+            transition = Transition(
+                state=state,
+                action=action,
+                reward=reward,
+                next_state=next_state,
+                done=done or truncated,
             )
+            replay.add(transition)
+            episode_transitions.append(transition)
+            if args.rollout_anchors and (done or truncated):
+                assign_rollout_returns(
+                    episode_transitions,
+                    args.gamma,
+                )
             state = next_state
 
             for _ in range(args.updates_per_step):

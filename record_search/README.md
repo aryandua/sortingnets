@@ -95,6 +95,9 @@ commutations preserve parent semantics, while explicit prefix deletions and
 replacements force the policy to redesign internal structure rather than
 only imitate a known tail. `--reset-training-progress` warm-starts the learned
 weights while giving this distinct curriculum a fresh exploration schedule.
+Once each rollout reaches its exact horizon, Monte-Carlo anchors propagate
+its verified terminal quality to every action in that trajectory immediately;
+the Double-DQN target remains responsible for generalizing across states.
 
 The same two-stage pipeline runs independently at n=16. The imitation
 curriculum starts from 74 verified size-60 parents and targets size 59; its
