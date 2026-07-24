@@ -1303,7 +1303,10 @@ sampling much longer suffixes from cut 48.
 
 `run_q_suffix_dqn_attention_v5_feedback_n17_a100.sh` starts a new online
 lineage directly from the selected attention-v5 policy. Its replay is seeded
-at cut 64 from a caller-supplied verified feedback-parent delta, then combines
+at cut 64 from the deduplicated attention-v5 demonstration dataset, avoiding
+a fresh traversal of every binary input through every parent prefix. The
+caller-supplied verified feedback-parent delta still defines the online
+curriculum. The learner then combines
 parent commutations, deletions, replacements, inversion-potential shaping,
 exact terminal failure scores, Double-DQN targets, and rollout-return anchors
 at the strict size-70 horizon. Epsilon exploration is restricted to the

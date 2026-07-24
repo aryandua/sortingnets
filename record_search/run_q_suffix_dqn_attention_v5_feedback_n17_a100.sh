@@ -13,12 +13,14 @@ fi
 repo_dir=/workspace/sortingnets-record-search
 python_bin="${repo_dir}/.venv-rl/bin/python"
 source_checkpoint=record_search/n17_q_policy_attention_v5/model/best_validation.pt
+replay_seed_dataset=record_search/n17_q_policy_attention_v5/demonstrations_post1059_feedback23682_suffix32_deduplicated.npz
 parents="record_search/seeds/${parent_corpus}"
 output_dir="record_search/n17_q_suffix_dqn_attention_v5_${run_label}"
 
 cd "${repo_dir}"
-if [[ ! -s "${source_checkpoint}" || ! -s "${parents}" ]]; then
-  echo "validated v5 checkpoint or parent corpus is missing" >&2
+if [[ ! -s "${source_checkpoint}" || ! -s "${replay_seed_dataset}" ||
+      ! -s "${parents}" ]]; then
+  echo "validated v5 checkpoint, replay dataset, or parent corpus is missing" >&2
   exit 2
 fi
 mkdir -p "${output_dir}"
@@ -50,6 +52,7 @@ exec "${python_bin}" record_search/q_suffix_dqn.py \
   --exploration-top-k 16 \
   --replay-capacity 400000 \
   --replay-seed-cut 64 \
+  --replay-seed-dataset "${replay_seed_dataset}" \
   --replay-seed-workers 16 \
   --batch-size 128 \
   --warmup-updates 750 \

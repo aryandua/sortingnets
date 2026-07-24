@@ -14,10 +14,16 @@ import torch
 
 from q_policy_search import (
     SetQNetwork,
+    apply_comparator,
+    comparator_table,
     evaluate_policy,
     verified_parent_networks,
 )
-from q_suffix_dqn import choose_epsilon_greedy_action
+from q_suffix_dqn import (
+    ReplayBuffer,
+    choose_epsilon_greedy_action,
+    seed_demonstration_dataset,
+)
 
 
 class SetQNetworkTest(unittest.TestCase):
@@ -141,6 +147,47 @@ class SetQNetworkTest(unittest.TestCase):
                     ),
                     [((0, 1),)],
                 )
+
+    def test_dqn_replay_can_seed_from_demonstration_dataset(self) -> None:
+        comparators = comparator_table(3)
+        network = ((0, 1), (1, 2), (0, 1))
+        action_ids = {
+            comparator: index
+            for index, comparator in enumerate(comparators)
+        }
+        initial = np.arange(1 << 3, dtype=np.uint16)
+        first = apply_comparator(initial, network[0])
+        second = apply_comparator(first, network[1])
+        with tempfile.TemporaryDirectory() as directory:
+            dataset = Path(directory) / "demonstrations.npz"
+            np.savez(
+                dataset,
+                states=np.concatenate([first, second]),
+                offsets=np.asarray([0, len(first), len(first) + len(second)]),
+                actions=np.asarray(
+                    [action_ids[network[1]], action_ids[network[2]]]
+                ),
+                returns=np.asarray([-2.0, -1.0], dtype=np.float32),
+                n=np.asarray([3]),
+                parent_length=np.asarray([3]),
+                minimum_position=np.asarray([1]),
+            )
+            replay = ReplayBuffer(8)
+            added = seed_demonstration_dataset(
+                replay,
+                dataset,
+                comparators,
+                n=3,
+                parent_length=3,
+                minimum_position=2,
+            )
+        self.assertEqual(added, 1)
+        transition = replay.items[0]
+        self.assertIsNotNone(transition)
+        assert transition is not None
+        self.assertEqual(transition.action, action_ids[network[2]])
+        self.assertEqual(transition.anchor_return, -1.0)
+        self.assertTrue(transition.done)
 
 
 if __name__ == "__main__":

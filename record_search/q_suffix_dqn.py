@@ -192,6 +192,101 @@ def seed_demonstrations(
     return added
 
 
+def seed_demonstration_dataset(
+    replay: ReplayBuffer,
+    dataset: Path,
+    comparators: Sequence[Comparator],
+    n: int,
+    parent_length: int,
+    minimum_position: int,
+) -> int:
+    """Load precomputed demonstration states without replaying every parent."""
+
+    with np.load(dataset) as data:
+        required = {"states", "offsets", "actions", "returns"}
+        missing = required.difference(data.files)
+        if missing:
+            raise RuntimeError(
+                "replay seed dataset is missing: "
+                + ", ".join(sorted(missing))
+            )
+        if "n" in data.files and int(data["n"][0]) != n:
+            raise RuntimeError("replay seed dataset n does not match --n")
+        if (
+            "parent_length" in data.files
+            and int(data["parent_length"][0]) != parent_length
+        ):
+            raise RuntimeError(
+                "replay seed dataset parent length does not match"
+            )
+        if (
+            "minimum_position" in data.files
+            and int(data["minimum_position"][0]) > minimum_position
+        ):
+            raise RuntimeError(
+                "replay seed dataset starts after --replay-seed-cut"
+            )
+
+        states = data["states"]
+        offsets = data["offsets"]
+        actions = data["actions"]
+        returns = data["returns"]
+        if len(offsets) != len(actions) + 1 or len(returns) != len(actions):
+            raise RuntimeError("replay seed dataset arrays are inconsistent")
+        if int(offsets[0]) != 0 or int(offsets[-1]) != len(states):
+            raise RuntimeError("replay seed dataset offsets are invalid")
+
+        added = 0
+        for index, (action_value, return_value) in enumerate(
+            zip(actions, returns)
+        ):
+            action = int(action_value)
+            anchor_return = float(return_value)
+            remaining = -anchor_return
+            if (
+                action < 0
+                or action >= len(comparators)
+                or not math.isfinite(anchor_return)
+                or remaining < 1
+                or not remaining.is_integer()
+            ):
+                raise RuntimeError(
+                    "replay seed dataset contains an invalid transition"
+                )
+            position = parent_length - int(remaining)
+            if position < minimum_position:
+                continue
+            if position >= parent_length:
+                raise RuntimeError(
+                    "replay seed dataset return exceeds parent horizon"
+                )
+            begin = int(offsets[index])
+            end = int(offsets[index + 1])
+            state = states[begin:end]
+            next_state = apply_comparator(state, comparators[action])
+            done = sorted_state(n, next_state)
+            if done != (position + 1 == parent_length):
+                raise RuntimeError(
+                    "replay seed dataset return and terminal state disagree"
+                )
+            replay.add(
+                Transition(
+                    state=state,
+                    action=action,
+                    reward=-1.0,
+                    next_state=next_state,
+                    done=done,
+                    anchor_return=anchor_return,
+                )
+            )
+            added += 1
+    if not added:
+        raise RuntimeError(
+            "replay seed dataset has no states at --replay-seed-cut"
+        )
+    return added
+
+
 def inversion_count_table(n: int) -> np.ndarray:
     """Return the thesis dense-reward statistic for every binary output."""
 
@@ -467,6 +562,14 @@ def main() -> int:
         default=1,
         help="parallel deterministic parent replay processes",
     )
+    parser.add_argument(
+        "--replay-seed-dataset",
+        type=Path,
+        help=(
+            "precomputed q_policy_search demonstration dataset; filters "
+            "states at replay-seed-cut and avoids replaying every parent"
+        ),
+    )
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--warmup-updates", type=int, default=1000)
     parser.add_argument("--updates-per-step", type=int, default=1)
@@ -590,14 +693,26 @@ def main() -> int:
         for index, comparator in enumerate(comparators)
     }
     replay = ReplayBuffer(args.replay_capacity)
-    seeded = seed_demonstrations(
-        replay,
-        parents,
-        comparators,
-        args.n,
-        args.replay_seed_cut,
-        args.replay_seed_workers,
-    )
+    if args.replay_seed_dataset is None:
+        seeded = seed_demonstrations(
+            replay,
+            parents,
+            comparators,
+            args.n,
+            args.replay_seed_cut,
+            args.replay_seed_workers,
+        )
+        replay_seed_source = "parent-replay"
+    else:
+        seeded = seed_demonstration_dataset(
+            replay,
+            args.replay_seed_dataset,
+            comparators,
+            args.n,
+            args.parent_length,
+            args.replay_seed_cut,
+        )
+        replay_seed_source = str(args.replay_seed_dataset)
     effective_actions = EffectiveActionCache(comparators, state_dtype)
     inversion_counts = (
         inversion_count_table(args.n)
@@ -618,12 +733,13 @@ def main() -> int:
     )
     print(
         "parents={} orientations={} learned_parents={} replay_seeded={} "
-        "checkpoint_epoch={} resume_episode={} resume_updates={} "
-        "device={}".format(
+        "replay_seed_source={} checkpoint_epoch={} resume_episode={} "
+        "resume_updates={} device={}".format(
             len(loaded_parents),
             len(parents),
             len(successes),
             seeded,
+            replay_seed_source,
             source_metadata.get("epoch"),
             starting_episode,
             updates,
