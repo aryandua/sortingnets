@@ -1063,6 +1063,20 @@ sorter. The pivot winner and all 56 targeted winners independently rescore to
 GPU counters are 67,737,600 and 131,782,000 after mirrored inputs and
 per-template runner overhead.
 
+The following feedback job replays the same two policies over the disjoint
+3,794-parent attention-v3 cut-66 contribution. Attention-v2 adds 29 new
+canonical `(2,2)` basins and attention-v3 adds 21 more after sequential
+subtraction against the now 942-member corpus. Exact one-comparator completion
+contributes 3,329 and 2,585 disjoint valid parents. The resulting aggregate
+contains 963 basins and 109,221 independently verified size-71 parents.
+
+Its exact repair pass retains 3,200 diverse pivots and closes 30,240,000
+intended second edits; 50 top-16 queues close a further 111,108,800 intended
+candidates. Both are negative, the pivot winner and all 50 targeted winners
+independently rescore to `(2,2)`, and cumulative pivot and top-16 coverage
+rises to 1,313,446,050 and 2,139,955,488 intended candidates. The raw GPU
+counters are 60,480,000 and 117,662,500 respectively.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
