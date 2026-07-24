@@ -212,7 +212,9 @@ def main() -> int:
         ),
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2) + "\n")
+    args.output.write_text(
+        json.dumps(output, separators=(",", ":")) + "\n"
+    )
     print(
         "sources={} valid_insertions={} unique_networks={} output={}".format(
             len(sources),

@@ -668,3 +668,33 @@ swaps, relocations, insert/delete repairs, and two-position replacements to a
 sensitivity-ranked coordinate set. `run_targeted_radius2_queue.sh` reads one
 such mutable-position set per candidate, making exact targeted sweeps
 practical without pretending they cover the full Hamming-radius-two shell.
+
+The n=17 learned search now uses valid size-71 parents recovered from Q-policy
+frontiers and their GPU parent walks, rather than relying only on the single
+published network. `complete_candidate_insertions.py` closes a two-failure
+size-70 basin by testing all comparator insertions, and
+`merge_seed_corpora.py` exact-verifies and deduplicates the resulting parents.
+The current attention-v1 corpus contains 45,653 distinct valid parents.
+Successive offline Q updates train only on the newly discovered trajectories
+while warm-starting the prior checkpoint, so each frontier wave becomes a new
+learned curriculum instead of restarting the thesis model.
+
+For n greater than the thesis experiments, `SetQNetwork` supports the
+single-query attention pooling proposed in the thesis's future-work section.
+It remains linear in the number of reachable substates, preserves sparse
+embedding gradients, and initializes close to mean pooling so existing n=17
+weights transfer without disrupting the learned action head.
+`run_q_policy_attention_v1_n17_a100.sh` waits for the rich mean-pooled
+curriculum, trains this attention branch on the newest 20,091 parents, then
+runs deletion-conditioned beam search at cuts 68, 66, and 64.
+
+`build_radius2_pivots.py` adds a complementary exact repair shell for the
+learned two-failure basins. It selects strong one-edit intermediates while
+preserving distinct exact failure masks, then
+`run_radius2_pivot_search.sh` exhausts every possible second replacement from
+all selected intermediates. This spans interactions with any second position
+without paying for the full radius-two shell around every basin. Failure masks
+are represented by SHA-256 in the artifact rather than copied as 131,072-bit
+integers. The first 49-basin pivot run independently checked 22,283,100
+candidate networks (including mirrors) without a record; its consolidated
+artifacts are under `exact_results/`.

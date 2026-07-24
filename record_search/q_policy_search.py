@@ -81,6 +81,7 @@ class SetQNetwork(nn.Module):
     """The thesis set Q-network with optional exact state summary features."""
 
     supported_state_features = ("cardinality", "inversion")
+    supported_pooling = ("mean", "attention")
 
     def __init__(
         self,
@@ -88,12 +89,16 @@ class SetQNetwork(nn.Module):
         embed_dim: int,
         hidden_dims: Sequence[int],
         state_features: Sequence[str] = (),
+        pooling: str = "mean",
     ):
         super().__init__()
         self.n = n
         self.embed_dim = embed_dim
         self.hidden_dims = list(hidden_dims)
         self.state_features = list(state_features)
+        self.pooling = pooling
+        if self.pooling not in self.supported_pooling:
+            raise ValueError(f"unsupported pooling mode: {self.pooling}")
         unknown = set(self.state_features) - set(
             self.supported_state_features
         )
@@ -107,6 +112,21 @@ class SetQNetwork(nn.Module):
             mode="mean",
             sparse=True,
         )
+        if self.pooling == "attention":
+            # A single learned query is the lightweight attention encoder
+            # proposed in the thesis.  It is linear in the number of reachable
+            # substates, unlike self-attention, and preserves sparse embedding
+            # gradients for the 2**n token table.
+            self.attention_query = nn.Parameter(
+                torch.empty(embed_dim)
+            )
+            nn.init.normal_(
+                self.attention_query,
+                mean=0.0,
+                std=1.0 / math.sqrt(embed_dim),
+            )
+        else:
+            self.register_parameter("attention_query", None)
         if "inversion" in self.state_features:
             values = np.arange(1 << n, dtype=np.uint32)
             inversion_counts = np.zeros(1 << n, dtype=np.float32)
@@ -134,10 +154,64 @@ class SetQNetwork(nn.Module):
         self.mlp = nn.Sequential(*layers) if layers else nn.Identity()
         self.linear_proj = nn.Linear(width, math.comb(n, 2))
 
+    def dense_parameters(self) -> list[nn.Parameter]:
+        parameters = list(self.mlp.parameters()) + list(
+            self.linear_proj.parameters()
+        )
+        if self.attention_query is not None:
+            parameters.append(self.attention_query)
+        return parameters
+
+    def pool(
+        self, tokens: torch.Tensor, offsets: torch.Tensor
+    ) -> torch.Tensor:
+        if self.pooling == "mean":
+            return self.embedding(tokens, offsets)
+
+        ends = torch.cat(
+            (
+                offsets[1:],
+                offsets.new_tensor([tokens.numel()]),
+            )
+        )
+        lengths = ends - offsets
+        batch_size = offsets.numel()
+        bag_ids = torch.repeat_interleave(
+            torch.arange(
+                batch_size, device=tokens.device, dtype=torch.long
+            ),
+            lengths,
+            output_size=tokens.numel(),
+        )
+        embedded = nn.functional.embedding(
+            tokens,
+            self.embedding.weight,
+            sparse=True,
+        )
+        logits = (
+            embedded * self.attention_query.to(embedded.dtype)
+        ).sum(dim=1) / math.sqrt(self.embed_dim)
+        maxima = torch.full(
+            (batch_size,),
+            -torch.inf,
+            device=logits.device,
+            dtype=logits.dtype,
+        )
+        maxima.scatter_reduce_(
+            0, bag_ids, logits, reduce="amax", include_self=True
+        )
+        weights = torch.exp(logits - maxima[bag_ids])
+        normalizers = torch.zeros_like(maxima)
+        normalizers.scatter_add_(0, bag_ids, weights)
+        weights = weights / normalizers[bag_ids]
+        pooled = embedded.new_zeros((batch_size, self.embed_dim))
+        pooled.index_add_(0, bag_ids, embedded * weights.unsqueeze(1))
+        return pooled
+
     def forward(
         self, tokens: torch.Tensor, offsets: torch.Tensor
     ) -> torch.Tensor:
-        pooled = self.embedding(tokens, offsets)
+        pooled = self.pool(tokens, offsets)
         if self.state_features:
             ends = torch.cat(
                 (
@@ -481,6 +555,7 @@ def save_model(
             "embed_dim": model.embed_dim,
             "hidden_dims": model.hidden_dims,
             "state_features": model.state_features,
+            "pooling": model.pooling,
             "model_state_dict": model.state_dict(),
             "embedding_optimizer_state_dict":
                 embedding_optimizer.state_dict(),
@@ -509,14 +584,16 @@ def train_policy(args: argparse.Namespace) -> int:
     hidden_dims = [int(value) for value in args.hidden_dims.split(",")]
     state_features = parse_state_features(args.state_features)
     model = SetQNetwork(
-        n, args.embed_dim, hidden_dims, state_features
+        n,
+        args.embed_dim,
+        hidden_dims,
+        state_features,
+        pooling=args.pooling,
     ).to(device)
     embedding_optimizer = torch.optim.SparseAdam(
         model.embedding.parameters(), lr=args.learning_rate
     )
-    dense_parameters = list(model.mlp.parameters()) + list(
-        model.linear_proj.parameters()
-    )
+    dense_parameters = model.dense_parameters()
     dense_optimizer = torch.optim.AdamW(
         dense_parameters, lr=args.learning_rate
     )
@@ -527,22 +604,27 @@ def train_policy(args: argparse.Namespace) -> int:
         checkpoint_features = list(
             checkpoint.get("state_features", [])
         )
+        checkpoint_pooling = checkpoint.get("pooling", "mean")
         upgraded = load_compatible_model_state(
             model,
             checkpoint["model_state_dict"],
             source_n=checkpoint_n,
         )
         architecture_upgrade = (
-            checkpoint_n != n or checkpoint_features != state_features
+            checkpoint_n != n
+            or checkpoint_features != state_features
+            or checkpoint_pooling != args.pooling
         )
         if architecture_upgrade:
             print(
                 "upgraded checkpoint n={} -> {} state_features={} -> {} "
-                "expanded={}".format(
+                "pooling={} -> {} expanded={}".format(
                     checkpoint_n,
                     n,
                     checkpoint_features,
                     state_features,
+                    checkpoint_pooling,
+                    args.pooling,
                     upgraded,
                 ),
                 flush=True,
@@ -684,6 +766,7 @@ def load_model(
         int(checkpoint["embed_dim"]),
         checkpoint["hidden_dims"],
         checkpoint.get("state_features", []),
+        checkpoint.get("pooling", "mean"),
     ).to(device)
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
@@ -1262,6 +1345,15 @@ def parse_args() -> argparse.Namespace:
         help=(
             "comma-separated exact summaries appended after set pooling: "
             "cardinality,inversion"
+        ),
+    )
+    train.add_argument(
+        "--pooling",
+        choices=SetQNetwork.supported_pooling,
+        default="mean",
+        help=(
+            "permutation-invariant state pooling; attention is the "
+            "thesis's larger-n single-query encoder"
         ),
     )
     train.add_argument("--epochs", type=int, default=20)

@@ -77,7 +77,9 @@ def main() -> int:
         )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2) + "\n")
+    args.output.write_text(
+        json.dumps(output, separators=(",", ":")) + "\n"
+    )
     print(
         "loaded={} unique={} verified={} output={}".format(
             loaded, len(networks), len(output), args.output

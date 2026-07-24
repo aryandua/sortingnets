@@ -330,6 +330,7 @@ def save_checkpoint(
             "embed_dim": model.embed_dim,
             "hidden_dims": model.hidden_dims,
             "state_features": model.state_features,
+            "pooling": model.pooling,
             "model_state_dict": model.state_dict(),
             "epoch": 0,
             "training_mode": "suffix-double-dqn",
@@ -494,9 +495,7 @@ def main() -> int:
     embedding_optimizer = torch.optim.SparseAdam(
         online.embedding.parameters(), lr=args.learning_rate
     )
-    dense_parameters = list(online.mlp.parameters()) + list(
-        online.linear_proj.parameters()
-    )
+    dense_parameters = online.dense_parameters()
     dense_optimizer = torch.optim.AdamW(
         dense_parameters, lr=args.learning_rate
     )
