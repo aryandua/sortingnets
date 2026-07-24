@@ -18,7 +18,7 @@ if ! [[ "${workers}" =~ ^[1-9][0-9]*$ ]]; then
   echo "Q_EXTENSION_WORKERS must be a positive integer" >&2
   exit 2
 fi
-if ! [[ "${n}" =~ ^[2-9][0-9]*$ ]]; then
+if ! [[ "${n}" =~ ^[0-9]+$ ]] || ((n < 2)); then
   echo "Q_EXTENSION_N must be an integer of at least 2" >&2
   exit 2
 fi
