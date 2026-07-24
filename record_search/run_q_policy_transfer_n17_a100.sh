@@ -30,7 +30,7 @@ exec "${python_bin}" record_search/q_policy_search.py train \
   "${dataset}" \
   "${model_dir}" \
   --device cuda \
-  --embed-dim 384 \
+  --embed-dim 512 \
   --hidden-dims 512,512 \
   --state-features cardinality,inversion \
   --epochs 20 \
