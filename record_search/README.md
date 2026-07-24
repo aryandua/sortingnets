@@ -893,6 +893,20 @@ independently scalar-rescore to `(2,2)`. Cumulative source-indexed Q-guided
 coverage is therefore 325,586,228 combinations across 553 basins, subject to
 the same cross-source genotype-overlap caveat above.
 
+The matching attention-v3 feedback frontier adds 33 more scalar-verified
+`(2,2)` genotypes after subtraction against all 553 preceding basins. Its
+3,794 independently verified insertions are also all new, raising the
+closed-loop corpus to 586 basins and 66,140 valid size-71 parents. The pivot
+and top-16 closures contribute 39,916,800 and 77,657,250 negative candidates;
+cumulative learned-basin coverage reaches 955,999,800 and 1,379,004,500.
+
+For these 33 basins, attention-v2 covers 14,823,341 exact radius-three
+combinations and attention-v3 covers 15,318,566. Their 6,676,735-combination
+intersection leaves a 23,465,172-combination union, including 8,641,831
+v3-only combinations. All 66 reported GPU bests scalar-rescore to `(2,2)`,
+bringing cumulative source-indexed Q-guided coverage to 349,051,400
+combinations across 586 basins.
+
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every
 reported GPU score with both the bit-parallel and structurally independent
@@ -920,7 +934,14 @@ deep DQN are also kept as a compact incremental feedback corpus.
 parent filename, run label, shard count, and comma-separated prefix cuts. It
 replays both attention-v2 and attention-v3 checkpoints over that delta, so
 new basins can feed the Q policies without redundantly revisiting every older
-parent.
+parent. A nonempty policy-success corpus is immediately scalar-verified and
+reported with a `Q-POLICY RECORD CANDIDATE FOUND` marker before the runner
+exits with status 10.
+
+`run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
+`PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
+skips completed policy/cut artifacts, so long feedback curricula can resume
+without detached PID wait chains or repeated parent traversals.
 
 `run_n17_exact_repair_wave.sh` serializes the two complementary exact repair
 passes for one learned corpus. It temporarily pauses active Q-policy samplers

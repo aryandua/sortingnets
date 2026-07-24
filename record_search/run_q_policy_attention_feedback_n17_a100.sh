@@ -92,6 +92,22 @@ for index in "${!names[@]}"; do
       --stop-at-record-length \
       --device cuda \
       --log-every 16
+    if "${python_bin}" - "${output}" <<'PY'
+import json
+import sys
+
+value = json.load(open(sys.argv[1]))
+raise SystemExit(0 if value else 1)
+PY
+    then
+      if "${python_bin}" record_search/verifier.py "${output}" \
+          --n 17 --expect-length 70 --scalar; then
+        echo "Q-POLICY RECORD CANDIDATE FOUND ${name} ${run_label} cut=${cut}"
+        exit 10
+      fi
+      echo "Q-policy/scalar disagreement on non-empty success corpus" >&2
+      exit 3
+    fi
   done
 done
 
