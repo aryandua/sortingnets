@@ -1305,6 +1305,9 @@ sampling much longer suffixes from cut 48.
 lineage directly from the selected attention-v5 policy. Its replay is seeded
 at cut 64 from the deduplicated attention-v5 demonstration dataset, avoiding
 a fresh traversal of every binary input through every parent prefix. The
+128 distinct late states occupy 320,000 logical replay slots through shared
+transition references, retaining the demonstration weight without duplicating
+their state arrays. The
 caller-supplied verified feedback-parent delta still defines the online
 curriculum. The learner then combines
 parent commutations, deletions, replacements, inversion-potential shaping,

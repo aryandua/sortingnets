@@ -53,6 +53,7 @@ exec "${python_bin}" record_search/q_suffix_dqn.py \
   --replay-capacity 400000 \
   --replay-seed-cut 64 \
   --replay-seed-dataset "${replay_seed_dataset}" \
+  --replay-seed-dataset-repeats 2500 \
   --replay-seed-workers 16 \
   --batch-size 128 \
   --warmup-updates 750 \

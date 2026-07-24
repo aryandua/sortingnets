@@ -180,14 +180,16 @@ class SetQNetworkTest(unittest.TestCase):
                 n=3,
                 parent_length=3,
                 minimum_position=2,
+                repeats=2,
             )
-        self.assertEqual(added, 1)
+        self.assertEqual(added, 2)
         transition = replay.items[0]
         self.assertIsNotNone(transition)
         assert transition is not None
         self.assertEqual(transition.action, action_ids[network[2]])
         self.assertEqual(transition.anchor_return, -1.0)
         self.assertTrue(transition.done)
+        self.assertIs(replay.items[0], replay.items[1])
 
 
 if __name__ == "__main__":

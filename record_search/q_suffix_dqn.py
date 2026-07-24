@@ -199,9 +199,13 @@ def seed_demonstration_dataset(
     n: int,
     parent_length: int,
     minimum_position: int,
+    repeats: int = 1,
 ) -> int:
     """Load precomputed demonstration states without replaying every parent."""
 
+    if repeats < 1:
+        raise RuntimeError("replay seed dataset repeats must be positive")
+    transitions = []
     with np.load(dataset) as data:
         required = {"states", "offsets", "actions", "returns"}
         missing = required.difference(data.files)
@@ -236,7 +240,6 @@ def seed_demonstration_dataset(
         if int(offsets[0]) != 0 or int(offsets[-1]) != len(states):
             raise RuntimeError("replay seed dataset offsets are invalid")
 
-        added = 0
         for index, (action_value, return_value) in enumerate(
             zip(actions, returns)
         ):
@@ -269,7 +272,7 @@ def seed_demonstration_dataset(
                 raise RuntimeError(
                     "replay seed dataset return and terminal state disagree"
                 )
-            replay.add(
+            transitions.append(
                 Transition(
                     state=state,
                     action=action,
@@ -279,12 +282,14 @@ def seed_demonstration_dataset(
                     anchor_return=anchor_return,
                 )
             )
-            added += 1
-    if not added:
+    if not transitions:
         raise RuntimeError(
             "replay seed dataset has no states at --replay-seed-cut"
         )
-    return added
+    for _ in range(repeats):
+        for transition in transitions:
+            replay.add(transition)
+    return len(transitions) * repeats
 
 
 def inversion_count_table(n: int) -> np.ndarray:
@@ -570,6 +575,15 @@ def main() -> int:
             "states at replay-seed-cut and avoids replaying every parent"
         ),
     )
+    parser.add_argument(
+        "--replay-seed-dataset-repeats",
+        type=int,
+        default=1,
+        help=(
+            "logical copies of every cached transition; references share "
+            "state storage while retaining demonstration replay weight"
+        ),
+    )
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--warmup-updates", type=int, default=1000)
     parser.add_argument("--updates-per-step", type=int, default=1)
@@ -621,6 +635,8 @@ def main() -> int:
         raise SystemExit("invalid replay seed cut")
     if args.replay_seed_workers < 1:
         raise SystemExit("--replay-seed-workers must be positive")
+    if args.replay_seed_dataset_repeats < 1:
+        raise SystemExit("--replay-seed-dataset-repeats must be positive")
     if args.failure_score_weight < 0:
         raise SystemExit("failure-score-weight must be nonnegative")
     if args.truncated_repair_threshold < 0:
@@ -711,6 +727,7 @@ def main() -> int:
             args.n,
             args.parent_length,
             args.replay_seed_cut,
+            args.replay_seed_dataset_repeats,
         )
         replay_seed_source = str(args.replay_seed_dataset)
     effective_actions = EffectiveActionCache(comparators, state_dtype)
