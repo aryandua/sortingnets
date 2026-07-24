@@ -1276,6 +1276,16 @@ record; all saved winners independently rescore to `(2,2)`. Cumulative pivot
 and top-16 coverage reaches 1,587,779,550 and 3,155,489,920 intended
 candidates.
 
+The episode-6,000 checkpoint contributes six additional mirror-canonical
+`(2,2)` basins and 791 independently verified size-71 parents. The persistent
+closed-loop corpus therefore contains 1,426 basins and 162,643 parents. Its
+381 Q-ranked pivots close 3,600,450 intended second edits, while the six
+top-16 neighborhoods close 13,333,056 intended two-edit candidates; neither
+search finds a sorter, and the pivot winner plus all six targeted winners
+independently rescore to `(2,2)`. The GPU counters are 7,332,734 and
+14,119,500 after mirrored pivots and queue overhead. Cumulative pivot and
+top-16 coverage is now 1,591,380,000 and 3,168,822,976 intended candidates.
+
 `run_n17_dqn_feedback_checkpoint.sh` makes those online checkpoints
 repeatable. It waits for a saved episode milestone, filters the frontier to
 its claimed two-failure entries before independent rescoring, and reuses the
