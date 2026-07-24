@@ -147,6 +147,14 @@ def main() -> int:
     if args.workers < 1:
         raise SystemExit("--workers must be positive")
     sources = load_networks(args.candidates, args.n)
+    if not sources:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text("[]\n")
+        print(
+            f"sources=0 valid_insertions=0 unique_networks=0 "
+            f"output={args.output}"
+        )
+        return 0
     if any(len(network) != args.length for network in sources):
         raise SystemExit("candidate corpus has an unexpected length")
     tasks = []
