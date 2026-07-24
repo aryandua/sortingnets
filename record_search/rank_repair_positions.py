@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import multiprocessing
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -25,6 +26,78 @@ def candidate_hash(network: List[Comparator]) -> str:
     return hashlib.sha256(canonical).hexdigest()
 
 
+def rank_candidate(
+    task: Tuple[int, int, List[Comparator], int, str],
+) -> Tuple[int, Dict[str, object]]:
+    candidate_index, n, network, top, objective_name = task
+    comparators = comparator_table(n)
+    original_score = score_bit_parallel(n, network)
+    position_scores: List[Tuple[Tuple[int, int], int]] = []
+    details = []
+    for position, original in enumerate(network):
+        best: Optional[Tuple[int, int]] = None
+        best_replacements = 0
+        for replacement in comparators:
+            if replacement == original:
+                continue
+            mutated = list(network)
+            mutated[position] = replacement
+            score = score_bit_parallel(n, mutated)
+            pair = (
+                score["failing_input_count"],
+                score["inversion_events"],
+            )
+            if objective_name == "inversions":
+                pair = (pair[1], pair[0])
+            if best is None or pair < best:
+                best = pair
+                best_replacements = 1
+            elif pair == best:
+                best_replacements += 1
+        assert best is not None
+        failures, inversions = best
+        if objective_name == "inversions":
+            failures, inversions = inversions, failures
+        position_scores.append((best, position))
+        details.append(
+            {
+                "position": position,
+                "best_failing_inputs": failures,
+                "best_inversion_events": inversions,
+                "tied_replacements": best_replacements,
+            }
+        )
+
+    position_scores.sort()
+    ranked_positions = [
+        position for _score, position in position_scores
+    ]
+    top_positions = sorted(ranked_positions[:top])
+    result: Dict[str, object] = {
+        "n": n,
+        "length": len(network),
+        "source_candidate_index": candidate_index,
+        "candidate_sha256": candidate_hash(network),
+        "initial_failing_inputs": original_score[
+            "failing_input_count"
+        ],
+        "initial_inversion_events": original_score[
+            "inversion_events"
+        ],
+        "objective": objective_name,
+        "top_positions": top_positions,
+        # Make the ranking output directly consumable by the shared SAT
+        # repair queue while retaining the full ranking provenance.
+        "mutable_positions": top_positions,
+        "ranked_positions": ranked_positions,
+        "position_scores": details,
+        "actions": [
+            list(comparator) for comparator in network
+        ],
+    }
+    return candidate_index, result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidates", type=Path)
@@ -37,84 +110,43 @@ def main() -> int:
         choices=("failures", "inversions"),
         default="failures",
     )
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     if args.top < 1 or args.top > args.length:
         raise SystemExit("--top is outside the network length")
+    if args.workers < 1:
+        raise SystemExit("--workers must be positive")
 
     candidates = load_networks(args.candidates, args.n)
-    comparators = comparator_table(args.n)
-    results: List[Dict[str, object]] = []
+    tasks = []
     for candidate_index, network in enumerate(candidates):
         if len(network) != args.length:
             raise RuntimeError("candidate has unexpected length")
-        original_score = score_bit_parallel(args.n, network)
-        position_scores: List[Tuple[Tuple[int, int], int]] = []
-        details = []
-        for position, original in enumerate(network):
-            best: Optional[Tuple[int, int]] = None
-            best_replacements = 0
-            for replacement in comparators:
-                if replacement == original:
-                    continue
-                mutated = list(network)
-                mutated[position] = replacement
-                score = score_bit_parallel(args.n, mutated)
-                pair = (
-                    score["failing_input_count"],
-                    score["inversion_events"],
-                )
-                if args.objective == "inversions":
-                    pair = (pair[1], pair[0])
-                if best is None or pair < best:
-                    best = pair
-                    best_replacements = 1
-                elif pair == best:
-                    best_replacements += 1
-            assert best is not None
-            failures, inversions = best
-            if args.objective == "inversions":
-                failures, inversions = inversions, failures
-            position_scores.append((best, position))
-            details.append(
-                {
-                    "position": position,
-                    "best_failing_inputs": failures,
-                    "best_inversion_events": inversions,
-                    "tied_replacements": best_replacements,
-                }
+        tasks.append(
+            (
+                candidate_index,
+                args.n,
+                list(network),
+                args.top,
+                args.objective,
             )
-
-        position_scores.sort()
-        ranked_positions = [
-            position for _score, position in position_scores
-        ]
-        results.append(
-            {
-                "n": args.n,
-                "length": args.length,
-                "source_candidate_index": candidate_index,
-                "candidate_sha256": candidate_hash(network),
-                "initial_failing_inputs": original_score[
-                    "failing_input_count"
-                ],
-                "initial_inversion_events": original_score[
-                    "inversion_events"
-                ],
-                "objective": args.objective,
-                "top_positions": sorted(ranked_positions[: args.top]),
-                "ranked_positions": ranked_positions,
-                "position_scores": details,
-                "actions": [
-                    list(comparator) for comparator in network
-                ],
-            }
         )
+    if args.workers == 1:
+        ranked = [rank_candidate(task) for task in tasks]
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            ranked = list(
+                pool.imap(rank_candidate, tasks, chunksize=1)
+            )
+    ranked.sort()
+    results = [result for _index, result in ranked]
+    for candidate_index, result in ranked:
         print(
             "candidate={} top_positions={}".format(
                 candidate_index,
                 ",".join(
                     str(position)
-                    for position in results[-1]["top_positions"]
+                    for position in result["top_positions"]
                 ),
             ),
             flush=True,
