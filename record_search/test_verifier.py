@@ -10,6 +10,7 @@ from compare_q_guided_radius3 import (
     intersection_count,
     triple_count,
 )
+from compare_q_guided_policies import compare_policies, intersect_pools
 from merge_candidate_corpora import mask_values
 from subtract_candidate_corpora import mirror_network, network_key
 from summarize_exact_queue import summarize
@@ -113,6 +114,10 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(8, combination_count(left, 4))
         self.assertEqual(0, intersection_count(left, right, radius=4))
         self.assertEqual(0, combination_count(left, 5))
+        self.assertEqual(
+            {1: {2}, 2: {3}, 3: {5}},
+            intersect_pools([left, right]),
+        )
         with self.assertRaises(ValueError):
             combination_count(left, 0)
         self.assertEqual(
@@ -128,6 +133,49 @@ class VerifierTests(unittest.TestCase):
                     ]
                 }
             ),
+        )
+
+    def test_multi_policy_union_uses_inclusion_exclusion(self):
+        def template(candidate_sha256, pools):
+            return [
+                {
+                    "candidate_sha256": candidate_sha256,
+                    "q_action_pools": [
+                        {
+                            "position": position,
+                            "original_action": 99,
+                            "action_ids": sorted(actions),
+                        }
+                        for position, actions in pools.items()
+                    ],
+                }
+            ]
+
+        left = {
+            1: {1, 2},
+            2: {3, 4},
+            3: {5, 6},
+            4: {7},
+        }
+        right = {
+            1: {2, 8},
+            2: {3, 9},
+            3: {5, 10},
+            5: {11},
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            paths = [
+                Path(directory) / "left.json",
+                Path(directory) / "right.json",
+                Path(directory) / "duplicate_left.json",
+            ]
+            paths[0].write_text(json.dumps(template("candidate", left)))
+            paths[1].write_text(json.dumps(template("candidate", right)))
+            paths[2].write_text(json.dumps(template("candidate", left)))
+            report = compare_policies(paths, radius=3)
+        self.assertEqual(39, report["union_combinations"])
+        self.assertEqual(
+            1, report["intersection_combinations"]["0&1&2"]
         )
 
     def test_exact_queue_summary_rechecks_gpu_score(self):

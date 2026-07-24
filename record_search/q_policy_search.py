@@ -831,6 +831,42 @@ def train_policy(args: argparse.Namespace) -> int:
 
     rng = np.random.default_rng(args.seed)
     best_validation_key: tuple[float, float] | None = None
+    if len(validation_indices):
+        baseline = evaluate_policy(
+            model,
+            states,
+            offsets,
+            actions,
+            returns,
+            policy_targets,
+            validation_indices,
+            args.batch_size,
+            args.policy_weight,
+            device,
+        )
+        print(
+            "epoch={} baseline_validation_loss={:.6f} "
+            "baseline_validation_demonstration_accuracy={:.4f} "
+            "baseline_validation_acceptable_action_accuracy={:.4f}".format(
+                first_epoch - 1,
+                baseline["loss"],
+                baseline["demonstration_accuracy"],
+                baseline["acceptable_action_accuracy"],
+            ),
+            flush=True,
+        )
+        best_validation_key = (
+            baseline["acceptable_action_accuracy"],
+            -baseline["loss"],
+        )
+        save_model(
+            args.output_dir / "best_validation.pt",
+            model,
+            embedding_optimizer,
+            dense_optimizer,
+            first_epoch - 1,
+            args,
+        )
     for epoch in range(first_epoch, args.epochs + 1):
         rng.shuffle(all_indices)
         model.train()
