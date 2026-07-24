@@ -707,8 +707,9 @@ radius-two and Q-guided radius-four continuations remain separately
 checkpointed; these bounded negative results do not imply a global lower
 bound.
 The next 151-basin pivot wave adds 50,916,600 more exact candidates, and an
-independent seven-genotype direct-Q harvest adds 3,118,500. Cumulative pivot
-coverage is therefore 195,936,300 mirrored candidates, all negative.
+independent seven-genotype direct-Q harvest adds 3,118,500. A further
+164-basin learned-parent wave contributes 55,490,400. Cumulative pivot
+coverage is therefore 251,426,700 mirrored candidates, all negative.
 
 Large parent corpora contain many identical reachable-state sets even when
 their comparator genotypes differ. `build-demonstrations

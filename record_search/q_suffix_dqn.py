@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fine-tune a warm-started Q network by replaying n=15 suffix searches."""
+"""Fine-tune a warm-started Q network with online suffix-search replay."""
 
 from __future__ import annotations
 
@@ -67,6 +67,15 @@ class ReplayBuffer:
 
     def __len__(self) -> int:
         return self.size
+
+
+def write_json_atomic(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(value, separators=(",", ":")) + "\n"
+    )
+    temporary.replace(path)
 
 
 def assign_rollout_returns(
@@ -683,8 +692,8 @@ def main() -> int:
             key=lambda item: (item["length"], item["actions"]),
         )
         args.output_dir.mkdir(parents=True, exist_ok=True)
-        (args.output_dir / "successes.json").write_text(
-            json.dumps(success_output, indent=2) + "\n"
+        write_json_atomic(
+            args.output_dir / "successes.json", success_output
         )
         ordered_frontier = sorted(
             frontier.values(), key=lambda item: (item[0], item[1])
@@ -702,8 +711,8 @@ def main() -> int:
             }
             for objective, network in ordered_frontier
         ]
-        (args.output_dir / "frontier.json").write_text(
-            json.dumps(frontier_output, indent=2) + "\n"
+        write_json_atomic(
+            args.output_dir / "frontier.json", frontier_output
         )
         ordered_truncated = sorted(
             truncated_frontier.values(),
@@ -722,9 +731,7 @@ def main() -> int:
             }
             for objective, network in ordered_truncated
         ]
-        previous_truncated_path.write_text(
-            json.dumps(truncated_output, indent=2) + "\n"
-        )
+        write_json_atomic(previous_truncated_path, truncated_output)
         save_checkpoint(
             args.output_dir / "latest.pt",
             online,
