@@ -1412,8 +1412,9 @@ its numerical Q scale is wider. A nonnegative
 deviation bonus. The queued
 `run_n17_attention_dqn_ensemble_multicut_campaign.sh` combines attention-v5,
 attention-v4, and the final online DQN, widens the beam to 128 by 12 actions,
-and varies that exploration bonus across cuts 67 through 64. Its verified
-parent corpus joins the ensemble replay delta with the episode-2,000,
+uses eight memory-safe A100 shards, and varies that exploration bonus across
+cuts 67 through 64. Its verified parent corpus joins the ensemble replay
+delta with the episode-2,000,
 episode-6,000, and final DQN feedback deltas before the usual deduplicated
 frontier harvest and exact repair boundary.
 

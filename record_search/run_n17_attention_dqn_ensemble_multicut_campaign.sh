@@ -17,6 +17,7 @@ run_name="n17_q_policy_attention_v5_v4_dqn_ensemble_${run_suffix}"
 run_dir="${search_dir}/${run_name}"
 cuts=(67 66 65 64)
 disagreement_weights=(0 0.15 0.30 0.50)
+shards=8
 
 if [[ -n "${wait_pid}" ]]; then
   while kill -0 "${wait_pid}" 2>/dev/null; do
@@ -60,7 +61,7 @@ for index in "${!cuts[@]}"; do
     bash record_search/run_q_policy_attention_v5_v4_dqn_ensemble_feedback_n17_a100.sh \
     "${parent_corpus}" \
     "${run_suffix}" \
-    16 \
+    "${shards}" \
     "${cut}" \
     "${disagreement_weight}" \
     > "${log}" 2>&1
@@ -81,7 +82,7 @@ success_files=()
 near_files=()
 frontier_files=()
 for cut in "${cuts[@]}"; do
-  suffix="deleted_cut${cut}_sharded16.json"
+  suffix="deleted_cut${cut}_sharded${shards}.json"
   success_files+=("${run_dir}/samples/${suffix}")
   near_files+=("${run_dir}/near/${suffix}")
   frontier_files+=("${run_dir}/frontier/${suffix}")
