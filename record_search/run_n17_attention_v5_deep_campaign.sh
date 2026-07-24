@@ -49,6 +49,20 @@ if grep -q -E "${record_pattern}" "${radius6_log}"; then
   exit 10
 fi
 
+python_bin="${repo_dir}/.venv-rl/bin/python"
+exact_results="${search_dir}/exact_results"
+mkdir -p "${exact_results}"
+"${python_bin}" record_search/summarize_exact_queue.py \
+  "${search_dir}/${radius6_tag}" \
+  "${search_dir}/candidates/${radius6_templates}" \
+  "${exact_results}/${radius6_tag}_summary.json" \
+  "${exact_results}/${radius6_tag}_scalar_verified_bests.json" \
+  --n 17 \
+  --length 70 \
+  --workers 16
+cp "${radius6_log}" \
+  "${exact_results}/sortingnets_${radius6_tag}.log"
+
 dqn_log=/var/log/portal/sortingnets_n17_q_suffix_dqn_attention_v5_post1059_closed_loop.log
 (
   record_search/run_q_suffix_dqn_attention_v5_feedback_n17_a100.sh \

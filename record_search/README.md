@@ -1241,7 +1241,9 @@ exactly six of the Q-ranked positions while retaining batched GPU scoring,
 early record termination, and the existing independent-verifier boundary.
 `run_q_guided_radius6_n17_a100.sh` builds the corresponding attention-policy
 templates and `run_q_guided_radius6_queue.sh` provides a restart-safe,
-shardable exact queue.
+shardable exact queue. The deep-campaign runner scalar-verifies every saved
+winner and preserves the compact summary and GPU log before advancing to
+online DQN.
 
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
