@@ -984,6 +984,17 @@ retain 175,935,876 and 173,394,372 raw evaluations; each is its exact pool
 count plus 100 source baselines and 100 final 131,072-candidate evolutionary
 batches. Those runner extras are excluded from the radius-four union.
 
+Going one level deeper, a generic guided-radius enumerator now supports exact
+radius-five search with the same GPU/scalar record checks. The two policies
+re-rank ten mutable positions and retain up to six learned/exact-seeded
+alternatives per position. Attention-v2 covers 172,670,400 five-position
+replacements and attention-v3 covers 169,991,136. Their exact intersection is
+86,950,598, so `compare_q_guided_radius5.py` reports a 255,710,938-combination
+union. Both four-shard queues are negative and all 200 saved winners
+independently rescore to `(2,2)`. Their compact summaries retain 185,777,700
+and 183,098,436 raw evaluations respectively; as above, the additional
+source baselines and evolutionary batches are excluded from exact coverage.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
