@@ -957,27 +957,33 @@ def main() -> int:
                                 flush=True,
                             )
                             return 10
-                        repaired_objective = (
-                            repaired_score["failing_input_count"],
-                            repaired_score["inversion_events"],
-                        )
-                        repaired_old = frontier.get(
-                            repaired_score["failure_mask"]
-                        )
-                        if (
-                            repaired_old is None
-                            or (repaired_objective, repaired)
-                            < (repaired_old[0], repaired_old[1])
-                        ):
-                            frontier[repaired_score["failure_mask"]] = (
-                                repaired_objective,
-                                repaired,
+                        # A failed deletion remains useful only when it is
+                        # still at the designated record horizon. With the
+                        # usual max_total_length == record_length curriculum,
+                        # it is one comparator shorter and must not corrupt
+                        # the fixed-length frontier artifact.
+                        if len(repaired) == args.record_length:
+                            repaired_objective = (
+                                repaired_score["failing_input_count"],
+                                repaired_score["inversion_events"],
                             )
-                        if (
-                            best_frontier is None
-                            or repaired_objective < best_frontier
-                        ):
-                            best_frontier = repaired_objective
+                            repaired_old = frontier.get(
+                                repaired_score["failure_mask"]
+                            )
+                            if (
+                                repaired_old is None
+                                or (repaired_objective, repaired)
+                                < (repaired_old[0], repaired_old[1])
+                            ):
+                                frontier[repaired_score["failure_mask"]] = (
+                                    repaired_objective,
+                                    repaired,
+                                )
+                            if (
+                                best_frontier is None
+                                or repaired_objective < best_frontier
+                            ):
+                                best_frontier = repaired_objective
                 score_penalty = (
                     args.failure_score_weight
                     * math.log2(1.0 + terminal_objective[0])
