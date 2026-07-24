@@ -1,0 +1,12 @@
+parents=784 variants=3106 workers=16 minimum_position=40 transitions=62120 unique_states=8152 state_tokens=2557981 dataset_mib=17.7 output=/workspace/sortingnets-record-search/record_search/n16_q_policy_features/n16_suffix_demonstrations_episode6200.npz
+upgraded state features [] -> ['cardinality', 'inversion'] expanded=['mlp.0.weight']
+epoch=31 loss=1.737471 demonstration_accuracy=0.3575 acceptable_action_accuracy=0.7730
+epoch=32 loss=1.681859 demonstration_accuracy=0.3585 acceptable_action_accuracy=0.7831
+epoch=33 loss=1.643304 demonstration_accuracy=0.3640 acceptable_action_accuracy=0.7976
+epoch=34 loss=1.612226 demonstration_accuracy=0.3674 acceptable_action_accuracy=0.8090
+epoch=35 loss=1.584636 demonstration_accuracy=0.3732 acceptable_action_accuracy=0.8229
+epoch=36 loss=1.561015 demonstration_accuracy=0.3795 acceptable_action_accuracy=0.8344
+epoch=37 loss=1.539640 demonstration_accuracy=0.3836 acceptable_action_accuracy=0.8418
+epoch=38 loss=1.520502 demonstration_accuracy=0.3867 acceptable_action_accuracy=0.8495
+epoch=39 loss=1.503751 demonstration_accuracy=0.3880 acceptable_action_accuracy=0.8542
+epoch=40 loss=1.488412 demonstration_accuracy=0.3914 acceptable_action_accuracy=0.8602
