@@ -698,3 +698,19 @@ are represented by SHA-256 in the artifact rather than copied as 131,072-bit
 integers. The first 49-basin pivot run independently checked 22,283,100
 candidate networks (including mirrors) without a record; its consolidated
 artifacts are under `exact_results/`.
+Two subsequent pivot waves cover 186 and 137 additional scalar-verified
+two-failure basins. They exact-scored 72,141,300 and 47,476,800 mirrored
+second-edit candidates, respectively, without a record. Independently, the
+117-basin sensitivity-ranked radius-two queue closed 275,330,250 candidates
+and its Q-guided radius-three queue closed 79,217,258 candidates. The full
+radius-two and Q-guided radius-four continuations remain separately
+checkpointed; these bounded negative results do not imply a global lower
+bound.
+
+Large parent corpora contain many identical reachable-state sets even when
+their comparator genotypes differ. `build-demonstrations
+--deduplicate-states` stores each exact state once, preserves the union of all
+demonstrated actions as its policy target, and anchors its Q return to the
+shortest demonstrated completion. In the first rich n=17 corpus this reduces
+996,996 transition rows to 35,032 unique states. Later mean-pooled and
+attention curricula use this lossless state-coverage reduction by default.

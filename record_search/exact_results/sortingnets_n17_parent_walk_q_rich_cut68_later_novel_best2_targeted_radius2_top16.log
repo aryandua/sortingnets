@@ -1,0 +1,820 @@
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268642
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=97231 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268643
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=71530 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268644
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=96774 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268645
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=116421 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268646
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=152732 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268647
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=112010 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268648
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=135217 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268649
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=101948 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268650
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=175624 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268651
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=163298 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268652
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=130673 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268653
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=120014 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268654
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=104686 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268655
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=175247 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268656
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=121901 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268657
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=146151 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268658
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=99204 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268659
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=137499 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268660
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=145988 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268661
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=142681 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268662
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=182141 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268663
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=159949 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268664
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=157785 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268665
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=172848 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268666
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=127217 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268667
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=129874 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268668
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=114852 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268669
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=154905 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268670
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=109377 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268671
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=120696 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268672
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=136095 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268673
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=117022 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268674
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=115924 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268675
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=117053 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268676
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=146278 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268677
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=139257 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268678
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=141832 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268679
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=132859 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268680
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=124470 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268681
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=146172 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268682
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=137799 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268683
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=141662 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268684
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=118230 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268685
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=121819 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268686
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=143582 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268687
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=146134 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268688
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=133794 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268689
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=125807 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268690
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=141637 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268691
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=141710 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268692
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=134492 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268693
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=152635 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268694
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=153855 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268695
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=174110 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268696
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=120059 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268697
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=120645 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268698
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=123955 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268699
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=142620 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268700
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=125042 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268701
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=134372 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268702
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=144321 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268703
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=128525 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268704
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=146210 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268705
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=120626 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268706
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=133766 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268707
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=135240 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268708
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=158878 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268709
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=145136 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268710
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=148026 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268711
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=154761 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268712
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=134419 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268713
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=142624 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268714
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=127933 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268715
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=120006 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268716
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=123261 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268717
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=112596 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268718
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=99682 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268719
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=106468 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268720
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=106953 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268721
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=135989 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268722
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=141876 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268723
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=127824 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268724
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=113714 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268725
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=123833 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268726
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=136679 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268727
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=117697 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268728
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=158071 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268729
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=127924 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268730
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=144277 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268731
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=142521 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268732
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=127132 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268733
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=135276 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268734
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=145228 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268735
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=137671 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268736
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=156815 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268737
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=140968 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268738
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=107942 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268739
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=114756 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268740
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=120043 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268741
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=93717 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268742
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=113685 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268743
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=119529 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268744
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=125082 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268745
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=135224 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268746
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=139329 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268747
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=127788 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268748
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=120666 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268749
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=111482 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268750
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=111033 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268751
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=111446 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268752
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=126417 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268753
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=103547 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268754
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=108531 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268755
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=102706 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268756
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=109931 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268757
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=103650 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=382268758
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+intensification centers=1 diversity=genotypes
+intensification generation=0 positions=16 evaluated=2222176 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=100960 candidates/s
+record_search/run_targeted_radius2_queue.sh: line 83: unexpected EOF while looking for matching `"'

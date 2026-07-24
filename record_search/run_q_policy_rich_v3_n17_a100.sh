@@ -45,6 +45,7 @@ if [[ ! -s "${dataset}" ]]; then
     --commuted-variants 0 \
     --workers 16 \
     --minimum-position 32 \
+    --deduplicate-states \
     --seed 387268642
 fi
 

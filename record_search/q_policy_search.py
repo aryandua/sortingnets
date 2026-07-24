@@ -362,6 +362,7 @@ def verified_parent_networks(
     n: int,
     length: int,
     scalar: bool = False,
+    source_count: int | None = None,
 ) -> list[Network]:
     unique = set()
     for path in paths:
@@ -371,15 +372,19 @@ def verified_parent_networks(
                 raise RuntimeError(
                     f"{path} contains a length-{len(candidate)} network"
                 )
-            score = score_bit_parallel(n, candidate)
-            if not score["valid"]:
-                raise RuntimeError(f"{path} contains an invalid network")
-            if scalar and not verify_scalar(n, candidate)["valid"]:
-                raise RuntimeError(
-                    f"{path} fails independent scalar verification"
-                )
             unique.add(candidate)
-    return sorted(unique)
+    parents = sorted(unique)
+    if source_count:
+        parents = parents[:source_count]
+    for parent in parents:
+        score = score_bit_parallel(n, parent)
+        if not score["valid"]:
+            raise RuntimeError("parent corpus contains an invalid network")
+        if scalar and not verify_scalar(n, parent)["valid"]:
+            raise RuntimeError(
+                "parent corpus fails independent scalar verification"
+            )
+    return parents
 
 
 def demonstration_trajectory(
@@ -404,9 +409,8 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         args.n,
         args.parent_length,
         args.scalar_parents,
+        args.source_count,
     )
-    if args.source_count:
-        parents = parents[: args.source_count]
     rng = random.Random(args.seed)
     variants = set()
     for parent in parents:
@@ -427,25 +431,52 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         for identifier, comparator in enumerate(comparators)
     }
     chunks = []
-    offsets = [0]
     actions = []
     returns = []
+    action_sets: list[set[int]] = []
     trajectories = []
+    unique_states: dict[
+        tuple[int, bytes], dict[str, object]
+    ] = {}
+    transition_count = 0
 
     def append_trajectory(
         result: tuple[Network, list[np.ndarray]],
     ) -> None:
+        nonlocal transition_count
         network, states = result
         first_sample = len(actions)
         for offset, state in enumerate(states):
             position = args.minimum_position + offset
-            chunks.append(state)
-            offsets.append(offsets[-1] + len(state))
-            actions.append(comparator_ids[network[position]])
-            returns.append(-(len(network) - position))
-        trajectories.append(
-            (first_sample, len(network) - args.minimum_position)
-        )
+            action = comparator_ids[network[position]]
+            target_return = -(len(network) - position)
+            transition_count += 1
+            if args.deduplicate_states:
+                key = (len(state), state.tobytes())
+                entry = unique_states.get(key)
+                if entry is None:
+                    unique_states[key] = {
+                        "state": state,
+                        "action": action,
+                        "return": target_return,
+                        "actions": {action},
+                    }
+                else:
+                    acceptable = entry["actions"]
+                    assert isinstance(acceptable, set)
+                    acceptable.add(action)
+                    if target_return > int(entry["return"]):
+                        entry["action"] = action
+                        entry["return"] = target_return
+            else:
+                chunks.append(state)
+                actions.append(action)
+                returns.append(target_return)
+                action_sets.append({action})
+        if not args.deduplicate_states:
+            trajectories.append(
+                (first_sample, len(network) - args.minimum_position)
+            )
 
     tasks = [
         (args.n, network, args.minimum_position)
@@ -461,23 +492,43 @@ def build_demonstrations(args: argparse.Namespace) -> int:
             ):
                 append_trajectory(result)
 
+    if args.deduplicate_states:
+        for entry in unique_states.values():
+            state = entry["state"]
+            acceptable = entry["actions"]
+            assert isinstance(state, np.ndarray)
+            assert isinstance(acceptable, set)
+            chunks.append(state)
+            actions.append(int(entry["action"]))
+            returns.append(int(entry["return"]))
+            action_sets.append(acceptable)
+    else:
+        # Multiple trajectories may reach the same state; preserve the old
+        # sampling weights while allowing every demonstrated continuation.
+        demonstrated_actions: dict[
+            tuple[int, bytes], set[int]
+        ] = {}
+        state_keys = []
+        for state, action in zip(chunks, actions):
+            key = (
+                len(state),
+                hashlib.blake2b(state, digest_size=16).digest(),
+            )
+            state_keys.append(key)
+            demonstrated_actions.setdefault(key, set()).add(action)
+        action_sets = [
+            demonstrated_actions[key] for key in state_keys
+        ]
+
+    offsets = [0]
+    for state in chunks:
+        offsets.append(offsets[-1] + len(state))
     flat_states = np.concatenate(chunks)
-    state_keys = []
-    demonstrated_actions: dict[tuple[int, bytes], set[int]] = {}
-    for state, action in zip(chunks, actions):
-        key = (
-            len(state),
-            hashlib.blake2b(state, digest_size=16).digest(),
-        )
-        state_keys.append(key)
-        demonstrated_actions.setdefault(key, set()).add(action)
     policy_targets = np.zeros(
         (len(actions), len(comparators)), dtype=np.uint8
     )
-    for index, key in enumerate(state_keys):
-        policy_targets[
-            index, list(demonstrated_actions[key])
-        ] = 1
+    for index, acceptable in enumerate(action_sets):
+        policy_targets[index, list(acceptable)] = 1
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.savez(
         args.output,
@@ -487,6 +538,13 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         returns=np.asarray(returns, dtype=np.float32),
         policy_targets=policy_targets,
         trajectories=np.asarray(trajectories, dtype=np.uint32),
+        original_transitions=np.asarray(
+            [transition_count], dtype=np.uint64
+        ),
+        deduplicated_states=np.asarray(
+            [len(actions) if args.deduplicate_states else 0],
+            dtype=np.uint64,
+        ),
         n=np.asarray([args.n], dtype=np.uint8),
         parent_length=np.asarray(
             [args.parent_length], dtype=np.uint16
@@ -496,14 +554,19 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         ),
     )
     print(
-        "parents={} variants={} workers={} minimum_position={} transitions={} unique_states={} "
+        "parents={} variants={} workers={} minimum_position={} transitions={} samples={} unique_states={} "
         "state_tokens={} dataset_mib={:.1f} output={}".format(
             len(parents),
             len(variants),
             args.workers,
             args.minimum_position,
+            transition_count,
             len(actions),
-            len(demonstrated_actions),
+            (
+                len(actions)
+                if args.deduplicate_states
+                else len(demonstrated_actions)
+            ),
             len(flat_states),
             args.output.stat().st_size / (1024 * 1024),
             args.output,
@@ -1328,6 +1391,14 @@ def parse_args() -> argparse.Namespace:
         "--source-count",
         type=int,
         help="optional deterministic limit for smoke tests",
+    )
+    build.add_argument(
+        "--deduplicate-states",
+        action="store_true",
+        help=(
+            "store each exact reachable-state set once, retaining every "
+            "demonstrated action and the shortest demonstrated return"
+        ),
     )
     build.add_argument("--scalar-parents", action="store_true")
     build.add_argument("--seed", type=int, default=20260723)
