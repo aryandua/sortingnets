@@ -14,6 +14,10 @@ fi
 primary=record_search/n17_q_policy_attention_v5/model/best_validation.pt
 attention_member=record_search/n17_q_policy_attention_v4/model/best_validation.pt
 dqn_member=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt
+best_dqn_member=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/best_late_validation.pt
+if [[ -s "${best_dqn_member}" ]]; then
+  dqn_member="${best_dqn_member}"
+fi
 if [[ ! -s "${dqn_member}" ]]; then
   echo "final online-DQN checkpoint is missing" >&2
   exit 3

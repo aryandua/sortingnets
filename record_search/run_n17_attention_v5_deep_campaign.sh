@@ -104,6 +104,10 @@ if [[ -s "${dqn_source_path}" ]] &&
       'import json,sys; print(len(json.load(open(sys.argv[1]))))' \
       "${dqn_source_path}")" -gt 0 ]]; then
   dqn_checkpoint=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt
+  dqn_best=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/best_late_validation.pt
+  if [[ -s "${dqn_best}" ]]; then
+    dqn_checkpoint="${dqn_best}"
+  fi
 
   dqn_radius5_templates=n17_q_suffix_dqn_attention_v5_post1059_feedback_replay_new_novel_best2_q_guided_radius5_dqn_latest_templates.json
   dqn_radius5_tag=n17_q_suffix_dqn_attention_v5_post1059_feedback_replay_new_novel_best2_q_guided_radius5_dqn_latest

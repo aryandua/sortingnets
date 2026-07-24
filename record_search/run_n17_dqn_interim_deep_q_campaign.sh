@@ -69,6 +69,10 @@ source_path="${search_dir}/candidates/${source_name}"
   --compact-output
 
 checkpoint=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt
+best_checkpoint=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/best_late_validation.pt
+if [[ -s "${best_checkpoint}" ]]; then
+  checkpoint="${best_checkpoint}"
+fi
 if [[ ! -s "${checkpoint}" ]]; then
   echo "final DQN checkpoint is missing" >&2
   exit 3
@@ -110,4 +114,3 @@ summarize_q_queue "${radius6_tag}" "${radius6_templates}" "${radius6_log}"
 
 # SAT is CPU-bound and uses every comparator at the ten Q-selected positions.
 record_search/run_n17_sat_remote.sh "${radius6_tag}" 8 5
-

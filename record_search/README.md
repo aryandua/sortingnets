@@ -1389,6 +1389,16 @@ parent corpus joins the ensemble replay delta with the episode-2,000,
 episode-6,000, and final DQN feedback deltas before the usual deduplicated
 frontier harvest and exact repair boundary.
 
+`evaluate_q_policy_checkpoint.py` adds a reproducible validation and atomic
+promotion boundary for online checkpoints. The accompanying
+`run_n17_dqn_late_validation_watcher.sh` evaluates every 500 episodes on the
+128 cached demonstration states at positions 64 through 70 and retains the
+checkpoint that lexicographically maximizes acceptable-action accuracy and
+then minimizes loss. This distinguishes intentional late-horizon
+specialization from global imitation drift. The final DQN exact queues,
+interim deep-Q repair, and heterogeneous attention/DQN ensemble prefer that
+promoted checkpoint while retaining `latest.pt` as a restart-safe fallback.
+
 The fixed-horizon guard also corrects an inherited archival bug: unsuccessful
 one-deletion probes from a length-70 rollout are length 69 and no longer enter
 the size-70 frontier. Auditing the older deep-DQN artifact found and removed
