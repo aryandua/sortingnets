@@ -1219,6 +1219,13 @@ candidate neighborhoods:
   PIVOT_SEED TARGETED_SEED [TARGETED_SHARDS]
 ```
 
+`run_n17_feedback_harvest_repair.sh` is the restart-safe closed-loop handoff
+for a completed Q-policy frontier. It independently extracts novel
+two-failure basins, completes all valid one-comparator insertions, merges both
+verified aggregate corpora, builds the diverse pivot and top-16 templates,
+and runs both exact GPU repair passes. Empty novel frontiers terminate
+cleanly without creating meaningless repair jobs.
+
 Other short exact GPU commands can be isolated from the live policy and DQN
 processes with `run_with_paused_learners.sh COMMAND [ARG ...]`. The wrapper
 records only learners that were active, stops them for the child command, and
