@@ -1,0 +1,15 @@
+{
+  "retrieved_utc": "2026-07-24",
+  "source": "https://bertdobbelaere.github.io/sorting_networks.html",
+  "source_title": "Smallest and fastest sorting networks for a given number of inputs",
+  "source_page_updated": "2025-11-07",
+  "n": 17,
+  "reported_size_depth_pairs": [
+    [71, 12],
+    [72, 11],
+    [74, 10]
+  ],
+  "reported_minimum_size_bounds": [63, 71],
+  "record_size_target": 70,
+  "note": "A scalar- and bit-parallel-verified size-70 sorter would lower the listed size upper bound from 71."
+}
