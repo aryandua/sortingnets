@@ -17,6 +17,7 @@ from q_policy_search import (
     evaluate_policy,
     verified_parent_networks,
 )
+from q_suffix_dqn import choose_epsilon_greedy_action
 
 
 class SetQNetworkTest(unittest.TestCase):
@@ -64,6 +65,29 @@ class SetQNetworkTest(unittest.TestCase):
         self.assertIsNotNone(model.embedding.weight.grad)
         assert model.embedding.weight.grad is not None
         self.assertTrue(model.embedding.weight.grad.is_sparse)
+
+    def test_top_k_epsilon_exploration_stays_policy_guided(self) -> None:
+        values = np.asarray([0.0, 10.0, 5.0, 3.0])
+        mask = np.asarray([True, True, True, True])
+        greedy = choose_epsilon_greedy_action(
+            values,
+            mask,
+            epsilon=0.0,
+            exploration_top_k=2,
+            rng=np.random.default_rng(7),
+        )
+        self.assertEqual(greedy, 1)
+        explored = {
+            choose_epsilon_greedy_action(
+                values,
+                mask,
+                epsilon=1.0,
+                exploration_top_k=2,
+                rng=np.random.default_rng(seed),
+            )
+            for seed in range(20)
+        }
+        self.assertEqual(explored, {1, 2})
 
     def test_policy_validation_metrics_cover_held_out_indices(self) -> None:
         model = SetQNetwork(4, 16, [24], pooling="attention")

@@ -1287,9 +1287,11 @@ lineage directly from the selected attention-v5 policy. Its replay is seeded
 at cut 64 from a caller-supplied verified feedback-parent delta, then combines
 parent commutations, deletions, replacements, inversion-potential shaping,
 exact terminal failure scores, Double-DQN targets, and rollout-return anchors
-at the strict size-70 horizon. `q_suffix_dqn.py --trusted-parents` avoids
-rechecking only explicitly certified inputs; the default verifier boundary is
-unchanged.
+at the strict size-70 horizon. Epsilon exploration is restricted to the
+current policy's top 16 effective actions, retaining stochastic coverage
+without spending one fifth of the online trajectory steps on uniformly random
+comparators. `q_suffix_dqn.py --trusted-parents` avoids rechecking only
+explicitly certified inputs; the default verifier boundary is unchanged.
 
 The fixed-horizon guard also corrects an inherited archival bug: unsuccessful
 one-deletion probes from a length-70 rollout are length 69 and no longer enter

@@ -220,6 +220,28 @@ def state_potential(
     return -math.log2(1.0 + inversion_mass)
 
 
+def choose_epsilon_greedy_action(
+    values: np.ndarray,
+    action_mask: np.ndarray,
+    epsilon: float,
+    exploration_top_k: int,
+    rng: np.random.Generator,
+) -> int:
+    """Choose greedily or explore within the policy's best effective actions."""
+
+    available = np.flatnonzero(action_mask)
+    if not len(available):
+        raise RuntimeError("unsorted state has no effective comparator")
+    if rng.random() >= epsilon:
+        return int(available[np.argmax(values[available])])
+    if exploration_top_k and len(available) > exploration_top_k:
+        ranked = np.argsort(
+            values[available], kind="stable"
+        )[-exploration_top_k:]
+        available = available[ranked]
+    return int(rng.choice(available))
+
+
 def update_q_network(
     online: SetQNetwork,
     target: SetQNetwork,
@@ -427,6 +449,16 @@ def main() -> int:
     )
     parser.add_argument("--epsilon-start", type=float, default=0.35)
     parser.add_argument("--epsilon-end", type=float, default=0.05)
+    parser.add_argument(
+        "--exploration-top-k",
+        type=int,
+        default=0,
+        help=(
+            "when positive, epsilon exploration samples only among the "
+            "policy's top-k effective actions; zero samples every effective "
+            "action as in conventional epsilon-greedy"
+        ),
+    )
     parser.add_argument("--replay-capacity", type=int, default=200_000)
     parser.add_argument("--replay-seed-cut", type=int, default=40)
     parser.add_argument(
@@ -502,6 +534,8 @@ def main() -> int:
         raise SystemExit("parent-commutations must be nonnegative")
     if args.curriculum_episodes < 0:
         raise SystemExit("curriculum-episodes must be nonnegative")
+    if args.exploration_top_k < 0:
+        raise SystemExit("--exploration-top-k must be nonnegative")
 
     device = torch.device(args.device)
     online, source_metadata = load_model(args.checkpoint, device)
@@ -840,15 +874,13 @@ def main() -> int:
                 tokens, offsets = pack_states([state], device)
                 values = online(tokens, offsets)[0].float().cpu().numpy()
             action_mask = effective_actions.get(state)
-            available = np.flatnonzero(action_mask)
-            if not len(available):
-                raise RuntimeError("unsorted state has no effective comparator")
-            if rng.random() < epsilon:
-                action = int(rng.choice(available))
-            else:
-                action = int(
-                    available[np.argmax(values[available])]
-                )
+            action = choose_epsilon_greedy_action(
+                values,
+                action_mask,
+                epsilon,
+                args.exploration_top_k,
+                rng,
+            )
             next_state = apply_comparator(state, comparators[action])
             network.append(comparators[action])
             done = sorted_state(args.n, next_state)

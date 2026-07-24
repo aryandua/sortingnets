@@ -47,6 +47,7 @@ exec "${python_bin}" record_search/q_suffix_dqn.py \
   --potential-shaping-weight 0.5 \
   --epsilon-start 0.20 \
   --epsilon-end 0.02 \
+  --exploration-top-k 16 \
   --replay-capacity 400000 \
   --replay-seed-cut 64 \
   --replay-seed-workers 16 \
