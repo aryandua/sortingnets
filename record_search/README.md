@@ -1322,6 +1322,14 @@ two-failure basins back through the final online checkpoint's exact
 radius-five and radius-six action pools, then independently verifies and
 archives both queues before terminating.
 
+`run_n17_attention_ensemble_multicut_campaign.sh` is the next offline
+Q-policy handoff. It waits for the deep DQN campaign, replays the v5/v4
+ensemble at cuts 67 through 64 over the 6,786 newly verified ensemble
+parents, merges the four failure-mask frontiers, and performs one novel-basin
+harvest and exact radius-two wave. Each GPU phase uses the shared learner
+pause and A100 lock, and an existing record marker prevents queued work from
+continuing after a success.
+
 The fixed-horizon guard also corrects an inherited archival bug: unsuccessful
 one-deletion probes from a length-70 rollout are length 69 and no longer enter
 the size-70 frontier. Auditing the older deep-DQN artifact found and removed
