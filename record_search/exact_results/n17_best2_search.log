@@ -1,0 +1,45 @@
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=326268642
+loaded 4 unique target-length candidate+mirror networks
+deletion baseline best=(2,2)
+starting exhaustive one-comparator replacement neighborhood
+radius1 complete/evaluated=37800 best=(2,2)
+intensification centers=4 diversity=genotypes
+intensification generation=0 evaluated=44687020 start=(2,2) best=(2,2)
+intensification generation=0 evaluated=44687020 start=(2,2) best=(2,2)
+intensification generation=0 evaluated=44687020 start=(2,2) best=(2,2)
+intensification generation=0 evaluated=44687020 start=(2,2) best=(2,2)
+checkpoint generation=25 stagnation=25 rate=171597 candidates/s
+checkpoint generation=50 stagnation=50 rate=170192 candidates/s
+checkpoint generation=75 stagnation=75 rate=169374 candidates/s
+checkpoint generation=100 stagnation=100 rate=168310 candidates/s
+checkpoint generation=125 stagnation=125 rate=167243 candidates/s
+checkpoint generation=150 stagnation=150 rate=165843 candidates/s
+checkpoint generation=175 stagnation=175 rate=164902 candidates/s
+checkpoint generation=200 stagnation=200 rate=164963 candidates/s
+checkpoint generation=225 stagnation=225 rate=164906 candidates/s
+checkpoint generation=250 stagnation=250 rate=163971 candidates/s
+checkpoint generation=275 stagnation=275 rate=163644 candidates/s
+checkpoint generation=300 stagnation=300 rate=163452 candidates/s
+checkpoint generation=325 stagnation=325 rate=163674 candidates/s
+checkpoint generation=350 stagnation=350 rate=163211 candidates/s
+checkpoint generation=375 stagnation=375 rate=162628 candidates/s
+checkpoint generation=400 stagnation=400 rate=162427 candidates/s
+checkpoint generation=425 stagnation=425 rate=162436 candidates/s
+checkpoint generation=450 stagnation=450 rate=162079 candidates/s
+checkpoint generation=475 stagnation=475 rate=161700 candidates/s
+checkpoint generation=500 stagnation=500 rate=161396 candidates/s
+checkpoint generation=525 stagnation=525 rate=161335 candidates/s
+checkpoint generation=550 stagnation=550 rate=161190 candidates/s
+checkpoint generation=575 stagnation=575 rate=160451 candidates/s
+checkpoint generation=600 stagnation=600 rate=159390 candidates/s
+checkpoint generation=625 stagnation=625 rate=158591 candidates/s
+checkpoint generation=650 stagnation=650 rate=157763 candidates/s
+checkpoint generation=675 stagnation=675 rate=157750 candidates/s
+checkpoint generation=700 stagnation=700 rate=157592 candidates/s
+checkpoint generation=725 stagnation=725 rate=156887 candidates/s
+checkpoint generation=750 stagnation=750 rate=156247 candidates/s
+checkpoint generation=775 stagnation=775 rate=156167 candidates/s
+checkpoint generation=800 stagnation=800 rate=155456 candidates/s
+checkpoint generation=825 stagnation=825 rate=154841 candidates/s
+checkpoint generation=850 stagnation=850 rate=154525 candidates/s
