@@ -786,6 +786,45 @@ combinations across all 168 basins. `run_q_guided_radius3_queue.sh` partitions
 templates deterministically by shard index, allowing four GPU processes to
 overlap per-template setup while preserving disjoint exact neighborhoods.
 
+The completed rich-v3 cut-68 frontier adds 43 mirror-novel `(2,2)` basins,
+and the 12,000-episode deep Double-DQN curriculum adds another five after
+subtracting both the previous 168 and the rich-v3 result. The resulting exact
+learned corpus contains 216 distinct genotypes. Exhaustive one-comparator
+completion contributes 4,705 and 562 verified size-71 parents respectively,
+raising the consolidated parent pool to 24,159 networks.
+
+The corresponding pivot shells cover 51,124,500 and 6,048,000 mirrored
+second replacements, while their sensitivity-ranked top-16 queues cover
+101,189,750 and 11,766,250 candidates. All four searches are negative, and
+all 48 per-template GPU bests independently scalar-rescore to `(2,2)`.
+Cumulative learned-basin pivot and top-16 coverage are therefore 510,489,000
+and 508,302,000 candidates. Attention-v2 Q values also guide exact
+radius-three pools over these 48 basins: 25,777,486 rich-v3 combinations and
+4,833,925 DQN combinations remain negative, bringing cumulative learned
+Q-guided radius-three coverage to 126,529,040 combinations across 216
+basins. These are bounded local neighborhoods, not a global size-70 lower
+bound.
+
+`summarize_exact_queue.py` turns any completed per-template GPU queue into a
+compact run summary and a deduplicated best-candidate corpus. It checks every
+reported GPU score with both the bit-parallel and structurally independent
+scalar verifiers before writing either artifact. For already scalar-verified
+corpora, `merge_candidate_corpora.py --trusted-scalar-inputs` avoids repeating
+the expensive scalar pass while retaining exact bit-parallel rescoring.
+`--compact-output` keeps large machine-consumed parent pools on one line
+instead of expanding every comparator into pretty-printed JSON. Together,
+these options reduce subsequent 24,159-parent consolidations from a second
+full scalar sweep to a few seconds without weakening the original
+verification evidence.
+
+The 6,226 verified parents newly contributed by attention-v1, rich-v3, and
+deep DQN are also kept as a compact incremental feedback corpus.
+`run_q_policy_attention_feedback_n17_a100.sh` accepts an arbitrary verified
+parent filename, run label, shard count, and comma-separated prefix cuts. It
+replays both attention-v2 and attention-v3 checkpoints over that delta, so
+new basins can feed the Q policies without redundantly revisiting every older
+parent.
+
 `run_n17_exact_repair_wave.sh` serializes the two complementary exact repair
 passes for one learned corpus. It temporarily pauses active Q-policy samplers
 and online DQN learners, runs the pivot shell and then the sensitivity-ranked

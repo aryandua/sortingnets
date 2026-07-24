@@ -6,6 +6,7 @@ from pathlib import Path
 from complete_candidate_insertions import enumerate_source
 from merge_candidate_corpora import mask_values
 from subtract_candidate_corpora import mirror_network, network_key
+from summarize_exact_queue import summarize
 from verifier import load_networks, score_bit_parallel, verify_scalar
 
 
@@ -60,6 +61,39 @@ class VerifierTests(unittest.TestCase):
 
     def test_failure_mask_values(self):
         self.assertEqual([1, 4, 7], mask_values((1 << 1) | (1 << 4) | (1 << 7)))
+
+    def test_exact_queue_summary_rechecks_gpu_score(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "templates.json"
+            source.write_text(json.dumps([{"actions": OPTIMAL_N4}]))
+            template = root / "run" / "template0"
+            template.mkdir(parents=True)
+            template.joinpath("status.json").write_text(
+                json.dumps(
+                    {
+                        "phase": "stopped",
+                        "generation": 1,
+                        "candidates_evaluated": 17,
+                        "elapsed_seconds": 2.5,
+                        "gpu_kernel_seconds": 1.25,
+                    }
+                )
+            )
+            template.joinpath("best_candidate.json").write_text(
+                json.dumps(
+                    {
+                        "actions": OPTIMAL_N4,
+                        "failing_input_count": 0,
+                        "inversion_events": 0,
+                    }
+                )
+            )
+            summary, bests = summarize(root / "run", source, 4, 5, 1)
+            self.assertTrue(summary["all_complete"])
+            self.assertEqual([0], summary["verified_record_indices"])
+            self.assertEqual(17, summary["total_candidates_evaluated"])
+            self.assertTrue(bests[0]["valid"])
 
 
 if __name__ == "__main__":

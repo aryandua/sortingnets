@@ -42,6 +42,11 @@ def score_network(
     )
 
 
+def score_network_exact(task: tuple[int, Network]) -> tuple[Network, dict, None]:
+    n, network = task
+    return network, score_bit_parallel(n, network), None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -54,6 +59,19 @@ def main() -> int:
         type=int,
         default=1,
         help="parallel scalar-verification processes",
+    )
+    parser.add_argument(
+        "--trusted-scalar-inputs",
+        action="store_true",
+        help=(
+            "skip redundant scalar rescoring when every input corpus was "
+            "already scalar-verified; exact bit-parallel scoring still runs"
+        ),
+    )
+    parser.add_argument(
+        "--compact-output",
+        action="store_true",
+        help="write one-line JSON for large machine-consumed corpora",
     )
     args = parser.parse_args()
     if args.workers < 1:
@@ -73,24 +91,26 @@ def main() -> int:
             networks.add(tuple(network))
 
     tasks = [(args.n, network) for network in networks]
+    scorer = score_network_exact if args.trusted_scalar_inputs else score_network
     if args.workers == 1:
-        checked = [score_network(task) for task in tasks]
+        checked = [scorer(task) for task in tasks]
     else:
         with multiprocessing.Pool(args.workers) as pool:
             checked = list(
-                pool.imap(score_network, tasks, chunksize=1)
+                pool.imap(scorer, tasks, chunksize=1)
             )
 
     scored = []
     for network, bit_parallel, scalar in checked:
-        if (
-            bit_parallel["valid"] != scalar["valid"]
-            or bit_parallel["failing_input_count"]
-            != scalar["failing_input_count"]
-        ):
-            raise RuntimeError(
-                "bit-parallel/scalar disagreement while merging"
-            )
+        if scalar is not None:
+            if (
+                bit_parallel["valid"] != scalar["valid"]
+                or bit_parallel["failing_input_count"]
+                != scalar["failing_input_count"]
+            ):
+                raise RuntimeError(
+                    "bit-parallel/scalar disagreement while merging"
+                )
         if bit_parallel["failing_input_count"] > args.max_failures:
             raise RuntimeError(
                 "candidate exceeds --max-failures"
@@ -125,10 +145,19 @@ def main() -> int:
     if not output:
         raise SystemExit("no candidates loaded")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2) + "\n")
+    if args.compact_output:
+        encoded = json.dumps(output, separators=(",", ":"))
+    else:
+        encoded = json.dumps(output, indent=2)
+    args.output.write_text(encoded + "\n")
     print(
-        "loaded={} unique={} scalar_verified={} output={}".format(
-            loaded, len(output), len(output), args.output
+        "loaded={} unique={} scalar_verified={} trusted_scalar_inputs={} "
+        "output={}".format(
+            loaded,
+            len(output),
+            0 if args.trusted_scalar_inputs else len(output),
+            args.trusted_scalar_inputs,
+            args.output,
         )
     )
     return 0
