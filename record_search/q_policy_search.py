@@ -77,6 +77,12 @@ def network_sha256(network: Sequence[Comparator]) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def failure_mask_sha256(failure_mask: int, n: int) -> str:
+    return hashlib.sha256(
+        failure_mask.to_bytes((1 << n) // 8, byteorder="little")
+    ).hexdigest()
+
+
 class SetQNetwork(nn.Module):
     """The thesis set Q-network with optional exact state summary features."""
 
@@ -363,6 +369,7 @@ def verified_parent_networks(
     length: int,
     scalar: bool = False,
     source_count: int | None = None,
+    trusted: bool = False,
 ) -> list[Network]:
     unique = set()
     for path in paths:
@@ -376,6 +383,8 @@ def verified_parent_networks(
     parents = sorted(unique)
     if source_count:
         parents = parents[:source_count]
+    if trusted:
+        return parents
     for parent in parents:
         score = score_bit_parallel(n, parent)
         if not score["valid"]:
@@ -1115,6 +1124,7 @@ def sample_policy(args: argparse.Namespace) -> int:
         args.n,
         args.parent_length,
         args.scalar_parents,
+        trusted=args.trusted_parents,
     )
     comparators = comparator_table(args.n)
     rng = np.random.default_rng(args.seed)
@@ -1152,7 +1162,7 @@ def sample_policy(args: argparse.Namespace) -> int:
             key=lambda item: (item[0], item[1]),
         )[: args.frontier_limit]
         output = []
-        for objective, candidate, _ in ordered:
+        for objective, candidate, score in ordered:
             output.append(
                 {
                     "n": args.n,
@@ -1162,6 +1172,9 @@ def sample_policy(args: argparse.Namespace) -> int:
                     "candidate_sha256": network_sha256(candidate),
                     "failing_input_count": objective[0],
                     "inversion_events": objective[1],
+                    "failure_mask_sha256": failure_mask_sha256(
+                        score["failure_mask"], args.n
+                    ),
                     "actions": [
                         list(action) for action in candidate
                     ],
@@ -1182,7 +1195,11 @@ def sample_policy(args: argparse.Namespace) -> int:
         )
         temporary.replace(args.frontier_output)
 
-    for episode in range(args.episodes):
+    for local_episode in range(args.episodes):
+        episode = (
+            args.episode_offset
+            + local_episode * args.episode_stride
+        )
         prefix = initial_prefix(
             episode,
             args.prefix_mode,
@@ -1303,11 +1320,12 @@ def sample_policy(args: argparse.Namespace) -> int:
         else:
             score = score_bit_parallel(args.n, candidate)
             retain_frontier(candidate, score)
-        if (episode + 1) % args.log_every == 0:
+        if (local_episode + 1) % args.log_every == 0:
             print(
-                "episode={} unique_successes={} lengths={} "
-                "frontier_masks={} best_near={}".format(
+                "episode={} shard_progress={} unique_successes={} "
+                "lengths={} frontier_masks={} best_near={}".format(
                     episode + 1,
+                    local_episode + 1,
                     len(successes),
                     sorted(length_histogram.items()),
                     len(frontier_by_mask),
@@ -1317,7 +1335,9 @@ def sample_policy(args: argparse.Namespace) -> int:
             )
             if (
                 args.frontier_save_every > 0
-                and (episode + 1) % args.frontier_save_every == 0
+                and (local_episode + 1)
+                % args.frontier_save_every
+                == 0
             ):
                 write_frontier()
 
@@ -1350,9 +1370,12 @@ def sample_policy(args: argparse.Namespace) -> int:
             + "\n"
         )
     print(
-        "episodes={} unique_successes={} lengths={} frontier_masks={} "
+        "episodes={} episode_offset={} episode_stride={} "
+        "unique_successes={} lengths={} frontier_masks={} "
         "best_near={} output={}".format(
             args.episodes,
+            args.episode_offset,
+            args.episode_stride,
             len(successes),
             sorted(length_histogram.items()),
             len(frontier_by_mask),
@@ -1452,8 +1475,28 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--n", type=int, required=True)
     sample.add_argument("--parent-length", type=int, required=True)
     sample.add_argument("--scalar-parents", action="store_true")
+    sample.add_argument(
+        "--trusted-parents",
+        action="store_true",
+        help=(
+            "skip repeated sorter verification for a previously "
+            "independently verified parent corpus"
+        ),
+    )
     sample.add_argument("--record-length", type=int, required=True)
     sample.add_argument("--episodes", type=int, default=1024)
+    sample.add_argument(
+        "--episode-offset",
+        type=int,
+        default=0,
+        help="zero-based global episode assigned to this sampler first",
+    )
+    sample.add_argument(
+        "--episode-stride",
+        type=int,
+        default=1,
+        help="distance between global episode indices for sharded sampling",
+    )
     sample.add_argument("--max-steps", type=int, default=56)
     sample.add_argument(
         "--prefix-mode",
@@ -1533,4 +1576,13 @@ if __name__ == "__main__":
         or arguments.parent_commutations < 0
     ):
         raise SystemExit("prefix mutation counts must be nonnegative")
+    if arguments.command == "sample" and (
+        arguments.episodes < 0
+        or arguments.episode_offset < 0
+        or arguments.episode_stride < 1
+    ):
+        raise SystemExit(
+            "episodes/episode offset must be nonnegative and "
+            "episode stride must be positive"
+        )
     raise SystemExit(arguments.function(arguments))

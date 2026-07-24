@@ -229,6 +229,24 @@ def main() -> int:
         raise SystemExit("--workers must be positive")
 
     source_items = json.loads(args.ranked_candidates.read_text())
+    missing_replacement_rows = [
+        source_index
+        for source_index, item in enumerate(source_items)
+        if not any(
+            position_row.get("ranked_replacements")
+            for position_row in item.get("position_scores", [])
+        )
+    ]
+    if missing_replacement_rows:
+        preview = ",".join(
+            str(source_index)
+            for source_index in missing_replacement_rows[:8]
+        )
+        raise RuntimeError(
+            "ranked candidate rows contain no replacement actions "
+            f"(source indices {preview}); rerun rank_repair_positions.py "
+            "with --actions-per-position greater than zero"
+        )
     output_items = []
     seen_networks: set[tuple[Comparator, ...]] = set()
     per_source = []

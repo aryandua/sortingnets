@@ -722,6 +722,17 @@ The staged attention curricula expand through 45,653, 60,245, and 76,745
 verified size-71 parents, training each checkpoint only on newly added
 trajectories before sampling the full accumulated corpus.
 
+Long n=17 beam campaigns can be split deterministically with
+`--episode-offset` and `--episode-stride`.
+`run_q_policy_sample_shards.sh` assigns disjoint parent-grid episodes to
+multiple policy processes and merges them by exact failure-mask hash.
+`--trusted-parents` skips redundant verification inside each shard only for a
+corpus already produced by `merge_seed_corpora.py`; generated frontier
+networks are still exact-scored, and any sorting candidate is still
+scalar-verified before it can be reported. This removes repeated validation
+of tens of thousands of certified parents while using the A100's otherwise
+idle memory and the host's available CPU cores.
+
 `run_q_suffix_dqn_deep_n17_a100.sh` complements those offline policies with
 an online Double-DQN curriculum restricted to prefix cuts 64 through 69. It
 warm-starts the broader record-horizon learner but resets exploration and

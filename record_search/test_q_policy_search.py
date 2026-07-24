@@ -3,11 +3,15 @@
 
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 import torch
 
-from q_policy_search import SetQNetwork
+from q_policy_search import SetQNetwork, verified_parent_networks
 
 
 class SetQNetworkTest(unittest.TestCase):
@@ -55,6 +59,32 @@ class SetQNetworkTest(unittest.TestCase):
         self.assertIsNotNone(model.embedding.weight.grad)
         assert model.embedding.weight.grad is not None
         self.assertTrue(model.embedding.weight.grad.is_sparse)
+
+    def test_trusted_parents_skip_repeated_exact_scoring(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "parents.json"
+            path.write_text(
+                json.dumps(
+                    [
+                        {
+                            "n": 4,
+                            "length": 1,
+                            "valid": True,
+                            "actions": [[0, 1]],
+                        }
+                    ]
+                )
+            )
+            with patch(
+                "q_policy_search.score_bit_parallel",
+                side_effect=AssertionError("unexpected verification"),
+            ):
+                self.assertEqual(
+                    verified_parent_networks(
+                        [path], 4, 1, trusted=True
+                    ),
+                    [((0, 1),)],
+                )
 
 
 if __name__ == "__main__":
