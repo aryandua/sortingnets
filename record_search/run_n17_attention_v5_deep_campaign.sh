@@ -15,7 +15,8 @@ if [[ -n "${wait_pid}" ]]; then
   while kill -0 "${wait_pid}" 2>/dev/null &&
       ps -eo args= |
         grep -F "q_policy_search.py sample" |
-        grep -Fq "n17_q_policy_attention_v5_v4_ensemble_post1059"; do
+        grep -F "n17_q_policy_attention_v5_v4_ensemble_post1059" \
+          > /dev/null; do
     sleep 30
   done
 fi
