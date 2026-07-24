@@ -1191,6 +1191,14 @@ deterministic 5% holdout and automatic best-validation checkpoint selection.
 checkpoint over an arbitrary verified parent corpus while retaining a larger
 32,768-state frontier. Both stages are restart-safe.
 
+The v5 curriculum contains 1,847,196 replay transitions and 25,710 distinct
+reachable-state sets. On its fixed 1,286-state holdout, acceptable-action
+accuracy rises from the v4 baseline of 63.14% to 69.75%; epoch 43 is selected
+ahead of epoch 44 because it has the higher primary validation metric.
+`exact_results/n17_q_policy_attention_v5_training_summary.json` records the
+dataset and checkpoint hashes, complete validation series, and source-model
+identity without committing the 813 MB checkpoint.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
