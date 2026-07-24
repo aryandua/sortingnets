@@ -32,6 +32,14 @@ def main() -> int:
         default=1,
         help="parallel exact-verification processes",
     )
+    parser.add_argument(
+        "--trusted-verified-inputs",
+        action="store_true",
+        help=(
+            "deduplicate without repeating exact verification when every "
+            "input corpus was already independently verified"
+        ),
+    )
     args = parser.parse_args()
     if args.workers < 1:
         raise SystemExit("--workers must be positive")
@@ -53,16 +61,19 @@ def main() -> int:
         raise SystemExit("no networks loaded")
 
     ordered = sorted(networks)
-    tasks = [(args.n, network) for network in ordered]
-    if args.workers == 1:
-        verified = [verify_network(task) for task in tasks]
+    if args.trusted_verified_inputs:
+        verified = ordered
     else:
-        with multiprocessing.Pool(
-            min(args.workers, len(tasks))
-        ) as pool:
-            verified = list(
-                pool.imap(verify_network, tasks, chunksize=1)
-            )
+        tasks = [(args.n, network) for network in ordered]
+        if args.workers == 1:
+            verified = [verify_network(task) for task in tasks]
+        else:
+            with multiprocessing.Pool(
+                min(args.workers, len(tasks))
+            ) as pool:
+                verified = list(
+                    pool.imap(verify_network, tasks, chunksize=1)
+                )
 
     output = []
     for identifier, network in enumerate(verified, start=1):
@@ -81,8 +92,12 @@ def main() -> int:
         json.dumps(output, separators=(",", ":")) + "\n"
     )
     print(
-        "loaded={} unique={} verified={} output={}".format(
-            loaded, len(networks), len(output), args.output
+        "loaded={} unique={} verified={} trusted_inputs={} output={}".format(
+            loaded,
+            len(networks),
+            len(output),
+            args.trusted_verified_inputs,
+            args.output,
         )
     )
     return 0

@@ -102,7 +102,8 @@ fi
   "${parent_delta}" \
   --n 17 \
   --length 71 \
-  --workers "${workers}"
+  --workers "${workers}" \
+  --trusted-verified-inputs
 
 "${python_bin}" record_search/rank_repair_positions.py \
   "${novel}" \

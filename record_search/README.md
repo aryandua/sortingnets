@@ -1146,6 +1146,9 @@ reported GPU score with both the bit-parallel and structurally independent
 scalar verifiers before writing either artifact. For already scalar-verified
 corpora, `merge_candidate_corpora.py --trusted-scalar-inputs` avoids repeating
 the expensive scalar pass while retaining exact bit-parallel rescoring.
+Likewise, `merge_seed_corpora.py --trusted-verified-inputs` skips a redundant
+full-corpus pass only when all sorting-parent inputs already came from an
+independently verified producer; its default continues to verify everything.
 `--compact-output` keeps large machine-consumed parent pools on one line
 instead of expanding every comparator into pretty-printed JSON. Together,
 these options reduce subsequent 24,159-parent consolidations from a second
