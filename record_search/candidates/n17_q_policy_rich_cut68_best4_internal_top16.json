@@ -1,0 +1,8523 @@
+[
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 0,
+    "candidate_sha256": "f43ef522d450029a127c2b2350625ab7e818ab15aada7dd0aa1d772f169b8cb6",
+    "initial_failing_inputs": 4,
+    "initial_inversion_events": 4,
+    "objective": "failures",
+    "top_positions": [
+      0,
+      1,
+      3,
+      6,
+      7,
+      8,
+      15,
+      17,
+      22,
+      28,
+      29,
+      31,
+      41,
+      42,
+      53,
+      55
+    ],
+    "mutable_positions": [
+      0,
+      1,
+      3,
+      6,
+      7,
+      8,
+      15,
+      17,
+      22,
+      28,
+      29,
+      31,
+      41,
+      42,
+      53,
+      55
+    ],
+    "ranked_positions": [
+      0,
+      1,
+      7,
+      53,
+      22,
+      41,
+      55,
+      29,
+      17,
+      28,
+      3,
+      8,
+      42,
+      15,
+      31,
+      6,
+      9,
+      39,
+      35,
+      19,
+      5,
+      12,
+      11,
+      10,
+      4,
+      32,
+      45,
+      38,
+      2,
+      14,
+      44,
+      23,
+      27,
+      49,
+      16,
+      60,
+      25,
+      59,
+      52,
+      13,
+      24,
+      20,
+      18,
+      40,
+      43,
+      69,
+      57,
+      33,
+      26,
+      51,
+      21,
+      58,
+      34,
+      46,
+      30,
+      36,
+      61,
+      47,
+      50,
+      48,
+      65,
+      56,
+      64,
+      68,
+      37,
+      62,
+      66,
+      54,
+      67,
+      63
+    ],
+    "position_scores": [
+      {
+        "position": 0,
+        "best_failing_inputs": 4,
+        "best_inversion_events": 4,
+        "tied_replacements": 10,
+        "ranked_replacements": [
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 10,
+            "comparator": [
+              0,
+              11
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 12,
+            "comparator": [
+              0,
+              13
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 14,
+            "comparator": [
+              0,
+              15
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 48,
+            "comparator": [
+              3,
+              7
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 52,
+            "comparator": [
+              3,
+              11
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 54,
+            "comparator": [
+              3,
+              13
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 56,
+            "comparator": [
+              3,
+              15
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 5,
+            "inversion_events": 5
+          },
+          {
+            "action_id": 9,
+            "comparator": [
+              0,
+              10
+            ],
+            "failing_input_count": 5,
+            "inversion_events": 5
+          }
+        ]
+      },
+      {
+        "position": 1,
+        "best_failing_inputs": 4,
+        "best_inversion_events": 4,
+        "tied_replacements": 3,
+        "ranked_replacements": [
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 10,
+            "comparator": [
+              0,
+              11
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 13,
+            "comparator": [
+              0,
+              14
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 60,
+            "comparator": [
+              4,
+              7
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 17
+          },
+          {
+            "action_id": 64,
+            "comparator": [
+              4,
+              11
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 17
+          },
+          {
+            "action_id": 67,
+            "comparator": [
+              4,
+              14
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 17
+          },
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 17
+          },
+          {
+            "action_id": 85,
+            "comparator": [
+              6,
+              11
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 17
+          },
+          {
+            "action_id": 88,
+            "comparator": [
+              6,
+              14
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 17
+          },
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 17
+          },
+          {
+            "action_id": 112,
+            "comparator": [
+              9,
+              14
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 17
+          },
+          {
+            "action_id": 12,
+            "comparator": [
+              0,
+              13
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 18
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "best_failing_inputs": 60,
+        "best_inversion_events": 61,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 16,
+            "comparator": [
+              1,
+              2
+            ],
+            "failing_input_count": 60,
+            "inversion_events": 61
+          },
+          {
+            "action_id": 24,
+            "comparator": [
+              1,
+              10
+            ],
+            "failing_input_count": 60,
+            "inversion_events": 61
+          },
+          {
+            "action_id": 18,
+            "comparator": [
+              1,
+              4
+            ],
+            "failing_input_count": 61,
+            "inversion_events": 62
+          },
+          {
+            "action_id": 20,
+            "comparator": [
+              1,
+              6
+            ],
+            "failing_input_count": 61,
+            "inversion_events": 62
+          },
+          {
+            "action_id": 23,
+            "comparator": [
+              1,
+              9
+            ],
+            "failing_input_count": 61,
+            "inversion_events": 62
+          },
+          {
+            "action_id": 30,
+            "comparator": [
+              1,
+              16
+            ],
+            "failing_input_count": 61,
+            "inversion_events": 62
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 70,
+            "inversion_events": 71
+          },
+          {
+            "action_id": 26,
+            "comparator": [
+              1,
+              12
+            ],
+            "failing_input_count": 70,
+            "inversion_events": 71
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 84,
+            "inversion_events": 85
+          },
+          {
+            "action_id": 21,
+            "comparator": [
+              1,
+              7
+            ],
+            "failing_input_count": 88,
+            "inversion_events": 89
+          },
+          {
+            "action_id": 25,
+            "comparator": [
+              1,
+              11
+            ],
+            "failing_input_count": 88,
+            "inversion_events": 89
+          },
+          {
+            "action_id": 27,
+            "comparator": [
+              1,
+              13
+            ],
+            "failing_input_count": 104,
+            "inversion_events": 105
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "best_failing_inputs": 21,
+        "best_inversion_events": 21,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 35,
+            "comparator": [
+              2,
+              7
+            ],
+            "failing_input_count": 21,
+            "inversion_events": 21
+          },
+          {
+            "action_id": 39,
+            "comparator": [
+              2,
+              11
+            ],
+            "failing_input_count": 21,
+            "inversion_events": 21
+          },
+          {
+            "action_id": 42,
+            "comparator": [
+              2,
+              14
+            ],
+            "failing_input_count": 47,
+            "inversion_events": 48
+          },
+          {
+            "action_id": 41,
+            "comparator": [
+              2,
+              13
+            ],
+            "failing_input_count": 52,
+            "inversion_events": 53
+          },
+          {
+            "action_id": 43,
+            "comparator": [
+              2,
+              15
+            ],
+            "failing_input_count": 52,
+            "inversion_events": 53
+          },
+          {
+            "action_id": 101,
+            "comparator": [
+              8,
+              10
+            ],
+            "failing_input_count": 61,
+            "inversion_events": 62
+          },
+          {
+            "action_id": 63,
+            "comparator": [
+              4,
+              10
+            ],
+            "failing_input_count": 62,
+            "inversion_events": 64
+          },
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 62,
+            "inversion_events": 64
+          },
+          {
+            "action_id": 108,
+            "comparator": [
+              9,
+              10
+            ],
+            "failing_input_count": 62,
+            "inversion_events": 64
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 69,
+            "inversion_events": 71
+          },
+          {
+            "action_id": 34,
+            "comparator": [
+              2,
+              6
+            ],
+            "failing_input_count": 69,
+            "inversion_events": 71
+          },
+          {
+            "action_id": 37,
+            "comparator": [
+              2,
+              9
+            ],
+            "failing_input_count": 69,
+            "inversion_events": 71
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "best_failing_inputs": 50,
+        "best_inversion_events": 52,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 49,
+            "comparator": [
+              3,
+              8
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 52
+          },
+          {
+            "action_id": 53,
+            "comparator": [
+              3,
+              12
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 52
+          },
+          {
+            "action_id": 28,
+            "comparator": [
+              1,
+              14
+            ],
+            "failing_input_count": 51,
+            "inversion_events": 51
+          },
+          {
+            "action_id": 51,
+            "comparator": [
+              3,
+              10
+            ],
+            "failing_input_count": 67,
+            "inversion_events": 68
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 77,
+            "inversion_events": 78
+          },
+          {
+            "action_id": 26,
+            "comparator": [
+              1,
+              12
+            ],
+            "failing_input_count": 77,
+            "inversion_events": 78
+          },
+          {
+            "action_id": 48,
+            "comparator": [
+              3,
+              7
+            ],
+            "failing_input_count": 78,
+            "inversion_events": 79
+          },
+          {
+            "action_id": 52,
+            "comparator": [
+              3,
+              11
+            ],
+            "failing_input_count": 78,
+            "inversion_events": 79
+          },
+          {
+            "action_id": 45,
+            "comparator": [
+              3,
+              4
+            ],
+            "failing_input_count": 82,
+            "inversion_events": 84
+          },
+          {
+            "action_id": 47,
+            "comparator": [
+              3,
+              6
+            ],
+            "failing_input_count": 82,
+            "inversion_events": 84
+          },
+          {
+            "action_id": 50,
+            "comparator": [
+              3,
+              9
+            ],
+            "failing_input_count": 82,
+            "inversion_events": 84
+          },
+          {
+            "action_id": 57,
+            "comparator": [
+              3,
+              16
+            ],
+            "failing_input_count": 82,
+            "inversion_events": 84
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "best_failing_inputs": 41,
+        "best_inversion_events": 41,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 66,
+            "comparator": [
+              4,
+              13
+            ],
+            "failing_input_count": 41,
+            "inversion_events": 41
+          },
+          {
+            "action_id": 68,
+            "comparator": [
+              4,
+              15
+            ],
+            "failing_input_count": 41,
+            "inversion_events": 41
+          },
+          {
+            "action_id": 60,
+            "comparator": [
+              4,
+              7
+            ],
+            "failing_input_count": 43,
+            "inversion_events": 43
+          },
+          {
+            "action_id": 64,
+            "comparator": [
+              4,
+              11
+            ],
+            "failing_input_count": 43,
+            "inversion_events": 43
+          },
+          {
+            "action_id": 63,
+            "comparator": [
+              4,
+              10
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 50
+          },
+          {
+            "action_id": 61,
+            "comparator": [
+              4,
+              8
+            ],
+            "failing_input_count": 52,
+            "inversion_events": 53
+          },
+          {
+            "action_id": 65,
+            "comparator": [
+              4,
+              12
+            ],
+            "failing_input_count": 52,
+            "inversion_events": 53
+          },
+          {
+            "action_id": 20,
+            "comparator": [
+              1,
+              6
+            ],
+            "failing_input_count": 63,
+            "inversion_events": 64
+          },
+          {
+            "action_id": 67,
+            "comparator": [
+              4,
+              14
+            ],
+            "failing_input_count": 64,
+            "inversion_events": 66
+          },
+          {
+            "action_id": 62,
+            "comparator": [
+              4,
+              9
+            ],
+            "failing_input_count": 69,
+            "inversion_events": 70
+          },
+          {
+            "action_id": 69,
+            "comparator": [
+              4,
+              16
+            ],
+            "failing_input_count": 69,
+            "inversion_events": 70
+          },
+          {
+            "action_id": 34,
+            "comparator": [
+              2,
+              6
+            ],
+            "failing_input_count": 70,
+            "inversion_events": 72
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "best_failing_inputs": 29,
+        "best_inversion_events": 29,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 29,
+            "inversion_events": 29
+          },
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 51
+          },
+          {
+            "action_id": 106,
+            "comparator": [
+              8,
+              15
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 51
+          },
+          {
+            "action_id": 105,
+            "comparator": [
+              8,
+              14
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 52
+          },
+          {
+            "action_id": 101,
+            "comparator": [
+              8,
+              10
+            ],
+            "failing_input_count": 56,
+            "inversion_events": 57
+          },
+          {
+            "action_id": 110,
+            "comparator": [
+              9,
+              12
+            ],
+            "failing_input_count": 57,
+            "inversion_events": 58
+          },
+          {
+            "action_id": 40,
+            "comparator": [
+              2,
+              12
+            ],
+            "failing_input_count": 61,
+            "inversion_events": 62
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 62,
+            "inversion_events": 63
+          },
+          {
+            "action_id": 107,
+            "comparator": [
+              8,
+              16
+            ],
+            "failing_input_count": 62,
+            "inversion_events": 63
+          },
+          {
+            "action_id": 65,
+            "comparator": [
+              4,
+              12
+            ],
+            "failing_input_count": 66,
+            "inversion_events": 67
+          },
+          {
+            "action_id": 26,
+            "comparator": [
+              1,
+              12
+            ],
+            "failing_input_count": 72,
+            "inversion_events": 72
+          },
+          {
+            "action_id": 11,
+            "comparator": [
+              0,
+              12
+            ],
+            "failing_input_count": 78,
+            "inversion_events": 78
+          }
+        ]
+      },
+      {
+        "position": 7,
+        "best_failing_inputs": 4,
+        "best_inversion_events": 4,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 7,
+            "comparator": [
+              0,
+              8
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 12,
+            "comparator": [
+              0,
+              13
+            ],
+            "failing_input_count": 9,
+            "inversion_events": 10
+          },
+          {
+            "action_id": 14,
+            "comparator": [
+              0,
+              15
+            ],
+            "failing_input_count": 9,
+            "inversion_events": 10
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 10,
+            "inversion_events": 11
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 10,
+            "inversion_events": 11
+          },
+          {
+            "action_id": 8,
+            "comparator": [
+              0,
+              9
+            ],
+            "failing_input_count": 10,
+            "inversion_events": 11
+          },
+          {
+            "action_id": 10,
+            "comparator": [
+              0,
+              11
+            ],
+            "failing_input_count": 10,
+            "inversion_events": 11
+          },
+          {
+            "action_id": 15,
+            "comparator": [
+              0,
+              16
+            ],
+            "failing_input_count": 10,
+            "inversion_events": 11
+          },
+          {
+            "action_id": 11,
+            "comparator": [
+              0,
+              12
+            ],
+            "failing_input_count": 11,
+            "inversion_events": 11
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 11,
+            "inversion_events": 12
+          },
+          {
+            "action_id": 20,
+            "comparator": [
+              1,
+              6
+            ],
+            "failing_input_count": 11,
+            "inversion_events": 12
+          },
+          {
+            "action_id": 47,
+            "comparator": [
+              3,
+              6
+            ],
+            "failing_input_count": 11,
+            "inversion_events": 12
+          }
+        ]
+      },
+      {
+        "position": 8,
+        "best_failing_inputs": 21,
+        "best_inversion_events": 21,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 93,
+            "comparator": [
+              7,
+              10
+            ],
+            "failing_input_count": 21,
+            "inversion_events": 21
+          },
+          {
+            "action_id": 25,
+            "comparator": [
+              1,
+              11
+            ],
+            "failing_input_count": 38,
+            "inversion_events": 38
+          },
+          {
+            "action_id": 52,
+            "comparator": [
+              3,
+              11
+            ],
+            "failing_input_count": 42,
+            "inversion_events": 42
+          },
+          {
+            "action_id": 24,
+            "comparator": [
+              1,
+              10
+            ],
+            "failing_input_count": 47,
+            "inversion_events": 47
+          },
+          {
+            "action_id": 92,
+            "comparator": [
+              7,
+              9
+            ],
+            "failing_input_count": 47,
+            "inversion_events": 47
+          },
+          {
+            "action_id": 99,
+            "comparator": [
+              7,
+              16
+            ],
+            "failing_input_count": 47,
+            "inversion_events": 47
+          },
+          {
+            "action_id": 51,
+            "comparator": [
+              3,
+              10
+            ],
+            "failing_input_count": 52,
+            "inversion_events": 52
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 53,
+            "inversion_events": 53
+          },
+          {
+            "action_id": 96,
+            "comparator": [
+              7,
+              13
+            ],
+            "failing_input_count": 57,
+            "inversion_events": 57
+          },
+          {
+            "action_id": 98,
+            "comparator": [
+              7,
+              15
+            ],
+            "failing_input_count": 57,
+            "inversion_events": 57
+          },
+          {
+            "action_id": 23,
+            "comparator": [
+              1,
+              9
+            ],
+            "failing_input_count": 71,
+            "inversion_events": 71
+          },
+          {
+            "action_id": 26,
+            "comparator": [
+              1,
+              12
+            ],
+            "failing_input_count": 71,
+            "inversion_events": 71
+          }
+        ]
+      },
+      {
+        "position": 9,
+        "best_failing_inputs": 30,
+        "best_inversion_events": 30,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 29,
+            "comparator": [
+              1,
+              15
+            ],
+            "failing_input_count": 30,
+            "inversion_events": 30
+          },
+          {
+            "action_id": 132,
+            "comparator": [
+              13,
+              16
+            ],
+            "failing_input_count": 49,
+            "inversion_events": 49
+          },
+          {
+            "action_id": 56,
+            "comparator": [
+              3,
+              15
+            ],
+            "failing_input_count": 54,
+            "inversion_events": 54
+          },
+          {
+            "action_id": 98,
+            "comparator": [
+              7,
+              15
+            ],
+            "failing_input_count": 65,
+            "inversion_events": 66
+          },
+          {
+            "action_id": 23,
+            "comparator": [
+              1,
+              9
+            ],
+            "failing_input_count": 69,
+            "inversion_events": 69
+          },
+          {
+            "action_id": 30,
+            "comparator": [
+              1,
+              16
+            ],
+            "failing_input_count": 69,
+            "inversion_events": 69
+          },
+          {
+            "action_id": 20,
+            "comparator": [
+              1,
+              6
+            ],
+            "failing_input_count": 78,
+            "inversion_events": 78
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 78,
+            "inversion_events": 79
+          },
+          {
+            "action_id": 24,
+            "comparator": [
+              1,
+              10
+            ],
+            "failing_input_count": 81,
+            "inversion_events": 81
+          },
+          {
+            "action_id": 130,
+            "comparator": [
+              13,
+              14
+            ],
+            "failing_input_count": 82,
+            "inversion_events": 83
+          },
+          {
+            "action_id": 25,
+            "comparator": [
+              1,
+              11
+            ],
+            "failing_input_count": 84,
+            "inversion_events": 84
+          },
+          {
+            "action_id": 50,
+            "comparator": [
+              3,
+              9
+            ],
+            "failing_input_count": 84,
+            "inversion_events": 84
+          }
+        ]
+      },
+      {
+        "position": 10,
+        "best_failing_inputs": 46,
+        "best_inversion_events": 50,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 17,
+            "comparator": [
+              1,
+              3
+            ],
+            "failing_input_count": 46,
+            "inversion_events": 50
+          },
+          {
+            "action_id": 21,
+            "comparator": [
+              1,
+              7
+            ],
+            "failing_input_count": 46,
+            "inversion_events": 50
+          },
+          {
+            "action_id": 16,
+            "comparator": [
+              1,
+              2
+            ],
+            "failing_input_count": 103,
+            "inversion_events": 109
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 126,
+            "inversion_events": 135
+          },
+          {
+            "action_id": 18,
+            "comparator": [
+              1,
+              4
+            ],
+            "failing_input_count": 135,
+            "inversion_events": 148
+          },
+          {
+            "action_id": 23,
+            "comparator": [
+              1,
+              9
+            ],
+            "failing_input_count": 265,
+            "inversion_events": 277
+          },
+          {
+            "action_id": 30,
+            "comparator": [
+              1,
+              16
+            ],
+            "failing_input_count": 265,
+            "inversion_events": 277
+          },
+          {
+            "action_id": 29,
+            "comparator": [
+              1,
+              15
+            ],
+            "failing_input_count": 297,
+            "inversion_events": 299
+          },
+          {
+            "action_id": 25,
+            "comparator": [
+              1,
+              11
+            ],
+            "failing_input_count": 366,
+            "inversion_events": 370
+          },
+          {
+            "action_id": 24,
+            "comparator": [
+              1,
+              10
+            ],
+            "failing_input_count": 380,
+            "inversion_events": 385
+          },
+          {
+            "action_id": 26,
+            "comparator": [
+              1,
+              12
+            ],
+            "failing_input_count": 412,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 20,
+            "comparator": [
+              1,
+              6
+            ],
+            "failing_input_count": 413,
+            "inversion_events": 425
+          }
+        ]
+      },
+      {
+        "position": 11,
+        "best_failing_inputs": 42,
+        "best_inversion_events": 43,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 69,
+            "comparator": [
+              4,
+              16
+            ],
+            "failing_input_count": 42,
+            "inversion_events": 43
+          },
+          {
+            "action_id": 107,
+            "comparator": [
+              8,
+              16
+            ],
+            "failing_input_count": 42,
+            "inversion_events": 43
+          },
+          {
+            "action_id": 113,
+            "comparator": [
+              9,
+              15
+            ],
+            "failing_input_count": 45,
+            "inversion_events": 45
+          },
+          {
+            "action_id": 108,
+            "comparator": [
+              9,
+              10
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 50
+          },
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 51,
+            "inversion_events": 51
+          },
+          {
+            "action_id": 110,
+            "comparator": [
+              9,
+              12
+            ],
+            "failing_input_count": 57,
+            "inversion_events": 58
+          },
+          {
+            "action_id": 112,
+            "comparator": [
+              9,
+              14
+            ],
+            "failing_input_count": 64,
+            "inversion_events": 66
+          },
+          {
+            "action_id": 106,
+            "comparator": [
+              8,
+              15
+            ],
+            "failing_input_count": 67,
+            "inversion_events": 68
+          },
+          {
+            "action_id": 57,
+            "comparator": [
+              3,
+              16
+            ],
+            "failing_input_count": 72,
+            "inversion_events": 73
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 73,
+            "inversion_events": 74
+          },
+          {
+            "action_id": 111,
+            "comparator": [
+              9,
+              13
+            ],
+            "failing_input_count": 74,
+            "inversion_events": 75
+          },
+          {
+            "action_id": 99,
+            "comparator": [
+              7,
+              16
+            ],
+            "failing_input_count": 74,
+            "inversion_events": 76
+          }
+        ]
+      },
+      {
+        "position": 12,
+        "best_failing_inputs": 41,
+        "best_inversion_events": 44,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 61,
+            "comparator": [
+              4,
+              8
+            ],
+            "failing_input_count": 41,
+            "inversion_events": 44
+          },
+          {
+            "action_id": 60,
+            "comparator": [
+              4,
+              7
+            ],
+            "failing_input_count": 65,
+            "inversion_events": 69
+          },
+          {
+            "action_id": 66,
+            "comparator": [
+              4,
+              13
+            ],
+            "failing_input_count": 76,
+            "inversion_events": 82
+          },
+          {
+            "action_id": 69,
+            "comparator": [
+              4,
+              16
+            ],
+            "failing_input_count": 203,
+            "inversion_events": 205
+          },
+          {
+            "action_id": 63,
+            "comparator": [
+              4,
+              10
+            ],
+            "failing_input_count": 216,
+            "inversion_events": 219
+          },
+          {
+            "action_id": 64,
+            "comparator": [
+              4,
+              11
+            ],
+            "failing_input_count": 223,
+            "inversion_events": 227
+          },
+          {
+            "action_id": 65,
+            "comparator": [
+              4,
+              12
+            ],
+            "failing_input_count": 229,
+            "inversion_events": 232
+          },
+          {
+            "action_id": 68,
+            "comparator": [
+              4,
+              15
+            ],
+            "failing_input_count": 240,
+            "inversion_events": 246
+          },
+          {
+            "action_id": 67,
+            "comparator": [
+              4,
+              14
+            ],
+            "failing_input_count": 251,
+            "inversion_events": 257
+          },
+          {
+            "action_id": 58,
+            "comparator": [
+              4,
+              5
+            ],
+            "failing_input_count": 282,
+            "inversion_events": 288
+          },
+          {
+            "action_id": 23,
+            "comparator": [
+              1,
+              9
+            ],
+            "failing_input_count": 320,
+            "inversion_events": 321
+          },
+          {
+            "action_id": 82,
+            "comparator": [
+              6,
+              8
+            ],
+            "failing_input_count": 323,
+            "inversion_events": 369
+          }
+        ]
+      },
+      {
+        "position": 13,
+        "best_failing_inputs": 200,
+        "best_inversion_events": 208,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 133,
+            "comparator": [
+              14,
+              15
+            ],
+            "failing_input_count": 200,
+            "inversion_events": 208
+          },
+          {
+            "action_id": 89,
+            "comparator": [
+              6,
+              15
+            ],
+            "failing_input_count": 202,
+            "inversion_events": 226
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 213,
+            "inversion_events": 245
+          },
+          {
+            "action_id": 124,
+            "comparator": [
+              11,
+              15
+            ],
+            "failing_input_count": 226,
+            "inversion_events": 241
+          },
+          {
+            "action_id": 119,
+            "comparator": [
+              10,
+              15
+            ],
+            "failing_input_count": 230,
+            "inversion_events": 245
+          },
+          {
+            "action_id": 128,
+            "comparator": [
+              12,
+              15
+            ],
+            "failing_input_count": 256,
+            "inversion_events": 278
+          },
+          {
+            "action_id": 75,
+            "comparator": [
+              5,
+              11
+            ],
+            "failing_input_count": 335,
+            "inversion_events": 347
+          },
+          {
+            "action_id": 76,
+            "comparator": [
+              5,
+              12
+            ],
+            "failing_input_count": 350,
+            "inversion_events": 355
+          },
+          {
+            "action_id": 70,
+            "comparator": [
+              5,
+              6
+            ],
+            "failing_input_count": 372,
+            "inversion_events": 375
+          },
+          {
+            "action_id": 80,
+            "comparator": [
+              5,
+              16
+            ],
+            "failing_input_count": 372,
+            "inversion_events": 375
+          },
+          {
+            "action_id": 74,
+            "comparator": [
+              5,
+              10
+            ],
+            "failing_input_count": 372,
+            "inversion_events": 384
+          },
+          {
+            "action_id": 78,
+            "comparator": [
+              5,
+              14
+            ],
+            "failing_input_count": 373,
+            "inversion_events": 392
+          }
+        ]
+      },
+      {
+        "position": 14,
+        "best_failing_inputs": 73,
+        "best_inversion_events": 84,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 54,
+            "comparator": [
+              3,
+              13
+            ],
+            "failing_input_count": 73,
+            "inversion_events": 84
+          },
+          {
+            "action_id": 49,
+            "comparator": [
+              3,
+              8
+            ],
+            "failing_input_count": 121,
+            "inversion_events": 135
+          },
+          {
+            "action_id": 50,
+            "comparator": [
+              3,
+              9
+            ],
+            "failing_input_count": 121,
+            "inversion_events": 135
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 223,
+            "inversion_events": 236
+          },
+          {
+            "action_id": 52,
+            "comparator": [
+              3,
+              11
+            ],
+            "failing_input_count": 267,
+            "inversion_events": 267
+          },
+          {
+            "action_id": 51,
+            "comparator": [
+              3,
+              10
+            ],
+            "failing_input_count": 311,
+            "inversion_events": 321
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 316,
+            "inversion_events": 356
+          },
+          {
+            "action_id": 47,
+            "comparator": [
+              3,
+              6
+            ],
+            "failing_input_count": 334,
+            "inversion_events": 351
+          },
+          {
+            "action_id": 57,
+            "comparator": [
+              3,
+              16
+            ],
+            "failing_input_count": 334,
+            "inversion_events": 351
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 417,
+            "inversion_events": 434
+          },
+          {
+            "action_id": 53,
+            "comparator": [
+              3,
+              12
+            ],
+            "failing_input_count": 421,
+            "inversion_events": 433
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 428,
+            "inversion_events": 470
+          }
+        ]
+      },
+      {
+        "position": 15,
+        "best_failing_inputs": 26,
+        "best_inversion_events": 28,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 7,
+            "comparator": [
+              0,
+              8
+            ],
+            "failing_input_count": 26,
+            "inversion_events": 28
+          },
+          {
+            "action_id": 8,
+            "comparator": [
+              0,
+              9
+            ],
+            "failing_input_count": 51,
+            "inversion_events": 70
+          },
+          {
+            "action_id": 9,
+            "comparator": [
+              0,
+              10
+            ],
+            "failing_input_count": 84,
+            "inversion_events": 95
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 92,
+            "inversion_events": 120
+          },
+          {
+            "action_id": 12,
+            "comparator": [
+              0,
+              13
+            ],
+            "failing_input_count": 93,
+            "inversion_events": 121
+          },
+          {
+            "action_id": 16,
+            "comparator": [
+              1,
+              2
+            ],
+            "failing_input_count": 96,
+            "inversion_events": 97
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 100,
+            "inversion_events": 128
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 102,
+            "inversion_events": 123
+          },
+          {
+            "action_id": 15,
+            "comparator": [
+              0,
+              16
+            ],
+            "failing_input_count": 102,
+            "inversion_events": 123
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 112,
+            "inversion_events": 115
+          },
+          {
+            "action_id": 49,
+            "comparator": [
+              3,
+              8
+            ],
+            "failing_input_count": 112,
+            "inversion_events": 115
+          },
+          {
+            "action_id": 11,
+            "comparator": [
+              0,
+              12
+            ],
+            "failing_input_count": 114,
+            "inversion_events": 125
+          }
+        ]
+      },
+      {
+        "position": 16,
+        "best_failing_inputs": 108,
+        "best_inversion_events": 113,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 80,
+            "comparator": [
+              5,
+              16
+            ],
+            "failing_input_count": 108,
+            "inversion_events": 113
+          },
+          {
+            "action_id": 83,
+            "comparator": [
+              6,
+              9
+            ],
+            "failing_input_count": 127,
+            "inversion_events": 137
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 161,
+            "inversion_events": 169
+          },
+          {
+            "action_id": 134,
+            "comparator": [
+              14,
+              16
+            ],
+            "failing_input_count": 197,
+            "inversion_events": 202
+          },
+          {
+            "action_id": 120,
+            "comparator": [
+              10,
+              16
+            ],
+            "failing_input_count": 199,
+            "inversion_events": 204
+          },
+          {
+            "action_id": 125,
+            "comparator": [
+              11,
+              16
+            ],
+            "failing_input_count": 206,
+            "inversion_events": 211
+          },
+          {
+            "action_id": 129,
+            "comparator": [
+              12,
+              16
+            ],
+            "failing_input_count": 207,
+            "inversion_events": 212
+          },
+          {
+            "action_id": 87,
+            "comparator": [
+              6,
+              13
+            ],
+            "failing_input_count": 218,
+            "inversion_events": 244
+          },
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 224,
+            "inversion_events": 257
+          },
+          {
+            "action_id": 73,
+            "comparator": [
+              5,
+              9
+            ],
+            "failing_input_count": 233,
+            "inversion_events": 261
+          },
+          {
+            "action_id": 71,
+            "comparator": [
+              5,
+              7
+            ],
+            "failing_input_count": 253,
+            "inversion_events": 272
+          },
+          {
+            "action_id": 86,
+            "comparator": [
+              6,
+              12
+            ],
+            "failing_input_count": 279,
+            "inversion_events": 282
+          }
+        ]
+      },
+      {
+        "position": 17,
+        "best_failing_inputs": 19,
+        "best_inversion_events": 36,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 19,
+            "inversion_events": 36
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 19,
+            "inversion_events": 36
+          },
+          {
+            "action_id": 8,
+            "comparator": [
+              0,
+              9
+            ],
+            "failing_input_count": 54,
+            "inversion_events": 56
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 66,
+            "inversion_events": 83
+          },
+          {
+            "action_id": 12,
+            "comparator": [
+              0,
+              13
+            ],
+            "failing_input_count": 70,
+            "inversion_events": 87
+          },
+          {
+            "action_id": 35,
+            "comparator": [
+              2,
+              7
+            ],
+            "failing_input_count": 81,
+            "inversion_events": 98
+          },
+          {
+            "action_id": 83,
+            "comparator": [
+              6,
+              9
+            ],
+            "failing_input_count": 87,
+            "inversion_events": 106
+          },
+          {
+            "action_id": 41,
+            "comparator": [
+              2,
+              13
+            ],
+            "failing_input_count": 88,
+            "inversion_events": 105
+          },
+          {
+            "action_id": 39,
+            "comparator": [
+              2,
+              11
+            ],
+            "failing_input_count": 88,
+            "inversion_events": 107
+          },
+          {
+            "action_id": 37,
+            "comparator": [
+              2,
+              9
+            ],
+            "failing_input_count": 88,
+            "inversion_events": 108
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 88,
+            "inversion_events": 108
+          },
+          {
+            "action_id": 10,
+            "comparator": [
+              0,
+              11
+            ],
+            "failing_input_count": 89,
+            "inversion_events": 108
+          }
+        ]
+      },
+      {
+        "position": 18,
+        "best_failing_inputs": 272,
+        "best_inversion_events": 302,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 272,
+            "inversion_events": 302
+          },
+          {
+            "action_id": 75,
+            "comparator": [
+              5,
+              11
+            ],
+            "failing_input_count": 558,
+            "inversion_events": 604
+          },
+          {
+            "action_id": 85,
+            "comparator": [
+              6,
+              11
+            ],
+            "failing_input_count": 558,
+            "inversion_events": 604
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 611,
+            "inversion_events": 611
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 614,
+            "inversion_events": 745
+          },
+          {
+            "action_id": 39,
+            "comparator": [
+              2,
+              11
+            ],
+            "failing_input_count": 758,
+            "inversion_events": 771
+          },
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 766,
+            "inversion_events": 775
+          },
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 769,
+            "inversion_events": 775
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 784,
+            "inversion_events": 843
+          },
+          {
+            "action_id": 35,
+            "comparator": [
+              2,
+              7
+            ],
+            "failing_input_count": 796,
+            "inversion_events": 811
+          },
+          {
+            "action_id": 41,
+            "comparator": [
+              2,
+              13
+            ],
+            "failing_input_count": 797,
+            "inversion_events": 812
+          },
+          {
+            "action_id": 116,
+            "comparator": [
+              10,
+              12
+            ],
+            "failing_input_count": 830,
+            "inversion_events": 872
+          }
+        ]
+      },
+      {
+        "position": 19,
+        "best_failing_inputs": 37,
+        "best_inversion_events": 40,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 37,
+            "comparator": [
+              2,
+              9
+            ],
+            "failing_input_count": 37,
+            "inversion_events": 40
+          },
+          {
+            "action_id": 83,
+            "comparator": [
+              6,
+              9
+            ],
+            "failing_input_count": 95,
+            "inversion_events": 97
+          },
+          {
+            "action_id": 38,
+            "comparator": [
+              2,
+              10
+            ],
+            "failing_input_count": 132,
+            "inversion_events": 132
+          },
+          {
+            "action_id": 35,
+            "comparator": [
+              2,
+              7
+            ],
+            "failing_input_count": 136,
+            "inversion_events": 149
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 141,
+            "inversion_events": 150
+          },
+          {
+            "action_id": 41,
+            "comparator": [
+              2,
+              13
+            ],
+            "failing_input_count": 143,
+            "inversion_events": 157
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 153,
+            "inversion_events": 165
+          },
+          {
+            "action_id": 40,
+            "comparator": [
+              2,
+              12
+            ],
+            "failing_input_count": 159,
+            "inversion_events": 159
+          },
+          {
+            "action_id": 91,
+            "comparator": [
+              7,
+              8
+            ],
+            "failing_input_count": 169,
+            "inversion_events": 172
+          },
+          {
+            "action_id": 72,
+            "comparator": [
+              5,
+              8
+            ],
+            "failing_input_count": 178,
+            "inversion_events": 199
+          },
+          {
+            "action_id": 92,
+            "comparator": [
+              7,
+              9
+            ],
+            "failing_input_count": 181,
+            "inversion_events": 184
+          },
+          {
+            "action_id": 39,
+            "comparator": [
+              2,
+              11
+            ],
+            "failing_input_count": 182,
+            "inversion_events": 183
+          }
+        ]
+      },
+      {
+        "position": 20,
+        "best_failing_inputs": 261,
+        "best_inversion_events": 275,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 261,
+            "inversion_events": 275
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 678,
+            "inversion_events": 737
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 713,
+            "inversion_events": 779
+          },
+          {
+            "action_id": 37,
+            "comparator": [
+              2,
+              9
+            ],
+            "failing_input_count": 824,
+            "inversion_events": 827
+          },
+          {
+            "action_id": 33,
+            "comparator": [
+              2,
+              5
+            ],
+            "failing_input_count": 949,
+            "inversion_events": 982
+          },
+          {
+            "action_id": 34,
+            "comparator": [
+              2,
+              6
+            ],
+            "failing_input_count": 949,
+            "inversion_events": 982
+          },
+          {
+            "action_id": 35,
+            "comparator": [
+              2,
+              7
+            ],
+            "failing_input_count": 983,
+            "inversion_events": 999
+          },
+          {
+            "action_id": 41,
+            "comparator": [
+              2,
+              13
+            ],
+            "failing_input_count": 1001,
+            "inversion_events": 1020
+          },
+          {
+            "action_id": 83,
+            "comparator": [
+              6,
+              9
+            ],
+            "failing_input_count": 1111,
+            "inversion_events": 1291
+          },
+          {
+            "action_id": 92,
+            "comparator": [
+              7,
+              9
+            ],
+            "failing_input_count": 1130,
+            "inversion_events": 1313
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 1144,
+            "inversion_events": 1319
+          },
+          {
+            "action_id": 107,
+            "comparator": [
+              8,
+              16
+            ],
+            "failing_input_count": 1151,
+            "inversion_events": 1325
+          }
+        ]
+      },
+      {
+        "position": 21,
+        "best_failing_inputs": 649,
+        "best_inversion_events": 730,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 73,
+            "comparator": [
+              5,
+              9
+            ],
+            "failing_input_count": 649,
+            "inversion_events": 730
+          },
+          {
+            "action_id": 71,
+            "comparator": [
+              5,
+              7
+            ],
+            "failing_input_count": 663,
+            "inversion_events": 746
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 673,
+            "inversion_events": 757
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 1115,
+            "inversion_events": 1233
+          },
+          {
+            "action_id": 34,
+            "comparator": [
+              2,
+              6
+            ],
+            "failing_input_count": 1285,
+            "inversion_events": 1365
+          },
+          {
+            "action_id": 75,
+            "comparator": [
+              5,
+              11
+            ],
+            "failing_input_count": 1297,
+            "inversion_events": 1376
+          },
+          {
+            "action_id": 76,
+            "comparator": [
+              5,
+              12
+            ],
+            "failing_input_count": 1312,
+            "inversion_events": 1393
+          },
+          {
+            "action_id": 36,
+            "comparator": [
+              2,
+              8
+            ],
+            "failing_input_count": 1343,
+            "inversion_events": 1430
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 1360,
+            "inversion_events": 1448
+          },
+          {
+            "action_id": 80,
+            "comparator": [
+              5,
+              16
+            ],
+            "failing_input_count": 1366,
+            "inversion_events": 1416
+          },
+          {
+            "action_id": 78,
+            "comparator": [
+              5,
+              14
+            ],
+            "failing_input_count": 1382,
+            "inversion_events": 1482
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 1384,
+            "inversion_events": 1478
+          }
+        ]
+      },
+      {
+        "position": 22,
+        "best_failing_inputs": 10,
+        "best_inversion_events": 15,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 18,
+            "comparator": [
+              1,
+              4
+            ],
+            "failing_input_count": 10,
+            "inversion_events": 15
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 118,
+            "inversion_events": 123
+          },
+          {
+            "action_id": 21,
+            "comparator": [
+              1,
+              7
+            ],
+            "failing_input_count": 277,
+            "inversion_events": 298
+          },
+          {
+            "action_id": 24,
+            "comparator": [
+              1,
+              10
+            ],
+            "failing_input_count": 372,
+            "inversion_events": 374
+          },
+          {
+            "action_id": 16,
+            "comparator": [
+              1,
+              2
+            ],
+            "failing_input_count": 380,
+            "inversion_events": 421
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 380,
+            "inversion_events": 421
+          },
+          {
+            "action_id": 26,
+            "comparator": [
+              1,
+              12
+            ],
+            "failing_input_count": 706,
+            "inversion_events": 723
+          },
+          {
+            "action_id": 23,
+            "comparator": [
+              1,
+              9
+            ],
+            "failing_input_count": 725,
+            "inversion_events": 746
+          },
+          {
+            "action_id": 28,
+            "comparator": [
+              1,
+              14
+            ],
+            "failing_input_count": 794,
+            "inversion_events": 819
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 930,
+            "inversion_events": 957
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 946,
+            "inversion_events": 975
+          },
+          {
+            "action_id": 25,
+            "comparator": [
+              1,
+              11
+            ],
+            "failing_input_count": 995,
+            "inversion_events": 1020
+          }
+        ]
+      },
+      {
+        "position": 23,
+        "best_failing_inputs": 89,
+        "best_inversion_events": 98,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 89,
+            "inversion_events": 98
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 89,
+            "inversion_events": 98
+          },
+          {
+            "action_id": 36,
+            "comparator": [
+              2,
+              8
+            ],
+            "failing_input_count": 126,
+            "inversion_events": 133
+          },
+          {
+            "action_id": 38,
+            "comparator": [
+              2,
+              10
+            ],
+            "failing_input_count": 360,
+            "inversion_events": 367
+          },
+          {
+            "action_id": 35,
+            "comparator": [
+              2,
+              7
+            ],
+            "failing_input_count": 373,
+            "inversion_events": 380
+          },
+          {
+            "action_id": 41,
+            "comparator": [
+              2,
+              13
+            ],
+            "failing_input_count": 463,
+            "inversion_events": 470
+          },
+          {
+            "action_id": 42,
+            "comparator": [
+              2,
+              14
+            ],
+            "failing_input_count": 637,
+            "inversion_events": 645
+          },
+          {
+            "action_id": 34,
+            "comparator": [
+              2,
+              6
+            ],
+            "failing_input_count": 720,
+            "inversion_events": 726
+          },
+          {
+            "action_id": 44,
+            "comparator": [
+              2,
+              16
+            ],
+            "failing_input_count": 760,
+            "inversion_events": 766
+          },
+          {
+            "action_id": 40,
+            "comparator": [
+              2,
+              12
+            ],
+            "failing_input_count": 772,
+            "inversion_events": 782
+          },
+          {
+            "action_id": 130,
+            "comparator": [
+              13,
+              14
+            ],
+            "failing_input_count": 805,
+            "inversion_events": 815
+          },
+          {
+            "action_id": 97,
+            "comparator": [
+              7,
+              14
+            ],
+            "failing_input_count": 819,
+            "inversion_events": 829
+          }
+        ]
+      },
+      {
+        "position": 24,
+        "best_failing_inputs": 208,
+        "best_inversion_events": 221,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 118,
+            "comparator": [
+              10,
+              14
+            ],
+            "failing_input_count": 208,
+            "inversion_events": 221
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 239,
+            "inversion_events": 268
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 296,
+            "inversion_events": 315
+          },
+          {
+            "action_id": 78,
+            "comparator": [
+              5,
+              14
+            ],
+            "failing_input_count": 422,
+            "inversion_events": 429
+          },
+          {
+            "action_id": 73,
+            "comparator": [
+              5,
+              9
+            ],
+            "failing_input_count": 573,
+            "inversion_events": 607
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 588,
+            "inversion_events": 598
+          },
+          {
+            "action_id": 71,
+            "comparator": [
+              5,
+              7
+            ],
+            "failing_input_count": 625,
+            "inversion_events": 639
+          },
+          {
+            "action_id": 105,
+            "comparator": [
+              8,
+              14
+            ],
+            "failing_input_count": 650,
+            "inversion_events": 652
+          },
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 666,
+            "inversion_events": 674
+          },
+          {
+            "action_id": 75,
+            "comparator": [
+              5,
+              11
+            ],
+            "failing_input_count": 741,
+            "inversion_events": 769
+          },
+          {
+            "action_id": 70,
+            "comparator": [
+              5,
+              6
+            ],
+            "failing_input_count": 750,
+            "inversion_events": 763
+          },
+          {
+            "action_id": 130,
+            "comparator": [
+              13,
+              14
+            ],
+            "failing_input_count": 757,
+            "inversion_events": 785
+          }
+        ]
+      },
+      {
+        "position": 25,
+        "best_failing_inputs": 148,
+        "best_inversion_events": 155,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 92,
+            "comparator": [
+              7,
+              9
+            ],
+            "failing_input_count": 148,
+            "inversion_events": 155
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 353,
+            "inversion_events": 376
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 388,
+            "inversion_events": 412
+          },
+          {
+            "action_id": 54,
+            "comparator": [
+              3,
+              13
+            ],
+            "failing_input_count": 785,
+            "inversion_events": 789
+          },
+          {
+            "action_id": 47,
+            "comparator": [
+              3,
+              6
+            ],
+            "failing_input_count": 847,
+            "inversion_events": 871
+          },
+          {
+            "action_id": 50,
+            "comparator": [
+              3,
+              9
+            ],
+            "failing_input_count": 855,
+            "inversion_events": 864
+          },
+          {
+            "action_id": 94,
+            "comparator": [
+              7,
+              11
+            ],
+            "failing_input_count": 960,
+            "inversion_events": 1084
+          },
+          {
+            "action_id": 93,
+            "comparator": [
+              7,
+              10
+            ],
+            "failing_input_count": 967,
+            "inversion_events": 1078
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 967,
+            "inversion_events": 1078
+          },
+          {
+            "action_id": 99,
+            "comparator": [
+              7,
+              16
+            ],
+            "failing_input_count": 986,
+            "inversion_events": 1092
+          },
+          {
+            "action_id": 98,
+            "comparator": [
+              7,
+              15
+            ],
+            "failing_input_count": 1002,
+            "inversion_events": 1112
+          },
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 1005,
+            "inversion_events": 1126
+          }
+        ]
+      },
+      {
+        "position": 26,
+        "best_failing_inputs": 492,
+        "best_inversion_events": 564,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 49,
+            "comparator": [
+              3,
+              8
+            ],
+            "failing_input_count": 492,
+            "inversion_events": 564
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 791,
+            "inversion_events": 891
+          },
+          {
+            "action_id": 48,
+            "comparator": [
+              3,
+              7
+            ],
+            "failing_input_count": 941,
+            "inversion_events": 1192
+          },
+          {
+            "action_id": 51,
+            "comparator": [
+              3,
+              10
+            ],
+            "failing_input_count": 1067,
+            "inversion_events": 1185
+          },
+          {
+            "action_id": 53,
+            "comparator": [
+              3,
+              12
+            ],
+            "failing_input_count": 1156,
+            "inversion_events": 1278
+          },
+          {
+            "action_id": 50,
+            "comparator": [
+              3,
+              9
+            ],
+            "failing_input_count": 1551,
+            "inversion_events": 1658
+          },
+          {
+            "action_id": 18,
+            "comparator": [
+              1,
+              4
+            ],
+            "failing_input_count": 1798,
+            "inversion_events": 1838
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 1920,
+            "inversion_events": 2139
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 2050,
+            "inversion_events": 2162
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 2054,
+            "inversion_events": 2157
+          },
+          {
+            "action_id": 57,
+            "comparator": [
+              3,
+              16
+            ],
+            "failing_input_count": 2060,
+            "inversion_events": 2270
+          },
+          {
+            "action_id": 91,
+            "comparator": [
+              7,
+              8
+            ],
+            "failing_input_count": 2084,
+            "inversion_events": 2323
+          }
+        ]
+      },
+      {
+        "position": 27,
+        "best_failing_inputs": 94,
+        "best_inversion_events": 104,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 94,
+            "inversion_events": 104
+          },
+          {
+            "action_id": 120,
+            "comparator": [
+              10,
+              16
+            ],
+            "failing_input_count": 186,
+            "inversion_events": 189
+          },
+          {
+            "action_id": 119,
+            "comparator": [
+              10,
+              15
+            ],
+            "failing_input_count": 249,
+            "inversion_events": 253
+          },
+          {
+            "action_id": 90,
+            "comparator": [
+              6,
+              16
+            ],
+            "failing_input_count": 289,
+            "inversion_events": 303
+          },
+          {
+            "action_id": 118,
+            "comparator": [
+              10,
+              14
+            ],
+            "failing_input_count": 303,
+            "inversion_events": 306
+          },
+          {
+            "action_id": 40,
+            "comparator": [
+              2,
+              12
+            ],
+            "failing_input_count": 311,
+            "inversion_events": 324
+          },
+          {
+            "action_id": 35,
+            "comparator": [
+              2,
+              7
+            ],
+            "failing_input_count": 323,
+            "inversion_events": 337
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 324,
+            "inversion_events": 338
+          },
+          {
+            "action_id": 36,
+            "comparator": [
+              2,
+              8
+            ],
+            "failing_input_count": 324,
+            "inversion_events": 338
+          },
+          {
+            "action_id": 41,
+            "comparator": [
+              2,
+              13
+            ],
+            "failing_input_count": 324,
+            "inversion_events": 338
+          },
+          {
+            "action_id": 89,
+            "comparator": [
+              6,
+              15
+            ],
+            "failing_input_count": 326,
+            "inversion_events": 340
+          },
+          {
+            "action_id": 87,
+            "comparator": [
+              6,
+              13
+            ],
+            "failing_input_count": 326,
+            "inversion_events": 366
+          }
+        ]
+      },
+      {
+        "position": 28,
+        "best_failing_inputs": 19,
+        "best_inversion_events": 36,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 88,
+            "comparator": [
+              6,
+              14
+            ],
+            "failing_input_count": 19,
+            "inversion_events": 36
+          },
+          {
+            "action_id": 127,
+            "comparator": [
+              12,
+              14
+            ],
+            "failing_input_count": 186,
+            "inversion_events": 194
+          },
+          {
+            "action_id": 112,
+            "comparator": [
+              9,
+              14
+            ],
+            "failing_input_count": 449,
+            "inversion_events": 557
+          },
+          {
+            "action_id": 130,
+            "comparator": [
+              13,
+              14
+            ],
+            "failing_input_count": 449,
+            "inversion_events": 557
+          },
+          {
+            "action_id": 78,
+            "comparator": [
+              5,
+              14
+            ],
+            "failing_input_count": 615,
+            "inversion_events": 638
+          },
+          {
+            "action_id": 87,
+            "comparator": [
+              6,
+              13
+            ],
+            "failing_input_count": 641,
+            "inversion_events": 675
+          },
+          {
+            "action_id": 83,
+            "comparator": [
+              6,
+              9
+            ],
+            "failing_input_count": 667,
+            "inversion_events": 707
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 786,
+            "inversion_events": 844
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 811,
+            "inversion_events": 856
+          },
+          {
+            "action_id": 67,
+            "comparator": [
+              4,
+              14
+            ],
+            "failing_input_count": 847,
+            "inversion_events": 960
+          },
+          {
+            "action_id": 105,
+            "comparator": [
+              8,
+              14
+            ],
+            "failing_input_count": 868,
+            "inversion_events": 986
+          },
+          {
+            "action_id": 97,
+            "comparator": [
+              7,
+              14
+            ],
+            "failing_input_count": 922,
+            "inversion_events": 1039
+          }
+        ]
+      },
+      {
+        "position": 29,
+        "best_failing_inputs": 17,
+        "best_inversion_events": 27,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 17,
+            "inversion_events": 27
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 27,
+            "inversion_events": 53
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 131
+          },
+          {
+            "action_id": 9,
+            "comparator": [
+              0,
+              10
+            ],
+            "failing_input_count": 50,
+            "inversion_events": 131
+          },
+          {
+            "action_id": 12,
+            "comparator": [
+              0,
+              13
+            ],
+            "failing_input_count": 57,
+            "inversion_events": 153
+          },
+          {
+            "action_id": 70,
+            "comparator": [
+              5,
+              6
+            ],
+            "failing_input_count": 64,
+            "inversion_events": 193
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 64,
+            "inversion_events": 193
+          },
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 64,
+            "inversion_events": 193
+          },
+          {
+            "action_id": 94,
+            "comparator": [
+              7,
+              11
+            ],
+            "failing_input_count": 65,
+            "inversion_events": 194
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 65,
+            "inversion_events": 194
+          },
+          {
+            "action_id": 99,
+            "comparator": [
+              7,
+              16
+            ],
+            "failing_input_count": 65,
+            "inversion_events": 194
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 66,
+            "inversion_events": 195
+          }
+        ]
+      },
+      {
+        "position": 30,
+        "best_failing_inputs": 1097,
+        "best_inversion_events": 1390,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 1097,
+            "inversion_events": 1390
+          },
+          {
+            "action_id": 75,
+            "comparator": [
+              5,
+              11
+            ],
+            "failing_input_count": 1537,
+            "inversion_events": 1579
+          },
+          {
+            "action_id": 83,
+            "comparator": [
+              6,
+              9
+            ],
+            "failing_input_count": 1683,
+            "inversion_events": 1810
+          },
+          {
+            "action_id": 87,
+            "comparator": [
+              6,
+              13
+            ],
+            "failing_input_count": 1683,
+            "inversion_events": 1810
+          },
+          {
+            "action_id": 64,
+            "comparator": [
+              4,
+              11
+            ],
+            "failing_input_count": 2156,
+            "inversion_events": 2453
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 2186,
+            "inversion_events": 2409
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 2192,
+            "inversion_events": 2566
+          },
+          {
+            "action_id": 94,
+            "comparator": [
+              7,
+              11
+            ],
+            "failing_input_count": 2360,
+            "inversion_events": 2727
+          },
+          {
+            "action_id": 88,
+            "comparator": [
+              6,
+              14
+            ],
+            "failing_input_count": 2378,
+            "inversion_events": 2622
+          },
+          {
+            "action_id": 101,
+            "comparator": [
+              8,
+              10
+            ],
+            "failing_input_count": 2479,
+            "inversion_events": 2872
+          },
+          {
+            "action_id": 78,
+            "comparator": [
+              5,
+              14
+            ],
+            "failing_input_count": 2492,
+            "inversion_events": 2759
+          },
+          {
+            "action_id": 90,
+            "comparator": [
+              6,
+              16
+            ],
+            "failing_input_count": 2505,
+            "inversion_events": 2873
+          }
+        ]
+      },
+      {
+        "position": 31,
+        "best_failing_inputs": 27,
+        "best_inversion_events": 56,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 129,
+            "comparator": [
+              12,
+              16
+            ],
+            "failing_input_count": 27,
+            "inversion_events": 56
+          },
+          {
+            "action_id": 90,
+            "comparator": [
+              6,
+              16
+            ],
+            "failing_input_count": 372,
+            "inversion_events": 432
+          },
+          {
+            "action_id": 132,
+            "comparator": [
+              13,
+              16
+            ],
+            "failing_input_count": 648,
+            "inversion_events": 784
+          },
+          {
+            "action_id": 114,
+            "comparator": [
+              9,
+              16
+            ],
+            "failing_input_count": 660,
+            "inversion_events": 819
+          },
+          {
+            "action_id": 120,
+            "comparator": [
+              10,
+              16
+            ],
+            "failing_input_count": 862,
+            "inversion_events": 904
+          },
+          {
+            "action_id": 99,
+            "comparator": [
+              7,
+              16
+            ],
+            "failing_input_count": 1066,
+            "inversion_events": 1211
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 1098,
+            "inversion_events": 1175
+          },
+          {
+            "action_id": 69,
+            "comparator": [
+              4,
+              16
+            ],
+            "failing_input_count": 1188,
+            "inversion_events": 1336
+          },
+          {
+            "action_id": 83,
+            "comparator": [
+              6,
+              9
+            ],
+            "failing_input_count": 1227,
+            "inversion_events": 1302
+          },
+          {
+            "action_id": 87,
+            "comparator": [
+              6,
+              13
+            ],
+            "failing_input_count": 1227,
+            "inversion_events": 1302
+          },
+          {
+            "action_id": 58,
+            "comparator": [
+              4,
+              5
+            ],
+            "failing_input_count": 1405,
+            "inversion_events": 1595
+          },
+          {
+            "action_id": 80,
+            "comparator": [
+              5,
+              16
+            ],
+            "failing_input_count": 1416,
+            "inversion_events": 1582
+          }
+        ]
+      },
+      {
+        "position": 32,
+        "best_failing_inputs": 51,
+        "best_inversion_events": 55,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 38,
+            "comparator": [
+              2,
+              10
+            ],
+            "failing_input_count": 51,
+            "inversion_events": 55
+          },
+          {
+            "action_id": 24,
+            "comparator": [
+              1,
+              10
+            ],
+            "failing_input_count": 61,
+            "inversion_events": 63
+          },
+          {
+            "action_id": 101,
+            "comparator": [
+              8,
+              10
+            ],
+            "failing_input_count": 72,
+            "inversion_events": 75
+          },
+          {
+            "action_id": 51,
+            "comparator": [
+              3,
+              10
+            ],
+            "failing_input_count": 73,
+            "inversion_events": 76
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 77,
+            "inversion_events": 81
+          },
+          {
+            "action_id": 58,
+            "comparator": [
+              4,
+              5
+            ],
+            "failing_input_count": 84,
+            "inversion_events": 90
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 87,
+            "inversion_events": 93
+          },
+          {
+            "action_id": 23,
+            "comparator": [
+              1,
+              9
+            ],
+            "failing_input_count": 90,
+            "inversion_events": 96
+          },
+          {
+            "action_id": 62,
+            "comparator": [
+              4,
+              9
+            ],
+            "failing_input_count": 90,
+            "inversion_events": 96
+          },
+          {
+            "action_id": 92,
+            "comparator": [
+              7,
+              9
+            ],
+            "failing_input_count": 90,
+            "inversion_events": 96
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 93,
+            "inversion_events": 102
+          },
+          {
+            "action_id": 103,
+            "comparator": [
+              8,
+              12
+            ],
+            "failing_input_count": 94,
+            "inversion_events": 101
+          }
+        ]
+      },
+      {
+        "position": 33,
+        "best_failing_inputs": 436,
+        "best_inversion_events": 553,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 436,
+            "inversion_events": 553
+          },
+          {
+            "action_id": 87,
+            "comparator": [
+              6,
+              13
+            ],
+            "failing_input_count": 437,
+            "inversion_events": 521
+          },
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 3021,
+            "inversion_events": 3296
+          },
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 3257,
+            "inversion_events": 3307
+          },
+          {
+            "action_id": 108,
+            "comparator": [
+              9,
+              10
+            ],
+            "failing_input_count": 3702,
+            "inversion_events": 4435
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 3901,
+            "inversion_events": 4027
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 4277,
+            "inversion_events": 4446
+          },
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 4657,
+            "inversion_events": 5804
+          },
+          {
+            "action_id": 101,
+            "comparator": [
+              8,
+              10
+            ],
+            "failing_input_count": 4701,
+            "inversion_events": 4944
+          },
+          {
+            "action_id": 66,
+            "comparator": [
+              4,
+              13
+            ],
+            "failing_input_count": 4785,
+            "inversion_events": 4911
+          },
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 5142,
+            "inversion_events": 5319
+          },
+          {
+            "action_id": 41,
+            "comparator": [
+              2,
+              13
+            ],
+            "failing_input_count": 5149,
+            "inversion_events": 5322
+          }
+        ]
+      },
+      {
+        "position": 34,
+        "best_failing_inputs": 716,
+        "best_inversion_events": 858,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 89,
+            "comparator": [
+              6,
+              15
+            ],
+            "failing_input_count": 716,
+            "inversion_events": 858
+          },
+          {
+            "action_id": 113,
+            "comparator": [
+              9,
+              15
+            ],
+            "failing_input_count": 1138,
+            "inversion_events": 1397
+          },
+          {
+            "action_id": 119,
+            "comparator": [
+              10,
+              15
+            ],
+            "failing_input_count": 1141,
+            "inversion_events": 1163
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 1582,
+            "inversion_events": 1700
+          },
+          {
+            "action_id": 87,
+            "comparator": [
+              6,
+              13
+            ],
+            "failing_input_count": 1864,
+            "inversion_events": 2022
+          },
+          {
+            "action_id": 68,
+            "comparator": [
+              4,
+              15
+            ],
+            "failing_input_count": 1927,
+            "inversion_events": 2206
+          },
+          {
+            "action_id": 98,
+            "comparator": [
+              7,
+              15
+            ],
+            "failing_input_count": 2039,
+            "inversion_events": 2342
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 2040,
+            "inversion_events": 2166
+          },
+          {
+            "action_id": 108,
+            "comparator": [
+              9,
+              10
+            ],
+            "failing_input_count": 2162,
+            "inversion_events": 2530
+          },
+          {
+            "action_id": 79,
+            "comparator": [
+              5,
+              15
+            ],
+            "failing_input_count": 2181,
+            "inversion_events": 2464
+          },
+          {
+            "action_id": 58,
+            "comparator": [
+              4,
+              5
+            ],
+            "failing_input_count": 2210,
+            "inversion_events": 2547
+          },
+          {
+            "action_id": 129,
+            "comparator": [
+              12,
+              16
+            ],
+            "failing_input_count": 2225,
+            "inversion_events": 2460
+          }
+        ]
+      },
+      {
+        "position": 35,
+        "best_failing_inputs": 34,
+        "best_inversion_events": 68,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 125,
+            "comparator": [
+              11,
+              16
+            ],
+            "failing_input_count": 34,
+            "inversion_events": 68
+          },
+          {
+            "action_id": 135,
+            "comparator": [
+              15,
+              16
+            ],
+            "failing_input_count": 52,
+            "inversion_events": 116
+          },
+          {
+            "action_id": 132,
+            "comparator": [
+              13,
+              16
+            ],
+            "failing_input_count": 84,
+            "inversion_events": 220
+          },
+          {
+            "action_id": 120,
+            "comparator": [
+              10,
+              16
+            ],
+            "failing_input_count": 178,
+            "inversion_events": 596
+          },
+          {
+            "action_id": 114,
+            "comparator": [
+              9,
+              16
+            ],
+            "failing_input_count": 210,
+            "inversion_events": 748
+          },
+          {
+            "action_id": 69,
+            "comparator": [
+              4,
+              16
+            ],
+            "failing_input_count": 243,
+            "inversion_events": 932
+          },
+          {
+            "action_id": 80,
+            "comparator": [
+              5,
+              16
+            ],
+            "failing_input_count": 243,
+            "inversion_events": 932
+          },
+          {
+            "action_id": 75,
+            "comparator": [
+              5,
+              11
+            ],
+            "failing_input_count": 257,
+            "inversion_events": 1026
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 257,
+            "inversion_events": 1026
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 257,
+            "inversion_events": 1026
+          },
+          {
+            "action_id": 24,
+            "comparator": [
+              1,
+              10
+            ],
+            "failing_input_count": 258,
+            "inversion_events": 1027
+          },
+          {
+            "action_id": 38,
+            "comparator": [
+              2,
+              10
+            ],
+            "failing_input_count": 258,
+            "inversion_events": 1027
+          }
+        ]
+      },
+      {
+        "position": 36,
+        "best_failing_inputs": 1141,
+        "best_inversion_events": 1162,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 72,
+            "comparator": [
+              5,
+              8
+            ],
+            "failing_input_count": 1141,
+            "inversion_events": 1162
+          },
+          {
+            "action_id": 71,
+            "comparator": [
+              5,
+              7
+            ],
+            "failing_input_count": 1303,
+            "inversion_events": 1731
+          },
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 2048,
+            "inversion_events": 2123
+          },
+          {
+            "action_id": 108,
+            "comparator": [
+              9,
+              10
+            ],
+            "failing_input_count": 2301,
+            "inversion_events": 2415
+          },
+          {
+            "action_id": 76,
+            "comparator": [
+              5,
+              12
+            ],
+            "failing_input_count": 5281,
+            "inversion_events": 5646
+          },
+          {
+            "action_id": 82,
+            "comparator": [
+              6,
+              8
+            ],
+            "failing_input_count": 5486,
+            "inversion_events": 6156
+          },
+          {
+            "action_id": 86,
+            "comparator": [
+              6,
+              12
+            ],
+            "failing_input_count": 6177,
+            "inversion_events": 6610
+          },
+          {
+            "action_id": 73,
+            "comparator": [
+              5,
+              9
+            ],
+            "failing_input_count": 6620,
+            "inversion_events": 6984
+          },
+          {
+            "action_id": 63,
+            "comparator": [
+              4,
+              10
+            ],
+            "failing_input_count": 6692,
+            "inversion_events": 7147
+          },
+          {
+            "action_id": 101,
+            "comparator": [
+              8,
+              10
+            ],
+            "failing_input_count": 6692,
+            "inversion_events": 7147
+          },
+          {
+            "action_id": 70,
+            "comparator": [
+              5,
+              6
+            ],
+            "failing_input_count": 6890,
+            "inversion_events": 7319
+          },
+          {
+            "action_id": 38,
+            "comparator": [
+              2,
+              10
+            ],
+            "failing_input_count": 6985,
+            "inversion_events": 7017
+          }
+        ]
+      },
+      {
+        "position": 37,
+        "best_failing_inputs": 4925,
+        "best_inversion_events": 5530,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 82,
+            "comparator": [
+              6,
+              8
+            ],
+            "failing_input_count": 4925,
+            "inversion_events": 5530
+          },
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 5274,
+            "inversion_events": 6299
+          },
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 7148,
+            "inversion_events": 7720
+          },
+          {
+            "action_id": 87,
+            "comparator": [
+              6,
+              13
+            ],
+            "failing_input_count": 10172,
+            "inversion_events": 10296
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 10172,
+            "inversion_events": 10296
+          },
+          {
+            "action_id": 62,
+            "comparator": [
+              4,
+              9
+            ],
+            "failing_input_count": 11392,
+            "inversion_events": 13392
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 11776,
+            "inversion_events": 13827
+          },
+          {
+            "action_id": 73,
+            "comparator": [
+              5,
+              9
+            ],
+            "failing_input_count": 12524,
+            "inversion_events": 14082
+          },
+          {
+            "action_id": 92,
+            "comparator": [
+              7,
+              9
+            ],
+            "failing_input_count": 12572,
+            "inversion_events": 14648
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 13388,
+            "inversion_events": 15064
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 13388,
+            "inversion_events": 15064
+          },
+          {
+            "action_id": 58,
+            "comparator": [
+              4,
+              5
+            ],
+            "failing_input_count": 13500,
+            "inversion_events": 15658
+          }
+        ]
+      },
+      {
+        "position": 38,
+        "best_failing_inputs": 56,
+        "best_inversion_events": 56,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 56,
+            "inversion_events": 56
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 104,
+            "inversion_events": 109
+          },
+          {
+            "action_id": 20,
+            "comparator": [
+              1,
+              6
+            ],
+            "failing_input_count": 121,
+            "inversion_events": 126
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 124,
+            "inversion_events": 128
+          },
+          {
+            "action_id": 36,
+            "comparator": [
+              2,
+              8
+            ],
+            "failing_input_count": 125,
+            "inversion_events": 138
+          },
+          {
+            "action_id": 49,
+            "comparator": [
+              3,
+              8
+            ],
+            "failing_input_count": 135,
+            "inversion_events": 147
+          },
+          {
+            "action_id": 26,
+            "comparator": [
+              1,
+              12
+            ],
+            "failing_input_count": 153,
+            "inversion_events": 157
+          },
+          {
+            "action_id": 72,
+            "comparator": [
+              5,
+              8
+            ],
+            "failing_input_count": 154,
+            "inversion_events": 171
+          },
+          {
+            "action_id": 76,
+            "comparator": [
+              5,
+              12
+            ],
+            "failing_input_count": 155,
+            "inversion_events": 172
+          },
+          {
+            "action_id": 53,
+            "comparator": [
+              3,
+              12
+            ],
+            "failing_input_count": 179,
+            "inversion_events": 195
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 179,
+            "inversion_events": 196
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 179,
+            "inversion_events": 196
+          }
+        ]
+      },
+      {
+        "position": 39,
+        "best_failing_inputs": 30,
+        "best_inversion_events": 30,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 131,
+            "comparator": [
+              13,
+              15
+            ],
+            "failing_input_count": 30,
+            "inversion_events": 30
+          },
+          {
+            "action_id": 133,
+            "comparator": [
+              14,
+              15
+            ],
+            "failing_input_count": 30,
+            "inversion_events": 30
+          },
+          {
+            "action_id": 113,
+            "comparator": [
+              9,
+              15
+            ],
+            "failing_input_count": 157,
+            "inversion_events": 170
+          },
+          {
+            "action_id": 119,
+            "comparator": [
+              10,
+              15
+            ],
+            "failing_input_count": 854,
+            "inversion_events": 1212
+          },
+          {
+            "action_id": 89,
+            "comparator": [
+              6,
+              15
+            ],
+            "failing_input_count": 885,
+            "inversion_events": 1215
+          },
+          {
+            "action_id": 68,
+            "comparator": [
+              4,
+              15
+            ],
+            "failing_input_count": 910,
+            "inversion_events": 1309
+          },
+          {
+            "action_id": 106,
+            "comparator": [
+              8,
+              15
+            ],
+            "failing_input_count": 1044,
+            "inversion_events": 1668
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 1105,
+            "inversion_events": 1818
+          },
+          {
+            "action_id": 123,
+            "comparator": [
+              11,
+              14
+            ],
+            "failing_input_count": 1105,
+            "inversion_events": 1818
+          },
+          {
+            "action_id": 79,
+            "comparator": [
+              5,
+              15
+            ],
+            "failing_input_count": 1126,
+            "inversion_events": 1824
+          },
+          {
+            "action_id": 29,
+            "comparator": [
+              1,
+              15
+            ],
+            "failing_input_count": 1127,
+            "inversion_events": 1827
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 1129,
+            "inversion_events": 1842
+          }
+        ]
+      },
+      {
+        "position": 40,
+        "best_failing_inputs": 298,
+        "best_inversion_events": 302,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 82,
+            "comparator": [
+              6,
+              8
+            ],
+            "failing_input_count": 298,
+            "inversion_events": 302
+          },
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 863,
+            "inversion_events": 875
+          },
+          {
+            "action_id": 76,
+            "comparator": [
+              5,
+              12
+            ],
+            "failing_input_count": 2255,
+            "inversion_events": 2393
+          },
+          {
+            "action_id": 72,
+            "comparator": [
+              5,
+              8
+            ],
+            "failing_input_count": 2406,
+            "inversion_events": 2544
+          },
+          {
+            "action_id": 65,
+            "comparator": [
+              4,
+              12
+            ],
+            "failing_input_count": 2747,
+            "inversion_events": 2894
+          },
+          {
+            "action_id": 103,
+            "comparator": [
+              8,
+              12
+            ],
+            "failing_input_count": 2747,
+            "inversion_events": 2894
+          },
+          {
+            "action_id": 85,
+            "comparator": [
+              6,
+              11
+            ],
+            "failing_input_count": 2799,
+            "inversion_events": 2814
+          },
+          {
+            "action_id": 63,
+            "comparator": [
+              4,
+              10
+            ],
+            "failing_input_count": 2899,
+            "inversion_events": 3046
+          },
+          {
+            "action_id": 101,
+            "comparator": [
+              8,
+              10
+            ],
+            "failing_input_count": 2899,
+            "inversion_events": 3046
+          },
+          {
+            "action_id": 40,
+            "comparator": [
+              2,
+              12
+            ],
+            "failing_input_count": 2960,
+            "inversion_events": 3098
+          },
+          {
+            "action_id": 36,
+            "comparator": [
+              2,
+              8
+            ],
+            "failing_input_count": 2965,
+            "inversion_events": 3103
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 2973,
+            "inversion_events": 3111
+          }
+        ]
+      },
+      {
+        "position": 41,
+        "best_failing_inputs": 13,
+        "best_inversion_events": 13,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 123,
+            "comparator": [
+              11,
+              14
+            ],
+            "failing_input_count": 13,
+            "inversion_events": 13
+          },
+          {
+            "action_id": 118,
+            "comparator": [
+              10,
+              14
+            ],
+            "failing_input_count": 85,
+            "inversion_events": 94
+          },
+          {
+            "action_id": 112,
+            "comparator": [
+              9,
+              14
+            ],
+            "failing_input_count": 140,
+            "inversion_events": 162
+          },
+          {
+            "action_id": 67,
+            "comparator": [
+              4,
+              14
+            ],
+            "failing_input_count": 197,
+            "inversion_events": 255
+          },
+          {
+            "action_id": 78,
+            "comparator": [
+              5,
+              14
+            ],
+            "failing_input_count": 254,
+            "inversion_events": 371
+          },
+          {
+            "action_id": 131,
+            "comparator": [
+              13,
+              15
+            ],
+            "failing_input_count": 254,
+            "inversion_events": 386
+          },
+          {
+            "action_id": 55,
+            "comparator": [
+              3,
+              14
+            ],
+            "failing_input_count": 261,
+            "inversion_events": 387
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 261,
+            "inversion_events": 393
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 261,
+            "inversion_events": 393
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 262,
+            "inversion_events": 394
+          },
+          {
+            "action_id": 33,
+            "comparator": [
+              2,
+              5
+            ],
+            "failing_input_count": 262,
+            "inversion_events": 394
+          },
+          {
+            "action_id": 113,
+            "comparator": [
+              9,
+              15
+            ],
+            "failing_input_count": 262,
+            "inversion_events": 394
+          }
+        ]
+      },
+      {
+        "position": 42,
+        "best_failing_inputs": 23,
+        "best_inversion_events": 23,
+        "tied_replacements": 2,
+        "ranked_replacements": [
+          {
+            "action_id": 17,
+            "comparator": [
+              1,
+              3
+            ],
+            "failing_input_count": 23,
+            "inversion_events": 23
+          },
+          {
+            "action_id": 21,
+            "comparator": [
+              1,
+              7
+            ],
+            "failing_input_count": 23,
+            "inversion_events": 23
+          },
+          {
+            "action_id": 20,
+            "comparator": [
+              1,
+              6
+            ],
+            "failing_input_count": 278,
+            "inversion_events": 278
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 290,
+            "inversion_events": 302
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 292,
+            "inversion_events": 304
+          },
+          {
+            "action_id": 26,
+            "comparator": [
+              1,
+              12
+            ],
+            "failing_input_count": 479,
+            "inversion_events": 549
+          },
+          {
+            "action_id": 25,
+            "comparator": [
+              1,
+              11
+            ],
+            "failing_input_count": 526,
+            "inversion_events": 666
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 528,
+            "inversion_events": 679
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 528,
+            "inversion_events": 679
+          },
+          {
+            "action_id": 113,
+            "comparator": [
+              9,
+              15
+            ],
+            "failing_input_count": 529,
+            "inversion_events": 680
+          },
+          {
+            "action_id": 119,
+            "comparator": [
+              10,
+              15
+            ],
+            "failing_input_count": 529,
+            "inversion_events": 680
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 530,
+            "inversion_events": 681
+          }
+        ]
+      },
+      {
+        "position": 43,
+        "best_failing_inputs": 396,
+        "best_inversion_events": 405,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 49,
+            "comparator": [
+              3,
+              8
+            ],
+            "failing_input_count": 396,
+            "inversion_events": 405
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 404,
+            "inversion_events": 410
+          },
+          {
+            "action_id": 47,
+            "comparator": [
+              3,
+              6
+            ],
+            "failing_input_count": 525,
+            "inversion_events": 550
+          },
+          {
+            "action_id": 51,
+            "comparator": [
+              3,
+              10
+            ],
+            "failing_input_count": 675,
+            "inversion_events": 798
+          },
+          {
+            "action_id": 53,
+            "comparator": [
+              3,
+              12
+            ],
+            "failing_input_count": 697,
+            "inversion_events": 819
+          },
+          {
+            "action_id": 21,
+            "comparator": [
+              1,
+              7
+            ],
+            "failing_input_count": 718,
+            "inversion_events": 890
+          },
+          {
+            "action_id": 54,
+            "comparator": [
+              3,
+              13
+            ],
+            "failing_input_count": 727,
+            "inversion_events": 894
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 727,
+            "inversion_events": 900
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 727,
+            "inversion_events": 900
+          },
+          {
+            "action_id": 52,
+            "comparator": [
+              3,
+              11
+            ],
+            "failing_input_count": 728,
+            "inversion_events": 898
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 728,
+            "inversion_events": 900
+          },
+          {
+            "action_id": 113,
+            "comparator": [
+              9,
+              15
+            ],
+            "failing_input_count": 728,
+            "inversion_events": 901
+          }
+        ]
+      },
+      {
+        "position": 44,
+        "best_failing_inputs": 86,
+        "best_inversion_events": 86,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 131,
+            "comparator": [
+              13,
+              15
+            ],
+            "failing_input_count": 86,
+            "inversion_events": 86
+          },
+          {
+            "action_id": 113,
+            "comparator": [
+              9,
+              15
+            ],
+            "failing_input_count": 175,
+            "inversion_events": 276
+          },
+          {
+            "action_id": 119,
+            "comparator": [
+              10,
+              15
+            ],
+            "failing_input_count": 180,
+            "inversion_events": 291
+          },
+          {
+            "action_id": 106,
+            "comparator": [
+              8,
+              15
+            ],
+            "failing_input_count": 184,
+            "inversion_events": 304
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 186,
+            "inversion_events": 314
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 186,
+            "inversion_events": 314
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 187,
+            "inversion_events": 315
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 188,
+            "inversion_events": 316
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 188,
+            "inversion_events": 316
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 188,
+            "inversion_events": 316
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 188,
+            "inversion_events": 316
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 188,
+            "inversion_events": 316
+          }
+        ]
+      },
+      {
+        "position": 45,
+        "best_failing_inputs": 52,
+        "best_inversion_events": 53,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 21,
+            "comparator": [
+              1,
+              7
+            ],
+            "failing_input_count": 52,
+            "inversion_events": 53
+          },
+          {
+            "action_id": 19,
+            "comparator": [
+              1,
+              5
+            ],
+            "failing_input_count": 114,
+            "inversion_events": 189
+          },
+          {
+            "action_id": 22,
+            "comparator": [
+              1,
+              8
+            ],
+            "failing_input_count": 114,
+            "inversion_events": 190
+          },
+          {
+            "action_id": 20,
+            "comparator": [
+              1,
+              6
+            ],
+            "failing_input_count": 116,
+            "inversion_events": 194
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 120,
+            "inversion_events": 212
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 120,
+            "inversion_events": 212
+          },
+          {
+            "action_id": 112,
+            "comparator": [
+              9,
+              14
+            ],
+            "failing_input_count": 121,
+            "inversion_events": 213
+          },
+          {
+            "action_id": 118,
+            "comparator": [
+              10,
+              14
+            ],
+            "failing_input_count": 121,
+            "inversion_events": 213
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 122,
+            "inversion_events": 214
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 122,
+            "inversion_events": 214
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 122,
+            "inversion_events": 214
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 122,
+            "inversion_events": 214
+          }
+        ]
+      },
+      {
+        "position": 46,
+        "best_failing_inputs": 921,
+        "best_inversion_events": 949,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 82,
+            "comparator": [
+              6,
+              8
+            ],
+            "failing_input_count": 921,
+            "inversion_events": 949
+          },
+          {
+            "action_id": 72,
+            "comparator": [
+              5,
+              8
+            ],
+            "failing_input_count": 1723,
+            "inversion_events": 1757
+          },
+          {
+            "action_id": 63,
+            "comparator": [
+              4,
+              10
+            ],
+            "failing_input_count": 2541,
+            "inversion_events": 2564
+          },
+          {
+            "action_id": 60,
+            "comparator": [
+              4,
+              7
+            ],
+            "failing_input_count": 2629,
+            "inversion_events": 2909
+          },
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 3201,
+            "inversion_events": 3229
+          },
+          {
+            "action_id": 71,
+            "comparator": [
+              5,
+              7
+            ],
+            "failing_input_count": 3226,
+            "inversion_events": 3525
+          },
+          {
+            "action_id": 65,
+            "comparator": [
+              4,
+              12
+            ],
+            "failing_input_count": 3308,
+            "inversion_events": 3333
+          },
+          {
+            "action_id": 110,
+            "comparator": [
+              9,
+              12
+            ],
+            "failing_input_count": 3486,
+            "inversion_events": 3527
+          },
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 3545,
+            "inversion_events": 3966
+          },
+          {
+            "action_id": 76,
+            "comparator": [
+              5,
+              12
+            ],
+            "failing_input_count": 4003,
+            "inversion_events": 4037
+          },
+          {
+            "action_id": 91,
+            "comparator": [
+              7,
+              8
+            ],
+            "failing_input_count": 4121,
+            "inversion_events": 4140
+          },
+          {
+            "action_id": 36,
+            "comparator": [
+              2,
+              8
+            ],
+            "failing_input_count": 4141,
+            "inversion_events": 4178
+          }
+        ]
+      },
+      {
+        "position": 47,
+        "best_failing_inputs": 1727,
+        "best_inversion_events": 1815,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 1727,
+            "inversion_events": 1815
+          },
+          {
+            "action_id": 33,
+            "comparator": [
+              2,
+              5
+            ],
+            "failing_input_count": 2054,
+            "inversion_events": 2329
+          },
+          {
+            "action_id": 36,
+            "comparator": [
+              2,
+              8
+            ],
+            "failing_input_count": 2313,
+            "inversion_events": 2888
+          },
+          {
+            "action_id": 34,
+            "comparator": [
+              2,
+              6
+            ],
+            "failing_input_count": 2442,
+            "inversion_events": 2862
+          },
+          {
+            "action_id": 60,
+            "comparator": [
+              4,
+              7
+            ],
+            "failing_input_count": 2936,
+            "inversion_events": 4608
+          },
+          {
+            "action_id": 71,
+            "comparator": [
+              5,
+              7
+            ],
+            "failing_input_count": 2936,
+            "inversion_events": 4608
+          },
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 2936,
+            "inversion_events": 4608
+          },
+          {
+            "action_id": 40,
+            "comparator": [
+              2,
+              12
+            ],
+            "failing_input_count": 3658,
+            "inversion_events": 5132
+          },
+          {
+            "action_id": 48,
+            "comparator": [
+              3,
+              7
+            ],
+            "failing_input_count": 3711,
+            "inversion_events": 5360
+          },
+          {
+            "action_id": 37,
+            "comparator": [
+              2,
+              9
+            ],
+            "failing_input_count": 3763,
+            "inversion_events": 5444
+          },
+          {
+            "action_id": 39,
+            "comparator": [
+              2,
+              11
+            ],
+            "failing_input_count": 3777,
+            "inversion_events": 5489
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 3778,
+            "inversion_events": 5490
+          }
+        ]
+      },
+      {
+        "position": 48,
+        "best_failing_inputs": 2223,
+        "best_inversion_events": 2885,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 111,
+            "comparator": [
+              9,
+              13
+            ],
+            "failing_input_count": 2223,
+            "inversion_events": 2885
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 2410,
+            "inversion_events": 3214
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 3864,
+            "inversion_events": 5425
+          },
+          {
+            "action_id": 77,
+            "comparator": [
+              5,
+              13
+            ],
+            "failing_input_count": 7241,
+            "inversion_events": 13470
+          },
+          {
+            "action_id": 123,
+            "comparator": [
+              11,
+              14
+            ],
+            "failing_input_count": 7582,
+            "inversion_events": 15090
+          },
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 7632,
+            "inversion_events": 15146
+          },
+          {
+            "action_id": 118,
+            "comparator": [
+              10,
+              14
+            ],
+            "failing_input_count": 7657,
+            "inversion_events": 15165
+          },
+          {
+            "action_id": 96,
+            "comparator": [
+              7,
+              13
+            ],
+            "failing_input_count": 7696,
+            "inversion_events": 15278
+          },
+          {
+            "action_id": 33,
+            "comparator": [
+              2,
+              5
+            ],
+            "failing_input_count": 7697,
+            "inversion_events": 15285
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 7697,
+            "inversion_events": 15285
+          },
+          {
+            "action_id": 112,
+            "comparator": [
+              9,
+              14
+            ],
+            "failing_input_count": 7697,
+            "inversion_events": 15285
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 7698,
+            "inversion_events": 15286
+          }
+        ]
+      },
+      {
+        "position": 49,
+        "best_failing_inputs": 102,
+        "best_inversion_events": 103,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 60,
+            "comparator": [
+              4,
+              7
+            ],
+            "failing_input_count": 102,
+            "inversion_events": 103
+          },
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 224,
+            "inversion_events": 227
+          },
+          {
+            "action_id": 63,
+            "comparator": [
+              4,
+              10
+            ],
+            "failing_input_count": 2599,
+            "inversion_events": 2600
+          },
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 2624,
+            "inversion_events": 2627
+          },
+          {
+            "action_id": 62,
+            "comparator": [
+              4,
+              9
+            ],
+            "failing_input_count": 2972,
+            "inversion_events": 3419
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 2987,
+            "inversion_events": 3436
+          },
+          {
+            "action_id": 33,
+            "comparator": [
+              2,
+              5
+            ],
+            "failing_input_count": 3028,
+            "inversion_events": 3476
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 3060,
+            "inversion_events": 3508
+          },
+          {
+            "action_id": 65,
+            "comparator": [
+              4,
+              12
+            ],
+            "failing_input_count": 3061,
+            "inversion_events": 3508
+          },
+          {
+            "action_id": 64,
+            "comparator": [
+              4,
+              11
+            ],
+            "failing_input_count": 3076,
+            "inversion_events": 3523
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 3084,
+            "inversion_events": 3533
+          },
+          {
+            "action_id": 112,
+            "comparator": [
+              9,
+              14
+            ],
+            "failing_input_count": 3085,
+            "inversion_events": 3534
+          }
+        ]
+      },
+      {
+        "position": 50,
+        "best_failing_inputs": 2058,
+        "best_inversion_events": 2251,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 115,
+            "comparator": [
+              10,
+              11
+            ],
+            "failing_input_count": 2058,
+            "inversion_events": 2251
+          },
+          {
+            "action_id": 110,
+            "comparator": [
+              9,
+              12
+            ],
+            "failing_input_count": 2464,
+            "inversion_events": 2975
+          },
+          {
+            "action_id": 75,
+            "comparator": [
+              5,
+              11
+            ],
+            "failing_input_count": 3926,
+            "inversion_events": 4162
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 4191,
+            "inversion_events": 4836
+          },
+          {
+            "action_id": 111,
+            "comparator": [
+              9,
+              13
+            ],
+            "failing_input_count": 4224,
+            "inversion_events": 4747
+          },
+          {
+            "action_id": 112,
+            "comparator": [
+              9,
+              14
+            ],
+            "failing_input_count": 4389,
+            "inversion_events": 5078
+          },
+          {
+            "action_id": 94,
+            "comparator": [
+              7,
+              11
+            ],
+            "failing_input_count": 4395,
+            "inversion_events": 5088
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 4401,
+            "inversion_events": 5102
+          },
+          {
+            "action_id": 45,
+            "comparator": [
+              3,
+              4
+            ],
+            "failing_input_count": 4401,
+            "inversion_events": 5102
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 4402,
+            "inversion_events": 5103
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 4402,
+            "inversion_events": 5103
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 4402,
+            "inversion_events": 5103
+          }
+        ]
+      },
+      {
+        "position": 51,
+        "best_failing_inputs": 503,
+        "best_inversion_events": 507,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 503,
+            "inversion_events": 507
+          },
+          {
+            "action_id": 34,
+            "comparator": [
+              2,
+              6
+            ],
+            "failing_input_count": 885,
+            "inversion_events": 1274
+          },
+          {
+            "action_id": 33,
+            "comparator": [
+              2,
+              5
+            ],
+            "failing_input_count": 892,
+            "inversion_events": 1291
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 894,
+            "inversion_events": 1301
+          },
+          {
+            "action_id": 115,
+            "comparator": [
+              10,
+              11
+            ],
+            "failing_input_count": 894,
+            "inversion_events": 1301
+          },
+          {
+            "action_id": 118,
+            "comparator": [
+              10,
+              14
+            ],
+            "failing_input_count": 895,
+            "inversion_events": 1302
+          },
+          {
+            "action_id": 123,
+            "comparator": [
+              11,
+              14
+            ],
+            "failing_input_count": 895,
+            "inversion_events": 1302
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 896,
+            "inversion_events": 1303
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 896,
+            "inversion_events": 1303
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 896,
+            "inversion_events": 1303
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 896,
+            "inversion_events": 1303
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 896,
+            "inversion_events": 1303
+          }
+        ]
+      },
+      {
+        "position": 52,
+        "best_failing_inputs": 174,
+        "best_inversion_events": 190,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 118,
+            "comparator": [
+              10,
+              14
+            ],
+            "failing_input_count": 174,
+            "inversion_events": 190
+          },
+          {
+            "action_id": 123,
+            "comparator": [
+              11,
+              14
+            ],
+            "failing_input_count": 209,
+            "inversion_events": 260
+          },
+          {
+            "action_id": 105,
+            "comparator": [
+              8,
+              14
+            ],
+            "failing_input_count": 218,
+            "inversion_events": 279
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 220,
+            "inversion_events": 285
+          },
+          {
+            "action_id": 115,
+            "comparator": [
+              10,
+              11
+            ],
+            "failing_input_count": 220,
+            "inversion_events": 285
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 221,
+            "inversion_events": 286
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 222,
+            "inversion_events": 287
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 222,
+            "inversion_events": 287
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 222,
+            "inversion_events": 287
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 222,
+            "inversion_events": 287
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 222,
+            "inversion_events": 287
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 222,
+            "inversion_events": 287
+          }
+        ]
+      },
+      {
+        "position": 53,
+        "best_failing_inputs": 4,
+        "best_inversion_events": 4,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 103,
+            "comparator": [
+              8,
+              12
+            ],
+            "failing_input_count": 4,
+            "inversion_events": 4
+          },
+          {
+            "action_id": 110,
+            "comparator": [
+              9,
+              12
+            ],
+            "failing_input_count": 482,
+            "inversion_events": 511
+          },
+          {
+            "action_id": 76,
+            "comparator": [
+              5,
+              12
+            ],
+            "failing_input_count": 553,
+            "inversion_events": 582
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 782,
+            "inversion_events": 865
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 1001,
+            "inversion_events": 1054
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 1088,
+            "inversion_events": 1159
+          },
+          {
+            "action_id": 115,
+            "comparator": [
+              10,
+              11
+            ],
+            "failing_input_count": 1088,
+            "inversion_events": 1159
+          },
+          {
+            "action_id": 65,
+            "comparator": [
+              4,
+              12
+            ],
+            "failing_input_count": 1093,
+            "inversion_events": 1165
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 1118,
+            "inversion_events": 1218
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 1118,
+            "inversion_events": 1218
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 1118,
+            "inversion_events": 1218
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 1119,
+            "inversion_events": 1219
+          }
+        ]
+      },
+      {
+        "position": 54,
+        "best_failing_inputs": 7697,
+        "best_inversion_events": 9423,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 7697,
+            "inversion_events": 9423
+          },
+          {
+            "action_id": 70,
+            "comparator": [
+              5,
+              6
+            ],
+            "failing_input_count": 12836,
+            "inversion_events": 15542
+          },
+          {
+            "action_id": 72,
+            "comparator": [
+              5,
+              8
+            ],
+            "failing_input_count": 13696,
+            "inversion_events": 16606
+          },
+          {
+            "action_id": 60,
+            "comparator": [
+              4,
+              7
+            ],
+            "failing_input_count": 15874,
+            "inversion_events": 17592
+          },
+          {
+            "action_id": 74,
+            "comparator": [
+              5,
+              10
+            ],
+            "failing_input_count": 17674,
+            "inversion_events": 21063
+          },
+          {
+            "action_id": 73,
+            "comparator": [
+              5,
+              9
+            ],
+            "failing_input_count": 18180,
+            "inversion_events": 21464
+          },
+          {
+            "action_id": 76,
+            "comparator": [
+              5,
+              12
+            ],
+            "failing_input_count": 19219,
+            "inversion_events": 23466
+          },
+          {
+            "action_id": 75,
+            "comparator": [
+              5,
+              11
+            ],
+            "failing_input_count": 19333,
+            "inversion_events": 23709
+          },
+          {
+            "action_id": 62,
+            "comparator": [
+              4,
+              9
+            ],
+            "failing_input_count": 19335,
+            "inversion_events": 23721
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 19337,
+            "inversion_events": 23731
+          },
+          {
+            "action_id": 115,
+            "comparator": [
+              10,
+              11
+            ],
+            "failing_input_count": 19337,
+            "inversion_events": 23731
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 19338,
+            "inversion_events": 23732
+          }
+        ]
+      },
+      {
+        "position": 55,
+        "best_failing_inputs": 16,
+        "best_inversion_events": 16,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 58,
+            "comparator": [
+              4,
+              5
+            ],
+            "failing_input_count": 16,
+            "inversion_events": 16
+          },
+          {
+            "action_id": 63,
+            "comparator": [
+              4,
+              10
+            ],
+            "failing_input_count": 811,
+            "inversion_events": 815
+          },
+          {
+            "action_id": 47,
+            "comparator": [
+              3,
+              6
+            ],
+            "failing_input_count": 827,
+            "inversion_events": 855
+          },
+          {
+            "action_id": 62,
+            "comparator": [
+              4,
+              9
+            ],
+            "failing_input_count": 833,
+            "inversion_events": 857
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 835,
+            "inversion_events": 863
+          },
+          {
+            "action_id": 115,
+            "comparator": [
+              10,
+              11
+            ],
+            "failing_input_count": 835,
+            "inversion_events": 863
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 836,
+            "inversion_events": 864
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 836,
+            "inversion_events": 864
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 836,
+            "inversion_events": 864
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 837,
+            "inversion_events": 865
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 837,
+            "inversion_events": 865
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 837,
+            "inversion_events": 865
+          }
+        ]
+      },
+      {
+        "position": 56,
+        "best_failing_inputs": 4217,
+        "best_inversion_events": 5332,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 4217,
+            "inversion_events": 5332
+          },
+          {
+            "action_id": 103,
+            "comparator": [
+              8,
+              12
+            ],
+            "failing_input_count": 5278,
+            "inversion_events": 5929
+          },
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 5434,
+            "inversion_events": 6212
+          },
+          {
+            "action_id": 93,
+            "comparator": [
+              7,
+              10
+            ],
+            "failing_input_count": 5705,
+            "inversion_events": 6582
+          },
+          {
+            "action_id": 108,
+            "comparator": [
+              9,
+              10
+            ],
+            "failing_input_count": 5705,
+            "inversion_events": 6584
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 7068,
+            "inversion_events": 8398
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 7166,
+            "inversion_events": 8619
+          },
+          {
+            "action_id": 110,
+            "comparator": [
+              9,
+              12
+            ],
+            "failing_input_count": 7166,
+            "inversion_events": 8621
+          },
+          {
+            "action_id": 74,
+            "comparator": [
+              5,
+              10
+            ],
+            "failing_input_count": 7197,
+            "inversion_events": 8760
+          },
+          {
+            "action_id": 104,
+            "comparator": [
+              8,
+              13
+            ],
+            "failing_input_count": 7253,
+            "inversion_events": 8874
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 7260,
+            "inversion_events": 8905
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 7260,
+            "inversion_events": 8905
+          }
+        ]
+      },
+      {
+        "position": 57,
+        "best_failing_inputs": 432,
+        "best_inversion_events": 437,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 47,
+            "comparator": [
+              3,
+              6
+            ],
+            "failing_input_count": 432,
+            "inversion_events": 437
+          },
+          {
+            "action_id": 46,
+            "comparator": [
+              3,
+              5
+            ],
+            "failing_input_count": 437,
+            "inversion_events": 447
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 439,
+            "inversion_events": 453
+          },
+          {
+            "action_id": 32,
+            "comparator": [
+              2,
+              4
+            ],
+            "failing_input_count": 440,
+            "inversion_events": 453
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 440,
+            "inversion_events": 454
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 440,
+            "inversion_events": 454
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 441,
+            "inversion_events": 455
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 441,
+            "inversion_events": 455
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 441,
+            "inversion_events": 455
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 441,
+            "inversion_events": 455
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 441,
+            "inversion_events": 455
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 441,
+            "inversion_events": 455
+          }
+        ]
+      },
+      {
+        "position": 58,
+        "best_failing_inputs": 658,
+        "best_inversion_events": 658,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 81,
+            "comparator": [
+              6,
+              7
+            ],
+            "failing_input_count": 658,
+            "inversion_events": 658
+          },
+          {
+            "action_id": 84,
+            "comparator": [
+              6,
+              10
+            ],
+            "failing_input_count": 11794,
+            "inversion_events": 11794
+          },
+          {
+            "action_id": 72,
+            "comparator": [
+              5,
+              8
+            ],
+            "failing_input_count": 15284,
+            "inversion_events": 19428
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 15936,
+            "inversion_events": 20080
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 15937,
+            "inversion_events": 20081
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 15937,
+            "inversion_events": 20081
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 15937,
+            "inversion_events": 20081
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 15938,
+            "inversion_events": 20082
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 15938,
+            "inversion_events": 20082
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 15938,
+            "inversion_events": 20082
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 15938,
+            "inversion_events": 20082
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 15938,
+            "inversion_events": 20082
+          }
+        ]
+      },
+      {
+        "position": 59,
+        "best_failing_inputs": 153,
+        "best_inversion_events": 159,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 100,
+            "comparator": [
+              8,
+              9
+            ],
+            "failing_input_count": 153,
+            "inversion_events": 159
+          },
+          {
+            "action_id": 93,
+            "comparator": [
+              7,
+              10
+            ],
+            "failing_input_count": 252,
+            "inversion_events": 260
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 351,
+            "inversion_events": 361
+          },
+          {
+            "action_id": 94,
+            "comparator": [
+              7,
+              11
+            ],
+            "failing_input_count": 370,
+            "inversion_events": 376
+          },
+          {
+            "action_id": 83,
+            "comparator": [
+              6,
+              9
+            ],
+            "failing_input_count": 372,
+            "inversion_events": 380
+          },
+          {
+            "action_id": 73,
+            "comparator": [
+              5,
+              9
+            ],
+            "failing_input_count": 374,
+            "inversion_events": 384
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 374,
+            "inversion_events": 386
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 375,
+            "inversion_events": 387
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 375,
+            "inversion_events": 387
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 375,
+            "inversion_events": 387
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 376,
+            "inversion_events": 388
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 376,
+            "inversion_events": 388
+          }
+        ]
+      },
+      {
+        "position": 60,
+        "best_failing_inputs": 118,
+        "best_inversion_events": 126,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 110,
+            "comparator": [
+              9,
+              12
+            ],
+            "failing_input_count": 118,
+            "inversion_events": 126
+          },
+          {
+            "action_id": 115,
+            "comparator": [
+              10,
+              11
+            ],
+            "failing_input_count": 1307,
+            "inversion_events": 1402
+          },
+          {
+            "action_id": 95,
+            "comparator": [
+              7,
+              12
+            ],
+            "failing_input_count": 1328,
+            "inversion_events": 1340
+          },
+          {
+            "action_id": 117,
+            "comparator": [
+              10,
+              13
+            ],
+            "failing_input_count": 1415,
+            "inversion_events": 1514
+          },
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 1421,
+            "inversion_events": 1524
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 1421,
+            "inversion_events": 1528
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 1422,
+            "inversion_events": 1529
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 1422,
+            "inversion_events": 1529
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 1422,
+            "inversion_events": 1529
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 1423,
+            "inversion_events": 1530
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 1423,
+            "inversion_events": 1530
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 1423,
+            "inversion_events": 1530
+          }
+        ]
+      },
+      {
+        "position": 61,
+        "best_failing_inputs": 1292,
+        "best_inversion_events": 1303,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 72,
+            "comparator": [
+              5,
+              8
+            ],
+            "failing_input_count": 1292,
+            "inversion_events": 1303
+          },
+          {
+            "action_id": 59,
+            "comparator": [
+              4,
+              6
+            ],
+            "failing_input_count": 1529,
+            "inversion_events": 1777
+          },
+          {
+            "action_id": 71,
+            "comparator": [
+              5,
+              7
+            ],
+            "failing_input_count": 1536,
+            "inversion_events": 1791
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 1536,
+            "inversion_events": 1793
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 1537,
+            "inversion_events": 1794
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 1537,
+            "inversion_events": 1794
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 1537,
+            "inversion_events": 1794
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 1538,
+            "inversion_events": 1795
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 1538,
+            "inversion_events": 1795
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 1538,
+            "inversion_events": 1795
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 1538,
+            "inversion_events": 1795
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 1538,
+            "inversion_events": 1795
+          }
+        ]
+      },
+      {
+        "position": 62,
+        "best_failing_inputs": 5694,
+        "best_inversion_events": 5940,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 93,
+            "comparator": [
+              7,
+              10
+            ],
+            "failing_input_count": 5694,
+            "inversion_events": 5940
+          },
+          {
+            "action_id": 82,
+            "comparator": [
+              6,
+              8
+            ],
+            "failing_input_count": 6096,
+            "inversion_events": 6744
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 6340,
+            "inversion_events": 7234
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 6341,
+            "inversion_events": 7235
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 6341,
+            "inversion_events": 7235
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 6341,
+            "inversion_events": 7235
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 6342,
+            "inversion_events": 7236
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 6342,
+            "inversion_events": 7236
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 6342,
+            "inversion_events": 7236
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 6342,
+            "inversion_events": 7236
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 6342,
+            "inversion_events": 7236
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 6342,
+            "inversion_events": 7236
+          }
+        ]
+      },
+      {
+        "position": 63,
+        "best_failing_inputs": 18149,
+        "best_inversion_events": 22328,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 101,
+            "comparator": [
+              8,
+              10
+            ],
+            "failing_input_count": 18149,
+            "inversion_events": 22328
+          },
+          {
+            "action_id": 110,
+            "comparator": [
+              9,
+              12
+            ],
+            "failing_input_count": 18768,
+            "inversion_events": 23566
+          },
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 22935,
+            "inversion_events": 31900
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 22939,
+            "inversion_events": 31910
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 22940,
+            "inversion_events": 31911
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 22940,
+            "inversion_events": 31911
+          },
+          {
+            "action_id": 126,
+            "comparator": [
+              12,
+              13
+            ],
+            "failing_input_count": 22940,
+            "inversion_events": 31911
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 22941,
+            "inversion_events": 31912
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 22941,
+            "inversion_events": 31912
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 22941,
+            "inversion_events": 31912
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 22941,
+            "inversion_events": 31912
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 22941,
+            "inversion_events": 31912
+          }
+        ]
+      },
+      {
+        "position": 64,
+        "best_failing_inputs": 4304,
+        "best_inversion_events": 4494,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 116,
+            "comparator": [
+              10,
+              12
+            ],
+            "failing_input_count": 4304,
+            "inversion_events": 4494
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 8286,
+            "inversion_events": 12459
+          },
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 8475,
+            "inversion_events": 12838
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 8476,
+            "inversion_events": 12839
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 8477,
+            "inversion_events": 12840
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 8477,
+            "inversion_events": 12840
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 8477,
+            "inversion_events": 12840
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 8477,
+            "inversion_events": 12840
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 8477,
+            "inversion_events": 12840
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 8477,
+            "inversion_events": 12840
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 8477,
+            "inversion_events": 12840
+          },
+          {
+            "action_id": 7,
+            "comparator": [
+              0,
+              8
+            ],
+            "failing_input_count": 8477,
+            "inversion_events": 12840
+          }
+        ]
+      },
+      {
+        "position": 65,
+        "best_failing_inputs": 2683,
+        "best_inversion_events": 2683,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 2683,
+            "inversion_events": 2683
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 2684,
+            "inversion_events": 2684
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 2684,
+            "inversion_events": 2684
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          },
+          {
+            "action_id": 7,
+            "comparator": [
+              0,
+              8
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          },
+          {
+            "action_id": 8,
+            "comparator": [
+              0,
+              9
+            ],
+            "failing_input_count": 2685,
+            "inversion_events": 2685
+          }
+        ]
+      },
+      {
+        "position": 66,
+        "best_failing_inputs": 5778,
+        "best_inversion_events": 5778,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 102,
+            "comparator": [
+              8,
+              11
+            ],
+            "failing_input_count": 5778,
+            "inversion_events": 5778
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 5779,
+            "inversion_events": 5781
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 5779,
+            "inversion_events": 5781
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          },
+          {
+            "action_id": 7,
+            "comparator": [
+              0,
+              8
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          },
+          {
+            "action_id": 8,
+            "comparator": [
+              0,
+              9
+            ],
+            "failing_input_count": 5780,
+            "inversion_events": 5782
+          }
+        ]
+      },
+      {
+        "position": 67,
+        "best_failing_inputs": 8596,
+        "best_inversion_events": 8596,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 8596,
+            "inversion_events": 8596
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 8597,
+            "inversion_events": 8597
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 8597,
+            "inversion_events": 8597
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          },
+          {
+            "action_id": 7,
+            "comparator": [
+              0,
+              8
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          },
+          {
+            "action_id": 8,
+            "comparator": [
+              0,
+              9
+            ],
+            "failing_input_count": 8598,
+            "inversion_events": 8598
+          }
+        ]
+      },
+      {
+        "position": 68,
+        "best_failing_inputs": 4876,
+        "best_inversion_events": 4876,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 109,
+            "comparator": [
+              9,
+              11
+            ],
+            "failing_input_count": 4876,
+            "inversion_events": 4876
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 4877,
+            "inversion_events": 4879
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 4877,
+            "inversion_events": 4879
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          },
+          {
+            "action_id": 7,
+            "comparator": [
+              0,
+              8
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          },
+          {
+            "action_id": 8,
+            "comparator": [
+              0,
+              9
+            ],
+            "failing_input_count": 4878,
+            "inversion_events": 4880
+          }
+        ]
+      },
+      {
+        "position": 69,
+        "best_failing_inputs": 416,
+        "best_inversion_events": 417,
+        "tied_replacements": 1,
+        "ranked_replacements": [
+          {
+            "action_id": 108,
+            "comparator": [
+              9,
+              10
+            ],
+            "failing_input_count": 416,
+            "inversion_events": 417
+          },
+          {
+            "action_id": 122,
+            "comparator": [
+              11,
+              13
+            ],
+            "failing_input_count": 417,
+            "inversion_events": 417
+          },
+          {
+            "action_id": 31,
+            "comparator": [
+              2,
+              3
+            ],
+            "failing_input_count": 417,
+            "inversion_events": 418
+          },
+          {
+            "action_id": 0,
+            "comparator": [
+              0,
+              1
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 1,
+            "comparator": [
+              0,
+              2
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 2,
+            "comparator": [
+              0,
+              3
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 3,
+            "comparator": [
+              0,
+              4
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 4,
+            "comparator": [
+              0,
+              5
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 5,
+            "comparator": [
+              0,
+              6
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 6,
+            "comparator": [
+              0,
+              7
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 7,
+            "comparator": [
+              0,
+              8
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          },
+          {
+            "action_id": 8,
+            "comparator": [
+              0,
+              9
+            ],
+            "failing_input_count": 418,
+            "inversion_events": 419
+          }
+        ]
+      }
+    ],
+    "actions": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        13
+      ]
+    ]
+  }
+]
