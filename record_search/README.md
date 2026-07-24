@@ -1305,6 +1305,13 @@ position-64-through-70 states, but episode 9,600 has loss 0.849603 versus
 new basins. Their raw counters are 20,906,250 and 99,288,330; every saved
 winner independently agrees at `(2,2)`.
 
+The 58 attention-v5 radius-six basins also receive a complete symbolic
+follow-up over their ten Q-selected positions. CaDiCaL CEGIS performs 213
+counterexample iterations in total, reaches at most 322 constrained inputs,
+and proves all 58 arbitrary-comparator neighborhoods UNSAT. The consolidated
+manifest binds the source corpus by SHA-256 and records `all_unsat`; no
+candidate output is accepted or inferred from a missing worker artifact.
+
 `run_n17_dqn_feedback_checkpoint.sh` makes those online checkpoints
 repeatable. It waits for a saved episode milestone, filters the frontier to
 its claimed two-failure entries before independent rescoring, and reuses the
