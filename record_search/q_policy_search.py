@@ -184,18 +184,83 @@ def parse_state_features(value: str) -> list[str]:
 
 
 def load_compatible_model_state(
-    model: SetQNetwork, source_state: dict[str, torch.Tensor]
+    model: SetQNetwork,
+    source_state: dict[str, torch.Tensor],
+    source_n: int | None = None,
 ) -> list[str]:
-    """Load a checkpoint while allowing appended scalar input features."""
+    """Load a checkpoint while allowing features or input count to grow.
+
+    State tokens whose new high input bit is zero have the same integer
+    encoding at n+1, so their learned embeddings transfer exactly.  Output
+    rows are remapped by comparator pair because action indices shift when a
+    new rightmost channel is introduced.
+    """
 
     target_state = model.state_dict()
     upgraded = []
+    if source_n is None:
+        embedding = source_state.get("embedding.weight")
+        if embedding is not None:
+            source_n = int(math.log2(embedding.shape[0] - 1))
+    input_count_changed = source_n is not None and source_n != model.n
+    source_actions = (
+        comparator_table(source_n) if input_count_changed else []
+    )
+    target_action_ids = (
+        {
+            comparator: index
+            for index, comparator in enumerate(comparator_table(model.n))
+        }
+        if input_count_changed
+        else {}
+    )
     for key, source in source_state.items():
         target = target_state.get(key)
         if target is None:
             continue
         if target.shape == source.shape:
             target_state[key] = source
+            continue
+        if (
+            input_count_changed
+            and key in ("embedding.weight", "inversion_pool.weight")
+            and target.ndim == 2
+            and source.ndim == 2
+            and target.shape[0] > source.shape[0]
+            and target.shape[1] == source.shape[1]
+        ):
+            expanded = target.clone()
+            old_state_count = (1 << int(source_n))
+            expanded[:old_state_count] = source[:old_state_count]
+            # EmbeddingBag uses the last row as the empty-state sentinel.
+            expanded[-1] = source[-1]
+            target_state[key] = expanded
+            upgraded.append(key)
+            continue
+        if (
+            input_count_changed
+            and key in ("linear_proj.weight", "linear_proj.bias")
+            and target.shape[0] > source.shape[0]
+        ):
+            expanded = target.clone()
+            for source_index, comparator in enumerate(source_actions):
+                target_index = target_action_ids[comparator]
+                if source.ndim == 2:
+                    if target.shape[1] < source.shape[1]:
+                        raise RuntimeError(
+                            f"cannot shrink transferred action head {key}"
+                        )
+                    expanded[target_index, : source.shape[1]] = source[
+                        source_index
+                    ]
+                    if target.shape[1] > source.shape[1]:
+                        expanded[
+                            target_index, source.shape[1] :
+                        ] = 0
+                else:
+                    expanded[target_index] = source[source_index]
+            target_state[key] = expanded
+            upgraded.append(key)
             continue
         if (
             key in ("mlp.0.weight", "linear_proj.weight")
@@ -458,16 +523,24 @@ def train_policy(args: argparse.Namespace) -> int:
     first_epoch = 1
     if args.resume:
         checkpoint = torch.load(args.resume, map_location=device)
+        checkpoint_n = int(checkpoint["n"])
         checkpoint_features = list(
             checkpoint.get("state_features", [])
         )
         upgraded = load_compatible_model_state(
-            model, checkpoint["model_state_dict"]
+            model,
+            checkpoint["model_state_dict"],
+            source_n=checkpoint_n,
         )
-        feature_upgrade = checkpoint_features != state_features
-        if feature_upgrade:
+        architecture_upgrade = (
+            checkpoint_n != n or checkpoint_features != state_features
+        )
+        if architecture_upgrade:
             print(
-                "upgraded state features {} -> {} expanded={}".format(
+                "upgraded checkpoint n={} -> {} state_features={} -> {} "
+                "expanded={}".format(
+                    checkpoint_n,
+                    n,
                     checkpoint_features,
                     state_features,
                     upgraded,
@@ -475,20 +548,21 @@ def train_policy(args: argparse.Namespace) -> int:
                 flush=True,
             )
         if (
-            not feature_upgrade
+            not architecture_upgrade
             and "embedding_optimizer_state_dict" in checkpoint
         ):
             embedding_optimizer.load_state_dict(
                 checkpoint["embedding_optimizer_state_dict"]
             )
         if (
-            not feature_upgrade
+            not architecture_upgrade
             and "dense_optimizer_state_dict" in checkpoint
         ):
             dense_optimizer.load_state_dict(
                 checkpoint["dense_optimizer_state_dict"]
             )
-        first_epoch = int(checkpoint.get("epoch", 0)) + 1
+        if not architecture_upgrade:
+            first_epoch = int(checkpoint.get("epoch", 0)) + 1
 
     rng = np.random.default_rng(args.seed)
     all_indices = np.arange(len(actions))
