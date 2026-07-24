@@ -617,6 +617,7 @@ def beam_complete(
     capture_length: int | None = None,
     capture_count: int = 0,
     stop_at_capture: bool = False,
+    score_mode: str = "cumulative-advantage",
 ) -> tuple[Network, np.ndarray, list[Network]]:
     state = initial_state
     effective_prefix = []
@@ -648,7 +649,17 @@ def beam_complete(
                 if np.array_equal(next_state, state):
                     continue
                 next_network = network + (comparators[int(action)],)
-                next_score = score + float(values[action]) - maximum
+                if score_mode == "q-value":
+                    # Every beam member has the same effective length.  A
+                    # learned Q(s, a) already estimates the complete
+                    # remaining return, so Bellman-consistent beam ranking
+                    # compares it directly instead of accumulating policy
+                    # preferences from earlier states.
+                    next_score = float(values[action])
+                else:
+                    next_score = (
+                        score + float(values[action]) - maximum
+                    )
                 if sorted_state(models[0].n, next_state):
                     completed.append(
                         (next_score, next_network, next_state)
@@ -803,6 +814,7 @@ def sample_policy(args: argparse.Namespace) -> int:
                 args.record_length,
                 args.frontier_per_episode,
                 args.stop_at_record_length,
+                args.beam_score_mode,
             )
             for frontier_candidate in captured:
                 frontier_score = score_bit_parallel(
@@ -1034,6 +1046,15 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--top-k", type=int, default=8)
     sample.add_argument("--beam-width", type=int, default=1)
     sample.add_argument("--beam-actions", type=int, default=4)
+    sample.add_argument(
+        "--beam-score-mode",
+        choices=("cumulative-advantage", "q-value"),
+        default="cumulative-advantage",
+        help=(
+            "rank beam paths by accumulated local Q advantages or by the "
+            "current Bellman Q estimate"
+        ),
+    )
     sample.add_argument("--frontier-per-episode", type=int, default=0)
     sample.add_argument("--frontier-limit", type=int, default=4096)
     sample.add_argument("--frontier-save-every", type=int, default=0)
