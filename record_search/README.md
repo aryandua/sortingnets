@@ -1301,6 +1301,10 @@ current policy's top 16 effective actions, retaining stochastic coverage
 without spending one fifth of the online trajectory steps on uniformly random
 comparators. `q_suffix_dqn.py --trusted-parents` avoids rechecking only
 explicitly certified inputs; the default verifier boundary is unchanged.
+After the DQN frontier handoff, the deep-campaign runner feeds any novel
+two-failure basins back through the final online checkpoint's exact
+radius-five and radius-six action pools, then independently verifies and
+archives both queues before terminating.
 
 The fixed-horizon guard also corrects an inherited archival bug: unsuccessful
 one-deletion probes from a length-70 rollout are length 69 and no longer enter
