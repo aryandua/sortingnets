@@ -1106,6 +1106,18 @@ independently rescore to `(2,2)`. Cumulative learned-basin pivot and top-16
 coverage rises to 1,433,980,800 and 2,586,612,864 intended candidates. The
 raw GPU counters are 126,459,900 and 247,091,250.
 
+Replaying v2 and v3 over the 6,130 parents contributed by attention-v4 adds
+44 and 49 sequentially exclusive canonical `(2,2)` basins. Their 5,145 and
+5,539 independently verified completions raise the closed-loop aggregate to
+1,257 basins and 142,968 unique size-71 parents.
+
+The corresponding 93-basin repair retains 5,930 diverse pivots and exhausts
+56,038,500 intended second edits plus 206,662,368 intended top-16 candidates.
+Both passes are negative, and the pivot winner plus all 93 targeted winners
+independently rescore to `(2,2)`. Cumulative learned-basin pivot and top-16
+coverage therefore reaches 1,490,019,300 and 2,793,275,232 intended
+candidates. The raw GPU counters are 112,077,000 and 218,852,250.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
