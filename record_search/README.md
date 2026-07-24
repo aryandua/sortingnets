@@ -709,7 +709,8 @@ bound.
 The next 151-basin pivot wave adds 50,916,600 more exact candidates, and an
 independent seven-genotype direct-Q harvest adds 3,118,500. A further
 164-basin learned-parent wave contributes 55,490,400. Cumulative pivot
-coverage is therefore 251,426,700 mirrored candidates, all negative.
+coverage through those parent-walk waves is therefore 251,426,700 mirrored
+candidates, all negative.
 
 Large parent corpora contain many identical reachable-state sets even when
 their comparator genotypes differ. `build-demonstrations
@@ -732,6 +733,15 @@ networks are still exact-scored, and any sorting candidate is still
 scalar-verified before it can be reported. This removes repeated validation
 of tens of thousands of certified parents while using the A100's otherwise
 idle memory and the host's available CPU cores.
+
+The first deep-DQN and sharded rich-policy checkpoints produced 35
+scalar-verified, mirror-novel two-failure genotypes. Exact repair is complete
+for the first 14: their widened pivot shells add 16,896,600 mirrored
+second-edit candidates, bringing cumulative pivot coverage to 268,323,300,
+and their sensitivity-ranked top-16 sweeps add another 32,945,500 candidates.
+All are negative. Inserting every sorting comparator around those first 14
+basins yields 1,668 distinct, independently verified size-71 parents for the
+next learned-policy feedback round.
 
 `run_q_suffix_dqn_deep_n17_a100.sh` complements those offline policies with
 an online Double-DQN curriculum restricted to prefix cuts 64 through 69. It
