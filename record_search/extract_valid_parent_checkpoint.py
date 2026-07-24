@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import multiprocessing
 from pathlib import Path
 
 from verifier import score_bit_parallel, verify_scalar
@@ -61,6 +62,21 @@ def mirror_network(
     )
 
 
+def verify_parent(
+    task: tuple[int, tuple[tuple[int, int], ...], bool],
+) -> tuple[tuple[int, int], ...]:
+    n, network, scalar = task
+    score = score_bit_parallel(n, network)
+    if not score["valid"]:
+        raise RuntimeError(
+            "checkpoint contains a non-sorting parent: "
+            f"{score['failing_input_count']} failing inputs"
+        )
+    if scalar and not verify_scalar(n, network)["valid"]:
+        raise RuntimeError("scalar verification rejected a parent")
+    return network
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -69,7 +85,15 @@ def main() -> int:
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--include-mirrors", action="store_true")
     parser.add_argument("--scalar", action="store_true")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="parallel exact-verification processes",
+    )
     args = parser.parse_args()
+    if args.workers < 1:
+        raise SystemExit("--workers must be positive")
 
     provenance = []
     unique = set()
@@ -92,16 +116,19 @@ def main() -> int:
             if args.include_mirrors:
                 unique.add(mirror_network(args.n, network))
 
-    output = []
-    for network in sorted(unique):
-        score = score_bit_parallel(args.n, network)
-        if not score["valid"]:
-            raise RuntimeError(
-                "checkpoint contains a non-sorting parent: "
-                f"{score['failing_input_count']} failing inputs"
+    tasks = [
+        (args.n, network, args.scalar) for network in sorted(unique)
+    ]
+    if args.workers == 1:
+        verified = [verify_parent(task) for task in tasks]
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            verified = list(
+                pool.imap(verify_parent, tasks, chunksize=1)
             )
-        if args.scalar and not verify_scalar(args.n, network)["valid"]:
-            raise RuntimeError("scalar verification rejected a parent")
+
+    output = []
+    for network in verified:
         actions = [list(comparator) for comparator in network]
         canonical = json.dumps(actions, separators=(",", ":")).encode()
         output.append(
