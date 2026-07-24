@@ -868,12 +868,30 @@ Attention-v2 covers 54,620,092 combinations and attention-v3 covers
 54,389,345. Their exact intersection contains 38,151,603 combinations, so the
 two policies jointly cover 70,857,834 distinct replacements rather than the
 sum of their raw counts. Neither finds a sorter and all 202 reported bests
-scalar-rescore to `(2,2)`. Including that exact union, cumulative distinct
-Q-guided radius-three coverage reaches 301,958,608 combinations across 518
-basins. `compare_q_guided_radius3.py` derives the intersection directly from
-the per-position action sets. GPU status totals are intentionally not used as
-neighborhood sizes: each standard queue template also scores its source
-baseline and a final 131,072-candidate evolutionary batch.
+scalar-rescore to `(2,2)`. Including that exact union, cumulative
+Q-guided radius-three coverage reaches 301,958,608 source-indexed combinations
+across 518 basins. `compare_q_guided_radius3.py` derives the intersection
+directly from the per-position action sets. GPU status totals are intentionally
+not used as neighborhood sizes: each standard queue template also scores its
+source baseline and a final 131,072-candidate evolutionary batch. The
+cumulative number removes v2/v3 overlap within each source; it does not claim
+that equal resulting genotypes from different source basins have been
+globally deduplicated.
+
+Replaying attention-v2 over the 6,605 parents contributed at cut 66 finds 35
+more mirror-novel, scalar-verified `(2,2)` basins. Their 4,015 independently
+verified insertions are all new relative to the previous parent corpus, so
+the closed-loop corpus reaches 553 basins and 62,346 valid size-71 parents.
+The new pivot shell closes 42,336,000 mirrored second edits and the top-16
+queue closes 82,363,750 candidates, both negative; their cumulative
+learned-basin totals are 916,083,000 and 1,301,347,250.
+
+Attention-v2 and attention-v3 cover 15,011,751 and 15,978,273 exact
+radius-three combinations around those 35 basins. Their intersection is
+7,362,404, leaving a 23,627,620-combination policy union; all 70 GPU bests
+independently scalar-rescore to `(2,2)`. Cumulative source-indexed Q-guided
+coverage is therefore 325,586,228 combinations across 553 basins, subject to
+the same cross-source genotype-overlap caveat above.
 
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every
@@ -886,6 +904,15 @@ instead of expanding every comparator into pretty-printed JSON. Together,
 these options reduce subsequent 24,159-parent consolidations from a second
 full scalar sweep to a few seconds without weakening the original
 verification evidence.
+
+`verify_vectorized_inputs` executes the structurally independent per-input
+verifier over a NumPy array instead of running comparator loops in the Python
+interpreter. `complete_candidate_insertions.py` uses it to cross-check every
+generated parent against the exact bit-parallel scorer. On an n=17 size-71
+network this reduces the independent verification time from about 1.20
+seconds to 0.013 seconds on the local host while producing the same result.
+The 4,015-parent cut-66 feedback wave consequently completes in 39 seconds
+instead of spending many minutes in pure-Python scalar loops.
 
 The 6,226 verified parents newly contributed by attention-v1, rich-v3, and
 deep DQN are also kept as a compact incremental feedback corpus.

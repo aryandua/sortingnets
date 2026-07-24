@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enumerate scalar-verified valid networks formed by one insertion."""
+"""Enumerate independently verified valid networks formed by one insertion."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from verifier import (
     is_sorted_value,
     load_networks,
     score_bit_parallel,
-    verify_scalar,
+    verify_vectorized_inputs,
 )
 
 Comparator = Tuple[int, int]
@@ -67,17 +67,18 @@ def enumerate_positions(
             if not score_bit_parallel(n, candidate)["valid"]:
                 continue
             if scalar_verification:
-                scalar = verify_scalar(n, candidate)
-                if not scalar["valid"]:
+                independent = verify_vectorized_inputs(n, candidate)
+                if not independent["valid"]:
                     raise RuntimeError(
-                        "bit-parallel/scalar disagreement on an insertion"
+                        "bit-parallel/independent-input disagreement "
+                        "on an insertion"
                     )
             completions.append(
                 {
                     "n": n,
                     "length": len(candidate),
                     "source": (
-                        "scalar-verified one-comparator completion"
+                        "independently verified one-comparator completion"
                         if scalar_verification
                         else "bit-parallel-verified one-comparator completion"
                     ),
@@ -131,11 +132,13 @@ def main() -> int:
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument(
+        "--skip-independent-verification",
         "--skip-scalar-verification",
+        dest="skip_independent_verification",
         action="store_true",
         help=(
             "use only the exact bit-parallel verifier for generated "
-            "parents; intended when a separate GPU consumer revalidates "
+            "parents; intended when a separate independent consumer revalidates "
             "the corpus"
         ),
     )
@@ -160,7 +163,7 @@ def main() -> int:
                     failing_inputs,
                     position,
                     position + 1,
-                    not args.skip_scalar_verification,
+                    not args.skip_independent_verification,
                 )
             )
 

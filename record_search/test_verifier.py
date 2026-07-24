@@ -12,7 +12,12 @@ from compare_q_guided_radius3 import (
 from merge_candidate_corpora import mask_values
 from subtract_candidate_corpora import mirror_network, network_key
 from summarize_exact_queue import summarize
-from verifier import load_networks, score_bit_parallel, verify_scalar
+from verifier import (
+    load_networks,
+    score_bit_parallel,
+    verify_scalar,
+    verify_vectorized_inputs,
+)
 
 
 OPTIMAL_N4 = [(0, 1), (2, 3), (0, 2), (1, 3), (1, 2)]
@@ -35,15 +40,19 @@ class VerifierTests(unittest.TestCase):
     def test_known_n4_network(self):
         bit_parallel = score_bit_parallel(4, OPTIMAL_N4)
         scalar = verify_scalar(4, OPTIMAL_N4)
+        vectorized = verify_vectorized_inputs(4, OPTIMAL_N4)
         self.assertTrue(bit_parallel["valid"])
         self.assertTrue(scalar["valid"])
+        self.assertEqual(scalar, vectorized)
         self.assertEqual(0, bit_parallel["failing_input_count"])
 
     def test_deleted_comparator_fails_identically(self):
         candidate = OPTIMAL_N4[:-1]
         bit_parallel = score_bit_parallel(4, candidate)
         scalar = verify_scalar(4, candidate)
+        vectorized = verify_vectorized_inputs(4, candidate)
         self.assertFalse(bit_parallel["valid"])
+        self.assertEqual(scalar, vectorized)
         self.assertEqual(
             scalar["failing_input_count"], bit_parallel["failing_input_count"]
         )

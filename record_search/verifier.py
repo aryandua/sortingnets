@@ -7,9 +7,11 @@ the form 00..0011..11 when viewed as an integer, or 11..1100..00 when wires are
 listed from 0 upward.
 
 This module deliberately has no dependency on PyTorch or the GPU search code.
-It provides two implementations:
+It provides three implementations:
 
 * ``verify_scalar`` simulates every one of the 2**n Boolean inputs directly.
+* ``verify_vectorized_inputs`` simulates the same independent inputs in a
+  NumPy array.
 * ``score_bit_parallel`` represents all inputs as bits in Python integers.
 
 Agreement between them is useful when independently checking a candidate that
@@ -23,6 +25,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
+
+import numpy as np
 
 Comparator = Tuple[int, int]
 Network = List[Comparator]
@@ -110,6 +114,37 @@ def verify_scalar(n: int, network: Sequence[Comparator]) -> Dict[str, Any]:
     for value in range(1 << n):
         if not is_sorted_value(apply_scalar(value, network)):
             failing_inputs.append(value)
+    return {
+        "valid": not failing_inputs,
+        "failing_input_count": len(failing_inputs),
+        "failing_inputs": failing_inputs,
+    }
+
+
+def verify_vectorized_inputs(
+    n: int, network: Sequence[Comparator]
+) -> Dict[str, Any]:
+    """Exhaustively verify concrete inputs without bit-sliced wire sets.
+
+    This implements the same per-input transition as ``verify_scalar`` while
+    using NumPy only to execute independent inputs in parallel. It remains
+    structurally independent of ``score_bit_parallel`` and is fast enough to
+    cross-check large generated parent corpora.
+    """
+
+    dtype = np.uint32 if n <= 31 else np.uint64
+    values = np.arange(1 << n, dtype=dtype)
+    for left, right in network:
+        left_mask = dtype(1 << left)
+        right_mask = dtype(1 << right)
+        swap = (
+            (values & left_mask) == 0
+        ) & ((values & right_mask) != 0)
+        values[swap] ^= left_mask | right_mask
+    failing = np.flatnonzero(
+        (values & (values + dtype(1))) != 0
+    )
+    failing_inputs = [int(value) for value in failing]
     return {
         "valid": not failing_inputs,
         "failing_input_count": len(failing_inputs),
