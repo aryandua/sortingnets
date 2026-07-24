@@ -832,6 +832,20 @@ Attention-v2 Q pools close another 20,191,220 exact radius-three combinations,
 bringing cumulative Q-guided radius-three coverage to 183,996,501
 combinations over 300 basins.
 
+The final rich-v2 cut-64 frontier contributes 38 more novel basins, and
+replaying attention-v2 over the 6,226-parent incremental feedback set adds
+another 40 after subtracting those 38. The closed-loop learned corpus reaches
+378 exact `(2,2)` genotypes. Exhaustive completion of this 78-basin delta
+produces 8,727 verified size-71 parents, for 42,628 total.
+
+The delta's pivot shell covers 93,762,900 mirrored second replacements and
+its top-16 queue covers 183,553,500 candidates. Both remain negative, with
+all 78 best candidates independently scalar-rescored as `(2,2)`. Cumulative
+learned-basin pivot and top-16 coverage reaches 705,858,300 and 889,528,500
+candidates. The attention-v2 Q radius-three pass closes another 51,053,267
+combinations, bringing cumulative Q-guided radius-three coverage to
+235,049,768 combinations across all 378 basins.
+
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every
 reported GPU score with both the bit-parallel and structurally independent
