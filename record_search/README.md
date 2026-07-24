@@ -821,6 +821,17 @@ reaches 579,436,200 and 642,437,250 candidates. Attention-v2 Q pools add
 negative, bringing cumulative learned Q-guided radius-three coverage to
 163,805,281 combinations across all 273 basins.
 
+The completed cut-64 attention-v1 and mean-pooled RL-feedback frontiers add
+13 and 14 further mirror-novel `(2,2)` genotypes. The learned corpus therefore
+reaches 300 distinct basins, whose latest 3,137 exhaustive insertions raise
+the verified size-71 parent manifold to 33,901 networks. Their pivot and
+top-16 queues evaluate 32,659,200 and 63,537,750 candidates without a record;
+all 27 GPU bests again scalar-rescore to `(2,2)`. Cumulative learned-basin
+pivot and top-16 coverage is now 612,095,400 and 705,975,000 candidates.
+Attention-v2 Q pools close another 20,191,220 exact radius-three combinations,
+bringing cumulative Q-guided radius-three coverage to 183,996,501
+combinations over 300 basins.
+
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every
 reported GPU score with both the bit-parallel and structurally independent
