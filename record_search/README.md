@@ -1280,6 +1280,13 @@ normal harvest, parent-completion, aggregate, and exact-repair boundary.
 Queued checkpoints stop automatically if any earlier campaign emits a record
 marker.
 
+`run_n17_dqn_interim_deep_q_campaign.sh` closes the deeper learned
+neighborhoods for those interim basins after the online run ends. It merges
+the episode-2,000 and episode-6,000 deltas, uses the final DQN checkpoint to
+build radius-five and radius-six action pools, independently summarizes both
+exact GPU queues, and then applies SAT/CEGIS with arbitrary comparators at the
+ten Q-selected positions.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
