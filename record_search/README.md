@@ -1118,6 +1118,19 @@ independently rescore to `(2,2)`. Cumulative learned-basin pivot and top-16
 coverage therefore reaches 1,490,019,300 and 2,793,275,232 intended
 candidates. The raw GPU counters are 112,077,000 and 218,852,250.
 
+Validated attention-v4's replay over the same 6,130 parents contributes 45
+further basins after subtraction against the complete 1,257-member v2/v3
+aggregate. Exact completion adds 5,184 new valid parents, so the three-policy
+closed loop reaches 1,302 canonical `(2,2)` basins and 148,152 independently
+verified size-71 parents.
+
+The v4-only repair retains 2,871 diverse pivots and closes 27,130,950 intended
+second edits plus 99,997,920 intended top-16 candidates. Both passes are
+negative, with the pivot winner and all 45 targeted winners independently
+rescoring to `(2,2)`. Cumulative pivot and top-16 coverage reaches
+1,517,150,250 and 2,893,273,152 intended candidates. The raw GPU counters are
+54,261,900 and 105,896,250.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
