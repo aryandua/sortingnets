@@ -15,6 +15,7 @@ def widen_templates(
     templates: list[dict[str, Any]],
     position_count: int,
     rank_field: str = "ranked_q_positions",
+    compact: bool = False,
 ) -> list[dict[str, Any]]:
     if not templates:
         raise ValueError("template corpus must be a nonempty list")
@@ -62,6 +63,10 @@ def widen_templates(
         item["mutable_positions"] = sorted(selected)
         item["widened_from_position_count"] = len(current)
         item["widened_rank_field"] = rank_field
+        if compact:
+            item.pop("pool_file", None)
+            item.pop("q_action_pools", None)
+            item["widened_compact"] = True
         widened.append(item)
     return widened
 
@@ -74,6 +79,11 @@ def main() -> int:
     parser.add_argument(
         "--rank-field", default="ranked_q_positions"
     )
+    parser.add_argument(
+        "--compact",
+        action="store_true",
+        help="omit action-pool details unused by symbolic SAT repair",
+    )
     args = parser.parse_args()
 
     source_bytes = args.source.read_bytes()
@@ -81,7 +91,7 @@ def main() -> int:
     if not isinstance(templates, list):
         raise RuntimeError("template corpus must be a list")
     widened = widen_templates(
-        templates, args.positions, args.rank_field
+        templates, args.positions, args.rank_field, args.compact
     )
     source_sha256 = hashlib.sha256(source_bytes).hexdigest()
     for item in widened:
