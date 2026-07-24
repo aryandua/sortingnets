@@ -663,3 +663,8 @@ The n=17 target uses a register-resident, multiword-per-thread evaluator:
 each 1024-thread block covers all 131,072 binary inputs without exceeding
 CUDA's per-block shared-memory limit. `gpu_parent_walk_n17` evaluates valid
 size-71 parents and their record-length deletions with the same exact kernel.
+For large two-failure frontiers, `--radius2-positions P0,P1,...` restricts
+swaps, relocations, insert/delete repairs, and two-position replacements to a
+sensitivity-ranked coordinate set. `run_targeted_radius2_queue.sh` reads one
+such mutable-position set per candidate, making exact targeted sweeps
+practical without pretending they cover the full Hamming-radius-two shell.

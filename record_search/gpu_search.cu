@@ -90,6 +90,7 @@ struct Options {
   std::uint64_t checkpoint_every = 25;
   std::size_t intensify_centers = 4;
   std::uint32_t intensify_max_failures = 16;
+  std::vector<int> radius2_positions;
   std::size_t radius3_centers = 0;
   int radius3_start = -1;
   int radius3_stop = -1;
@@ -2082,6 +2083,13 @@ std::vector<Individual> intensify_best_candidate(
   const Candidate center = center_individual.candidate;
   const Score center_score = center_individual.score;
   const Score global_starting_score = population.front().score;
+  std::vector<int> positions = options.radius2_positions;
+  if (positions.empty()) {
+    positions.reserve(kNetworkLength);
+    for (int position = 0; position < kNetworkLength; ++position) {
+      positions.push_back(position);
+    }
+  }
   std::vector<Candidate> batch;
   batch.reserve(options.batch);
   std::uint64_t local_evaluated = 0;
@@ -2099,8 +2107,12 @@ std::vector<Individual> intensify_best_candidate(
 
   // Order-only and relocation neighborhoods are cheap and not expressible as
   // comparator replacements.
-  for (int first = 0; first < kNetworkLength; ++first) {
-    for (int second = first + 1; second < kNetworkLength; ++second) {
+  for (std::size_t first_index = 0;
+       first_index + 1 < positions.size(); ++first_index) {
+    const int first = positions[first_index];
+    for (std::size_t second_index = first_index + 1;
+         second_index < positions.size(); ++second_index) {
+      const int second = positions[second_index];
       Candidate swapped = center;
       std::swap(swapped[first], swapped[second]);
       batch.push_back(swapped);
@@ -2122,8 +2134,8 @@ std::vector<Individual> intensify_best_candidate(
   // Exhaust every delete/insert repair. This changes both comparator identity
   // and ordering and is therefore not covered by position replacements.
   for (int repair = 0; repair < kComparatorCount; ++repair) {
-    for (int deleted = 0; deleted < kNetworkLength; ++deleted) {
-      for (int inserted = 0; inserted < kNetworkLength; ++inserted) {
+    for (int deleted : positions) {
+      for (int inserted : positions) {
         Candidate candidate = center;
         candidate[deleted] = static_cast<std::uint8_t>(repair);
         if (deleted < inserted) {
@@ -2144,12 +2156,16 @@ std::vector<Individual> intensify_best_candidate(
   }
 
   // Exhaustive two-position replacement.
-  for (int first = 0;
-       first < kNetworkLength - 1 && !found_record && !g_stop_requested;
-       ++first) {
-    for (int second = first + 1;
-         second < kNetworkLength && !found_record && !g_stop_requested;
-         ++second) {
+  for (std::size_t first_index = 0;
+       first_index + 1 < positions.size() &&
+       !found_record && !g_stop_requested;
+       ++first_index) {
+    const int first = positions[first_index];
+    for (std::size_t second_index = first_index + 1;
+         second_index < positions.size() &&
+         !found_record && !g_stop_requested;
+         ++second_index) {
+      const int second = positions[second_index];
       for (int first_replacement = 0;
            first_replacement < kComparatorCount; ++first_replacement) {
         if (first_replacement == center[first]) {
@@ -2176,6 +2192,7 @@ std::vector<Individual> intensify_best_candidate(
   flush();
 
   std::cout << "intensification generation=" << generation
+            << " positions=" << positions.size()
             << " evaluated=" << local_evaluated << " start=("
             << center_score.failing_inputs << ","
             << center_score.inversion_events << ") best=("
@@ -2309,23 +2326,24 @@ std::uint64_t parse_u64(const std::string& value, const char* option) {
   return parsed;
 }
 
-std::vector<int> parse_positions(const std::string& value) {
+std::vector<int> parse_positions(
+    const std::string& value, const char* option) {
   std::vector<int> positions;
   std::istringstream input(value);
   std::string field;
   while (std::getline(input, field, ',')) {
     if (field.empty()) {
       throw std::runtime_error(
-          "--radius3-positions contains an empty field");
+          std::string(option) + " contains an empty field");
     }
     positions.push_back(
-        static_cast<int>(parse_u64(field, "--radius3-positions")));
+        static_cast<int>(parse_u64(field, option)));
   }
   std::sort(positions.begin(), positions.end());
   if (std::adjacent_find(positions.begin(), positions.end()) !=
       positions.end()) {
     throw std::runtime_error(
-        "--radius3-positions contains a duplicate");
+        std::string(option) + " contains a duplicate");
   }
   return positions;
 }
@@ -2369,6 +2387,9 @@ Options parse_options(int argc, char** argv) {
       options.intensify_max_failures =
           static_cast<std::uint32_t>(
               parse_u64(next_value(), "--intensify-max-failures"));
+    } else if (argument == "--radius2-positions") {
+      options.radius2_positions = parse_positions(
+          next_value(), "--radius2-positions");
     } else if (argument == "--radius3-centers") {
       options.radius3_centers =
           parse_u64(next_value(), "--radius3-centers");
@@ -2379,7 +2400,8 @@ Options parse_options(int argc, char** argv) {
       options.radius3_stop =
           static_cast<int>(parse_u64(next_value(), "--radius3-stop"));
     } else if (argument == "--radius3-positions") {
-      options.radius3_positions = parse_positions(next_value());
+      options.radius3_positions = parse_positions(
+          next_value(), "--radius3-positions");
     } else if (argument == "--contract-block") {
       options.contraction_block = static_cast<int>(
           parse_u64(next_value(), "--contract-block"));
@@ -2431,6 +2453,7 @@ Options parse_options(int argc, char** argv) {
           << "  --checkpoint-every N\n"
           << "  --intensify-centers N\n"
           << "  --intensify-max-failures N\n"
+          << "  --radius2-positions P0,P1,...\n"
           << "  --radius3-centers N\n"
           << "  --radius3-start N --radius3-stop N\n"
           << "  --radius3-positions P0,P1,...\n"
@@ -2473,7 +2496,8 @@ Options parse_options(int argc, char** argv) {
         options.radius3_centers != 0 ||
         options.radius3_start >= 0 ||
         options.radius3_stop >= 0 ||
-        !options.radius3_positions.empty()) {
+        !options.radius3_positions.empty() ||
+        !options.radius2_positions.empty()) {
       throw std::runtime_error(
           "--parent-walk cannot be combined with contraction or radius three");
     }
@@ -2515,6 +2539,12 @@ Options parse_options(int argc, char** argv) {
   if (options.population == 0 || options.batch == 0 ||
       options.checkpoint_every == 0) {
     throw std::runtime_error("population, batch, and checkpoint interval must be positive");
+  }
+  if (!options.radius2_positions.empty() &&
+      (options.radius2_positions.size() < 2 ||
+       options.radius2_positions.back() >= kNetworkLength)) {
+    throw std::runtime_error(
+        "radius-two positions require at least two valid positions");
   }
   const bool radius3_range_set =
       options.radius3_start >= 0 || options.radius3_stop >= 0;
