@@ -1045,6 +1045,24 @@ The compact older-source summary retains 1,241,693,727 raw evaluations,
 including 703 baselines and 703 final 131,072-candidate evolutionary batches;
 those extras are excluded from exact coverage.
 
+The serialized feedback loop next replays both attention-v2 and attention-v3
+over the 4,015 verified parents contributed by the earlier attention-v2
+cut-66 wave. The v2 frontier adds 28 mirror-canonical `(2,2)` basins after
+subtraction against all 857 preceding basins. Sequential subtraction makes
+the 28 v3 survivors exclusive of both that corpus and the v2 additions. Their
+3,295 and 3,286 independently verified one-comparator completions are likewise
+disjoint, raising the consolidated corpus to 913 basins and 103,307 exact-
+verified size-71 parents.
+
+The 56-basin repair wave retains 3,584 failure-mask-diverse first edits. Their
+exact second-edit shell closes 33,868,800 intended mutations, and the top-16
+queues close another 124,441,856 intended candidates. Neither pass finds a
+sorter. The pivot winner and all 56 targeted winners independently rescore to
+`(2,2)`, raising cumulative learned-basin pivot and top-16 coverage to
+1,283,206,050 and 2,028,846,688 intended candidates. The corresponding raw
+GPU counters are 67,737,600 and 131,782,000 after mirrored inputs and
+per-template runner overhead.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
