@@ -15,7 +15,8 @@ repo_dir=/workspace/sortingnets-record-search
 search_dir="${repo_dir}/record_search"
 corpus="${search_dir}/candidates/${corpus_name}"
 run_root="${search_dir}/${run_tag}"
-mkdir -p "${run_root}"
+pool_root="${search_dir}/${run_tag}_pools"
+mkdir -p "${run_root}" "${pool_root}"
 cd "${search_dir}"
 
 mapfile -t jobs < <(
@@ -23,14 +24,31 @@ mapfile -t jobs < <(
 import json
 import sys
 
-for index, candidate in enumerate(json.load(open(sys.argv[1]))):
-    print(f"{index}|{candidate['pool_file']}")
+for index, _candidate in enumerate(json.load(open(sys.argv[1]))):
+    print(index)
 PY
 )
 
-for entry in "${jobs[@]}"; do
-  index="${entry%%|*}"
-  pool_file="${entry#*|}"
+for index in "${jobs[@]}"; do
+  pool_file="${pool_root}/template${index}.pool"
+  if [[ ! -s "${pool_file}" ]]; then
+    python3 - "${corpus}" "${index}" "${pool_file}" <<'PY'
+import json
+import sys
+
+candidate = json.load(open(sys.argv[1]))[int(sys.argv[2])]
+with open(sys.argv[3], "w") as output:
+    output.write(
+        "# regenerated from the committed q_action_pools metadata\n"
+    )
+    output.write(
+        f"# candidate_sha256={candidate['candidate_sha256']}\n"
+    )
+    for pool in candidate["q_action_pools"]:
+        actions = " ".join(map(str, pool["action_ids"]))
+        output.write(f"{pool['position']} {actions}\n")
+PY
+  fi
   output="${run_root}/template${index}"
   if [[ -s "${output}/status.json" ]]; then
     echo "Q-guided radius3 template=${index} already complete"

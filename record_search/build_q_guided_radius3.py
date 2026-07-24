@@ -248,7 +248,7 @@ def main() -> int:
                 "checkpoint_epoch": int(
                     checkpoint.get("epoch", 0)
                 ),
-                "pool_file": str(pool_path),
+                "pool_file": pool_path.name,
                 "mutable_positions": selected,
                 "q_action_pools": [
                     {
