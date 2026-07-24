@@ -1,0 +1,60 @@
+{
+  "purpose": "Compare higher-n record opportunities using exact deletion scores from each current minimum-size published network.",
+  "source": "https://bertdobbelaere.github.io/sorting_networks.html",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "verifier": "record_search/gpu_search.cu exact zero-one evaluator",
+  "results": [
+    {
+      "n": 18,
+      "published_length": 77,
+      "target_length": 76,
+      "source_seed": "record_search/seeds/n18_77.json",
+      "source_seed_sha256": "9fdd326a1a51228479edd5523311f3552e7346543ee2a252cfce36a204543563",
+      "unique_deletions_including_mirror": 154,
+      "best_deletion": {
+        "failing_input_count": 63,
+        "inversion_events": 192
+      },
+      "best_after_one_evolution_generation": {
+        "failing_input_count": 31,
+        "inversion_events": 49
+      },
+      "total_candidates_evaluated": 131226
+    },
+    {
+      "n": 19,
+      "published_length": 85,
+      "target_length": 84,
+      "source_seed": "record_search/seeds/n19_85.json",
+      "source_seed_sha256": "8b6f5ccdad7c423872b0530ccbdbf41c23518981469870e2e99a52d3be3520a3",
+      "unique_deletions_including_mirror": 170,
+      "best_deletion": {
+        "failing_input_count": 13,
+        "inversion_events": 23
+      },
+      "best_after_one_evolution_generation": {
+        "failing_input_count": 13,
+        "inversion_events": 23
+      },
+      "total_candidates_evaluated": 131242
+    },
+    {
+      "n": 20,
+      "published_length": 91,
+      "target_length": 90,
+      "source_seed": "record_search/seeds/n20_91.json",
+      "source_seed_sha256": "3711012a606997aacbb2006a48b7eea285d135e6c13a3e2962d6f9633ffaeab8",
+      "unique_deletions_including_mirror": 182,
+      "best_deletion": {
+        "failing_input_count": 15,
+        "inversion_events": 32
+      },
+      "best_after_one_evolution_generation": {
+        "failing_input_count": 15,
+        "inversion_events": 32
+      },
+      "total_candidates_evaluated": 131254
+    }
+  ],
+  "conclusion": "The n=17 target remains decisively closer: its best exact target-length frontier has 2 failures and 2 inversion events."
+}

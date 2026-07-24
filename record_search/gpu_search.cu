@@ -46,7 +46,8 @@ constexpr int kComparatorAlphabetSize = kComparatorCount + 1;
 // per thread; for larger n each thread walks multiple independent words.
 // Keeping wire values in registers removes the old kInputs*kWords dynamic
 // shared-memory limit and makes n=17+ exact evaluation possible.
-constexpr int kThreads = kWords < 1024 ? kWords : 1024;
+constexpr int kThreads =
+    kWords < 1024 ? kWords : (kInputs <= 18 ? 1024 : 512);
 constexpr int kWarps = (kThreads + 31) / 32;
 
 static_assert(kInputCount % 64 == 0,
