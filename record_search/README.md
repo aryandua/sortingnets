@@ -1255,6 +1255,16 @@ sorter. All 58 winners agree under the bit-parallel and scalar verifiers at
 `(2,2)`. Its compact summary records 476,107,530 raw GPU evaluations after
 including each source and final evolutionary batch.
 
+The v5/v4 ensemble replay contributes a disjoint set of 58 mirror-canonical
+`(2,2)` basins and 6,786 verified size-71 parents. The resulting closed-loop
+aggregate contains 1,418 basins and 161,605 parents. Its exact handoff closes
+34,747,650 intended pivot second edits and 128,886,208 intended top-16
+two-edit candidates without a sorter. The GPU counters are 69,495,300 and
+136,488,500 after mirrored pivots and queue overhead; all 58 targeted winners
+and the pivot winner independently rescore to `(2,2)`. Cumulative pivot and
+top-16 coverage is therefore 1,586,569,950 and 3,151,045,568 intended
+candidates, respectively.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
