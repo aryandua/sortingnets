@@ -6,12 +6,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import multiprocessing
 from pathlib import Path
 from typing import Sequence, Tuple
 
 from verifier import load_networks, score_bit_parallel, verify_scalar
 
 Comparator = Tuple[int, int]
+Network = Tuple[Comparator, ...]
 
 
 def candidate_sha256(network: Sequence[Comparator]) -> str:
@@ -29,6 +31,17 @@ def mask_values(mask: int):
     return values
 
 
+def score_network(
+    task: tuple[int, Network],
+) -> tuple[Network, dict, dict]:
+    n, network = task
+    return (
+        network,
+        score_bit_parallel(n, network),
+        verify_scalar(n, network),
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -36,7 +49,15 @@ def main() -> int:
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--max-failures", type=int, default=3)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="parallel scalar-verification processes",
+    )
     args = parser.parse_args()
+    if args.workers < 1:
+        raise SystemExit("--workers must be positive")
 
     networks = set()
     loaded = 0
@@ -51,10 +72,17 @@ def main() -> int:
                 )
             networks.add(tuple(network))
 
+    tasks = [(args.n, network) for network in networks]
+    if args.workers == 1:
+        checked = [score_network(task) for task in tasks]
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            checked = list(
+                pool.imap(score_network, tasks, chunksize=1)
+            )
+
     scored = []
-    for network in networks:
-        bit_parallel = score_bit_parallel(args.n, network)
-        scalar = verify_scalar(args.n, network)
+    for network, bit_parallel, scalar in checked:
         if (
             bit_parallel["valid"] != scalar["valid"]
             or bit_parallel["failing_input_count"]
