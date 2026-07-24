@@ -1226,6 +1226,15 @@ candidates. The corresponding raw GPU counters are 69,344,100 and
 136,488,500 after mirrored pivot evaluations and per-template runner
 overhead.
 
+Attention-v5 also ranks ten mutable positions and up to six replacement
+actions per position for a radius-five pass over the same 58 new basins.
+The source-disjoint queues exhaust 96,796,728 policy-restricted five-edit
+combinations without finding a sorter; all 58 saved winners independently
+rescore to `(2,2)`. This raises cumulative source-indexed Q-guided radius-five
+coverage to 1,587,020,258 combinations across 861 learned basins. The compact
+summary records 104,398,962 raw evaluations after including the source and
+final evolutionary batch for each queue.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
