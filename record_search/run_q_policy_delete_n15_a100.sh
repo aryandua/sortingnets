@@ -31,7 +31,7 @@ for cut in 52 50; do
     --n 15 \
     --parent-length 56 \
     --record-length 55 \
-    --episodes 622 \
+    --episodes 2488 \
     --max-steps 55 \
     --prefix-mode parent-grid \
     --prefix-min "${cut}" \
