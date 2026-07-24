@@ -464,6 +464,14 @@ def main() -> int:
         ),
     )
     parser.add_argument("--scalar-parents", action="store_true")
+    parser.add_argument(
+        "--trusted-parents",
+        action="store_true",
+        help=(
+            "skip repeated parent verification only for a corpus already "
+            "produced by an independent exact-verification pipeline"
+        ),
+    )
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--seed", type=int, default=231268642)
     args = parser.parse_args()
@@ -514,6 +522,7 @@ def main() -> int:
         args.n,
         args.parent_length,
         args.scalar_parents,
+        trusted=args.trusted_parents,
     )
     parent_set = {
         orientation

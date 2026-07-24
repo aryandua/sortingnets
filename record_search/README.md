@@ -1247,3 +1247,12 @@ warm-starts the broader record-horizon learner but resets exploration and
 replay, so credit assignment focuses on redesigning the final one-to-seven
 comparators around the observed two-failure basins instead of repeatedly
 sampling much longer suffixes from cut 48.
+
+`run_q_suffix_dqn_attention_v5_feedback_n17_a100.sh` starts a new online
+lineage directly from the selected attention-v5 policy. Its replay is seeded
+at cut 64 from a caller-supplied verified feedback-parent delta, then combines
+parent commutations, deletions, replacements, inversion-potential shaping,
+exact terminal failure scores, Double-DQN targets, and rollout-return anchors
+at the strict size-70 horizon. `q_suffix_dqn.py --trusted-parents` avoids
+rechecking only explicitly certified inputs; the default verifier boundary is
+unchanged.
