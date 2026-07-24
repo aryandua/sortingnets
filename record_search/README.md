@@ -1335,7 +1335,9 @@ without detached PID wait chains or repeated parent traversals.
 passes for one learned corpus. It temporarily pauses active Q-policy samplers
 and online DQN learners, runs the pivot shell and then the sensitivity-ranked
 top-16 queue at full GPU throughput, and resumes exactly the processes it
-paused through an exit trap. The targeted queue is partitioned
+paused through an exit trap. The wrapper acquires the shared GPU lock before
+enumerating learners, so a queued exact job cannot pause the sampler that
+owns the lock and deadlock both campaigns. The targeted queue is partitioned
 deterministically by `template_index % TARGETED_SHARDS` (four shards by
 default), so process startup and host-side scoring overlap without duplicating
 candidate neighborhoods:

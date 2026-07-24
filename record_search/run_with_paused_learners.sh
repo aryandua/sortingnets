@@ -6,6 +6,16 @@ if [[ "$#" -lt 1 ]]; then
   exit 2
 fi
 
+# Acquire the shared GPU lock before inspecting or pausing learners.  A
+# competing wrapper may already hold the lock on behalf of a policy sampler;
+# stopping that sampler while blocking here would prevent the lock holder
+# from ever finishing.
+if [[ "${SORTINGNETS_GPU_LOCK_HELD:-0}" != 1 ]]; then
+  exec 9> /tmp/sortingnets_a100_exclusive.lock
+  flock -x 9
+  export SORTINGNETS_GPU_LOCK_HELD=1
+fi
+
 paused_pids="/tmp/sortingnets_paused_learners.$$.pids"
 : > "${paused_pids}"
 while read -r pid stat args; do
@@ -27,11 +37,5 @@ resume_learners() {
   rm -f "${paused_pids}"
 }
 trap resume_learners EXIT
-
-if [[ "${SORTINGNETS_GPU_LOCK_HELD:-0}" != 1 ]]; then
-  exec 9> /tmp/sortingnets_a100_exclusive.lock
-  flock -x 9
-  export SORTINGNETS_GPU_LOCK_HELD=1
-fi
 
 "$@"
