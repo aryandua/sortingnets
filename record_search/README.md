@@ -706,6 +706,9 @@ and its Q-guided radius-three queue closed 79,217,258 candidates. The full
 radius-two and Q-guided radius-four continuations remain separately
 checkpointed; these bounded negative results do not imply a global lower
 bound.
+The next 151-basin pivot wave adds 50,916,600 more exact candidates, and an
+independent seven-genotype direct-Q harvest adds 3,118,500. Cumulative pivot
+coverage is therefore 195,936,300 mirrored candidates, all negative.
 
 Large parent corpora contain many identical reachable-state sets even when
 their comparator genotypes differ. `build-demonstrations
@@ -714,3 +717,13 @@ demonstrated actions as its policy target, and anchors its Q return to the
 shortest demonstrated completion. In the first rich n=17 corpus this reduces
 996,996 transition rows to 35,032 unique states. Later mean-pooled and
 attention curricula use this lossless state-coverage reduction by default.
+The staged attention curricula expand through 45,653, 60,245, and 76,745
+verified size-71 parents, training each checkpoint only on newly added
+trajectories before sampling the full accumulated corpus.
+
+`run_q_suffix_dqn_deep_n17_a100.sh` complements those offline policies with
+an online Double-DQN curriculum restricted to prefix cuts 64 through 69. It
+warm-starts the broader record-horizon learner but resets exploration and
+replay, so credit assignment focuses on redesigning the final one-to-seven
+comparators around the observed two-failure basins instead of repeatedly
+sampling much longer suffixes from cut 48.
