@@ -598,6 +598,10 @@ candidate hash and the exact SAT or UNSAT neighborhood parameters.
 intermediate CEGIS model. This lets a stochastic GPU island continue from a
 useful SAT-designed near miss even when the complete symbolic neighborhood
 eventually proves UNSAT.
+The shared SAT queue requires a result or report artifact from every worker
+before reporting completion, so an import failure or solver crash cannot
+masquerade as UNSAT. `run_n17_sat_remote.sh` additionally validates and
+consolidates every complete n=17 report set under `exact_results/`.
 `run_sat_intermediate_a100.sh` loads such a model as a fixed-length GPU seed,
 exhausts its one- and two-replacement neighborhoods, and then evolves it as a
 separate island. `run_sat_intermediate_n13_a100.sh` applies the same hybrid
