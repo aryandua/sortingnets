@@ -100,6 +100,8 @@ struct Options {
   std::filesystem::path radius3_action_pools;
   std::size_t radius4_centers = 0;
   std::filesystem::path radius4_action_pools;
+  std::size_t radius5_centers = 0;
+  std::filesystem::path radius5_action_pools;
   int contraction_block = 0;
   int contraction_start = -1;
   int contraction_stop = -1;
@@ -2348,17 +2350,22 @@ std::vector<Individual> intensify_radius3_window(
   return population;
 }
 
-std::vector<Individual> intensify_radius4_guided(
+std::vector<Individual> intensify_radius_guided(
     GpuEvaluator& evaluator, std::vector<Individual> population,
     const Individual& center_individual, const Options& options,
     std::mt19937_64& random, std::uint64_t generation,
     std::uint64_t& evaluated, double& kernel_seconds,
-    bool& found_record) {
+    bool& found_record, const std::filesystem::path& action_pool_path,
+    std::size_t radius, const std::string& phase) {
   const Candidate center = center_individual.candidate;
   const Score center_score = center_individual.score;
   const Score global_starting_score = population.front().score;
   const std::vector<Radius3ActionPool> action_pools =
-      load_radius3_action_pools(options.radius4_action_pools);
+      load_radius3_action_pools(action_pool_path);
+  if (action_pools.size() < radius) {
+    throw std::runtime_error(
+        phase + " requires at least radius action pools");
+  }
   std::vector<Candidate> batch;
   batch.reserve(options.batch);
   std::uint64_t local_evaluated = 0;
@@ -2375,7 +2382,7 @@ std::vector<Individual> intensify_radius4_guided(
     local_evaluated += batch_size;
     batch.clear();
     if (local_evaluated >= next_progress) {
-      std::cout << "radius4-guided generation=" << generation
+      std::cout << phase << " generation=" << generation
                 << " evaluated=" << local_evaluated << " best=("
                 << population.front().score.failing_inputs << ","
                 << population.front().score.inversion_events << ")\n";
@@ -2389,14 +2396,14 @@ std::vector<Individual> intensify_radius4_guided(
         if (found_record || g_stop_requested) {
           return;
         }
-        if (depth == 4) {
+        if (depth == radius) {
           batch.push_back(candidate);
           if (batch.size() == options.batch) {
             flush();
           }
           return;
         }
-        const std::size_t remaining = 4 - depth;
+        const std::size_t remaining = radius - depth;
         for (std::size_t pool_index = start_index;
              pool_index + remaining <= action_pools.size();
              ++pool_index) {
@@ -2422,7 +2429,7 @@ std::vector<Individual> intensify_radius4_guided(
   enumerate(0, 0);
   flush();
 
-  std::cout << "radius4-guided "
+  std::cout << phase << " "
             << (g_stop_requested ? "interrupted" : "complete")
             << " generation=" << generation
             << " positions=" << action_pools.size()
@@ -2433,7 +2440,7 @@ std::vector<Individual> intensify_radius4_guided(
             << population.front().score.inversion_events << ")\n";
   if (score_less(population.front().score, global_starting_score)) {
     write_best(options.output, population.front(), generation,
-               "radius4-guided", evaluated);
+               phase, evaluated);
   }
   return population;
 }
@@ -2602,6 +2609,11 @@ Options parse_options(int argc, char** argv) {
           parse_u64(next_value(), "--radius4-centers");
     } else if (argument == "--radius4-action-pools") {
       options.radius4_action_pools = next_value();
+    } else if (argument == "--radius5-centers") {
+      options.radius5_centers =
+          parse_u64(next_value(), "--radius5-centers");
+    } else if (argument == "--radius5-action-pools") {
+      options.radius5_action_pools = next_value();
     } else if (argument == "--contract-block") {
       options.contraction_block = static_cast<int>(
           parse_u64(next_value(), "--contract-block"));
@@ -2659,6 +2671,7 @@ Options parse_options(int argc, char** argv) {
           << "  --radius3-positions P0,P1,...\n"
           << "  --radius3-action-pools FILE\n"
           << "  --radius4-centers N --radius4-action-pools FILE\n"
+          << "  --radius5-centers N --radius5-action-pools FILE\n"
           << "  --contract-block N\n"
           << "  --contract-start N --contract-stop N\n"
           << "  --objective failures|inversions\n"
@@ -2702,6 +2715,8 @@ Options parse_options(int argc, char** argv) {
         !options.radius3_action_pools.empty() ||
         options.radius4_centers != 0 ||
         !options.radius4_action_pools.empty() ||
+        options.radius5_centers != 0 ||
+        !options.radius5_action_pools.empty() ||
         !options.radius2_positions.empty()) {
       throw std::runtime_error(
           "--parent-walk cannot be combined with contraction or radius three");
@@ -2788,6 +2803,16 @@ Options parse_options(int argc, char** argv) {
   if (options.radius4_centers > 0 && options.candidates.empty()) {
     throw std::runtime_error(
         "radius-four action pools require --candidates");
+  }
+  if ((options.radius5_centers == 0) !=
+      options.radius5_action_pools.empty()) {
+    throw std::runtime_error(
+        "radius-five search requires both centers > 0 and an "
+        "action-pool file");
+  }
+  if (options.radius5_centers > 0 && options.candidates.empty()) {
+    throw std::runtime_error(
+        "radius-five action pools require --candidates");
   }
   return options;
 }
@@ -2890,11 +2915,13 @@ int main(int argc, char** argv) {
         deletion_bases = load_target_candidates(
             options.candidates, options.candidate_index,
             options.radius3_action_pools.empty() &&
-                options.radius4_action_pools.empty());
+                options.radius4_action_pools.empty() &&
+                options.radius5_action_pools.empty());
         std::cout << "loaded " << deletion_bases.size()
                   << " unique target-length candidate"
                   << (options.radius3_action_pools.empty() &&
-                              options.radius4_action_pools.empty()
+                              options.radius4_action_pools.empty() &&
+                              options.radius5_action_pools.empty()
                           ? "+mirror networks\n"
                           : " networks (orientation preserved)\n");
       } else {
@@ -3082,9 +3109,46 @@ int main(int argc, char** argv) {
         if (found_record || g_stop_requested) {
           break;
         }
-        population = intensify_radius4_guided(
+        population = intensify_radius_guided(
             evaluator, std::move(population), center, options, random,
-            generation, evaluated, kernel_seconds, found_record);
+            generation, evaluated, kernel_seconds, found_record,
+            options.radius4_action_pools, 4, "radius4-guided");
+      }
+    }
+
+    if (!population.empty() && !found_record &&
+        options.radius5_centers > 0) {
+      std::vector<Individual> centers;
+      std::unordered_set<std::uint64_t> center_failure_hashes;
+      std::unordered_set<Candidate, CandidateHash> center_genotypes;
+      for (const Individual& individual : population) {
+        if (centers.size() == options.radius5_centers) {
+          break;
+        }
+        const bool is_new_center = options.genotype_centers
+            ? center_genotypes
+                  .insert(canonical_mirror_candidate(
+                      individual.candidate))
+                  .second
+            : center_failure_hashes
+                  .insert(individual.score.failure_hash)
+                  .second;
+        if (is_new_center) {
+          centers.push_back(individual);
+        }
+      }
+      std::cout << "radius5 centers=" << centers.size()
+                << " diversity="
+                << (options.genotype_centers ? "genotypes" : "masks")
+                << "\n";
+      for (const Individual& center : centers) {
+        if (found_record || g_stop_requested) {
+          break;
+        }
+        population = intensify_radius_guided(
+            evaluator, std::move(population), center, options, random,
+            generation, evaluated, kernel_seconds, found_record,
+            options.radius5_action_pools, 5, "radius5-guided");
       }
     }
 

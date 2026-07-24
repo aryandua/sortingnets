@@ -112,6 +112,7 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual(1, intersection_count(left, right))
         self.assertEqual(8, combination_count(left, 4))
         self.assertEqual(0, intersection_count(left, right, radius=4))
+        self.assertEqual(0, combination_count(left, 5))
         with self.assertRaises(ValueError):
             combination_count(left, 0)
         self.assertEqual(
