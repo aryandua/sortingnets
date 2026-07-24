@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import math
+import multiprocessing
 import random
 from pathlib import Path
 from typing import Iterable, Sequence, Tuple
@@ -242,6 +243,22 @@ def verified_parent_networks(
     return sorted(unique)
 
 
+def demonstration_trajectory(
+    task: tuple[int, Network, int],
+) -> tuple[Network, list[np.ndarray]]:
+    n, network, minimum_position = task
+    state_dtype = np.uint16 if n <= 15 else np.uint32
+    state = np.arange(1 << n, dtype=state_dtype)
+    states = []
+    for position, comparator in enumerate(network):
+        if position >= minimum_position:
+            states.append(state)
+        state = apply_comparator(state, comparator)
+    if not sorted_state(n, state):
+        raise RuntimeError("demonstration stopped before a sorted state")
+    return network, states
+
+
 def build_demonstrations(args: argparse.Namespace) -> int:
     parents = verified_parent_networks(
         args.parents,
@@ -270,29 +287,40 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         comparator: identifier
         for identifier, comparator in enumerate(comparators)
     }
-    state_dtype = np.uint16 if args.n <= 15 else np.uint32
-    initial = np.arange(1 << args.n, dtype=state_dtype)
     chunks = []
     offsets = [0]
     actions = []
     returns = []
     trajectories = []
 
-    for network in sorted(variants):
-        state = initial
+    def append_trajectory(
+        result: tuple[Network, list[np.ndarray]],
+    ) -> None:
+        network, states = result
         first_sample = len(actions)
-        for position, comparator in enumerate(network):
-            if position >= args.minimum_position:
-                chunks.append(state)
-                offsets.append(offsets[-1] + len(state))
-                actions.append(comparator_ids[comparator])
-                returns.append(-(len(network) - position))
-            state = apply_comparator(state, comparator)
-        if not sorted_state(args.n, state):
-            raise RuntimeError("demonstration stopped before a sorted state")
+        for offset, state in enumerate(states):
+            position = args.minimum_position + offset
+            chunks.append(state)
+            offsets.append(offsets[-1] + len(state))
+            actions.append(comparator_ids[network[position]])
+            returns.append(-(len(network) - position))
         trajectories.append(
             (first_sample, len(network) - args.minimum_position)
         )
+
+    tasks = [
+        (args.n, network, args.minimum_position)
+        for network in sorted(variants)
+    ]
+    if args.workers == 1:
+        for task in tasks:
+            append_trajectory(demonstration_trajectory(task))
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            for result in pool.imap(
+                demonstration_trajectory, tasks, chunksize=1
+            ):
+                append_trajectory(result)
 
     flat_states = np.concatenate(chunks)
     state_keys = []
@@ -329,10 +357,11 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         ),
     )
     print(
-        "parents={} variants={} minimum_position={} transitions={} unique_states={} "
+        "parents={} variants={} workers={} minimum_position={} transitions={} unique_states={} "
         "state_tokens={} dataset_mib={:.1f} output={}".format(
             len(parents),
             len(variants),
+            args.workers,
             args.minimum_position,
             len(actions),
             len(demonstrated_actions),
@@ -1119,6 +1148,12 @@ def parse_args() -> argparse.Namespace:
     build.add_argument("--commuted-variants", type=int, default=3)
     build.add_argument("--commutation-attempts", type=int, default=256)
     build.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="parallel deterministic trajectory-replay processes",
+    )
+    build.add_argument(
         "--minimum-position",
         type=int,
         default=0,
@@ -1229,6 +1264,11 @@ if __name__ == "__main__":
         raise SystemExit(
             "--minimum-position must lie in [0, parent-length)"
         )
+    if (
+        arguments.command == "build-demonstrations"
+        and arguments.workers < 1
+    ):
+        raise SystemExit("--workers must be positive")
     if (
         arguments.command == "sample"
         and (

@@ -24,6 +24,7 @@ if [[ ! -s "${dataset}" ]]; then
     --minimum-position 40 \
     --commuted-variants 1 \
     --commutation-attempts 256 \
+    --workers 16 \
     --seed 299268642
 fi
 
