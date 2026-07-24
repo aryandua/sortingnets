@@ -1024,9 +1024,17 @@ def sample_policy(args: argparse.Namespace) -> int:
         args.frontier_output.parent.mkdir(
             parents=True, exist_ok=True
         )
-        args.frontier_output.write_text(
-            json.dumps(output, indent=2) + "\n"
+        # Large n=17 frontiers can contain tens of thousands of
+        # 70-comparator networks.  Compact JSON cuts checkpoint size by
+        # several times, and an atomic replacement prevents readers from
+        # observing a partially written snapshot.
+        temporary = args.frontier_output.with_name(
+            args.frontier_output.name + ".tmp"
         )
+        temporary.write_text(
+            json.dumps(output, separators=(",", ":")) + "\n"
+        )
+        temporary.replace(args.frontier_output)
 
     for episode in range(args.episodes):
         prefix = initial_prefix(

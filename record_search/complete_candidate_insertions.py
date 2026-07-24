@@ -22,17 +22,17 @@ def network_sha256(network: Sequence[Comparator]) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
-def enumerate_source(
-    task: Tuple[int, int, Network],
+def enumerate_positions(
+    task: Tuple[int, int, Network, int, int],
 ) -> Tuple[int, List[Dict[str, object]]]:
-    source_index, n, source = task
+    source_index, n, source, position_begin, position_end = task
     comparators = [
         (left, right)
         for left in range(n)
         for right in range(left + 1, n)
     ]
     completions: List[Dict[str, object]] = []
-    for position in range(len(source) + 1):
+    for position in range(position_begin, position_end):
         for comparator in comparators:
             candidate = (
                 source[:position] + (comparator,) + source[position:]
@@ -62,6 +62,16 @@ def enumerate_source(
     return source_index, completions
 
 
+def enumerate_source(
+    task: Tuple[int, int, Network],
+) -> Tuple[int, List[Dict[str, object]]]:
+    """Compatibility wrapper used by tests and single-source callers."""
+    source_index, n, source = task
+    return enumerate_positions(
+        (source_index, n, source, 0, len(source) + 1)
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidates", type=Path)
@@ -76,31 +86,32 @@ def main() -> int:
     sources = load_networks(args.candidates, args.n)
     if any(len(network) != args.length for network in sources):
         raise SystemExit("candidate corpus has an unexpected length")
-    tasks = [
-        (index, args.n, tuple(network))
-        for index, network in enumerate(sources)
-    ]
+    tasks = []
+    for index, network in enumerate(sources):
+        source = tuple(network)
+        for position in range(len(source) + 1):
+            tasks.append(
+                (index, args.n, source, position, position + 1)
+            )
 
     pool = None
     if args.workers == 1:
-        results = map(enumerate_source, tasks)
+        results = map(enumerate_positions, tasks)
     else:
         pool = multiprocessing.Pool(
             min(args.workers, len(tasks))
         )
-        results = pool.imap(enumerate_source, tasks)
+        results = pool.imap_unordered(
+            enumerate_positions, tasks, chunksize=1
+        )
 
     unique: Dict[Network, Dict[str, object]] = {}
     total_completions = 0
+    completions_by_source = [0] * len(sources)
     try:
         for source_index, completions in results:
             total_completions += len(completions)
-            print(
-                "source={} valid_insertions={}".format(
-                    source_index, len(completions)
-                ),
-                flush=True,
-            )
+            completions_by_source[source_index] += len(completions)
             for completion in completions:
                 network = tuple(
                     tuple(comparator)
@@ -111,6 +122,16 @@ def main() -> int:
         if pool is not None:
             pool.close()
             pool.join()
+
+    for source_index, completion_count in enumerate(
+        completions_by_source
+    ):
+        print(
+            "source={} valid_insertions={}".format(
+                source_index, completion_count
+            ),
+            flush=True,
+        )
 
     output = sorted(
         unique.values(),

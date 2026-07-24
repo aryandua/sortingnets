@@ -1,0 +1,23 @@
+candidate=0 score=(2,2) positions=0,6,7,10,26,32,41,42,54,65,66,67 combinations=503612
+candidate=1 score=(2,2) positions=0,4,9,11,26,40,51,52,63,65,66,67 combinations=447818
+templates=2 output=/workspace/sortingnets-record-search/record_search/candidates/n17_q_policy_rich_cut68_episode768_best2_q_guided_radius3_fused_rich_e30_templates.json manifest=/workspace/sortingnets-record-search/record_search/candidates/n17_q_policy_rich_cut68_episode768_best2_q_guided_radius3_fused_rich_e30_templates.manifest.json
+make: Entering directory '/workspace/sortingnets-record-search/record_search'
+make: 'gpu_search_n17' is up to date.
+make: Leaving directory '/workspace/sortingnets-record-search/record_search'
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=367268642
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,6,7,10,26,32,41,42,54,65,66,67] evaluated=503612 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=172062 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=367268643
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,4,9,11,26,40,51,52,63,65,66,67] evaluated=447818 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=117773 candidates/s
+Q-guided radius3 queue completed without a record
