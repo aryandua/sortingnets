@@ -855,6 +855,21 @@ cumulative learned-basin totals to 753,032,700 and 981,305,250. The matching
 attention-v2 Q radius-three pass adds 28,688,183 negative combinations, for
 263,737,951 cumulative Q-guided combinations across 417 basins.
 
+Rich-v3 cut 66 and the 6,226-parent incremental attention-v3 replay complete
+together and contribute 60 and 41 mutually novel basins. The learned corpus
+therefore reaches 518 exact `(2,2)` genotypes; the 101-basin delta adds 11,375
+verified insertions and raises the size-71 parent manifold to 58,331.
+Its pivot and top-16 passes cover 120,714,300 and 237,678,250 negative
+candidates, bringing cumulative learned-basin coverage to 873,747,000 and
+1,218,983,500.
+
+Both attention checkpoints rank exact radius-three pools for this delta.
+Attention-v2 covers 67,858,465 combinations and attention-v3 covers a
+complementary 67,627,718; neither finds a sorter and all 202 reported bests
+scalar-rescore to `(2,2)`. Including both learned rankings, cumulative
+Q-guided radius-three coverage reaches 399,224,134 combinations across 518
+basins.
+
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every
 reported GPU score with both the bit-parallel and structurally independent
