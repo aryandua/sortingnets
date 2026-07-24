@@ -33,6 +33,7 @@ for ((index = 0; index < candidate_count; ++index)); do
     echo "full radius2 template=${index} already complete"
     continue
   fi
+  set +e
   "./${binary}" \
     --candidates "${corpus}" \
     --candidate-index "${index}" \
@@ -45,6 +46,12 @@ for ((index = 0; index < candidate_count; ++index)); do
     --intensify-centers 1 \
     --genotype-centers \
     --seed "$((seed_base + index))"
+  search_status=$?
+  set -e
+  if [[ "${search_status}" -ne 0 &&
+        "${search_status}" -ne 10 ]]; then
+    exit "${search_status}"
+  fi
   if [[ -s "${output}/best_candidate.json" ]] &&
       python3 - "${output}/best_candidate.json" <<'PY'
 import json
@@ -60,6 +67,10 @@ PY
       exit 10
     fi
     echo "GPU/scalar disagreement on full radius2 candidate" >&2
+    exit 3
+  fi
+  if [[ "${search_status}" -eq 10 ]]; then
+    echo "GPU reported a record without a valid saved candidate" >&2
     exit 3
   fi
 done

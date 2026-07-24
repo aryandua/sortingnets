@@ -53,6 +53,7 @@ PY
     echo "Q-guided radius4 template=${index} already complete"
     continue
   fi
+  set +e
   "./${binary}" \
     --candidates "${corpus}" \
     --candidate-index "${index}" \
@@ -67,6 +68,12 @@ PY
     --radius4-action-pools "${pool_file}" \
     --genotype-centers \
     --seed "$((seed_base + index))"
+  search_status=$?
+  set -e
+  if [[ "${search_status}" -ne 0 &&
+        "${search_status}" -ne 10 ]]; then
+    exit "${search_status}"
+  fi
   if [[ -s "${output}/best_candidate.json" ]] &&
       python3 - "${output}/best_candidate.json" <<'PY'
 import json
@@ -82,6 +89,10 @@ PY
       exit 10
     fi
     echo "GPU/scalar disagreement on Q-guided radius4 candidate" >&2
+    exit 3
+  fi
+  if [[ "${search_status}" -eq 10 ]]; then
+    echo "GPU reported a record without a valid saved candidate" >&2
     exit 3
   fi
 done
