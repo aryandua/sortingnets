@@ -9,9 +9,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
 import torch
 
-from q_policy_search import SetQNetwork, verified_parent_networks
+from q_policy_search import (
+    SetQNetwork,
+    evaluate_policy,
+    verified_parent_networks,
+)
 
 
 class SetQNetworkTest(unittest.TestCase):
@@ -59,6 +64,33 @@ class SetQNetworkTest(unittest.TestCase):
         self.assertIsNotNone(model.embedding.weight.grad)
         assert model.embedding.weight.grad is not None
         self.assertTrue(model.embedding.weight.grad.is_sparse)
+
+    def test_policy_validation_metrics_cover_held_out_indices(self) -> None:
+        model = SetQNetwork(4, 16, [24], pooling="attention")
+        states = np.asarray([0, 1, 3, 7, 2, 6, 14], dtype=np.uint16)
+        offsets = np.asarray([0, 4, 7], dtype=np.uint64)
+        actions = np.asarray([0, 1], dtype=np.uint16)
+        returns = np.asarray([1.0, 0.5], dtype=np.float32)
+        policy_targets = np.zeros((2, 6), dtype=np.uint8)
+        policy_targets[0, [0, 2]] = 1
+        policy_targets[1, [1, 3]] = 1
+        metrics = evaluate_policy(
+            model,
+            states,
+            offsets,
+            actions,
+            returns,
+            policy_targets,
+            np.asarray([0, 1]),
+            batch_size=1,
+            policy_weight=1.0,
+            device=torch.device("cpu"),
+        )
+        self.assertGreater(metrics["loss"], 0)
+        self.assertGreaterEqual(metrics["demonstration_accuracy"], 0)
+        self.assertLessEqual(metrics["demonstration_accuracy"], 1)
+        self.assertGreaterEqual(metrics["acceptable_action_accuracy"], 0)
+        self.assertLessEqual(metrics["acceptable_action_accuracy"], 1)
 
     def test_trusted_parents_skip_repeated_exact_scoring(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

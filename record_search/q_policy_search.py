@@ -612,6 +612,96 @@ def pack_samples(
     )
 
 
+@torch.no_grad()
+def evaluate_policy(
+    model: SetQNetwork,
+    states: np.ndarray,
+    offsets: np.ndarray,
+    actions: np.ndarray,
+    returns: np.ndarray,
+    policy_targets: np.ndarray | None,
+    indices: np.ndarray,
+    batch_size: int,
+    policy_weight: float,
+    device: torch.device,
+) -> dict[str, float]:
+    model.eval()
+    total_loss = 0.0
+    total_correct = 0
+    total_acceptable = 0
+    total = 0
+    for start in range(0, len(indices), batch_size):
+        batch_indices = indices[start : start + batch_size]
+        tokens, batch_offsets = pack_samples(
+            states, offsets, batch_indices, device
+        )
+        targets = torch.as_tensor(
+            actions[batch_indices].astype(np.int64),
+            device=device,
+        )
+        target_returns = torch.as_tensor(
+            returns[batch_indices],
+            device=device,
+        )
+        acceptable_targets = None
+        if policy_targets is not None:
+            acceptable_targets = torch.as_tensor(
+                policy_targets[batch_indices].astype(
+                    np.float32, copy=False
+                ),
+                device=device,
+            )
+        with torch.autocast(
+            device_type=device.type,
+            dtype=torch.bfloat16,
+            enabled=device.type == "cuda",
+        ):
+            q_values = model(tokens, batch_offsets)
+            chosen = q_values.gather(
+                1, targets.unsqueeze(1)
+            ).squeeze(1)
+            return_loss = nn.functional.smooth_l1_loss(
+                chosen.float(), target_returns
+            )
+            if acceptable_targets is None:
+                policy_loss = nn.functional.cross_entropy(
+                    q_values.float(), targets
+                )
+            else:
+                target_distribution = (
+                    acceptable_targets
+                    / acceptable_targets.sum(dim=1, keepdim=True)
+                )
+                policy_loss = -(
+                    target_distribution
+                    * nn.functional.log_softmax(
+                        q_values.float(), dim=1
+                    )
+                ).sum(dim=1).mean()
+            loss = return_loss + policy_weight * policy_loss
+        total_loss += float(loss.item()) * len(batch_indices)
+        total_correct += int(
+            (q_values.argmax(dim=1) == targets).sum().item()
+        )
+        if acceptable_targets is not None:
+            predicted = q_values.argmax(dim=1, keepdim=True)
+            total_acceptable += int(
+                acceptable_targets.gather(
+                    1, predicted
+                ).sum().item()
+            )
+        else:
+            total_acceptable = total_correct
+        total += len(batch_indices)
+    if total == 0:
+        raise RuntimeError("cannot evaluate an empty policy split")
+    return {
+        "loss": total_loss / total,
+        "demonstration_accuracy": total_correct / total,
+        "acceptable_action_accuracy": total_acceptable / total,
+    }
+
+
 def save_model(
     path: Path,
     model: SetQNetwork,
@@ -718,8 +808,29 @@ def train_policy(args: argparse.Namespace) -> int:
         if not architecture_upgrade:
             first_epoch = int(checkpoint.get("epoch", 0)) + 1
 
-    rng = np.random.default_rng(args.seed)
+    if not 0 <= args.validation_fraction < 1:
+        raise ValueError("--validation-fraction must lie in [0, 1)")
     all_indices = np.arange(len(actions))
+    validation_indices = np.asarray([], dtype=np.int64)
+    if args.validation_fraction:
+        split_rng = np.random.default_rng(args.seed)
+        split_order = split_rng.permutation(all_indices)
+        validation_count = max(
+            1, round(len(split_order) * args.validation_fraction)
+        )
+        if validation_count >= len(split_order):
+            raise ValueError("validation split leaves no training samples")
+        validation_indices = np.sort(split_order[:validation_count])
+        all_indices = np.sort(split_order[validation_count:])
+    print(
+        "training_samples={} validation_samples={}".format(
+            len(all_indices), len(validation_indices)
+        ),
+        flush=True,
+    )
+
+    rng = np.random.default_rng(args.seed)
+    best_validation_key: tuple[float, float] | None = None
     for epoch in range(first_epoch, args.epochs + 1):
         rng.shuffle(all_indices)
         model.train()
@@ -809,6 +920,48 @@ def train_policy(args: argparse.Namespace) -> int:
             ),
             flush=True,
         )
+        if len(validation_indices):
+            validation = evaluate_policy(
+                model,
+                states,
+                offsets,
+                actions,
+                returns,
+                policy_targets,
+                validation_indices,
+                args.batch_size,
+                args.policy_weight,
+                device,
+            )
+            print(
+                "epoch={} validation_loss={:.6f} "
+                "validation_demonstration_accuracy={:.4f} "
+                "validation_acceptable_action_accuracy={:.4f}".format(
+                    epoch,
+                    validation["loss"],
+                    validation["demonstration_accuracy"],
+                    validation["acceptable_action_accuracy"],
+                ),
+                flush=True,
+            )
+            validation_key = (
+                validation["acceptable_action_accuracy"],
+                -validation["loss"],
+            )
+            if (
+                best_validation_key is None
+                or validation_key > best_validation_key
+            ):
+                best_validation_key = validation_key
+                save_model(
+                    args.output_dir / "best_validation.pt",
+                    model,
+                    embedding_optimizer,
+                    dense_optimizer,
+                    epoch,
+                    args,
+                )
+        model.train()
         if epoch % args.save_every == 0 or epoch == args.epochs:
             save_model(
                 args.output_dir / f"checkpoint_epoch{epoch}.pt",
@@ -1455,6 +1608,15 @@ def parse_args() -> argparse.Namespace:
     train.add_argument("--batch-size", type=int, default=64)
     train.add_argument("--learning-rate", type=float, default=3e-4)
     train.add_argument("--policy-weight", type=float, default=1.0)
+    train.add_argument(
+        "--validation-fraction",
+        type=float,
+        default=0.0,
+        help=(
+            "deterministic fraction of unique states held out from updates; "
+            "the best acceptable-action checkpoint is saved separately"
+        ),
+    )
     train.add_argument("--grad-clip", type=float, default=10.0)
     train.add_argument("--resume", type=Path)
     train.add_argument("--seed", type=int, default=20260723)
