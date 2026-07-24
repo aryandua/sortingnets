@@ -1013,6 +1013,38 @@ all 100 winners independently rescore to `(2,2)`. The compact summary retains
 187,344,132 raw evaluations, including the same baseline/evolution overhead
 excluded from exact coverage above.
 
+Replaying attention-v4 directly over the newest 11,251 verified parents does
+not produce an online size-70 success, but its four local frontier shards
+collect 402,713 distinct `(2,2)` masks before the merged archive retains the
+best 32,768. Exact rescoring, mirror canonicalization, and subtraction against
+the preceding 803-basin corpus leave 54 genuinely new `(2,2)` genotypes.
+Exhaustive one-comparator completion produces 6,130 distinct size-71 parents;
+every basin and parent passes the independent vector/scalar verifier. The
+closed-loop corpus therefore reaches 857 basins and 96,726 verified parents.
+
+Sensitivity ranking retains 3,437 failure-mask-diverse first-edit pivots for
+the 54-basin delta. Their exact second-edit shell closes 32,479,650 mutations,
+and the top-16 queues close another 119,997,504 intended candidates. Both
+passes are negative: the pivot best and all 54 targeted winners independently
+rescore to `(2,2)`. Cumulative learned-basin pivot and top-16 coverage reaches
+1,249,337,250 and 1,904,404,832 intended candidates. The compact targeted
+summary retains 127,075,500 raw GPU evaluations after including per-template
+runner overhead; the pivot status analogously retains 65,097,246 raw
+evaluations. Neither raw total is used as exact-neighborhood coverage.
+
+Attention-v4 also defines a source-disjoint radius-five campaign over the 703
+older members of the 803-basin corpus. The builder records the full source and
+checkpoint hashes and explicitly excludes the newest 100-source corpus already
+closed by the v2/v3/v4 union above. Ten Q-ranked positions with up to six
+actions each produce 1,149,549,408 exact five-position mutations. All 703
+four-shard queues are negative, and every saved winner independently agrees
+under the bit-parallel and scalar verifiers at `(2,2)`. Adding this disjoint
+source campaign to the newest-100 three-policy union raises source-indexed
+radius-five coverage to 1,490,223,530 combinations across all 803 sources.
+The compact older-source summary retains 1,241,693,727 raw evaluations,
+including 703 baselines and 703 final 131,072-candidate evolutionary batches;
+those extras are excluded from exact coverage.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
