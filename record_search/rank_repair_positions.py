@@ -11,7 +11,13 @@ import multiprocessing
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from verifier import Comparator, load_networks, score_bit_parallel
+from verifier import (
+    Comparator,
+    bit_parallel_prefix_states,
+    load_networks,
+    score_bit_parallel,
+    score_bit_parallel_from_state,
+)
 
 
 def comparator_table(n: int) -> List[Comparator]:
@@ -39,6 +45,11 @@ def rank_candidate(
     ) = task
     comparators = comparator_table(n)
     original_score = score_bit_parallel(n, network)
+    prefix_states = bit_parallel_prefix_states(n, network)
+    suffixes = [
+        tuple(network[position + 1 :])
+        for position in range(len(network))
+    ]
     position_scores: List[Tuple[Tuple[int, int], int]] = []
     details = []
     for position, original in enumerate(network):
@@ -48,9 +59,11 @@ def rank_candidate(
         for action_id, replacement in enumerate(comparators):
             if replacement == original:
                 continue
-            mutated = list(network)
-            mutated[position] = replacement
-            score = score_bit_parallel(n, mutated)
+            score = score_bit_parallel_from_state(
+                n,
+                prefix_states[position],
+                itertools.chain((replacement,), suffixes[position]),
+            )
             pair = (
                 score["failing_input_count"],
                 score["inversion_events"],

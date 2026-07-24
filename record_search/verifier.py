@@ -166,17 +166,34 @@ def _initial_wire_bitsets(n: int) -> Tuple[Tuple[int, ...], int]:
     return tuple(wires), all_inputs_mask
 
 
-def score_bit_parallel(n: int, network: Sequence[Comparator]) -> Dict[str, Any]:
-    """Exhaustively score a network with all 2**n inputs in parallel.
+def bit_parallel_prefix_states(
+    n: int, network: Sequence[Comparator]
+) -> Tuple[Tuple[int, ...], ...]:
+    """Return exact wire bitsets before each comparator and after the network."""
 
-    ``inversion_events`` counts every inverted output-wire pair across every
-    input and provides a smoother search objective. ``adjacent_events`` is the
-    corresponding count for adjacent wires only. ``failing_input_count`` counts
-    each unsorted input once.
-    """
-
-    initial_wires, all_inputs_mask = _initial_wire_bitsets(n)
+    initial_wires, _ = _initial_wire_bitsets(n)
     wires = list(initial_wires)
+    states = [tuple(wires)]
+    for left, right in network:
+        old_left = wires[left]
+        old_right = wires[right]
+        wires[left] = old_left | old_right
+        wires[right] = old_left & old_right
+        states.append(tuple(wires))
+    return tuple(states)
+
+
+def score_bit_parallel_from_state(
+    n: int,
+    wire_state: Sequence[int],
+    network: Iterable[Comparator],
+) -> Dict[str, Any]:
+    """Score a suffix from an exact bit-parallel wire state."""
+
+    if len(wire_state) != n:
+        raise ValueError("wire state length does not match n")
+    _, all_inputs_mask = _initial_wire_bitsets(n)
+    wires = list(wire_state)
     for left, right in network:
         old_left = wires[left]
         old_right = wires[right]
@@ -202,6 +219,19 @@ def score_bit_parallel(n: int, network: Sequence[Comparator]) -> Dict[str, Any]:
         "inversion_events": inversion_events,
         "failure_mask": failure_mask,
     }
+
+
+def score_bit_parallel(n: int, network: Sequence[Comparator]) -> Dict[str, Any]:
+    """Exhaustively score a network with all 2**n inputs in parallel.
+
+    ``inversion_events`` counts every inverted output-wire pair across every
+    input and provides a smoother search objective. ``adjacent_events`` is the
+    corresponding count for adjacent wires only. ``failing_input_count`` counts
+    each unsorted input once.
+    """
+
+    initial_wires, _ = _initial_wire_bitsets(n)
+    return score_bit_parallel_from_state(n, initial_wires, network)
 
 
 def main() -> int:

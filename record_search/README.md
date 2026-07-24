@@ -738,7 +738,7 @@ The first deep-DQN and sharded rich-policy checkpoints produced 35
 scalar-verified, mirror-novel two-failure genotypes. Exact repair is complete
 for the first 14: their widened pivot shells add 16,896,600 mirrored
 second-edit candidates, bringing cumulative pivot coverage to 268,323,300,
-and their sensitivity-ranked top-16 sweeps add another 32,945,500 candidates.
+and their sensitivity-ranked top-16 sweeps add another 31,110,464 candidates.
 All are negative. Inserting every sorting comparator around those first 14
 basins yields 1,668 distinct, independently verified size-71 parents for the
 next learned-policy feedback round. The following 21 novel sharded basins
@@ -756,23 +756,23 @@ The compact reproducible artifacts are
 
 The first closed-loop exact repair milestone covers all 160 learned basins.
 The later 100-basin wave exhausts 119,882,700 mirrored second replacements
-from 6,343
-failure-mask-diverse pivots and 235,325,000 sensitivity-ranked top-16
+from 6,343 failure-mask-diverse pivots and 222,217,600
+sensitivity-ranked top-16
 candidates. The remaining 46 basins add 55,433,700 mirrored second
-replacements from 2,933 pivots and 108,249,500 targeted candidates. All four
+replacements from 2,933 pivots and 102,220,096 targeted candidates. All four
 passes are negative, with every per-template GPU best independently
 scalar-rescored. Including the first 14 learned basins, cumulative pivot
 coverage is 443,639,700 candidates and cumulative learned-basin top-16
-coverage is 376,520,000 candidates; these bounded neighborhoods do not imply
+coverage is 355,548,160 candidates; these bounded neighborhoods do not imply
 a global size-70 lower bound.
 
 The completed attention-v1 feedback frontier contributes eight further
 mirror-novel `(2,2)` basins and 959 new verified parents, raising the exact
 learned corpus to 168 genotypes and its parent pool to 18,892. Their 512-pivot
 shell checks another 9,676,800 mirrored second replacements, and their
-targeted queue checks 18,826,000 candidates. Both are negative. Cumulative
+targeted queue checks 17,777,408 candidates. Both are negative. Cumulative
 learned-basin pivot and top-16 coverage are therefore 453,316,500 and
-395,346,000 candidates, respectively.
+373,325,568 candidates, respectively.
 
 Using the attention-v2 Q checkpoint, `build_q_guided_radius3.py` then fuses
 the exact replacement rankings for those eight basins with learned
@@ -795,10 +795,10 @@ raising the consolidated parent pool to 24,159 networks.
 
 The corresponding pivot shells cover 51,124,500 and 6,048,000 mirrored
 second replacements, while their sensitivity-ranked top-16 queues cover
-101,189,750 and 11,766,250 candidates. All four searches are negative, and
+95,553,568 and 11,110,880 candidates. All four searches are negative, and
 all 48 per-template GPU bests independently scalar-rescore to `(2,2)`.
 Cumulative learned-basin pivot and top-16 coverage are therefore 510,489,000
-and 508,302,000 candidates. Attention-v2 Q values also guide exact
+and 479,990,016 candidates. Attention-v2 Q values also guide exact
 radius-three pools over these 48 basins: 20,141,347 rich-v3 combinations and
 4,178,560 DQN combinations remain negative, bringing cumulative learned
 Q-guided radius-three coverage to 120,237,536 combinations across 216
@@ -813,10 +813,10 @@ Their exhaustive insertions contribute 6,605 verified size-71 networks,
 raising the scalar-verified parent manifold to 30,764.
 
 The cut-66 pivot shell evaluates 68,947,200 mirrored second replacements and
-the complementary top-16 queue evaluates 134,135,250 candidates. Both are
+the complementary top-16 queue evaluates 126,664,032 candidates. Both are
 negative, with all 57 per-template GPU bests independently scalar-rescored as
 `(2,2)`. Cumulative learned-basin pivot and top-16 coverage consequently
-reaches 579,436,200 and 642,437,250 candidates. Attention-v2 Q pools add
+reaches 579,436,200 and 606,654,048 candidates. Attention-v2 Q pools add
 29,805,080 exact radius-three combinations over the same basins, also
 negative, bringing cumulative learned Q-guided radius-three coverage to
 150,042,616 combinations across all 273 basins.
@@ -825,9 +825,9 @@ The completed cut-64 attention-v1 and mean-pooled RL-feedback frontiers add
 13 and 14 further mirror-novel `(2,2)` genotypes. The learned corpus therefore
 reaches 300 distinct basins, whose latest 3,137 exhaustive insertions raise
 the verified size-71 parent manifold to 33,901 networks. Their pivot and
-top-16 queues evaluate 32,659,200 and 63,537,750 candidates without a record;
+top-16 queues evaluate 32,659,200 and 59,998,752 candidates without a record;
 all 27 GPU bests again scalar-rescore to `(2,2)`. Cumulative learned-basin
-pivot and top-16 coverage is now 612,095,400 and 705,975,000 candidates.
+pivot and top-16 coverage is now 612,095,400 and 666,652,800 candidates.
 Attention-v2 Q pools close another 16,652,249 exact radius-three combinations,
 bringing cumulative Q-guided radius-three coverage to 166,694,865
 combinations over 300 basins.
@@ -839,9 +839,9 @@ another 40 after subtracting those 38. The closed-loop learned corpus reaches
 produces 8,727 verified size-71 parents, for 42,628 total.
 
 The delta's pivot shell covers 93,762,900 mirrored second replacements and
-its top-16 queue covers 183,553,500 candidates. Both remain negative, with
+its top-16 queue covers 173,329,728 candidates. Both remain negative, with
 all 78 best candidates independently scalar-rescored as `(2,2)`. Cumulative
-learned-basin pivot and top-16 coverage reaches 705,858,300 and 889,528,500
+learned-basin pivot and top-16 coverage reaches 705,858,300 and 839,982,528
 candidates. The attention-v2 Q radius-three pass closes another 40,829,573
 combinations, bringing cumulative Q-guided radius-three coverage to
 207,524,438 combinations across all 378 basins.
@@ -850,8 +850,8 @@ The original 17,933-parent closed-loop attention-v2 sweep finishes with 39
 additional mirror-novel basins after subtraction against the 378-basin
 corpus. Their 4,328 verified insertions raise the learned corpus and parent
 manifold to 417 and 46,956 respectively. Exact pivot and top-16 passes cover
-47,174,400 and 91,776,750 candidates without a record, bringing their
-cumulative learned-basin totals to 753,032,700 and 981,305,250. The matching
+47,174,400 and 86,664,864 candidates without a record, bringing their
+cumulative learned-basin totals to 753,032,700 and 926,647,392. The matching
 attention-v2 Q radius-three pass adds 23,576,336 negative combinations, for
 231,100,774 cumulative Q-guided combinations across 417 basins.
 
@@ -859,9 +859,9 @@ Rich-v3 cut 66 and the 6,226-parent incremental attention-v3 replay complete
 together and contribute 60 and 41 mutually novel basins. The learned corpus
 therefore reaches 518 exact `(2,2)` genotypes; the 101-basin delta adds 11,375
 verified insertions and raises the size-71 parent manifold to 58,331.
-Its pivot and top-16 passes cover 120,714,300 and 237,678,250 negative
+Its pivot and top-16 passes cover 120,714,300 and 224,439,776 negative
 candidates, bringing cumulative learned-basin coverage to 873,747,000 and
-1,218,983,500.
+1,151,087,168.
 
 Both attention checkpoints rank exact radius-three pools for this delta.
 Attention-v2 covers 54,620,092 combinations and attention-v3 covers
@@ -883,8 +883,8 @@ more mirror-novel, scalar-verified `(2,2)` basins. Their 4,015 independently
 verified insertions are all new relative to the previous parent corpus, so
 the closed-loop corpus reaches 553 basins and 62,346 valid size-71 parents.
 The new pivot shell closes 42,336,000 mirrored second edits and the top-16
-queue closes 82,363,750 candidates, both negative; their cumulative
-learned-basin totals are 916,083,000 and 1,301,347,250.
+queue closes 77,776,160 candidates, both negative; their cumulative
+learned-basin totals are 916,083,000 and 1,228,863,328.
 
 Attention-v2 and attention-v3 cover 15,011,751 and 15,978,273 exact
 radius-three combinations around those 35 basins. Their intersection is
@@ -897,8 +897,8 @@ The matching attention-v3 feedback frontier adds 33 more scalar-verified
 `(2,2)` genotypes after subtraction against all 553 preceding basins. Its
 3,794 independently verified insertions are also all new, raising the
 closed-loop corpus to 586 basins and 66,140 valid size-71 parents. The pivot
-and top-16 closures contribute 39,916,800 and 77,657,250 negative candidates;
-cumulative learned-basin coverage reaches 955,999,800 and 1,379,004,500.
+and top-16 closures contribute 39,916,800 and 73,331,808 negative candidates;
+cumulative learned-basin coverage reaches 955,999,800 and 1,302,195,136.
 
 For these 33 basins, attention-v2 covers 14,823,341 exact radius-three
 combinations and attention-v3 covers 15,318,566. Their 6,676,735-combination
@@ -906,6 +906,36 @@ intersection leaves a 23,465,172-combination union, including 8,641,831
 v3-only combinations. All 66 reported GPU bests scalar-rescore to `(2,2)`,
 bringing cumulative source-indexed Q-guided coverage to 349,051,400
 combinations across 586 basins.
+
+The original 17,933-parent closed-loop attention-v3 replay contributes 42
+further mirror-novel `(2,2)` basins, and the cut-64 attention-v2 replay adds
+14 after sequential subtraction against those 42 and the preceding 586.
+Exhaustive insertion completion over the combined 56-basin delta produces
+6,316 independently verified, previously unseen size-71 parents. The
+closed-loop corpus therefore reaches 642 basins and 72,456 valid parents.
+
+The delta's 3,584-pivot shell checks 67,737,600 mirrored second replacements,
+while its sensitivity-ranked top-16 queue checks 124,441,856 candidates.
+Both are negative and all 56 reported bests independently scalar-rescore to
+`(2,2)`. Cumulative learned-basin pivot and top-16 coverage consequently
+reaches 1,023,737,400 and 1,426,636,992 candidates.
+
+Attention-v2 covers 27,284,595 exact radius-three combinations around the 56
+new basins and attention-v3 covers 28,148,756. Their intersection contains
+12,337,080 combinations, leaving a 43,096,271-combination policy union.
+Neither policy finds a sorter, and all 112 GPU bests pass independent scalar
+verification. Cumulative source-indexed Q-guided coverage is therefore
+392,147,671 combinations across 642 basins, subject to the same cross-source
+genotype-overlap caveat above.
+
+Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
+larger queue-status total. For each basin it comprises 360 swaps and
+relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
+replacements: 2,222,176 targeted candidates. A standard one-generation
+status additionally includes the source and a 131,072-candidate evolutionary
+batch. The compact summaries retain that raw status counter for run auditing,
+but those extra evaluations are excluded from the exact-neighborhood totals
+above.
 
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every
@@ -927,6 +957,14 @@ network this reduces the independent verification time from about 1.20
 seconds to 0.013 seconds on the local host while producing the same result.
 The 4,015-parent cut-66 feedback wave consequently completes in 39 seconds
 instead of spending many minutes in pure-Python scalar loops.
+
+`rank_repair_positions.py` similarly caches the exact bit-parallel wire state
+before every comparator. Each hypothetical replacement now replays only the
+remaining suffix instead of rescoring the unchanged prefix. A 56-basin n=17
+ranking completed in 466 seconds under concurrent learner load, versus 394
+seconds for a 33-basin run with the previous full-network scorer: about 30%
+less wall time per basin. Randomized equivalence checks and the verifier test
+suite compare the cached-prefix path against full exact rescoring.
 
 The 6,226 verified parents newly contributed by attention-v1, rich-v3, and
 deep DQN are also kept as a compact incremental feedback corpus.

@@ -13,8 +13,10 @@ from merge_candidate_corpora import mask_values
 from subtract_candidate_corpora import mirror_network, network_key
 from summarize_exact_queue import summarize
 from verifier import (
+    bit_parallel_prefix_states,
     load_networks,
     score_bit_parallel,
+    score_bit_parallel_from_state,
     verify_scalar,
     verify_vectorized_inputs,
 )
@@ -57,6 +59,21 @@ class VerifierTests(unittest.TestCase):
             scalar["failing_input_count"], bit_parallel["failing_input_count"]
         )
         self.assertGreater(bit_parallel["inversion_events"], 0)
+
+    def test_prefix_state_replacement_matches_full_score(self):
+        candidate = OPTIMAL_N4[:-1]
+        states = bit_parallel_prefix_states(4, candidate)
+        replacement = (0, 3)
+        position = 2
+        mutated = list(candidate)
+        mutated[position] = replacement
+        full = score_bit_parallel(4, mutated)
+        incremental = score_bit_parallel_from_state(
+            4,
+            states[position],
+            [replacement, *candidate[position + 1 :]],
+        )
+        self.assertEqual(full, incremental)
 
     def test_candidate_json_object(self):
         with tempfile.TemporaryDirectory() as directory:

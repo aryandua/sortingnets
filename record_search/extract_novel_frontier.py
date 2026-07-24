@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Extract scalar-verified frontier genotypes absent from known corpora."""
+"""Extract independently verified frontier genotypes absent from known corpora.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +10,11 @@ import json
 import multiprocessing
 from pathlib import Path
 
-from verifier import load_networks, score_bit_parallel, verify_scalar
+from verifier import (
+    load_networks,
+    score_bit_parallel,
+    verify_vectorized_inputs,
+)
 
 Network = tuple[tuple[int, int], ...]
 
@@ -19,9 +24,9 @@ def score_network(task: tuple[int, Network]) -> tuple[Network, dict]:
     return network, score_bit_parallel(n, network)
 
 
-def scalar_network(task: tuple[int, Network]) -> tuple[Network, dict]:
+def independent_network(task: tuple[int, Network]) -> tuple[Network, dict]:
     n, network = task
-    return network, verify_scalar(n, network)
+    return network, verify_vectorized_inputs(n, network)
 
 
 def mirror_network(n: int, network: Network) -> Network:
@@ -54,7 +59,7 @@ def main() -> int:
         "--workers",
         type=int,
         default=1,
-        help="parallel exact-scoring and scalar-verification processes",
+        help="parallel exact-scoring and independent-verification processes",
     )
     args = parser.parse_args()
     if args.workers < 1:
@@ -115,28 +120,30 @@ def main() -> int:
     )
     scalar_tasks = [(args.n, network) for network, _ in ordered]
     if args.workers == 1:
-        scalar_scored = [
-            scalar_network(task) for task in scalar_tasks
+        independent_scored = [
+            independent_network(task) for task in scalar_tasks
         ]
     else:
         with multiprocessing.Pool(args.workers) as pool:
-            scalar_scored = list(
-                pool.imap(scalar_network, scalar_tasks, chunksize=1)
+            independent_scored = list(
+                pool.imap(independent_network, scalar_tasks, chunksize=1)
             )
-    scalar_by_network = dict(scalar_scored)
+    independent_by_network = dict(independent_scored)
     output = []
     for network, score in ordered:
-        scalar = scalar_by_network[network]
-        if len(scalar["failing_inputs"]) != args.failures:
-            raise RuntimeError("bit-parallel/scalar verifier disagreement")
+        independent = independent_by_network[network]
+        if len(independent["failing_inputs"]) != args.failures:
+            raise RuntimeError(
+                "bit-parallel/independent verifier disagreement"
+            )
         output.append(
             {
                 "n": args.n,
                 "length": args.length,
                 "valid": False,
-                "source": "novel scalar-verified Q frontier genotype",
+                "source": "novel independently verified Q frontier genotype",
                 "candidate_sha256": network_sha256(network),
-                "failing_inputs": scalar["failing_inputs"],
+                "failing_inputs": independent["failing_inputs"],
                 "inversion_events": score["inversion_events"],
                 "actions": [
                     list(comparator) for comparator in network
