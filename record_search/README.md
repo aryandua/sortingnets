@@ -585,7 +585,7 @@ conditional comparator gates directly in CNF and uses an incremental PySAT
 backend (CaDiCaL by default):
 
 ```bash
-python3 -m pip install python-sat
+python3 -m pip install -r requirements-sat.txt
 python3 sat_repair.py run/best_candidate.json repaired.json \
   --n 14 --max-changes 5 --mutable-start 30 \
   --report repair-report.json

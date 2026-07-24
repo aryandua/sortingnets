@@ -111,5 +111,20 @@ done
 while [[ "${#children[@]}" -gt 0 ]]; do
   wait_one
 done
+
+incomplete=()
+for entry in "${jobs[@]}"; do
+  index="${entry%%|*}"
+  output="${result_dir}/template${index}_valid${extension_length}.json"
+  report="${report_dir}/template${index}.json"
+  if [[ ! -s "${output}" && ! -s "${report}" ]]; then
+    incomplete+=("${index}")
+  fi
+done
+if [[ "${#incomplete[@]}" -gt 0 ]]; then
+  echo "SAT workers exited without result artifacts: ${incomplete[*]}" >&2
+  exit 4
+fi
+
 echo "q-extension SAT queue completed without a record"
 exit "${queue_status}"
