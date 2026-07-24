@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import multiprocessing
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -20,13 +21,37 @@ def comparator_table(n: int) -> List[Comparator]:
     ]
 
 
+def verify_checkpoint_network(
+    task: tuple[int, int, int, List[Comparator]],
+) -> tuple[int, int, List[Comparator], dict, dict]:
+    n, stored_failures, stored_inversions, network = task
+    score = score_bit_parallel(n, network)
+    if (
+        score["failing_input_count"] != stored_failures
+        or score["inversion_events"] != stored_inversions
+    ):
+        raise RuntimeError("checkpoint score does not verify")
+    scalar = verify_scalar(n, network)
+    if len(scalar["failing_inputs"]) != stored_failures:
+        raise RuntimeError("bit-parallel/scalar verifier disagreement")
+    return stored_failures, stored_inversions, network, score, scalar
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--parent-length", type=int, required=True)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="parallel exact-verification processes",
+    )
     args = parser.parse_args()
+    if args.workers < 1:
+        raise SystemExit("--workers must be positive")
 
     lines = args.checkpoint.read_text().splitlines()
     if len(lines) < 4 or lines[0] != "SORTINGNETS_CHECKPOINT_V3":
@@ -72,30 +97,44 @@ def main() -> int:
         parsed.append((fields[0], fields[1], network))
 
     minimum_failures = min(item[0] for item in parsed)
+    tasks = [
+        (args.n, stored_failures, stored_inversions, network)
+        for stored_failures, stored_inversions, network in parsed
+        if stored_failures == minimum_failures
+    ]
+    if args.workers == 1:
+        verified = [verify_checkpoint_network(task) for task in tasks]
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            verified = list(
+                pool.imap(
+                    verify_checkpoint_network,
+                    tasks,
+                    chunksize=1,
+                )
+            )
     representatives: Dict[
-        int, Tuple[int, List[Comparator], dict]
+        int, Tuple[int, List[Comparator], dict, dict]
     ] = {}
-    for stored_failures, stored_inversions, network in parsed:
-        if stored_failures != minimum_failures:
-            continue
-        score = score_bit_parallel(args.n, network)
-        if (
-            score["failing_input_count"] != stored_failures
-            or score["inversion_events"] != stored_inversions
-        ):
-            raise RuntimeError("checkpoint score does not verify")
+    for (
+        _,
+        stored_inversions,
+        network,
+        score,
+        scalar,
+    ) in verified:
         old = representatives.get(score["failure_mask"])
         if old is None or stored_inversions < old[0]:
             representatives[score["failure_mask"]] = (
                 stored_inversions,
                 network,
                 score,
+                scalar,
             )
 
     output = []
     for basin_id, failure_mask in enumerate(sorted(representatives)):
-        inversions, network, _ = representatives[failure_mask]
-        scalar = verify_scalar(args.n, network)
+        inversions, network, _, scalar = representatives[failure_mask]
         actions = [list(comparator) for comparator in network]
         canonical = json.dumps(actions, separators=(",", ":")).encode()
         output.append(
