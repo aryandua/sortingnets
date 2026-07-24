@@ -95,6 +95,7 @@ struct Options {
   int radius3_start = -1;
   int radius3_stop = -1;
   std::vector<int> radius3_positions;
+  std::filesystem::path radius3_action_pools;
   int contraction_block = 0;
   int contraction_start = -1;
   int contraction_stop = -1;
@@ -107,6 +108,11 @@ struct Options {
   std::uint64_t parent_broad_every = 0;
   std::uint32_t parent_archive_failures = 3;
 };
+
+using Radius3ActionPool = std::pair<int, std::vector<int>>;
+
+std::vector<Radius3ActionPool> load_radius3_action_pools(
+    const std::filesystem::path& path);
 
 std::array<std::uint8_t, kComparatorAlphabetSize> g_left{};
 std::array<std::uint8_t, kComparatorAlphabetSize> g_right{};
@@ -578,7 +584,8 @@ std::vector<SeedNetwork> load_seed_networks(
 }
 
 std::vector<Candidate> load_target_candidates(
-    const std::filesystem::path& path, int candidate_index) {
+    const std::filesystem::path& path, int candidate_index,
+    bool add_mirrors = true) {
   std::ifstream input(path);
   if (!input) {
     throw std::runtime_error(
@@ -651,9 +658,11 @@ std::vector<Candidate> load_target_candidates(
     candidates.assign(1, selected);
   }
 
-  const std::size_t original_count = candidates.size();
-  for (std::size_t index = 0; index < original_count; ++index) {
-    candidates.push_back(mirror_candidate(candidates[index]));
+  if (add_mirrors) {
+    const std::size_t original_count = candidates.size();
+    for (std::size_t index = 0; index < original_count; ++index) {
+      candidates.push_back(mirror_candidate(candidates[index]));
+    }
   }
   std::sort(candidates.begin(), candidates.end());
   candidates.erase(
@@ -2219,11 +2228,23 @@ std::vector<Individual> intensify_radius3_window(
   std::uint64_t local_evaluated = 0;
   std::uint64_t next_progress = 10000000;
   std::vector<int> positions = options.radius3_positions;
-  if (positions.empty()) {
+  std::vector<Radius3ActionPool> action_pools;
+  if (!options.radius3_action_pools.empty()) {
+    action_pools =
+        load_radius3_action_pools(options.radius3_action_pools);
+    positions.reserve(action_pools.size());
+    for (const Radius3ActionPool& pool : action_pools) {
+      positions.push_back(pool.first);
+    }
+  } else if (positions.empty()) {
     for (int position = options.radius3_start;
          position < options.radius3_stop; ++position) {
       positions.push_back(position);
     }
+  }
+  std::vector<int> all_actions(kComparatorCount);
+  for (int action = 0; action < kComparatorCount; ++action) {
+    all_actions[action] = action;
   }
 
   auto flush = [&]() {
@@ -2260,21 +2281,27 @@ std::vector<Individual> intensify_radius3_window(
            !found_record && !g_stop_requested;
            ++third_index) {
         const int third = positions[third_index];
-        for (int first_replacement = 0;
-             first_replacement < kComparatorCount;
-             ++first_replacement) {
+        const std::vector<int>& first_actions =
+            action_pools.empty()
+                ? all_actions
+                : action_pools[first_index].second;
+        const std::vector<int>& second_actions =
+            action_pools.empty()
+                ? all_actions
+                : action_pools[second_index].second;
+        const std::vector<int>& third_actions =
+            action_pools.empty()
+                ? all_actions
+                : action_pools[third_index].second;
+        for (const int first_replacement : first_actions) {
           if (first_replacement == center[first]) {
             continue;
           }
-          for (int second_replacement = 0;
-               second_replacement < kComparatorCount;
-               ++second_replacement) {
+          for (const int second_replacement : second_actions) {
             if (second_replacement == center[second]) {
               continue;
             }
-            for (int third_replacement = 0;
-                 third_replacement < kComparatorCount;
-                 ++third_replacement) {
+            for (const int third_replacement : third_actions) {
               if (third_replacement == center[third]) {
                 continue;
               }
@@ -2307,7 +2334,9 @@ std::vector<Individual> intensify_radius3_window(
             << center_score.failing_inputs << ","
             << center_score.inversion_events << ") best=("
             << population.front().score.failing_inputs << ","
-            << population.front().score.inversion_events << ")\n";
+            << population.front().score.inversion_events << ")"
+            << (action_pools.empty() ? "" : " q-guided-actions")
+            << "\n";
   if (score_less(population.front().score, global_starting_score)) {
     write_best(options.output, population.front(), generation,
                "radius3-window", evaluated);
@@ -2346,6 +2375,76 @@ std::vector<int> parse_positions(
         std::string(option) + " contains a duplicate");
   }
   return positions;
+}
+
+std::vector<Radius3ActionPool> load_radius3_action_pools(
+    const std::filesystem::path& path) {
+  std::ifstream input(path);
+  if (!input) {
+    throw std::runtime_error(
+        "cannot open radius-three action-pool file: " + path.string());
+  }
+  std::vector<Radius3ActionPool> pools;
+  std::string line;
+  while (std::getline(input, line)) {
+    const std::size_t first_non_space =
+        line.find_first_not_of(" \t\r\n");
+    if (first_non_space == std::string::npos ||
+        line[first_non_space] == '#') {
+      continue;
+    }
+    std::istringstream fields(line);
+    int position = -1;
+    if (!(fields >> position)) {
+      throw std::runtime_error(
+          "invalid radius-three action-pool position");
+    }
+    std::vector<int> actions;
+    int action = -1;
+    while (fields >> action) {
+      actions.push_back(action);
+    }
+    if (!fields.eof()) {
+      throw std::runtime_error(
+          "invalid radius-three action-pool field");
+    }
+    if (position < 0 || position >= kNetworkLength) {
+      throw std::runtime_error(
+          "radius-three action-pool position is outside the network");
+    }
+    if (actions.empty()) {
+      throw std::runtime_error(
+          "radius-three action pool must not be empty");
+    }
+    std::sort(actions.begin(), actions.end());
+    if (std::adjacent_find(actions.begin(), actions.end()) !=
+        actions.end()) {
+      throw std::runtime_error(
+          "radius-three action pool contains a duplicate action");
+    }
+    if (actions.front() < 0 || actions.back() >= kComparatorCount) {
+      throw std::runtime_error(
+          "radius-three action pool contains an invalid comparator id");
+    }
+    pools.emplace_back(position, std::move(actions));
+  }
+  if (pools.size() < 3) {
+    throw std::runtime_error(
+        "radius-three action pools require at least three positions");
+  }
+  std::sort(
+      pools.begin(), pools.end(),
+      [](const Radius3ActionPool& left,
+         const Radius3ActionPool& right) {
+        return left.first < right.first;
+      });
+  for (std::size_t index = 1; index < pools.size(); ++index) {
+    if (pools[index - 1].first == pools[index].first) {
+      throw std::runtime_error(
+          "radius-three action pools repeat a position");
+    }
+  }
+  return pools;
 }
 
 Options parse_options(int argc, char** argv) {
@@ -2402,6 +2501,8 @@ Options parse_options(int argc, char** argv) {
     } else if (argument == "--radius3-positions") {
       options.radius3_positions = parse_positions(
           next_value(), "--radius3-positions");
+    } else if (argument == "--radius3-action-pools") {
+      options.radius3_action_pools = next_value();
     } else if (argument == "--contract-block") {
       options.contraction_block = static_cast<int>(
           parse_u64(next_value(), "--contract-block"));
@@ -2457,6 +2558,7 @@ Options parse_options(int argc, char** argv) {
           << "  --radius3-centers N\n"
           << "  --radius3-start N --radius3-stop N\n"
           << "  --radius3-positions P0,P1,...\n"
+          << "  --radius3-action-pools FILE\n"
           << "  --contract-block N\n"
           << "  --contract-start N --contract-stop N\n"
           << "  --objective failures|inversions\n"
@@ -2497,6 +2599,7 @@ Options parse_options(int argc, char** argv) {
         options.radius3_start >= 0 ||
         options.radius3_stop >= 0 ||
         !options.radius3_positions.empty() ||
+        !options.radius3_action_pools.empty() ||
         !options.radius2_positions.empty()) {
       throw std::runtime_error(
           "--parent-walk cannot be combined with contraction or radius three");
@@ -2550,22 +2653,28 @@ Options parse_options(int argc, char** argv) {
       options.radius3_start >= 0 || options.radius3_stop >= 0;
   const bool radius3_positions_set =
       !options.radius3_positions.empty();
+  const bool radius3_action_pools_set =
+      !options.radius3_action_pools.empty();
   if (options.radius3_centers > 0 || radius3_range_set ||
-      radius3_positions_set) {
+      radius3_positions_set || radius3_action_pools_set) {
     const bool valid_range =
-        !radius3_positions_set &&
+        !radius3_positions_set && !radius3_action_pools_set &&
         options.radius3_start >= 0 &&
         options.radius3_stop - options.radius3_start >= 3 &&
         options.radius3_stop <= kNetworkLength;
     const bool valid_positions =
-        !radius3_range_set &&
+        !radius3_range_set && !radius3_action_pools_set &&
         options.radius3_positions.size() >= 3 &&
         options.radius3_positions.back() < kNetworkLength;
+    const bool valid_action_pools =
+        !radius3_range_set && !radius3_positions_set &&
+        radius3_action_pools_set;
     if (options.radius3_centers == 0 ||
-        (!valid_range && !valid_positions)) {
+        (!valid_range && !valid_positions && !valid_action_pools)) {
       throw std::runtime_error(
           "radius-three search requires centers > 0 and either a valid "
-          "[start, stop) window or at least three explicit positions");
+          "[start, stop) window, at least three explicit positions, or "
+          "an action-pool file");
     }
   }
   return options;
@@ -2667,9 +2776,13 @@ int main(int argc, char** argv) {
       std::vector<Candidate> deletion_bases;
       if (!options.candidates.empty()) {
         deletion_bases = load_target_candidates(
-            options.candidates, options.candidate_index);
+            options.candidates, options.candidate_index,
+            options.radius3_action_pools.empty());
         std::cout << "loaded " << deletion_bases.size()
-                  << " unique target-length candidate+mirror networks\n";
+                  << " unique target-length candidate"
+                  << (options.radius3_action_pools.empty()
+                          ? "+mirror networks\n"
+                          : " networks (orientation preserved)\n");
       } else {
         const std::vector<SeedNetwork> seeds =
             load_seed_networks(options.seeds);

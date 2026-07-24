@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Build compact learned action pools for exact GPU radius-three search."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import torch
+
+from q_policy_search import (
+    apply_comparator,
+    batch_policy_values,
+    comparator_table,
+    load_model,
+    network_sha256,
+)
+from verifier import load_networks, score_bit_parallel
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        while chunk := source.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def source_metadata(path: Path, count: int) -> list[dict[str, Any]]:
+    value = json.loads(path.read_text())
+    if (
+        isinstance(value, list)
+        and len(value) == count
+        and all(isinstance(item, dict) for item in value)
+    ):
+        return value
+    return [{} for _ in range(count)]
+
+
+def effective_action_pool(
+    state: np.ndarray,
+    values: np.ndarray,
+    comparators: list[tuple[int, int]],
+    original_action: int,
+    count: int,
+) -> list[int]:
+    pool = []
+    for action in np.argsort(values)[::-1]:
+        action_id = int(action)
+        if action_id == original_action:
+            continue
+        next_state = apply_comparator(state, comparators[action_id])
+        if np.array_equal(next_state, state):
+            continue
+        pool.append(action_id)
+        if len(pool) == count:
+            return pool
+    raise RuntimeError("state has too few effective alternative actions")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("candidates", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("pool_dir", type=Path)
+    parser.add_argument("--n", type=int, required=True)
+    parser.add_argument("--length", type=int, required=True)
+    parser.add_argument("--positions", type=int, default=12)
+    parser.add_argument("--exact-positions", type=int, default=6)
+    parser.add_argument("--actions", type=int, default=16)
+    parser.add_argument("--minimum-position", type=int, default=24)
+    parser.add_argument("--source-count", type=int)
+    parser.add_argument("--device", default="cuda")
+    args = parser.parse_args()
+
+    if args.positions < 3 or args.positions > args.length:
+        raise SystemExit("--positions must lie in [3, length]")
+    if not 0 <= args.exact_positions <= args.positions:
+        raise SystemExit("--exact-positions must lie in [0, positions]")
+    if args.actions < 1:
+        raise SystemExit("--actions must be positive")
+    if not 0 <= args.minimum_position < args.length:
+        raise SystemExit("--minimum-position is outside the network")
+
+    device = torch.device(args.device)
+    model, checkpoint = load_model(args.checkpoint, device)
+    if model.n != args.n:
+        raise SystemExit("checkpoint n does not match --n")
+    networks = list(load_networks(args.candidates, args.n))
+    metadata = source_metadata(args.candidates, len(networks))
+    if args.source_count is not None:
+        networks = networks[: args.source_count]
+        metadata = metadata[: args.source_count]
+    comparators = comparator_table(args.n)
+    action_ids = {
+        comparator: index
+        for index, comparator in enumerate(comparators)
+    }
+    state_dtype = np.uint16 if args.n <= 15 else np.uint32
+    initial = np.arange(1 << args.n, dtype=state_dtype)
+
+    args.pool_dir.mkdir(parents=True, exist_ok=True)
+    results = []
+    for candidate_index, (network, item_metadata) in enumerate(
+        zip(networks, metadata)
+    ):
+        if len(network) != args.length:
+            raise RuntimeError("candidate has unexpected length")
+        score = score_bit_parallel(args.n, network)
+        if score["valid"]:
+            raise RuntimeError("radius-three source is already valid")
+
+        states = []
+        state = initial
+        for comparator in network:
+            states.append(state)
+            state = apply_comparator(state, comparator)
+        values_by_position = batch_policy_values(
+            [model], states, device
+        )
+
+        q_rows = []
+        pools_by_position: dict[int, list[int]] = {}
+        for position, (state, comparator, values) in enumerate(
+            zip(states, network, values_by_position)
+        ):
+            original_action = action_ids[comparator]
+            pool = effective_action_pool(
+                state,
+                values,
+                comparators,
+                original_action,
+                args.actions,
+            )
+            pools_by_position[position] = pool
+            q_rows.append(
+                {
+                    "position": position,
+                    "original_action": original_action,
+                    "original_q": float(values[original_action]),
+                    "best_alternative_action": pool[0],
+                    "best_alternative_q": float(values[pool[0]]),
+                    "alternative_advantage": float(
+                        values[pool[0]] - values[original_action]
+                    ),
+                }
+            )
+
+        ranked_q_positions = [
+            row["position"]
+            for row in sorted(
+                q_rows[args.minimum_position :],
+                key=lambda row: (
+                    -row["alternative_advantage"],
+                    row["position"],
+                ),
+            )
+        ]
+        ranked_exact_positions = [
+            int(position)
+            for position in item_metadata.get(
+                "ranked_positions", []
+            )
+        ]
+        selected: list[int] = []
+        for position in ranked_exact_positions[: args.exact_positions]:
+            if position not in selected:
+                selected.append(position)
+        for position in ranked_q_positions:
+            if position not in selected:
+                selected.append(position)
+            if len(selected) == args.positions:
+                break
+        if len(selected) < args.positions:
+            for row in sorted(
+                q_rows,
+                key=lambda row: (
+                    -row["alternative_advantage"],
+                    row["position"],
+                ),
+            ):
+                position = int(row["position"])
+                if position not in selected:
+                    selected.append(position)
+                if len(selected) == args.positions:
+                    break
+        selected.sort()
+
+        pool_path = args.pool_dir / f"template{candidate_index}.pool"
+        with pool_path.open("w") as output:
+            output.write(
+                "# position followed by comparator action ids; "
+                "ids use lexicographic (left,right) order\n"
+            )
+            output.write(
+                f"# candidate_sha256={network_sha256(network)}\n"
+            )
+            for position in selected:
+                output.write(
+                    "{} {}\n".format(
+                        position,
+                        " ".join(
+                            str(action)
+                            for action in pools_by_position[position]
+                        ),
+                    )
+                )
+
+        selected_rows = {
+            int(row["position"]): row for row in q_rows
+        }
+        results.append(
+            {
+                "n": args.n,
+                "length": len(network),
+                "source_candidate_index": candidate_index,
+                "candidate_sha256": network_sha256(network),
+                "failing_input_count": score["failing_input_count"],
+                "inversion_events": score["inversion_events"],
+                "checkpoint": str(args.checkpoint),
+                "checkpoint_epoch": int(
+                    checkpoint.get("epoch", 0)
+                ),
+                "pool_file": str(pool_path),
+                "mutable_positions": selected,
+                "q_action_pools": [
+                    {
+                        **selected_rows[position],
+                        "action_ids": pools_by_position[position],
+                        "comparators": [
+                            list(comparators[action])
+                            for action in pools_by_position[position]
+                        ],
+                    }
+                    for position in selected
+                ],
+                "ranked_q_positions": ranked_q_positions,
+                "ranked_exact_positions": ranked_exact_positions,
+                "actions": [
+                    list(comparator) for comparator in network
+                ],
+            }
+        )
+        print(
+            "candidate={} score=({},{}) positions={} combinations={}".format(
+                candidate_index,
+                score["failing_input_count"],
+                score["inversion_events"],
+                ",".join(str(position) for position in selected),
+                sum(
+                    len(pools_by_position[first])
+                    * len(pools_by_position[second])
+                    * len(pools_by_position[third])
+                    for first_index, first in enumerate(selected[:-2])
+                    for second_index, second in enumerate(
+                        selected[first_index + 1 : -1],
+                        start=first_index + 1,
+                    )
+                    for third in selected[second_index + 1 :]
+                ),
+            ),
+            flush=True,
+        )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(results, indent=2) + "\n")
+    manifest = {
+        "checkpoint": str(args.checkpoint),
+        "checkpoint_sha256": file_sha256(args.checkpoint),
+        "checkpoint_epoch": int(checkpoint.get("epoch", 0)),
+        "source": str(args.candidates),
+        "source_sha256": file_sha256(args.candidates),
+        "templates": len(results),
+        "positions_per_template": args.positions,
+        "exact_positions_per_template": args.exact_positions,
+        "actions_per_position": args.actions,
+        "minimum_q_position": args.minimum_position,
+        "output": str(args.output),
+    }
+    manifest_path = args.output.with_suffix(".manifest.json")
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    print(
+        f"templates={len(results)} output={args.output} "
+        f"manifest={manifest_path}",
+        flush=True,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
