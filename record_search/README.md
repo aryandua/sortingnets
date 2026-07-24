@@ -799,9 +799,9 @@ second replacements, while their sensitivity-ranked top-16 queues cover
 all 48 per-template GPU bests independently scalar-rescore to `(2,2)`.
 Cumulative learned-basin pivot and top-16 coverage are therefore 510,489,000
 and 508,302,000 candidates. Attention-v2 Q values also guide exact
-radius-three pools over these 48 basins: 25,777,486 rich-v3 combinations and
-4,833,925 DQN combinations remain negative, bringing cumulative learned
-Q-guided radius-three coverage to 126,529,040 combinations across 216
+radius-three pools over these 48 basins: 20,141,347 rich-v3 combinations and
+4,178,560 DQN combinations remain negative, bringing cumulative learned
+Q-guided radius-three coverage to 120,237,536 combinations across 216
 basins. These are bounded local neighborhoods, not a global size-70 lower
 bound.
 
@@ -817,9 +817,9 @@ the complementary top-16 queue evaluates 134,135,250 candidates. Both are
 negative, with all 57 per-template GPU bests independently scalar-rescored as
 `(2,2)`. Cumulative learned-basin pivot and top-16 coverage consequently
 reaches 579,436,200 and 642,437,250 candidates. Attention-v2 Q pools add
-37,276,241 exact radius-three combinations over the same basins, also
+29,805,080 exact radius-three combinations over the same basins, also
 negative, bringing cumulative learned Q-guided radius-three coverage to
-163,805,281 combinations across all 273 basins.
+150,042,616 combinations across all 273 basins.
 
 The completed cut-64 attention-v1 and mean-pooled RL-feedback frontiers add
 13 and 14 further mirror-novel `(2,2)` genotypes. The learned corpus therefore
@@ -828,8 +828,8 @@ the verified size-71 parent manifold to 33,901 networks. Their pivot and
 top-16 queues evaluate 32,659,200 and 63,537,750 candidates without a record;
 all 27 GPU bests again scalar-rescore to `(2,2)`. Cumulative learned-basin
 pivot and top-16 coverage is now 612,095,400 and 705,975,000 candidates.
-Attention-v2 Q pools close another 20,191,220 exact radius-three combinations,
-bringing cumulative Q-guided radius-three coverage to 183,996,501
+Attention-v2 Q pools close another 16,652,249 exact radius-three combinations,
+bringing cumulative Q-guided radius-three coverage to 166,694,865
 combinations over 300 basins.
 
 The final rich-v2 cut-64 frontier contributes 38 more novel basins, and
@@ -842,9 +842,9 @@ The delta's pivot shell covers 93,762,900 mirrored second replacements and
 its top-16 queue covers 183,553,500 candidates. Both remain negative, with
 all 78 best candidates independently scalar-rescored as `(2,2)`. Cumulative
 learned-basin pivot and top-16 coverage reaches 705,858,300 and 889,528,500
-candidates. The attention-v2 Q radius-three pass closes another 51,053,267
+candidates. The attention-v2 Q radius-three pass closes another 40,829,573
 combinations, bringing cumulative Q-guided radius-three coverage to
-235,049,768 combinations across all 378 basins.
+207,524,438 combinations across all 378 basins.
 
 The original 17,933-parent closed-loop attention-v2 sweep finishes with 39
 additional mirror-novel basins after subtraction against the 378-basin
@@ -852,8 +852,8 @@ corpus. Their 4,328 verified insertions raise the learned corpus and parent
 manifold to 417 and 46,956 respectively. Exact pivot and top-16 passes cover
 47,174,400 and 91,776,750 candidates without a record, bringing their
 cumulative learned-basin totals to 753,032,700 and 981,305,250. The matching
-attention-v2 Q radius-three pass adds 28,688,183 negative combinations, for
-263,737,951 cumulative Q-guided combinations across 417 basins.
+attention-v2 Q radius-three pass adds 23,576,336 negative combinations, for
+231,100,774 cumulative Q-guided combinations across 417 basins.
 
 Rich-v3 cut 66 and the 6,226-parent incremental attention-v3 replay complete
 together and contribute 60 and 41 mutually novel basins. The learned corpus
@@ -864,11 +864,16 @@ candidates, bringing cumulative learned-basin coverage to 873,747,000 and
 1,218,983,500.
 
 Both attention checkpoints rank exact radius-three pools for this delta.
-Attention-v2 covers 67,858,465 combinations and attention-v3 covers a
-complementary 67,627,718; neither finds a sorter and all 202 reported bests
-scalar-rescore to `(2,2)`. Including both learned rankings, cumulative
-Q-guided radius-three coverage reaches 399,224,134 combinations across 518
-basins.
+Attention-v2 covers 54,620,092 combinations and attention-v3 covers
+54,389,345. Their exact intersection contains 38,151,603 combinations, so the
+two policies jointly cover 70,857,834 distinct replacements rather than the
+sum of their raw counts. Neither finds a sorter and all 202 reported bests
+scalar-rescore to `(2,2)`. Including that exact union, cumulative distinct
+Q-guided radius-three coverage reaches 301,958,608 combinations across 518
+basins. `compare_q_guided_radius3.py` derives the intersection directly from
+the per-position action sets. GPU status totals are intentionally not used as
+neighborhood sizes: each standard queue template also scores its source
+baseline and a final 131,072-candidate evolutionary batch.
 
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every

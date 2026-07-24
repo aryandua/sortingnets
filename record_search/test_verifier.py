@@ -4,6 +4,11 @@ import unittest
 from pathlib import Path
 
 from complete_candidate_insertions import enumerate_source
+from compare_q_guided_radius3 import (
+    action_pools,
+    intersection_count,
+    triple_count,
+)
 from merge_candidate_corpora import mask_values
 from subtract_candidate_corpora import mirror_network, network_key
 from summarize_exact_queue import summarize
@@ -61,6 +66,37 @@ class VerifierTests(unittest.TestCase):
 
     def test_failure_mask_values(self):
         self.assertEqual([1, 4, 7], mask_values((1 << 1) | (1 << 4) | (1 << 7)))
+
+    def test_q_radius_three_pool_overlap(self):
+        left = {
+            1: {1, 2},
+            2: {3, 4},
+            3: {5, 6},
+            4: {7},
+        }
+        right = {
+            1: {2, 8},
+            2: {3, 9},
+            3: {5, 10},
+            5: {11},
+        }
+        self.assertEqual(20, triple_count(left))
+        self.assertEqual(20, triple_count(right))
+        self.assertEqual(1, intersection_count(left, right))
+        self.assertEqual(
+            {4: {2, 3}},
+            action_pools(
+                {
+                    "q_action_pools": [
+                        {
+                            "position": 4,
+                            "original_action": 1,
+                            "action_ids": [1, 2, 3],
+                        }
+                    ]
+                }
+            ),
+        )
 
     def test_exact_queue_summary_rechecks_gpu_score(self):
         with tempfile.TemporaryDirectory() as directory:
