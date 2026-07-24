@@ -1273,6 +1273,13 @@ record; all saved winners independently rescore to `(2,2)`. Cumulative pivot
 and top-16 coverage reaches 1,587,779,550 and 3,155,489,920 intended
 candidates.
 
+`run_n17_dqn_feedback_checkpoint.sh` makes those online checkpoints
+repeatable. It waits for a saved episode milestone, filters the frontier to
+its claimed two-failure entries before independent rescoring, and reuses the
+normal harvest, parent-completion, aggregate, and exact-repair boundary.
+Queued checkpoints stop automatically if any earlier campaign emits a record
+marker.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
