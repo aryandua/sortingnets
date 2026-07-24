@@ -1143,6 +1143,15 @@ parent. A nonempty policy-success corpus is immediately scalar-verified and
 reported with a `Q-POLICY RECORD CANDIDATE FOUND` marker before the runner
 exits with status 10.
 
+The post-518, post-553, and post-642 replay contributions similarly merge to
+a duplicate-free, independently verified 23,682-parent curriculum.
+`run_q_policy_attention_v5_n17_a100.sh` warm-starts validated attention-v4 on
+its deduplicated suffix-32 state sets for epochs 37 through 44, with a fresh
+deterministic 5% holdout and automatic best-validation checkpoint selection.
+`run_q_policy_attention_v5_feedback_n17_a100.sh` then replays that selected
+checkpoint over an arbitrary verified parent corpus while retaining a larger
+32,768-state frontier. Both stages are restart-safe.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
