@@ -39,7 +39,7 @@ evaluate_latest() {
 
 while kill -0 "${dqn_pid}" 2>/dev/null; do
   latest_logged="$(
-    sed -n 's/^episode=\\([0-9][0-9]*\\) .*/\\1/p' "${dqn_log}" |
+    sed -n 's/^episode=\([0-9][0-9]*\) .*/\1/p' "${dqn_log}" |
       tail -1
   )"
   if [[ -s "${checkpoint}" && -n "${latest_logged}" ]] &&
