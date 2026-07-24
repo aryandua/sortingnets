@@ -92,6 +92,15 @@ def main() -> int:
     )
     parser.add_argument("--minimum-position", type=int, default=24)
     parser.add_argument("--source-count", type=int)
+    parser.add_argument(
+        "--exclude-candidates",
+        action="append",
+        default=[],
+        type=Path,
+        help=(
+            "omit source genotypes present in this corpus; may be repeated"
+        ),
+    )
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
 
@@ -114,9 +123,29 @@ def main() -> int:
         raise SystemExit("checkpoint n does not match --n")
     networks = list(load_networks(args.candidates, args.n))
     metadata = source_metadata(args.candidates, len(networks))
+    excluded_hashes = {
+        network_sha256(network)
+        for path in args.exclude_candidates
+        for network in load_networks(path, args.n)
+    }
+    if excluded_hashes:
+        retained = [
+            (network, item_metadata)
+            for network, item_metadata in zip(networks, metadata)
+            if network_sha256(network) not in excluded_hashes
+        ]
+        excluded_source_candidates = len(networks) - len(retained)
+        networks = [network for network, _metadata in retained]
+        metadata = [
+            item_metadata for _network, item_metadata in retained
+        ]
+    else:
+        excluded_source_candidates = 0
     if args.source_count is not None:
         networks = networks[: args.source_count]
         metadata = metadata[: args.source_count]
+    if not networks:
+        raise SystemExit("no source candidates remain after filtering")
     comparators = comparator_table(args.n)
     action_ids = {
         comparator: index
@@ -356,6 +385,14 @@ def main() -> int:
         "checkpoint_epoch": int(checkpoint.get("epoch", 0)),
         "source": str(args.candidates),
         "source_sha256": file_sha256(args.candidates),
+        "excluded_corpora": [
+            {
+                "path": str(path),
+                "sha256": file_sha256(path),
+            }
+            for path in args.exclude_candidates
+        ],
+        "excluded_source_candidates": excluded_source_candidates,
         "templates": len(results),
         "search_radius": args.radius,
         "positions_per_template": args.positions,
