@@ -846,6 +846,15 @@ candidates. The attention-v2 Q radius-three pass closes another 51,053,267
 combinations, bringing cumulative Q-guided radius-three coverage to
 235,049,768 combinations across all 378 basins.
 
+The original 17,933-parent closed-loop attention-v2 sweep finishes with 39
+additional mirror-novel basins after subtraction against the 378-basin
+corpus. Their 4,328 verified insertions raise the learned corpus and parent
+manifold to 417 and 46,956 respectively. Exact pivot and top-16 passes cover
+47,174,400 and 91,776,750 candidates without a record, bringing their
+cumulative learned-basin totals to 753,032,700 and 981,305,250. The matching
+attention-v2 Q radius-three pass adds 28,688,183 negative combinations, for
+263,737,951 cumulative Q-guided combinations across 417 basins.
+
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every
 reported GPU score with both the bit-parallel and structurally independent
