@@ -744,6 +744,42 @@ basins yields 1,668 distinct, independently verified size-71 parents for the
 next learned-policy feedback round. The following 21 novel sharded basins
 raise that feedback corpus to 4,171 verified parents.
 
+The next mean-pooled, attention-pooled, and online-DQN feedback waves brought
+the closed-loop harvest to 173 checkpoint entries. Independent scalar
+rescoring and exact-genotype deduplication reduce these to 160 distinct
+two-failure, two-inversion networks; mirror canonicalization removes no
+additional networks. Completing every one-comparator insertion around those
+160 basins yields 17,933 distinct, independently verified size-71 parents.
+The compact reproducible artifacts are
+`candidates/n17_rl_closed_loop_novel_best2.json` and
+`seeds/n17_rl_closed_loop_verified71_parents.json`.
+
+Exact repair is now complete for all 160 learned basins. The later 100-basin
+wave exhausts 119,882,700 mirrored second replacements from 6,343
+failure-mask-diverse pivots and 235,325,000 sensitivity-ranked top-16
+candidates. The remaining 46 basins add 55,433,700 mirrored second
+replacements from 2,933 pivots and 108,249,500 targeted candidates. All four
+passes are negative, with every per-template GPU best independently
+scalar-rescored. Including the first 14 learned basins, cumulative pivot
+coverage is 443,639,700 candidates and cumulative learned-basin top-16
+coverage is 376,520,000 candidates; these bounded neighborhoods do not imply
+a global size-70 lower bound.
+
+`run_n17_exact_repair_wave.sh` serializes the two complementary exact repair
+passes for one learned corpus. It temporarily pauses active Q-policy samplers
+and online DQN learners, runs the pivot shell and then the sensitivity-ranked
+top-16 queue at full GPU throughput, and resumes exactly the processes it
+paused through an exit trap. The targeted queue is partitioned
+deterministically by `template_index % TARGETED_SHARDS` (four shards by
+default), so process startup and host-side scoring overlap without duplicating
+candidate neighborhoods:
+
+```bash
+./run_n17_exact_repair_wave.sh \
+  PIVOTS.json RANKED_TEMPLATES.json RUN_TAG \
+  PIVOT_SEED TARGETED_SEED [TARGETED_SHARDS]
+```
+
 `run_q_suffix_dqn_deep_n17_a100.sh` complements those offline policies with
 an online Double-DQN curriculum restricted to prefix cuts 64 through 69. It
 warm-starts the broader record-horizon learner but resets exploration and

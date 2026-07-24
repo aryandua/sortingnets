@@ -5,9 +5,17 @@ binary="${1:?GPU binary is required}"
 corpus_name="${2:?template corpus filename is required}"
 run_tag="${3:?run tag is required}"
 seed_base="${4:?seed base is required}"
+shard_count="${5:-1}"
+shard_index="${6:-0}"
 if [[ "${binary}" == */* || "${corpus_name}" == */* ||
       "${run_tag}" == */* ]]; then
   echo "arguments must be plain filename components" >&2
+  exit 2
+fi
+if [[ ! "${shard_count}" =~ ^[1-9][0-9]*$ ||
+      ! "${shard_index}" =~ ^[0-9]+$ ||
+      "${shard_index}" -ge "${shard_count}" ]]; then
+  echo "shard count must be positive and shard index must be in range" >&2
   exit 2
 fi
 
@@ -19,11 +27,15 @@ mkdir -p "${run_root}"
 cd "${search_dir}"
 
 mapfile -t jobs < <(
-  python3 - "${corpus}" <<'PY'
+  python3 - "${corpus}" "${shard_count}" "${shard_index}" <<'PY'
 import json
 import sys
 
+shard_count = int(sys.argv[2])
+shard_index = int(sys.argv[3])
 for index, candidate in enumerate(json.load(open(sys.argv[1]))):
+    if index % shard_count != shard_index:
+        continue
     positions = ",".join(map(str, candidate["mutable_positions"]))
     print(f"{index}|{positions}")
 PY
@@ -80,4 +92,4 @@ PY
   fi
 done
 
-echo "targeted radius2 queue completed without a record"
+echo "targeted radius2 queue shard=${shard_index}/${shard_count} completed without a record"
