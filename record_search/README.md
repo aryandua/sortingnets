@@ -1209,6 +1209,23 @@ ahead of epoch 44 because it has the higher primary validation metric.
 dataset and checkpoint hashes, complete validation series, and source-model
 identity without committing the 813 MB checkpoint.
 
+Directly replaying that selected v5 checkpoint over all 23,682 feedback
+parents does not produce a size-70 sorter, but the 16 shards populate the
+full 32,768-state frontier and add 58 mirror-canonical `(2,2)` basins after
+exact subtraction. Exhaustive one-comparator completion contributes 6,667
+new, independently verified size-71 parents. The learned closed-loop
+aggregates therefore reach 1,360 basins and 154,819 verified parents.
+
+The 58-basin exact handoff retains 3,669 failure-mask-diverse first-edit
+pivots and closes 34,672,050 intended second edits. Its top-16 queues close
+another 128,886,208 intended candidates. Neither pass finds a sorter: the
+pivot winner and all 58 targeted winners independently agree under the
+bit-parallel and scalar verifiers at `(2,2)`. Cumulative learned-basin pivot
+and top-16 coverage reaches 1,551,822,300 and 3,022,159,360 intended
+candidates. The corresponding raw GPU counters are 69,344,100 and
+136,488,500 after mirrored pivot evaluations and per-template runner
+overhead.
+
 `run_q_policy_attention_feedback_queue_n17_a100.sh` serializes any number of
 `PARENT_CORPUS:RUN_LABEL` jobs. Each underlying runner is restart-safe and
 skips completed policy/cut artifacts, so long feedback curricula can resume
