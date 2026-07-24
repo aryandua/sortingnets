@@ -42,13 +42,16 @@ constexpr int kComparatorCount = kInputs * (kInputs - 1) / 2;
 // resulting target-length child.
 constexpr int kIdentityComparator = kComparatorCount;
 constexpr int kComparatorAlphabetSize = kComparatorCount + 1;
-constexpr int kThreads = kWords;
+// A block evaluates one network.  Up through n=16 there is one input word
+// per thread; for larger n each thread walks multiple independent words.
+// Keeping wire values in registers removes the old kInputs*kWords dynamic
+// shared-memory limit and makes n=17+ exact evaluation possible.
+constexpr int kThreads = kWords < 1024 ? kWords : 1024;
 constexpr int kWarps = (kThreads + 31) / 32;
 
 static_assert(kInputCount % 64 == 0,
               "the kernel requires a whole number of 64-bit words");
-static_assert(kThreads <= 1024,
-              "the kernel maps one input word to each thread");
+static_assert(kThreads <= 1024, "CUDA blocks support at most 1024 threads");
 
 using Candidate = std::array<std::uint8_t, kNetworkLength>;
 
@@ -169,7 +172,6 @@ __global__ void score_networks_kernel(const std::uint8_t* candidates,
   }
 
   const int thread = threadIdx.x;
-  extern __shared__ std::uint64_t wires[];
   __shared__ std::uint32_t warp_failures[kWarps];
   __shared__ std::uint32_t warp_inversions[kWarps];
   __shared__ std::uint32_t warp_bad_channels[kWarps];
@@ -178,84 +180,86 @@ __global__ void score_networks_kernel(const std::uint8_t* candidates,
   __shared__ std::uint64_t warp_bad_pairs_low[kWarps];
   __shared__ std::uint64_t warp_bad_pairs_high[kWarps];
 
-#pragma unroll
-  for (int wire = 0; wire < kInputs; ++wire) {
-#if SORTINGNET_INPUTS <= 15
-    wires[wire * kWords + thread] =
-        c_initial_wires[wire * kWords + thread];
-#else
-    wires[wire * kWords + thread] =
-        initial_wire_word(wire, thread);
-#endif
-  }
-
-  const std::uint8_t* network =
-      candidates + candidate_index * kNetworkLength;
-  // Each thread owns one 64-input word at every wire index. Comparator
-  // updates never communicate between threads, so a block-wide barrier
-  // between comparators is unnecessary. The first required barrier is the
-  // one below that combines per-warp reductions.
-#pragma unroll 1
-  for (int position = 0; position < kNetworkLength; ++position) {
-    const std::uint8_t comparator = network[position];
-    const int left = c_left[comparator];
-    const int right = c_right[comparator];
-    const std::uint64_t old_left = wires[left * kWords + thread];
-    const std::uint64_t old_right = wires[right * kWords + thread];
-    // This is the orientation used by sorting_network_env.py.
-    wires[left * kWords + thread] = old_left | old_right;
-    wires[right * kWords + thread] = old_left & old_right;
-  }
-
-  std::uint64_t failing_mask = 0;
+  std::uint32_t failures = 0;
   std::uint32_t inversion_events = 0;
   std::uint32_t bad_channels = 0;
+  std::uint64_t failure_hash = 0;
+  std::uint64_t behavior_hash = 0;
   std::uint64_t bad_pair_mask_low = 0;
   std::uint64_t bad_pair_mask_high = 0;
-  int comparator_id = 0;
+  const std::uint8_t* network =
+      candidates + candidate_index * kNetworkLength;
+
+  for (int word = thread; word < kWords; word += blockDim.x) {
+    std::uint64_t wires[kInputs];
 #pragma unroll
-  for (int left = 0; left < kInputs - 1; ++left) {
-    const std::uint64_t adjacent_bad =
-        (~wires[left * kWords + thread]) &
-        wires[(left + 1) * kWords + thread];
-    failing_mask |= adjacent_bad;
-    if (adjacent_bad != 0) {
-      bad_channels |= 1u << left;
+    for (int wire = 0; wire < kInputs; ++wire) {
+#if SORTINGNET_INPUTS <= 15
+      wires[wire] = c_initial_wires[wire * kWords + word];
+#else
+      wires[wire] = initial_wire_word(wire, word);
+#endif
     }
+
+    // Input words are independent.  A thread can therefore score several
+    // words serially without communicating until the final block reduction.
+#pragma unroll 1
+    for (int position = 0; position < kNetworkLength; ++position) {
+      const std::uint8_t comparator = network[position];
+      const int left = c_left[comparator];
+      const int right = c_right[comparator];
+      const std::uint64_t old_left = wires[left];
+      const std::uint64_t old_right = wires[right];
+      // This is the orientation used by sorting_network_env.py.
+      wires[left] = old_left | old_right;
+      wires[right] = old_left & old_right;
+    }
+
+    std::uint64_t failing_mask = 0;
+    int comparator_id = 0;
 #pragma unroll
-    for (int right = left + 1; right < kInputs; ++right) {
-      const std::uint64_t bad =
-          (~wires[left * kWords + thread]) &
-          wires[right * kWords + thread];
-      inversion_events += __popcll(bad);
-      if (bad != 0) {
-        if (comparator_id < 64) {
-          bad_pair_mask_low |= std::uint64_t{1} << comparator_id;
-        } else {
-          bad_pair_mask_high |=
-              std::uint64_t{1} << (comparator_id - 64);
-        }
+    for (int left = 0; left < kInputs - 1; ++left) {
+      const std::uint64_t adjacent_bad =
+          (~wires[left]) & wires[left + 1];
+      failing_mask |= adjacent_bad;
+      if (adjacent_bad != 0) {
+        bad_channels |= 1u << left;
       }
-      ++comparator_id;
+#pragma unroll
+      for (int right = left + 1; right < kInputs; ++right) {
+        const std::uint64_t bad = (~wires[left]) & wires[right];
+        inversion_events += __popcll(bad);
+        if (bad != 0) {
+          if (comparator_id < 64) {
+            bad_pair_mask_low |= std::uint64_t{1} << comparator_id;
+          } else {
+            bad_pair_mask_high |=
+                std::uint64_t{1} << (comparator_id - 64);
+          }
+        }
+        ++comparator_id;
+      }
     }
+
+    failures += __popcll(failing_mask);
+    if (failing_mask != 0) {
+      failure_hash ^=
+          mix64(failing_mask ^
+                (0x9e3779b97f4a7c15ULL *
+                 static_cast<std::uint64_t>(word + 1)));
+    }
+    std::uint64_t word_behavior_hash =
+        mix64(static_cast<std::uint64_t>(word + 1));
+#pragma unroll
+    for (int wire = 0; wire < kInputs; ++wire) {
+      word_behavior_hash = mix64(
+          word_behavior_hash ^ wires[wire] ^
+          (0xd6e8feb86659fd93ULL *
+           static_cast<std::uint64_t>(wire + 1)));
+    }
+    behavior_hash ^= word_behavior_hash;
   }
 
-  std::uint32_t failures = __popcll(failing_mask);
-  std::uint64_t failure_hash =
-      failing_mask == 0
-          ? 0
-          : mix64(failing_mask ^
-                  (0x9e3779b97f4a7c15ULL *
-                   static_cast<std::uint64_t>(thread + 1)));
-  std::uint64_t behavior_hash =
-      mix64(static_cast<std::uint64_t>(thread + 1));
-#pragma unroll
-  for (int wire = 0; wire < kInputs; ++wire) {
-    behavior_hash = mix64(
-        behavior_hash ^ wires[wire * kWords + thread] ^
-        (0xd6e8feb86659fd93ULL *
-         static_cast<std::uint64_t>(wire + 1)));
-  }
   const unsigned full_mask = 0xffffffffu;
 #pragma unroll
   for (int offset = 16; offset > 0; offset >>= 1) {
@@ -398,11 +402,6 @@ class GpuEvaluator {
 #endif
     CUDA_CHECK(cudaMemcpyToSymbol(c_left, g_left.data(), g_left.size()));
     CUDA_CHECK(cudaMemcpyToSymbol(c_right, g_right.data(), g_right.size()));
-    const int shared_bytes =
-        kInputs * kWords * sizeof(std::uint64_t);
-    CUDA_CHECK(cudaFuncSetAttribute(
-        score_networks_kernel,
-        cudaFuncAttributeMaxDynamicSharedMemorySize, shared_bytes));
     CUDA_CHECK(cudaMalloc(&device_candidates_,
                           capacity_ * sizeof(Candidate)));
     CUDA_CHECK(cudaMalloc(&device_scores_, capacity_ * sizeof(Score)));
@@ -432,8 +431,7 @@ class GpuEvaluator {
                           candidates.size() * sizeof(Candidate),
                           cudaMemcpyHostToDevice));
     CUDA_CHECK(cudaEventRecord(start_));
-    score_networks_kernel<<<static_cast<unsigned>(candidates.size()), kThreads,
-                            kInputs * kWords * sizeof(std::uint64_t)>>>(
+    score_networks_kernel<<<static_cast<unsigned>(candidates.size()), kThreads>>>(
         device_candidates_, device_scores_, candidates.size());
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaEventRecord(finish_));

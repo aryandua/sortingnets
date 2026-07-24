@@ -12,6 +12,7 @@ Both compiled targets would improve published size bounds:
 | `gpu_search_n13` | 13 inputs, 44 comparators | 44...45 | published size-45 network |
 | `gpu_search_n15` | 15 inputs, 55 comparators | 53...56 | published size-56 network |
 | `gpu_search_n16` | 16 inputs, 59 comparators | 57...60 | published size-60 network |
+| `gpu_search_n17` | 17 inputs, 70 comparators | 63...71 | published size-71 network |
 
 A valid n=13 result would meet the lower bound; a valid n=14 result would lower
 its upper bound. The n=15 target provides another independent opportunity to
@@ -658,3 +659,7 @@ and sensitivity-ranked UNSAT searches are in `sat_results/`; each report
 includes the canonical SHA-256 of its candidate and the exact mutable
 interval, change bound, iteration count, and accumulated counterexample
 count.
+The n=17 target uses a register-resident, multiword-per-thread evaluator:
+each 1024-thread block covers all 131,072 binary inputs without exceeding
+CUDA's per-block shared-memory limit. `gpu_parent_walk_n17` evaluates valid
+size-71 parents and their record-length deletions with the same exact kernel.
