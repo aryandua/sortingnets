@@ -779,6 +779,12 @@ the exact replacement rankings for those eight basins with learned
 comparator values. Its 12-position, 16-action pools exactly cover 5,125,536
 triple-action combinations without a record; all eight GPU bests remain
 `(2,2)` under independent scalar verification.
+The same attention-v2 policy covers another 90,792,093 exact triple-action
+combinations over the preceding 160 learned basins. Those batches are also
+negative, bringing learned Q-guided radius-three coverage to 95,917,629
+combinations across all 168 basins. `run_q_guided_radius3_queue.sh` partitions
+templates deterministically by shard index, allowing four GPU processes to
+overlap per-template setup while preserving disjoint exact neighborhoods.
 
 `run_n17_exact_repair_wave.sh` serializes the two complementary exact repair
 passes for one learned corpus. It temporarily pauses active Q-policy samplers

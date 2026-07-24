@@ -1,0 +1,34 @@
+candidate=0 score=(2,2) positions=1,3,9,15,20,38,45,49,53,58,63,65 combinations=723840
+candidate=1 score=(2,2) positions=6,7,10,20,22,53,58,59,60,61,62,63 combinations=765250
+candidate=2 score=(2,2) positions=5,10,14,18,31,39,43,50,61,62,65,67 combinations=581025
+templates=3 output=/workspace/sortingnets-record-search/record_search/candidates/n17_q_suffix_dqn_deep_episode3100_accumulated_novel_best2_attention_v2_q_radius3_p12a16.json manifest=/workspace/sortingnets-record-search/record_search/candidates/n17_q_suffix_dqn_deep_episode3100_accumulated_novel_best2_attention_v2_q_radius3_p12a16.manifest.json
+make: Entering directory '/workspace/sortingnets-record-search/record_search'
+make: 'gpu_search_n17' is up to date.
+make: Leaving directory '/workspace/sortingnets-record-search/record_search'
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=430268644
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[5,10,14,18,31,39,43,50,61,62,65,67] evaluated=581025 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=235028 candidates/s
+Q-guided radius3 queue shard=2/3 completed without a record
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=430268642
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,3,9,15,20,38,45,49,53,58,63,65] evaluated=723840 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=237127 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=430268643
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[6,7,10,20,22,53,58,59,60,61,62,63] evaluated=765250 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=249312 candidates/s
+Q-guided radius3 queue shard=0/3 completed without a record
+Q-guided radius3 queue shard=1/3 completed without a record

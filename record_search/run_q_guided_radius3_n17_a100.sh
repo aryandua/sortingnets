@@ -7,9 +7,14 @@ run_tag="${3:?run tag is required}"
 checkpoint="${4:?Q checkpoint path relative to repository is required}"
 seed_base="${5:?seed base is required}"
 source_count="${6:-}"
+shards="${7:-4}"
 if [[ "${source_corpus}" == */* || "${template_corpus}" == */* ||
       "${run_tag}" == */* || "${checkpoint}" == /* ]]; then
   echo "corpus/tag arguments must be filenames and checkpoint must be relative" >&2
+  exit 2
+fi
+if [[ ! "${shards}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "shard count must be positive" >&2
   exit 2
 fi
 
@@ -43,8 +48,9 @@ if [[ ! -s "${template_path}" ]]; then
 fi
 
 make -C record_search gpu_search_n17
-exec bash record_search/run_q_guided_radius3_queue.sh \
+exec bash record_search/run_q_guided_radius3_shards.sh \
   gpu_search_n17 \
   "${template_corpus}" \
   "${run_tag}" \
-  "${seed_base}"
+  "${seed_base}" \
+  "${shards}"
