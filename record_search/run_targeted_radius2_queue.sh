@@ -51,11 +51,21 @@ for entry in "${jobs[@]}"; do
     --radius2-positions "${positions}" \
     --seed "$((seed_base + index))"
   if [[ -s "${output}/best_candidate.json" ]] &&
-      python3 verifier.py "${output}/best_candidate.json" \
+      python3 - "${output}/best_candidate.json" <<'PY'
+import json
+import sys
+
+raise SystemExit(0 if json.load(open(sys.argv[1]))["valid"] else 1)
+PY
+  then
+    if python3 verifier.py "${output}/best_candidate.json" \
         --n 17 --expect-length 70 --scalar |
         grep -q "valid=True"; then
-    echo "TARGETED RADIUS2 RECORD CANDIDATE FOUND template=${index}"
-    exit 10
+      echo "TARGETED RADIUS2 RECORD CANDIDATE FOUND template=${index}"
+      exit 10
+    fi
+    echo "GPU/scalar disagreement on targeted radius2 candidate" >&2
+    exit 3
   fi
 done
 
