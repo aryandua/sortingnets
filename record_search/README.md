@@ -995,6 +995,24 @@ independently rescore to `(2,2)`. Their compact summaries retain 185,777,700
 and 183,098,436 raw evaluations respectively; as above, the additional
 source baselines and evolutionary batches are excluded from exact coverage.
 
+Attention-v4 warm-starts v3 on the newest 11,251 verified parents. Exact
+suffix replay produces 877,578 transitions and deduplicates them to 19,640
+reachable-state sets. A deterministic 5% state-level holdout raises
+acceptable-action accuracy from the v3 baseline of 43.58% to 59.78%; epoch
+36 wins the equal-accuracy tie with epoch 35 on lower validation loss.
+`summarize_q_policy_training.py` preserves the split, all validation metrics,
+and SHA-256 identities for the source/selected checkpoints and training
+dataset without committing the 813 MB model.
+
+The selected v4 checkpoint defines 174,236,832 radius-five replacements.
+Exact three-policy inclusion-exclusion in
+`compare_q_guided_policies.py` shows that 84,963,184 are new relative to the
+entire v2/v3 union, raising the three-policy radius-five coverage to
+340,674,122 source-indexed combinations. Its four-shard queue is negative;
+all 100 winners independently rescore to `(2,2)`. The compact summary retains
+187,344,132 raw evaluations, including the same baseline/evolution overhead
+excluded from exact coverage above.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position

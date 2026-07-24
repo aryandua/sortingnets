@@ -1,0 +1,15 @@
+{
+  "checkpoint": "record_search/n17_q_policy_attention_v4/model/best_validation.pt",
+  "checkpoint_sha256": "fdd56f6b223b06bcfef71549e590c132f8348e52a494503cbba3a192459778e3",
+  "checkpoint_epoch": 36,
+  "source": "record_search/candidates/n17_q_policy_post703_attention_v2_v3_new_novel_best2_internal_top16.json",
+  "source_sha256": "a890c4ab1ef64f415ef1ae8b2ee4463d80f9b532d31c862d0bb331d4f2b2db9e",
+  "templates": 100,
+  "search_radius": 5,
+  "positions_per_template": 10,
+  "exact_positions_per_template": 5,
+  "actions_per_position": 6,
+  "exact_actions_per_position": 3,
+  "minimum_q_position": 32,
+  "output": "record_search/candidates/n17_q_policy_post703_attention_v2_v3_new_novel_best2_attention_v4_q_radius5_p10a6.json"
+}
