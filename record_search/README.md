@@ -1277,7 +1277,10 @@ creating meaningless repair jobs.
 Other short exact GPU commands can be isolated from the live policy and DQN
 processes with `run_with_paused_learners.sh COMMAND [ARG ...]`. The wrapper
 records only learners that were active, stops them for the child command, and
-resumes that exact set through an exit trap.
+resumes that exact set through an exit trap. It and
+`run_n17_exact_repair_wave.sh` share an exclusive A100 lock, allowing CPU
+harvest/ranking and a queued deep GPU neighborhood to overlap safely while
+serializing the exact GPU phases themselves.
 
 `run_q_suffix_dqn_deep_n17_a100.sh` complements those offline policies with
 an online Double-DQN curriculum restricted to prefix cuts 64 through 69. It

@@ -12,7 +12,10 @@ search_dir="${repo_dir}/record_search"
 record_pattern='RECORD CANDIDATE FOUND|Q-POLICY RECORD CANDIDATE FOUND|TARGETED RADIUS2 RECORD|PIVOTED RADIUS2 RECORD|Q-GUIDED RADIUS[3456] RECORD'
 
 if [[ -n "${wait_pid}" ]]; then
-  while kill -0 "${wait_pid}" 2>/dev/null; do
+  while kill -0 "${wait_pid}" 2>/dev/null &&
+      ps -eo args= |
+        grep -F "q_policy_search.py sample" |
+        grep -Fq "n17_q_policy_attention_v5_v4_ensemble_post1059"; do
     sleep 30
   done
 fi

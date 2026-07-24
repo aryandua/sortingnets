@@ -28,4 +28,10 @@ resume_learners() {
 }
 trap resume_learners EXIT
 
+if [[ "${SORTINGNETS_GPU_LOCK_HELD:-0}" != 1 ]]; then
+  exec 9> /tmp/sortingnets_a100_exclusive.lock
+  flock -x 9
+  export SORTINGNETS_GPU_LOCK_HELD=1
+fi
+
 "$@"

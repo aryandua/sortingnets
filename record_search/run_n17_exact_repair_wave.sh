@@ -43,6 +43,12 @@ resume_learned_searches() {
 }
 trap resume_learned_searches EXIT
 
+if [[ "${SORTINGNETS_GPU_LOCK_HELD:-0}" != 1 ]]; then
+  exec 9> /tmp/sortingnets_a100_exclusive.lock
+  flock -x 9
+  export SORTINGNETS_GPU_LOCK_HELD=1
+fi
+
 cd "${search_dir}" || exit 1
 
 ./run_radius2_pivot_search.sh \
