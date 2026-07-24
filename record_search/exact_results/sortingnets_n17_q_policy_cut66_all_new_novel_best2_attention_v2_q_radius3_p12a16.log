@@ -1,0 +1,521 @@
+candidate=0 score=(2,2) positions=0,1,11,14,28,44,46,56,61,64,65,66 combinations=569486
+candidate=1 score=(2,2) positions=0,1,11,12,28,38,46,57,62,63,65,66 combinations=549628
+candidate=2 score=(2,2) positions=0,1,4,11,18,46,55,56,61,62,65,66 combinations=602423
+candidate=3 score=(2,2) positions=0,1,11,14,26,45,48,53,61,63,65,66 combinations=559347
+candidate=4 score=(2,2) positions=0,1,11,17,26,45,58,61,63,64,65,66 combinations=478092
+candidate=5 score=(2,2) positions=0,1,7,12,26,34,48,61,62,64,65,66 combinations=516964
+candidate=6 score=(2,2) positions=0,1,11,15,28,39,47,61,62,64,65,66 combinations=507246
+candidate=7 score=(2,2) positions=0,1,11,12,27,32,46,51,55,62,65,66 combinations=602423
+candidate=8 score=(2,2) positions=0,1,11,12,27,40,44,46,57,61,65,66 combinations=624381
+candidate=9 score=(2,2) positions=0,1,11,15,29,34,45,62,63,65,66,67 combinations=422225
+candidate=10 score=(2,2) positions=0,1,9,12,13,28,38,56,57,62,63,65 combinations=662730
+candidate=11 score=(2,2) positions=0,9,10,13,26,34,36,51,62,65,66,67 combinations=475715
+candidate=12 score=(2,2) positions=0,6,9,12,28,32,40,52,53,61,65,66 combinations=624381
+candidate=13 score=(2,2) positions=0,8,10,12,28,39,52,53,56,62,65,66 combinations=602423
+candidate=14 score=(2,2) positions=0,2,12,16,28,34,37,46,50,62,65,66 combinations=602423
+candidate=15 score=(2,2) positions=0,8,9,23,35,42,51,59,62,64,65,66 combinations=507246
+candidate=16 score=(2,2) positions=0,1,9,10,31,36,52,54,60,64,65,66 combinations=536400
+candidate=17 score=(2,2) positions=0,1,8,9,24,32,44,51,52,61,65,66 combinations=624381
+candidate=18 score=(2,2) positions=0,1,9,10,33,34,46,52,59,61,65,66 combinations=635360
+candidate=19 score=(2,2) positions=0,3,9,10,27,47,51,52,61,64,65,66 combinations=536400
+candidate=20 score=(2,2) positions=0,1,10,19,24,32,36,52,57,62,63,65 combinations=650700
+candidate=21 score=(2,2) positions=0,1,8,17,26,37,51,55,59,62,64,65 combinations=626640
+candidate=22 score=(2,2) positions=0,1,9,10,27,35,36,51,52,61,65,66 combinations=624381
+candidate=23 score=(2,2) positions=0,1,7,10,28,34,35,51,54,62,64,65 combinations=626640
+candidate=24 score=(2,2) positions=0,3,9,12,27,37,52,55,62,64,65,66 combinations=507246
+candidate=25 score=(2,2) positions=0,4,8,10,27,36,48,52,54,55,62,65 combinations=736480
+candidate=26 score=(2,2) positions=0,4,8,9,27,32,42,61,63,64,65,66 combinations=469160
+candidate=27 score=(2,2) positions=4,6,26,28,40,46,54,63,65,66,67,68 combinations=328908
+candidate=28 score=(2,2) positions=2,4,9,15,20,45,49,53,58,65,66,67 combinations=503612
+candidate=29 score=(2,2) positions=1,3,11,25,43,50,62,64,65,66,67,68 combinations=301500
+candidate=30 score=(2,2) positions=1,5,18,26,37,51,61,63,65,66,67,68 combinations=322081
+candidate=31 score=(2,2) positions=1,2,10,12,26,36,54,60,65,66,67,68 combinations=382725
+candidate=32 score=(2,2) positions=1,6,9,18,20,52,54,56,63,65,66,68 combinations=428112
+candidate=33 score=(2,2) positions=1,6,12,26,39,52,55,63,65,66,67,68 combinations=328908
+candidate=34 score=(2,2) positions=1,7,10,19,21,36,52,63,65,66,67,68 combinations=328908
+candidate=35 score=(2,2) positions=1,2,4,10,29,47,57,64,65,66,67,68 combinations=336915
+candidate=36 score=(2,2) positions=1,3,9,15,21,49,50,53,58,65,66,68 combinations=492633
+candidate=37 score=(2,2) positions=1,3,11,13,26,48,60,63,65,66,67,68 combinations=336915
+candidate=38 score=(2,2) positions=1,2,10,27,39,46,63,64,65,66,67,68 combinations=281355
+candidate=39 score=(2,2) positions=1,3,12,16,28,36,46,63,65,66,67,68 combinations=328908
+candidate=40 score=(2,2) positions=0,1,9,11,13,34,36,51,55,62,64,65 combinations=626640
+candidate=41 score=(2,2) positions=0,1,10,13,26,36,51,54,56,61,65,66 combinations=624381
+candidate=42 score=(2,2) positions=0,1,4,9,26,32,33,40,53,63,65,66 combinations=569486
+candidate=43 score=(2,2) positions=0,1,7,16,28,34,40,47,62,64,65,66 combinations=507246
+candidate=44 score=(2,2) positions=0,2,4,8,11,15,34,39,42,57,64,66 combinations=685440
+candidate=45 score=(2,2) positions=0,1,8,14,26,34,36,52,55,56,64,65 combinations=660480
+candidate=46 score=(2,2) positions=0,1,5,10,21,43,45,51,54,55,65,66 combinations=647680
+candidate=47 score=(2,2) positions=0,1,9,10,11,34,37,51,52,55,63,65 combinations=698560
+candidate=48 score=(2,2) positions=5,8,10,20,22,40,53,58,59,60,61,63 combinations=804160
+candidate=49 score=(2,2) positions=6,7,10,21,22,52,58,59,60,61,62,63 combinations=765250
+candidate=50 score=(2,2) positions=0,5,10,12,19,41,43,48,53,62,64,65 combinations=626640
+candidate=51 score=(2,2) positions=0,6,11,13,25,36,54,60,64,65,67,68 combinations=400632
+candidate=52 score=(2,2) positions=1,2,3,13,23,49,52,63,65,66,67,68 combinations=336915
+candidate=53 score=(2,2) positions=1,3,13,17,26,45,63,64,65,66,67,68 combinations=274292
+candidate=54 score=(2,2) positions=1,3,9,10,26,35,46,53,61,64,65,66 combinations=548508
+candidate=55 score=(2,2) positions=1,4,11,14,27,35,46,61,62,65,67,68 combinations=454893
+candidate=56 score=(2,2) positions=1,2,9,13,26,36,51,54,65,66,67,68 combinations=391476
+templates=57 output=/workspace/sortingnets-record-search/record_search/candidates/n17_q_policy_cut66_all_new_novel_best2_attention_v2_q_radius3_p12a16.json manifest=/workspace/sortingnets-record-search/record_search/candidates/n17_q_policy_cut66_all_new_novel_best2_attention_v2_q_radius3_p12a16.manifest.json
+make: Entering directory '/workspace/sortingnets-record-search/record_search'
+make: 'gpu_search_n17' is up to date.
+make: Leaving directory '/workspace/sortingnets-record-search/record_search'
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268642
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,11,14,28,44,46,56,61,64,65,66] evaluated=569486 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=163735 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268645
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,11,14,26,45,48,53,61,63,65,66] evaluated=559347 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=154429 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268643
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,11,12,28,38,46,57,62,63,65,66] evaluated=549628 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=148053 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268644
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,4,11,18,46,55,56,61,62,65,66] evaluated=602423 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=156328 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268646
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,11,17,26,45,58,61,63,64,65,66] evaluated=478092 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=210642 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268649
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,11,12,27,32,46,51,55,62,65,66] evaluated=602423 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=205370 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268647
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,7,12,26,34,48,61,62,64,65,66] evaluated=516964 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=178653 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268648
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,11,15,28,39,47,61,62,64,65,66] evaluated=507246 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=182612 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268650
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,11,12,27,40,44,46,57,61,65,66] evaluated=624381 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=458996 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268651
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,11,15,29,34,45,62,63,65,66,67] evaluated=422225 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=193026 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268653
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,9,10,13,26,34,36,51,62,65,66,67] evaluated=475715 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=199174 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268652
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,9,12,13,28,38,56,57,62,63,65] evaluated=662730 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=217662 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268654
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,6,9,12,28,32,40,52,53,61,65,66] evaluated=624381 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=228489 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268655
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,8,10,12,28,39,52,53,56,62,65,66] evaluated=602423 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=311479 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268657
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,8,9,23,35,42,51,59,62,64,65,66] evaluated=507246 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=265984 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268658
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,9,10,31,36,52,54,60,64,65,66] evaluated=536400 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=229087 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268656
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,2,12,16,28,34,37,46,50,62,65,66] evaluated=602423 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=244779 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268659
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,8,9,24,32,44,51,52,61,65,66] evaluated=624381 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=250249 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268661
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,3,9,10,27,47,51,52,61,64,65,66] evaluated=536400 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=266986 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268662
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,10,19,24,32,36,52,57,62,63,65] evaluated=650700 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=259309 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268660
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,9,10,33,34,46,52,59,61,65,66] evaluated=635360 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=226557 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268663
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,8,17,26,37,51,55,59,62,64,65] evaluated=626640 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=270596 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268665
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,7,10,28,34,35,51,54,62,64,65] evaluated=626640 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=244003 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268666
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,3,9,12,27,37,52,55,62,64,65,66] evaluated=507246 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=286058 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268664
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,9,10,27,35,36,51,52,61,65,66] evaluated=624381 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=270288 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268669
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[4,6,26,28,40,46,54,63,65,66,67,68] evaluated=328908 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=238659 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268667
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,4,8,10,27,36,48,52,54,55,62,65] evaluated=736480 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=271756 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268670
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[2,4,9,15,20,45,49,53,58,65,66,67] evaluated=503612 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=287616 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268668
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,4,8,9,27,32,42,61,63,64,65,66] evaluated=469160 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=315611 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268673
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,2,10,12,26,36,54,60,65,66,67,68] evaluated=382725 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=362490 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268671
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,3,11,25,43,50,62,64,65,66,67,68] evaluated=301500 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=326082 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268674
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,6,9,18,20,52,54,56,63,65,66,68] evaluated=428112 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=334537 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268672
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,5,18,26,37,51,61,63,65,66,67,68] evaluated=322081 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=313636 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268677
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,2,4,10,29,47,57,64,65,66,67,68] evaluated=336915 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=311967 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268675
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,6,12,26,39,52,55,63,65,66,67,68] evaluated=328908 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=407078 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268678
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,3,9,15,21,49,50,53,58,65,66,68] evaluated=492633 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=417215 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268676
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,7,10,19,21,36,52,63,65,66,67,68] evaluated=328908 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=320972 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268681
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,3,12,16,28,36,46,63,65,66,67,68] evaluated=328908 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=302846 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268679
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,3,11,13,26,48,60,63,65,66,67,68] evaluated=336915 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=317546 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268682
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,9,11,13,34,36,51,55,62,64,65] evaluated=626640 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=331038 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268680
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,2,10,27,39,46,63,64,65,66,67,68] evaluated=281355 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=278354 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268685
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,7,16,28,34,40,47,62,64,65,66] evaluated=507246 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=272532 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268683
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,10,13,26,36,51,54,56,61,65,66] evaluated=624381 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=270417 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268686
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,2,4,8,11,15,34,39,42,57,64,66] evaluated=685440 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=282695 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268684
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,4,9,26,32,33,40,53,63,65,66] evaluated=569486 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=246296 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268689
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,9,10,11,34,37,51,52,55,63,65] evaluated=698560 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=243335 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268687
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,8,14,26,34,36,52,55,56,64,65] evaluated=660480 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=266198 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268690
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[5,8,10,20,22,40,53,58,59,60,61,63] evaluated=804160 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=261156 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268688
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,1,5,10,21,43,45,51,54,55,65,66] evaluated=647680 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=268805 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268693
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,6,11,13,25,36,54,60,64,65,67,68] evaluated=400632 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=232520 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268691
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[6,7,10,21,22,52,58,59,60,61,62,63] evaluated=765250 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=290946 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268694
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,2,3,13,23,49,52,63,65,66,67,68] evaluated=336915 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=310124 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268697
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,4,11,14,27,35,46,61,62,65,67,68] evaluated=454893 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=215986 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268692
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[0,5,10,12,19,41,43,48,53,62,64,65] evaluated=626640 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=244707 candidates/s
+Q-guided radius3 queue shard=3/4 completed without a record
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268695
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,3,13,17,26,45,63,64,65,66,67,68] evaluated=274292 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=214173 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268698
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,2,9,13,26,36,51,54,65,66,67,68] evaluated=391476 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=247467 candidates/s
+Q-guided radius3 queue shard=1/4 completed without a record
+Q-guided radius3 queue shard=0/4 completed without a record
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=461268696
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window complete generation=0 positions=[1,3,9,10,26,35,46,53,61,64,65,66] evaluated=548508 start=(2,2) best=(2,2) q-guided-actions
+checkpoint generation=1 stagnation=1 rate=508570 candidates/s
+Q-guided radius3 queue shard=2/4 completed without a record

@@ -805,6 +805,22 @@ Q-guided radius-three coverage to 126,529,040 combinations across 216
 basins. These are bounded local neighborhoods, not a global size-70 lower
 bound.
 
+Moving the learned deletion boundary from cut 68 to cut 66 adds another 57
+mirror-novel exact basins: 36 from rich-v2, nine from attention-v1, and 12
+from the mean-pooled RL-feedback policy after sequential set subtraction.
+The consolidated learned corpus now contains 273 distinct `(2,2)` genotypes.
+Their exhaustive insertions contribute 6,605 verified size-71 networks,
+raising the scalar-verified parent manifold to 30,764.
+
+The cut-66 pivot shell evaluates 68,947,200 mirrored second replacements and
+the complementary top-16 queue evaluates 134,135,250 candidates. Both are
+negative, with all 57 per-template GPU bests independently scalar-rescored as
+`(2,2)`. Cumulative learned-basin pivot and top-16 coverage consequently
+reaches 579,436,200 and 642,437,250 candidates. Attention-v2 Q pools add
+37,276,241 exact radius-three combinations over the same basins, also
+negative, bringing cumulative learned Q-guided radius-three coverage to
+163,805,281 combinations across all 273 basins.
+
 `summarize_exact_queue.py` turns any completed per-template GPU queue into a
 compact run summary and a deduplicated best-candidate corpus. It checks every
 reported GPU score with both the bit-parallel and structurally independent
