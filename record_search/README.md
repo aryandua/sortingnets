@@ -1077,6 +1077,21 @@ independently rescore to `(2,2)`, and cumulative pivot and top-16 coverage
 rises to 1,313,446,050 and 2,139,955,488 intended candidates. The raw GPU
 counters are 60,480,000 and 117,662,500 respectively.
 
+Replaying both policies over the 6,889 rich-v3 cut-64 parents produces the
+largest serialized feedback delta so far. Attention-v2 and attention-v3 each
+add 48 mutually exclusive, mirror-canonical `(2,2)` basins under sequential
+subtraction. Their 5,589 and 5,598 independently verified completions are all
+new, raising the closed-loop corpus to 1,059 basins and 120,408 valid size-71
+parents.
+
+The 96-basin exact repair retains 6,064 diverse pivots and closes 57,304,800
+intended second edits. Its top-16 queues close another 213,328,896 intended
+candidates. Neither pass finds a sorter, and the pivot winner plus all 96
+targeted winners independently rescore to `(2,2)`. Cumulative learned-basin
+pivot and top-16 coverage therefore reaches 1,370,750,850 and 2,353,284,384
+intended candidates. The corresponding raw GPU counters are 114,609,600 and
+225,912,000.
+
 Top-16 coverage uses the GPU's `local_evaluated` neighborhood count, not the
 larger queue-status total. For each basin it comprises 360 swaps and
 relocations, 34,816 delete/insert repairs, and 2,187,000 two-position
