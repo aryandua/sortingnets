@@ -1,0 +1,11 @@
+{
+  "phase": "contraction-complete",
+  "generation": 0,
+  "candidates_evaluated": 654796800,
+  "elapsed_seconds": 2232.286,
+  "gpu_kernel_seconds": 428.244,
+  "end_to_end_candidates_per_second": 293330.179,
+  "best_failing_input_count": 44,
+  "best_inversion_events": 68,
+  "best_bad_channel_mask": 2
+}
