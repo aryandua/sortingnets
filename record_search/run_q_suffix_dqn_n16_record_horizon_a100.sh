@@ -20,6 +20,7 @@ exec stdbuf -oL -eL .venv-rl/bin/python \
   --parent-length 60 \
   --record-length 59 \
   --episodes 12000 \
+  --curriculum-episodes 4000 \
   --prefix-min 32 \
   --prefix-max 58 \
   --prefix-perturb-probability 0.65 \

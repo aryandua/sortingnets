@@ -334,6 +334,15 @@ def main() -> int:
     parser.add_argument("--parent-length", type=int, required=True)
     parser.add_argument("--record-length", type=int, required=True)
     parser.add_argument("--episodes", type=int, default=10_000)
+    parser.add_argument(
+        "--curriculum-episodes",
+        type=int,
+        default=0,
+        help=(
+            "episodes over which the prefix floor descends; zero uses the "
+            "full run length"
+        ),
+    )
     parser.add_argument("--prefix-min", type=int, default=40)
     parser.add_argument("--prefix-max", type=int, default=54)
     parser.add_argument("--prefix-perturb-probability", type=float, default=0.25)
@@ -448,6 +457,8 @@ def main() -> int:
         raise SystemExit("prefix-deletions must be nonnegative")
     if args.parent_commutations < 0:
         raise SystemExit("parent-commutations must be nonnegative")
+    if args.curriculum_episodes < 0:
+        raise SystemExit("curriculum-episodes must be nonnegative")
 
     device = torch.device(args.device)
     online, source_metadata = load_model(args.checkpoint, device)
@@ -699,11 +710,21 @@ def main() -> int:
 
     for episode in range(starting_episode, args.episodes):
         progress = episode / max(1, args.episodes - 1)
+        curriculum_duration = (
+            args.curriculum_episodes
+            if args.curriculum_episodes
+            else args.episodes
+        )
+        curriculum_progress = min(
+            1.0,
+            episode / max(1, curriculum_duration - 1),
+        )
         curriculum_min = max(
             args.prefix_min,
             args.prefix_max
             - int(
-                progress * (args.prefix_max - args.prefix_min)
+                curriculum_progress
+                * (args.prefix_max - args.prefix_min)
             ),
         )
         parent = parents[int(rng.integers(len(parents)))]
