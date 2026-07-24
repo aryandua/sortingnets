@@ -1375,6 +1375,20 @@ harvest and exact radius-two wave. Each GPU phase uses the shared learner
 pause and A100 lock, and an existing record marker prevents queued work from
 continuing after a success.
 
+`q_policy_search.py sample` also supports scale-robust heterogeneous
+ensembles. `--ensemble-normalization zscore` normalizes each checkpoint over
+the available actions for the current state before averaging, so a
+Bellman-trained DQN cannot dominate an imitation checkpoint merely because
+its numerical Q scale is wider. A nonnegative
+`--ensemble-disagreement-weight` adds an optimistic cross-policy standard
+deviation bonus. The queued
+`run_n17_attention_dqn_ensemble_multicut_campaign.sh` combines attention-v5,
+attention-v4, and the final online DQN, widens the beam to 128 by 12 actions,
+and varies that exploration bonus across cuts 67 through 64. Its verified
+parent corpus joins the ensemble replay delta with the episode-2,000,
+episode-6,000, and final DQN feedback deltas before the usual deduplicated
+frontier harvest and exact repair boundary.
+
 The fixed-horizon guard also corrects an inherited archival bug: unsuccessful
 one-deletion probes from a length-70 rollout are length 69 and no longer enter
 the size-70 frontier. Auditing the older deep-DQN artifact found and removed

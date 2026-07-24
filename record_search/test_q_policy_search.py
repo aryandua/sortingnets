@@ -15,6 +15,7 @@ import torch
 from q_policy_search import (
     SetQNetwork,
     apply_comparator,
+    combine_policy_values,
     comparator_table,
     evaluate_policy,
     verified_parent_networks,
@@ -94,6 +95,35 @@ class SetQNetworkTest(unittest.TestCase):
             for seed in range(20)
         }
         self.assertEqual(explored, {1, 2})
+
+    def test_zscore_ensemble_is_robust_to_member_scale(self) -> None:
+        values = torch.tensor(
+            [
+                [[100.0, 0.0, 0.0]],
+                [[0.0, 1.0, 0.0]],
+            ]
+        )
+        raw = combine_policy_values(values)
+        normalized = combine_policy_values(values, "zscore")
+        self.assertGreater(raw[0, 0], raw[0, 1])
+        torch.testing.assert_close(
+            normalized[0, 0], normalized[0, 1]
+        )
+        self.assertGreater(normalized[0, 0], normalized[0, 2])
+
+    def test_ensemble_disagreement_adds_optimistic_bonus(self) -> None:
+        values = torch.tensor(
+            [
+                [[2.0, 0.0]],
+                [[0.0, 0.0]],
+            ]
+        )
+        combined = combine_policy_values(
+            values, disagreement_weight=0.5
+        )
+        torch.testing.assert_close(
+            combined, torch.tensor([[1.5, 0.0]])
+        )
 
     def test_policy_validation_metrics_cover_held_out_indices(self) -> None:
         model = SetQNetwork(4, 16, [24], pooling="attention")

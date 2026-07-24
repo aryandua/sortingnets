@@ -1035,10 +1035,48 @@ def load_model(
 
 
 @torch.no_grad()
+def combine_policy_values(
+    member_values: torch.Tensor,
+    normalization: str = "none",
+    disagreement_weight: float = 0.0,
+) -> torch.Tensor:
+    """Combine model Q-values without letting checkpoint scale dominate.
+
+    ``member_values`` has shape ``(models, ..., actions)``.  Per-state
+    z-score normalization is useful when an imitation-policy checkpoint and
+    an online-DQN checkpoint have learned different affine Q scales.  The
+    optional population standard deviation is an optimistic ensemble bonus
+    that exposes actions on which independently trained policies disagree.
+    """
+
+    if member_values.ndim < 2 or member_values.shape[0] < 1:
+        raise ValueError("member Q-values must include models and actions")
+    values = member_values.float()
+    if normalization == "zscore":
+        means = values.mean(dim=-1, keepdim=True)
+        scales = values.std(
+            dim=-1, correction=0, keepdim=True
+        ).clamp_min_(1e-6)
+        values = (values - means) / scales
+    elif normalization != "none":
+        raise ValueError(
+            f"unsupported ensemble normalization: {normalization}"
+        )
+    combined = values.mean(dim=0)
+    if disagreement_weight and values.shape[0] > 1:
+        combined = combined + disagreement_weight * values.std(
+            dim=0, correction=0
+        )
+    return combined
+
+
+@torch.no_grad()
 def policy_values(
     models: Sequence[SetQNetwork],
     state: np.ndarray,
     device: torch.device,
+    ensemble_normalization: str = "none",
+    ensemble_disagreement_weight: float = 0.0,
 ) -> np.ndarray:
     tokens = torch.as_tensor(
         state.astype(np.int64, copy=False),
@@ -1051,9 +1089,13 @@ def policy_values(
         dtype=torch.bfloat16,
         enabled=device.type == "cuda",
     ):
-        values = torch.stack(
-            [model(tokens, offsets)[0] for model in models]
-        ).mean(dim=0)
+        values = combine_policy_values(
+            torch.stack(
+                [model(tokens, offsets)[0] for model in models]
+            ),
+            ensemble_normalization,
+            ensemble_disagreement_weight,
+        )
     return values.float().cpu().numpy()
 
 
@@ -1062,6 +1104,8 @@ def batch_policy_values(
     models: Sequence[SetQNetwork],
     states: Sequence[np.ndarray],
     device: torch.device,
+    ensemble_normalization: str = "none",
+    ensemble_disagreement_weight: float = 0.0,
 ) -> np.ndarray:
     lengths = np.asarray([len(state) for state in states], dtype=np.int64)
     offsets = np.zeros(len(states), dtype=np.int64)
@@ -1079,12 +1123,16 @@ def batch_policy_values(
         dtype=torch.bfloat16,
         enabled=device.type == "cuda",
     ):
-        values = torch.stack(
-            [
-                model(token_tensor, offset_tensor)
-                for model in models
-            ]
-        ).mean(dim=0)
+        values = combine_policy_values(
+            torch.stack(
+                [
+                    model(token_tensor, offset_tensor)
+                    for model in models
+                ]
+            ),
+            ensemble_normalization,
+            ensemble_disagreement_weight,
+        )
     return values.float().cpu().numpy()
 
 
@@ -1205,6 +1253,8 @@ def beam_complete(
     capture_count: int = 0,
     stop_at_capture: bool = False,
     score_mode: str = "cumulative-advantage",
+    ensemble_normalization: str = "none",
+    ensemble_disagreement_weight: float = 0.0,
 ) -> tuple[Network, np.ndarray, list[Network]]:
     state = initial_state
     effective_prefix = []
@@ -1217,7 +1267,11 @@ def beam_complete(
     captured: list[Network] = []
     while beam and len(beam[0][1]) < max_steps:
         values_batch = batch_policy_values(
-            models, [item[2] for item in beam], device
+            models,
+            [item[2] for item in beam],
+            device,
+            ensemble_normalization,
+            ensemble_disagreement_weight,
         )
         expanded = {}
         completed = []
@@ -1295,16 +1349,21 @@ def sample_policy(args: argparse.Namespace) -> int:
             member.n != model.n
             or member.embed_dim != model.embed_dim
             or member.hidden_dims != model.hidden_dims
+            or member.state_features != model.state_features
+            or member.pooling != model.pooling
         ):
             raise SystemExit(
                 f"ensemble checkpoint is incompatible: {path}"
             )
         models.append(member)
     print(
-        "policy_models={} primary={} ensemble={}".format(
+        "policy_models={} primary={} ensemble={} normalization={} "
+        "disagreement_weight={}".format(
             len(models),
             args.checkpoint,
             [str(path) for path in args.ensemble_checkpoint],
+            args.ensemble_normalization,
+            args.ensemble_disagreement_weight,
         ),
         flush=True,
     )
@@ -1418,6 +1477,8 @@ def sample_policy(args: argparse.Namespace) -> int:
                 args.frontier_per_episode,
                 args.stop_at_record_length,
                 args.beam_score_mode,
+                args.ensemble_normalization,
+                args.ensemble_disagreement_weight,
             )
             for frontier_candidate in captured:
                 frontier_score = score_bit_parallel(
@@ -1439,7 +1500,13 @@ def sample_policy(args: argparse.Namespace) -> int:
                 len(network) < args.max_steps
                 and not sorted_state(args.n, state)
             ):
-                values = policy_values(models, state, device)
+                values = policy_values(
+                    models,
+                    state,
+                    device,
+                    args.ensemble_normalization,
+                    args.ensemble_disagreement_weight,
+                )
                 tried = set()
                 while True:
                     action = choose_action(
@@ -1669,6 +1736,24 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=[],
     )
+    sample.add_argument(
+        "--ensemble-normalization",
+        choices=("none", "zscore"),
+        default="none",
+        help=(
+            "optionally normalize each checkpoint's Q-values across actions "
+            "before combining independently calibrated policies"
+        ),
+    )
+    sample.add_argument(
+        "--ensemble-disagreement-weight",
+        type=float,
+        default=0.0,
+        help=(
+            "nonnegative optimistic bonus applied to cross-policy Q-value "
+            "standard deviation after optional normalization"
+        ),
+    )
     sample.add_argument("--frontier-output", type=Path)
     sample.add_argument("--n", type=int, required=True)
     sample.add_argument("--parent-length", type=int, required=True)
@@ -1782,5 +1867,15 @@ if __name__ == "__main__":
         raise SystemExit(
             "episodes/episode offset must be nonnegative and "
             "episode stride must be positive"
+        )
+    if (
+        arguments.command == "sample"
+        and (
+            not math.isfinite(arguments.ensemble_disagreement_weight)
+            or arguments.ensemble_disagreement_weight < 0
+        )
+    ):
+        raise SystemExit(
+            "--ensemble-disagreement-weight must be finite and nonnegative"
         )
     raise SystemExit(arguments.function(arguments))
