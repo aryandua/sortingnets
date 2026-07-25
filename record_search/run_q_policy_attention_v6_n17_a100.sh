@@ -38,6 +38,7 @@ if [[ ! -s "${incremental_dataset}" ]]; then
     --trajectory-batch-size 64 \
     --minimum-position 32 \
     --deduplicate-states \
+    --trusted-parents \
     --seed 517268642
 fi
 

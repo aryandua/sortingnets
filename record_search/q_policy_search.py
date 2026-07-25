@@ -487,6 +487,7 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         args.parent_length,
         args.scalar_parents,
         args.source_count,
+        trusted=args.trusted_parents,
     )
     rng = random.Random(args.seed)
     variants = set()
@@ -1921,6 +1922,14 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     build.add_argument("--scalar-parents", action="store_true")
+    build.add_argument(
+        "--trusted-parents",
+        action="store_true",
+        help=(
+            "skip repeated exact scoring only for a corpus already produced "
+            "by the independently verified parent pipeline"
+        ),
+    )
     build.add_argument("--seed", type=int, default=20260723)
     build.set_defaults(function=build_demonstrations)
 

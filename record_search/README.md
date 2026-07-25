@@ -1506,8 +1506,10 @@ the attention-v5 state corpus, fine-tunes through epoch 64 with a held-out
 acceptable-action checkpoint, and replays a 128-by-12 beam at cuts 67, 65,
 and 64. Demonstration construction batches lexicographically adjacent
 networks and exactly reuses their common-prefix states, which is especially
-effective for related one-comparator insertion parents. Sampling treats v6,
-v5, v4, and the late-horizon Double-DQN as
+effective for related one-comparator insertion parents. Because the merged
+parent corpus is already emitted by the independent exact-verification
+pipeline, replay trusts that handoff instead of scoring all 41,543 sorters
+yet again. Sampling treats v6, v5, v4, and the late-horizon Double-DQN as
 heterogeneous experts, preserving two individually preferred actions from
 each model and varying the disagreement bonus by cut. The three cuts also
 use zero, low, and medium weights for the thesis inversion potential as an
