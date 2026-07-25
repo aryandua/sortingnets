@@ -17,6 +17,7 @@ from verifier import (
     load_networks,
     score_bit_parallel,
     score_bit_parallel_from_state,
+    verify_scalar,
 )
 
 
@@ -88,6 +89,9 @@ def rank_candidate(
             "best_failing_inputs": failures,
             "best_inversion_events": inversions,
             "tied_replacements": best_replacements,
+            "best_replacement": list(
+                min(replacement_scores)[2]
+            ),
         }
         if actions_per_position:
             replacement_scores.sort()
@@ -223,6 +227,48 @@ def main() -> int:
     args.output.write_text(
         json.dumps(results, separators=(",", ":")) + "\n"
     )
+    for result in results:
+        for detail in result["position_scores"]:
+            if int(detail["best_failing_inputs"]) != 0:
+                continue
+            network = [
+                tuple(comparator)
+                for comparator in result["actions"]
+            ]
+            position = int(detail["position"])
+            network[position] = tuple(detail["best_replacement"])
+            bit_parallel = score_bit_parallel(args.n, network)
+            scalar = verify_scalar(args.n, network)
+            if not bit_parallel["valid"] or not scalar["valid"]:
+                raise RuntimeError(
+                    "ranked radius-one record failed independent verification"
+                )
+            record = {
+                "n": args.n,
+                "length": len(network),
+                "valid": True,
+                "source": "exact ranked one-comparator replacement",
+                "source_candidate_index": result[
+                    "source_candidate_index"
+                ],
+                "replaced_position": position,
+                "candidate_sha256": candidate_hash(network),
+                "actions": [
+                    list(comparator) for comparator in network
+                ],
+            }
+            record_path = args.output.with_name(
+                args.output.stem + "_record_candidate.json"
+            )
+            record_path.write_text(json.dumps(record, indent=2) + "\n")
+            print(
+                "RECORD CANDIDATE FOUND "
+                f"ranked_radius1 position={position} "
+                f"hash={record['candidate_sha256']} "
+                f"output={record_path}",
+                flush=True,
+            )
+            return 10
     print(
         "candidates={} output={}".format(len(results), args.output)
     )
