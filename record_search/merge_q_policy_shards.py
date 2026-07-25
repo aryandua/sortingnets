@@ -46,8 +46,14 @@ def merge_frontiers(
     ] = {}
     seen_masks: set[str] = set()
     retained = 0
+    global_cutoff: (
+        tuple[int, int, tuple[tuple[int, int], ...]] | None
+    ) = None
 
-    def prune_global() -> int:
+    def prune_global() -> tuple[
+        int,
+        tuple[int, int, tuple[tuple[int, int], ...]],
+    ]:
         ranked = sorted(
             (
                 (
@@ -72,7 +78,8 @@ def merge_frontiers(
                     del bucket[genotype]
             if not bucket:
                 del frontier[mask_key]
-        return len(keep)
+        worst = ranked[min(limit, len(ranked)) - 1]
+        return len(keep), worst[:3]
 
     for item in items:
         mask_key = item.get(
@@ -81,13 +88,15 @@ def merge_frontiers(
         )
         seen_masks.add(mask_key)
         genotype = action_key(item)
-        bucket = frontier.setdefault(mask_key, {})
-        old = bucket.get(genotype)
         objective = (
             int(item["failing_input_count"]),
             int(item["inversion_events"]),
             genotype,
         )
+        if global_cutoff is not None and objective >= global_cutoff:
+            continue
+        bucket = frontier.setdefault(mask_key, {})
+        old = bucket.get(genotype)
         if old is None:
             bucket[genotype] = item
             retained += 1
@@ -111,7 +120,7 @@ def merge_frontiers(
             del bucket[worst]
             retained -= 1
         if retained > 2 * limit:
-            retained = prune_global()
+            retained, global_cutoff = prune_global()
     ordered = sorted(
         (
             item

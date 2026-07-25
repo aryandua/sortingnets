@@ -136,22 +136,31 @@ class MergeQPolicyShardsTest(unittest.TestCase):
     def test_global_pruning_preserves_total_mask_count(self) -> None:
         from merge_q_policy_shards import merge_frontiers
 
-        items = (
+        items = [
             {
                 "candidate_sha256": str(index),
                 "failure_mask_sha256": f"mask-{index}",
-                "failing_input_count": index + 1,
-                "inversion_events": index + 1,
+                "failing_input_count": index + 2,
+                "inversion_events": index + 2,
                 "actions": [[0, index + 1]],
             }
             for index in range(8)
+        ]
+        items.append(
+            {
+                "candidate_sha256": "late-best",
+                "failure_mask_sha256": "late-best-mask",
+                "failing_input_count": 1,
+                "inversion_events": 1,
+                "actions": [[0, 9]],
+            }
         )
         merged, masks = merge_frontiers(items, per_mask=1, limit=2)
 
-        self.assertEqual(masks, 8)
+        self.assertEqual(masks, 9)
         self.assertEqual(
             [item["candidate_sha256"] for item in merged],
-            ["0", "1"],
+            ["late-best", "0"],
         )
 
 
