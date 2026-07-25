@@ -969,7 +969,9 @@ def main() -> int:
                 args.population, size=macro_count, replace=False
             )
             macro_children = children[macro_rows]
-            macro_features = parent_features[macro_rows]
+            macro_features = elite_features[
+                parent_indices[macro_rows]
+            ]
             for _ in range(args.macro_mutations - 1):
                 (
                     macro_children,
