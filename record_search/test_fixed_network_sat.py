@@ -38,6 +38,20 @@ class FixedNetworkSatTest(unittest.TestCase):
             len(set(result["counterexamples"])),
         )
 
+    def test_blocks_known_failure_before_harvesting(self) -> None:
+        first = verify_fixed_network(4, self.network4[:-1])
+        result = verify_fixed_network(
+            4,
+            self.network4[:-1],
+            counterexample_limit=16,
+            blocked_inputs=[first["counterexample"]],
+        )
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["preblocked_input_count"], 1)
+        self.assertNotIn(
+            first["counterexample"], result["counterexamples"]
+        )
+
     def test_flattens_and_validates_layers(self) -> None:
         value = {
             "n": 4,

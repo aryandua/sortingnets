@@ -10,6 +10,7 @@ from large_n_q_cegis import (
     TransitionReplay,
     comparator_table,
     propose_mutations,
+    known_failing_inputs,
     reward_values,
     score_features,
 )
@@ -68,6 +69,23 @@ class LargeNQCegisTest(unittest.TestCase):
         rewards = reward_values(parent, child)
         self.assertGreater(rewards[0], 0)
         self.assertLess(rewards[1], 0)
+
+    def test_known_failures_match_small_network(self) -> None:
+        comparators, identifiers = comparator_table(4)
+        network = [
+            (0, 2),
+            (1, 3),
+            (0, 1),
+            (2, 3),
+        ]
+        candidate = np.asarray(
+            [identifiers[action] for action in network],
+            dtype=np.uint16,
+        )
+        failures = known_failing_inputs(
+            4, candidate, comparators, list(range(16))
+        )
+        self.assertGreater(len(failures), 0)
 
     def test_replay_round_trip(self) -> None:
         replay = TransitionReplay(4, 3, 2)

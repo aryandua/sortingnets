@@ -457,6 +457,29 @@ def reward_values(
     return np.clip(reward, -10.0, 10.0).astype(np.float32)
 
 
+def known_failing_inputs(
+    n: int,
+    candidate: np.ndarray,
+    comparators: np.ndarray,
+    inputs: Sequence[int],
+) -> list[int]:
+    """Return explicit pool inputs failed by one candidate using NumPy."""
+
+    original = np.asarray(inputs, dtype=np.uint64)
+    values = original.copy()
+    for action in candidate:
+        left, right = comparators[int(action)]
+        left_mask = np.uint64(1) << np.uint64(left)
+        right_mask = np.uint64(1) << np.uint64(right)
+        swap = ((values & left_mask) == 0) & (
+            (values & right_mask) != 0
+        )
+        values[swap] ^= left_mask | right_mask
+    successors = np.add(values, np.uint64(1), dtype=np.uint64)
+    failing = (values & successors) != 0
+    return [int(value) for value in original[failing]]
+
+
 def train_q(
     online: FactorizedMutationQ,
     target: FactorizedMutationQ,
@@ -534,6 +557,7 @@ def exact_sat_check(
     solver_name: str,
     counterexample_limit: int,
     output_dir: Path,
+    blocked_inputs: Sequence[int] = (),
 ) -> dict[str, Any]:
     actions = comparators[candidate]
     candidate_hash = network_sha256(actions)
@@ -556,16 +580,24 @@ def exact_sat_check(
             )
             + "\n"
         )
+        block_path = Path(temp) / "blocked_inputs.json"
+        if blocked_inputs:
+            block_path.write_text(
+                json.dumps(list(map(int, blocked_inputs))) + "\n"
+            )
+        command = [
+            str(sat_python),
+            str(verifier),
+            str(candidate_path),
+            "--solver",
+            solver_name,
+            "--counterexamples",
+            str(counterexample_limit),
+        ]
+        if blocked_inputs:
+            command.extend(("--block-inputs", str(block_path)))
         completed = subprocess.run(
-            [
-                str(sat_python),
-                str(verifier),
-                str(candidate_path),
-                "--solver",
-                solver_name,
-                "--counterexamples",
-                str(counterexample_limit),
-            ],
+            command,
             text=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -968,6 +1000,14 @@ def main() -> int:
                 if candidate_hash in checked_hashes:
                     continue
                 checked_hashes.add(candidate_hash)
+                known_failures = known_failing_inputs(
+                    n, candidate, comparators, counterexamples
+                )
+                if len(known_failures) != int(scores[index, 0]):
+                    raise RuntimeError(
+                        "NumPy and CUDA failure counts disagree: "
+                        f"{len(known_failures)} != {int(scores[index, 0])}"
+                    )
                 result = exact_sat_check(
                     n,
                     candidate,
@@ -975,6 +1015,7 @@ def main() -> int:
                     args.solver,
                     args.sat_counterexamples,
                     args.output_dir,
+                    known_failures,
                 )
                 checked += 1
                 if result["valid"]:

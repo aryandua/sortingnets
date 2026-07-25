@@ -96,6 +96,7 @@ class FixedNetworkSat:
         self.pool = IDPool(start_from=1)
         self.solver = Solver(name=solver_name)
         self.clause_count = 0
+        self.preblocked_input_count = 0
         self.input_variables = [
             self.pool.id(("input", wire)) for wire in range(n)
         ]
@@ -151,13 +152,26 @@ class FixedNetworkSat:
             raise RuntimeError("SAT model did not produce an unsorted output")
         return counterexample, output
 
-    def _block_input(self, value: int) -> None:
+    def _block_input(self, value: int, preblocked: bool = False) -> None:
         self._add_clause(
             [
                 -variable if (value >> wire) & 1 else variable
                 for wire, variable in enumerate(self.input_variables)
             ]
         )
+        if preblocked:
+            self.preblocked_input_count += 1
+
+    def block_inputs(self, values: Sequence[int]) -> None:
+        seen: set[int] = set()
+        for value in values:
+            value = int(value)
+            if value in seen:
+                continue
+            if value < 0 or value >= 1 << self.n:
+                raise ValueError("blocked input is outside the n-bit domain")
+            seen.add(value)
+            self._block_input(value, preblocked=True)
 
     def verify(
         self, solver_name: str, counterexample_limit: int = 1
@@ -177,7 +191,11 @@ class FixedNetworkSat:
             counterexample_outputs.append(output)
             self._block_input(counterexample)
         elapsed = time.perf_counter() - started
-        valid = exhausted and not counterexamples
+        valid = (
+            exhausted
+            and not counterexamples
+            and self.preblocked_input_count == 0
+        )
         return {
             "n": self.n,
             "length": len(self.network),
@@ -195,6 +213,7 @@ class FixedNetworkSat:
             "counterexamples": counterexamples,
             "counterexample_outputs": counterexample_outputs,
             "counterexamples_exhausted": exhausted,
+            "preblocked_input_count": self.preblocked_input_count,
             "variables": self.pool.top,
             "clauses": self.clause_count,
             "solve_seconds": elapsed,
@@ -215,8 +234,10 @@ def verify_fixed_network(
     network: Sequence[Comparator],
     solver_name: str = "cadical195",
     counterexample_limit: int = 1,
+    blocked_inputs: Sequence[int] = (),
 ) -> dict[str, Any]:
     with FixedNetworkSat(n, network, solver_name) as problem:
+        problem.block_inputs(blocked_inputs)
         return problem.verify(solver_name, counterexample_limit)
 
 
@@ -226,12 +247,35 @@ def main() -> int:
     parser.add_argument("--n", type=int)
     parser.add_argument("--solver", default="cadical195")
     parser.add_argument("--counterexamples", type=int, default=1)
+    parser.add_argument(
+        "--block-inputs",
+        type=Path,
+        help=(
+            "JSON list (or object with inputs/counterexamples) of known "
+            "failures to exclude while harvesting fresh counterexamples"
+        ),
+    )
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
 
     n, network = load_fixed_network(args.network, args.n)
+    blocked_inputs: Sequence[int] = ()
+    if args.block_inputs is not None:
+        blocked_value = json.loads(args.block_inputs.read_text())
+        if isinstance(blocked_value, dict):
+            for key in ("inputs", "counterexamples"):
+                if key in blocked_value:
+                    blocked_value = blocked_value[key]
+                    break
+        if not isinstance(blocked_value, list):
+            raise SystemExit("--block-inputs JSON must contain a list")
+        blocked_inputs = [int(value) for value in blocked_value]
     result = verify_fixed_network(
-        n, network, args.solver, args.counterexamples
+        n,
+        network,
+        args.solver,
+        args.counterexamples,
+        blocked_inputs,
     )
     encoded = json.dumps(result, sort_keys=True)
     if args.report is not None:
