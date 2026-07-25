@@ -73,6 +73,20 @@ class ReplayBuffer:
         return self.size
 
 
+def add_replay_copies(
+    replay: ReplayBuffer,
+    transitions: Sequence[Transition],
+    copies: int,
+) -> None:
+    """Add shared transition objects repeatedly without copying state arrays."""
+
+    if copies < 0:
+        raise ValueError("replay copy count must be nonnegative")
+    for _ in range(copies):
+        for transition in transitions:
+            replay.add(transition)
+
+
 def retain_frontier_candidate(
     frontier: Frontier,
     failure_mask: int,
@@ -590,6 +604,33 @@ def main() -> int:
         ),
     )
     parser.add_argument("--replay-capacity", type=int, default=200_000)
+    parser.add_argument(
+        "--online-replay-repeats",
+        type=int,
+        default=1,
+        help=(
+            "copies of each newly collected transition added to replay; "
+            "values above one gradually rebalance demonstration-heavy buffers"
+        ),
+    )
+    parser.add_argument(
+        "--near-frontier-replay-threshold",
+        type=int,
+        default=0,
+        help=(
+            "when positive, outcome-prioritize truncated trajectories with "
+            "at most this many failing inputs"
+        ),
+    )
+    parser.add_argument(
+        "--near-frontier-replay-repeats",
+        type=int,
+        default=1,
+        help=(
+            "total replay copies of every transition in a qualifying "
+            "near-frontier trajectory"
+        ),
+    )
     parser.add_argument("--replay-seed-cut", type=int, default=40)
     parser.add_argument(
         "--replay-seed-workers",
@@ -676,6 +717,16 @@ def main() -> int:
         raise SystemExit("--replay-seed-workers must be positive")
     if args.replay_seed_dataset_repeats < 1:
         raise SystemExit("--replay-seed-dataset-repeats must be positive")
+    if args.online_replay_repeats < 1:
+        raise SystemExit("--online-replay-repeats must be positive")
+    if args.near_frontier_replay_threshold < 0:
+        raise SystemExit(
+            "--near-frontier-replay-threshold must be nonnegative"
+        )
+    if args.near_frontier_replay_repeats < 1:
+        raise SystemExit(
+            "--near-frontier-replay-repeats must be positive"
+        )
     if args.failure_score_weight < 0:
         raise SystemExit("failure-score-weight must be nonnegative")
     if args.truncated_repair_threshold < 0:
@@ -1210,12 +1261,33 @@ def main() -> int:
                 next_state=next_state,
                 done=done or truncated,
             )
-            replay.add(transition)
+            add_replay_copies(
+                replay,
+                [transition],
+                args.online_replay_repeats,
+            )
             episode_transitions.append(transition)
             if args.rollout_anchors and (done or truncated):
                 assign_rollout_returns(
                     episode_transitions,
                     args.gamma,
+                )
+            if (
+                truncated
+                and terminal_objective is not None
+                and args.near_frontier_replay_threshold
+                and terminal_objective[0]
+                <= args.near_frontier_replay_threshold
+            ):
+                additional_copies = max(
+                    0,
+                    args.near_frontier_replay_repeats
+                    - args.online_replay_repeats,
+                )
+                add_replay_copies(
+                    replay,
+                    episode_transitions,
+                    additional_copies,
                 )
             state = next_state
 

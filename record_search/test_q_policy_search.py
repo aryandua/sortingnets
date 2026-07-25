@@ -26,6 +26,8 @@ from q_policy_search import (
 )
 from q_suffix_dqn import (
     ReplayBuffer,
+    Transition,
+    add_replay_copies,
     choose_epsilon_greedy_action,
     retain_frontier_candidate,
     seed_demonstration_dataset,
@@ -274,6 +276,24 @@ class SetQNetworkTest(unittest.TestCase):
         self.assertEqual(transition.anchor_return, -1.0)
         self.assertTrue(transition.done)
         self.assertIs(replay.items[0], replay.items[1])
+
+    def test_online_replay_reuses_state_storage(self) -> None:
+        state = np.asarray([0, 1], dtype=np.uint16)
+        transition = Transition(
+            state=state,
+            action=0,
+            reward=-1.0,
+            next_state=state,
+            done=False,
+        )
+        replay = ReplayBuffer(8)
+        add_replay_copies(replay, [transition], 4)
+        self.assertEqual(len(replay), 4)
+        self.assertTrue(
+            all(item is transition for item in replay.items[:4])
+        )
+        with self.assertRaises(ValueError):
+            add_replay_copies(replay, [transition], -1)
 
     def test_dqn_frontier_retains_distinct_genotypes_per_mask(self) -> None:
         first = ((0, 1), (1, 2))

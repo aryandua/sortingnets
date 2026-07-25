@@ -1516,7 +1516,9 @@ radius-six exact queues, and a final arbitrary-comparator SAT/CEGIS boundary.
 waits for the attention-v6 checkpoint, merged replay dataset, and verified
 aggregate parents rather than waiting for the independent SAT queue to
 finish. It then launches a new late-horizon Double-DQN curriculum with
-four-genotype failure-mask portfolios and sends its novel two-failure
+four copies of genuine online transitions to rebalance the demonstration
+anchors, outcome-prioritized replay for trajectories reaching at most four
+failures, four-genotype failure-mask portfolios, and sends its novel two-failure
 frontier through the same verified-parent harvest and exact radius-two
 repair boundary.
 
