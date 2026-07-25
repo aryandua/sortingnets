@@ -1435,9 +1435,10 @@ tests larger learned neighborhoods that the radius-two handoff does not
 cover.
 The completed radius-five ensemble pass evaluates 101,545,719 candidates.
 All 55 saved winners independently bit-parallel- and scalar-verify at
-`(2,2)`; no size-70 sorter is present. The radius-six and SAT/CEGIS stages
-remain independent continuations of the same checkpoint ensemble and basin
-corpus.
+`(2,2)`; no size-70 sorter is present. The radius-six pass evaluates another
+466,361,079 candidates; all 55 of its winners also independently
+bit-parallel- and scalar-verify at `(2,2)`. Its SAT/CEGIS stage remains an
+independent continuation of the same checkpoint ensemble and basin corpus.
 
 `q_policy_search.py sample` also supports scale-robust heterogeneous
 ensembles. `--ensemble-normalization zscore` normalizes each checkpoint over
