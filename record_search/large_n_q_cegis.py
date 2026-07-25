@@ -632,6 +632,8 @@ def save_checkpoint(
     scores: np.ndarray,
     comparators: np.ndarray,
     counterexamples: Sequence[int],
+    master_counterexamples: set[int],
+    learned_counterexample_order: Sequence[int],
     online: FactorizedMutationQ,
     target: FactorizedMutationQ,
     optimizer: torch.optim.Optimizer,
@@ -680,6 +682,12 @@ def save_checkpoint(
         "population": torch.from_numpy(candidates.copy()),
         "scores": torch.from_numpy(scores.copy()),
         "counterexamples": list(map(int, counterexamples)),
+        "master_counterexamples": sorted(
+            map(int, master_counterexamples)
+        ),
+        "learned_counterexample_order": list(
+            map(int, learned_counterexample_order)
+        ),
         "numpy_rng_state": rng.bit_generator.state,
         "metadata": metadata,
     }
@@ -710,6 +718,12 @@ def main() -> int:
     parser.add_argument("--sat-every", type=int, default=10)
     parser.add_argument("--sat-candidates", type=int, default=8)
     parser.add_argument("--sat-counterexamples", type=int, default=16)
+    parser.add_argument(
+        "--counterexample-capacity",
+        type=int,
+        default=65536,
+        help="maximum explicit adversarial inputs retained on the GPU",
+    )
     parser.add_argument("--save-every", type=int, default=10)
     parser.add_argument("--log-every", type=int, default=1)
     parser.add_argument("--solver", default="cadical195")
@@ -761,6 +775,14 @@ def main() -> int:
     source_hash = network_sha256(seed_network)
     if census["source_sha256"] != source_hash:
         raise SystemExit("deletion census source hash does not match the seed")
+    base_counterexample_set = {
+        int(value) for value in census["counterexample_pool"]
+    }
+    if args.counterexample_capacity < len(base_counterexample_set):
+        raise SystemExit(
+            "--counterexample-capacity cannot be smaller than the "
+            "single-deletion census"
+        )
     model = FactorizedMutationQ(
         n, target_length, comparators
     ).to(device)
@@ -781,6 +803,7 @@ def main() -> int:
         "public_source": seed_metadata.get("source"),
         "seed": args.seed_value,
         "method": "factorized-double-dqn-sat-cegis",
+        "counterexample_capacity": args.counterexample_capacity,
     }
     atomic_json(args.output_dir / "manifest.json", metadata)
     start_generation = 1
@@ -804,7 +827,38 @@ def main() -> int:
         counterexamples = sorted(
             {int(value) for value in checkpoint["counterexamples"]}
         )
-        counterexample_set = set(counterexamples)
+        active_counterexample_set = set(counterexamples)
+        master_counterexample_set = {
+            int(value)
+            for value in checkpoint.get(
+                "master_counterexamples", counterexamples
+            )
+        }
+        learned_counterexample_order = [
+            int(value)
+            for value in checkpoint.get(
+                "learned_counterexample_order",
+                [
+                    value
+                    for value in counterexamples
+                    if value not in base_counterexample_set
+                ],
+            )
+            if int(value) not in base_counterexample_set
+        ]
+        recent_capacity = (
+            args.counterexample_capacity - len(base_counterexample_set)
+        )
+        learned_counterexample_order = (
+            learned_counterexample_order[-recent_capacity:]
+            if recent_capacity
+            else []
+        )
+        master_counterexample_set.update(base_counterexample_set)
+        active_counterexample_set = base_counterexample_set | set(
+            learned_counterexample_order
+        )
+        counterexamples = sorted(active_counterexample_set)
         rng.bit_generator.state = checkpoint["numpy_rng_state"]
         start_generation = int(checkpoint["generation"]) + 1
         print(
@@ -816,10 +870,10 @@ def main() -> int:
             flush=True,
         )
     else:
-        counterexample_set = {
-            int(value) for value in census["counterexample_pool"]
-        }
-        counterexamples = sorted(counterexample_set)
+        active_counterexample_set = set(base_counterexample_set)
+        master_counterexample_set = set(base_counterexample_set)
+        learned_counterexample_order: list[int] = []
+        counterexamples = sorted(active_counterexample_set)
         population = base_candidates.copy()
         if len(population) < args.population:
             parent_indices = rng.integers(
@@ -1056,10 +1110,29 @@ def main() -> int:
                 )
                 if checked == args.sat_candidates:
                     break
-            new_counterexamples -= counterexample_set
+            returned_counterexamples = set(new_counterexamples)
+            master_counterexample_set.update(returned_counterexamples)
+            new_counterexamples = (
+                returned_counterexamples - active_counterexample_set
+            )
             if new_counterexamples:
-                counterexample_set.update(new_counterexamples)
-                counterexamples = sorted(counterexample_set)
+                for value in sorted(new_counterexamples):
+                    if value not in base_counterexample_set:
+                        learned_counterexample_order.append(value)
+                recent_capacity = (
+                    args.counterexample_capacity
+                    - len(base_counterexample_set)
+                )
+                learned_counterexample_order = (
+                    learned_counterexample_order[-recent_capacity:]
+                    if recent_capacity
+                    else []
+                )
+                active_counterexample_set = (
+                    base_counterexample_set
+                    | set(learned_counterexample_order)
+                )
+                counterexamples = sorted(active_counterexample_set)
                 input_gpu = input_tensor(counterexamples, device)
                 scores = evaluate_population(
                     population, comparators, input_gpu, device
@@ -1114,6 +1187,8 @@ def main() -> int:
                 scores,
                 comparators,
                 counterexamples,
+                master_counterexample_set,
+                learned_counterexample_order,
                 model,
                 target_model,
                 optimizer,
@@ -1129,6 +1204,8 @@ def main() -> int:
         scores,
         comparators,
         counterexamples,
+        master_counterexample_set,
+        learned_counterexample_order,
         model,
         target_model,
         optimizer,
