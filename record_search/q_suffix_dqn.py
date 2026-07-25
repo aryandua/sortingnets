@@ -1509,6 +1509,7 @@ def main() -> int:
             print(
                 "episode={} curriculum_min={} epsilon={:.4f} "
                 "replay={} priority_replay={} updates={} successes={} "
+                "best_success_length={} "
                 "frontier_masks={} frontier_genotypes={} "
                 "best_frontier={} best_truncated={} "
                 "loss={:.5f} td={:.5f} anchor={:.5f} last_success={}".format(
