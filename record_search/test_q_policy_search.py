@@ -15,6 +15,8 @@ import torch
 from q_policy_search import (
     SetQNetwork,
     apply_comparator,
+    beam_complete,
+    beam_complete_batch,
     combine_policy_values,
     comparator_table,
     demonstration_trajectory,
@@ -263,6 +265,70 @@ class SetQNetworkTest(unittest.TestCase):
             expanded, b"same", (0.5, third, state), 2
         )
         self.assertEqual(set(expanded[b"same"]), {first, second})
+
+    def test_batched_beams_match_independent_searches(self) -> None:
+        torch.manual_seed(7)
+        model = SetQNetwork(
+            4,
+            16,
+            [24],
+            ["cardinality", "inversion"],
+            pooling="attention",
+        ).eval()
+        initial = np.arange(1 << 4, dtype=np.uint16)
+        comparators = tuple(comparator_table(4))
+        prefixes = [
+            ((0, 1),),
+            ((2, 3), (0, 2)),
+            ((0, 3),),
+        ]
+        options = (
+            [model],
+            initial,
+            comparators,
+            5,
+            4,
+            3,
+            torch.device("cpu"),
+            4,
+            2,
+            True,
+            "cumulative-advantage",
+            "none",
+            0.0,
+            2,
+            0,
+            inversion_count_table(4),
+            0.25,
+        )
+        expected = [
+            beam_complete(
+                options[0],
+                options[1],
+                prefix,
+                *options[2:],
+            )
+            for prefix in prefixes
+        ]
+        actual = beam_complete_batch(
+            options[0],
+            options[1],
+            prefixes,
+            *options[2:],
+        )
+        self.assertEqual(
+            [(network, captured) for network, _state, captured in actual],
+            [
+                (network, captured)
+                for network, _state, captured in expected
+            ],
+        )
+        for (_network, expected_state, _captured), (
+            _network,
+            actual_state,
+            _captured,
+        ) in zip(expected, actual):
+            np.testing.assert_array_equal(expected_state, actual_state)
 
     def test_policy_validation_metrics_cover_held_out_indices(self) -> None:
         model = SetQNetwork(4, 16, [24], pooling="attention")

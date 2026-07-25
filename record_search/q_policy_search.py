@@ -1480,6 +1480,212 @@ def retain_beam_genotype(
         del bucket[worst]
 
 
+def beam_complete_batch(
+    models: Sequence[SetQNetwork],
+    initial_state: np.ndarray,
+    prefixes: Sequence[Sequence[Comparator]],
+    comparators: Sequence[Comparator],
+    max_steps: int,
+    beam_width: int,
+    beam_actions: int,
+    device: torch.device,
+    capture_length: int | None = None,
+    capture_count: int = 0,
+    stop_at_capture: bool = False,
+    score_mode: str = "cumulative-advantage",
+    ensemble_normalization: str = "none",
+    ensemble_disagreement_weight: float = 0.0,
+    beam_genotypes_per_state: int = 1,
+    beam_actions_per_policy: int = 0,
+    inversion_counts: np.ndarray | None = None,
+    beam_potential_weight: float = 0.0,
+) -> list[tuple[Network, np.ndarray, list[Network]]]:
+    """Complete independent beams while batching every policy forward pass."""
+
+    beams: list[list[tuple[float, Network, np.ndarray]]] = []
+    fallbacks: list[tuple[Network, np.ndarray]] = []
+    captures: list[list[Network]] = [[] for _prefix in prefixes]
+    results: list[
+        tuple[Network, np.ndarray, list[Network]] | None
+    ] = [None for _prefix in prefixes]
+    for prefix in prefixes:
+        state = initial_state
+        effective_prefix = []
+        for comparator in prefix:
+            next_state = apply_comparator(state, comparator)
+            if not np.array_equal(next_state, state):
+                effective_prefix.append(comparator)
+                state = next_state
+        network = tuple(effective_prefix)
+        beams.append([(0.0, network, state)])
+        fallbacks.append((network, state))
+
+    while any(result is None for result in results):
+        state_batch = []
+        slices: list[tuple[int, int, int]] = []
+        for episode, beam in enumerate(beams):
+            if results[episode] is not None:
+                continue
+            if not beam:
+                network, state = fallbacks[episode]
+                results[episode] = (
+                    network,
+                    state,
+                    captures[episode],
+                )
+                continue
+            if len(beam[0][1]) >= max_steps:
+                best = beam[0]
+                results[episode] = (
+                    best[1],
+                    best[2],
+                    captures[episode],
+                )
+                continue
+            begin = len(state_batch)
+            state_batch.extend(item[2] for item in beam)
+            slices.append((episode, begin, len(state_batch)))
+        if not state_batch:
+            break
+
+        policy_output = batch_policy_values(
+            models,
+            state_batch,
+            device,
+            ensemble_normalization,
+            ensemble_disagreement_weight,
+            return_member_values=beam_actions_per_policy > 0,
+        )
+        if beam_actions_per_policy > 0:
+            values_batch, member_values_batch = policy_output
+        else:
+            all_values = policy_output
+            all_member_values = None
+        if beam_actions_per_policy > 0:
+            all_values = values_batch
+            all_member_values = member_values_batch
+
+        for episode, begin, end in slices:
+            beam = beams[episode]
+            episode_values = all_values[begin:end]
+            episode_member_values = (
+                None
+                if all_member_values is None
+                else all_member_values[:, begin:end, :]
+            )
+            expanded: dict[
+                bytes,
+                dict[
+                    Network,
+                    tuple[float, Network, np.ndarray],
+                ],
+            ] = {}
+            completed = []
+            for beam_index, (
+                (score, network, state),
+                values,
+            ) in enumerate(zip(beam, episode_values)):
+                current_potential = (
+                    state_inversion_potential(state, inversion_counts)
+                    if inversion_counts is not None
+                    and beam_potential_weight
+                    else 0.0
+                )
+                member_values = (
+                    None
+                    if episode_member_values is None
+                    else episode_member_values[:, beam_index, :]
+                )
+                top_actions = select_beam_actions(
+                    values,
+                    member_values,
+                    beam_actions,
+                    beam_actions_per_policy,
+                    effective_action_mask(state, comparators),
+                )
+                if not len(top_actions):
+                    continue
+                maximum = float(values[top_actions].max())
+                for action in top_actions:
+                    next_state = apply_comparator(
+                        state, comparators[int(action)]
+                    )
+                    if np.array_equal(next_state, state):
+                        continue
+                    next_network = network + (
+                        comparators[int(action)],
+                    )
+                    if score_mode == "q-value":
+                        # A learned Q(s, a) estimates the complete remaining
+                        # return, so compare it directly rather than
+                        # accumulating earlier preferences.
+                        next_score = float(values[action])
+                    else:
+                        next_score = (
+                            score + float(values[action]) - maximum
+                        )
+                    if (
+                        inversion_counts is not None
+                        and beam_potential_weight
+                    ):
+                        next_score += beam_potential_weight * (
+                            state_inversion_potential(
+                                next_state, inversion_counts
+                            )
+                            - current_potential
+                        )
+                    if sorted_state(models[0].n, next_state):
+                        completed.append(
+                            (next_score, next_network, next_state)
+                        )
+                        continue
+                    retain_beam_genotype(
+                        expanded,
+                        next_state.tobytes(),
+                        (next_score, next_network, next_state),
+                        beam_genotypes_per_state,
+                    )
+            if completed:
+                best = max(completed, key=lambda item: item[0])
+                results[episode] = (
+                    best[1],
+                    best[2],
+                    captures[episode],
+                )
+                beams[episode] = []
+                continue
+            beam = sorted(
+                (
+                    candidate
+                    for bucket in expanded.values()
+                    for candidate in bucket.values()
+                ),
+                key=lambda item: (-item[0], item[1]),
+            )[:beam_width]
+            beams[episode] = beam
+            if (
+                capture_count > 0
+                and capture_length is not None
+                and beam
+                and len(beam[0][1]) == capture_length
+            ):
+                captures[episode] = [
+                    item[1] for item in beam[:capture_count]
+                ]
+                if stop_at_capture:
+                    best = beam[0]
+                    results[episode] = (
+                        best[1],
+                        best[2],
+                        captures[episode],
+                    )
+                    beams[episode] = []
+
+    if any(result is None for result in results):
+        raise RuntimeError("batched beam search failed to finalize an episode")
+    return [result for result in results if result is not None]
+
+
 def beam_complete(
     models: Sequence[SetQNetwork],
     initial_state: np.ndarray,
@@ -1500,125 +1706,28 @@ def beam_complete(
     inversion_counts: np.ndarray | None = None,
     beam_potential_weight: float = 0.0,
 ) -> tuple[Network, np.ndarray, list[Network]]:
-    state = initial_state
-    effective_prefix = []
-    for comparator in prefix:
-        next_state = apply_comparator(state, comparator)
-        if not np.array_equal(next_state, state):
-            effective_prefix.append(comparator)
-            state = next_state
-    beam = [(0.0, tuple(effective_prefix), state)]
-    captured: list[Network] = []
-    while beam and len(beam[0][1]) < max_steps:
-        policy_output = batch_policy_values(
-            models,
-            [item[2] for item in beam],
-            device,
-            ensemble_normalization,
-            ensemble_disagreement_weight,
-            return_member_values=beam_actions_per_policy > 0,
-        )
-        if beam_actions_per_policy > 0:
-            values_batch, member_values_batch = policy_output
-        else:
-            values_batch = policy_output
-            member_values_batch = None
-        expanded: dict[
-            bytes,
-            dict[
-                Network,
-                tuple[float, Network, np.ndarray],
-            ],
-        ] = {}
-        completed = []
-        for beam_index, ((score, network, state), values) in enumerate(
-            zip(beam, values_batch)
-        ):
-            current_potential = (
-                state_inversion_potential(state, inversion_counts)
-                if inversion_counts is not None and beam_potential_weight
-                else 0.0
-            )
-            member_values = (
-                None
-                if member_values_batch is None
-                else member_values_batch[:, beam_index, :]
-            )
-            top_actions = select_beam_actions(
-                values,
-                member_values,
-                beam_actions,
-                beam_actions_per_policy,
-                effective_action_mask(state, comparators),
-            )
-            if not len(top_actions):
-                continue
-            maximum = float(values[top_actions].max())
-            for action in top_actions:
-                next_state = apply_comparator(
-                    state, comparators[int(action)]
-                )
-                if np.array_equal(next_state, state):
-                    continue
-                next_network = network + (comparators[int(action)],)
-                if score_mode == "q-value":
-                    # Every beam member has the same effective length.  A
-                    # learned Q(s, a) already estimates the complete
-                    # remaining return, so Bellman-consistent beam ranking
-                    # compares it directly instead of accumulating policy
-                    # preferences from earlier states.
-                    next_score = float(values[action])
-                else:
-                    next_score = (
-                        score + float(values[action]) - maximum
-                    )
-                if inversion_counts is not None and beam_potential_weight:
-                    next_score += beam_potential_weight * (
-                        state_inversion_potential(
-                            next_state, inversion_counts
-                        )
-                        - current_potential
-                    )
-                if sorted_state(models[0].n, next_state):
-                    completed.append(
-                        (next_score, next_network, next_state)
-                    )
-                    continue
-                key = next_state.tobytes()
-                candidate = (next_score, next_network, next_state)
-                retain_beam_genotype(
-                    expanded,
-                    key,
-                    candidate,
-                    beam_genotypes_per_state,
-                )
-        if completed:
-            best = max(completed, key=lambda item: item[0])
-            return best[1], best[2], captured
-        beam = sorted(
-            (
-                candidate
-                for bucket in expanded.values()
-                for candidate in bucket.values()
-            ),
-            key=lambda item: (-item[0], item[1]),
-        )[:beam_width]
-        if (
-            capture_count > 0
-            and capture_length is not None
-            and beam
-            and len(beam[0][1]) == capture_length
-        ):
-            captured = [
-                item[1] for item in beam[:capture_count]
-            ]
-            if stop_at_capture:
-                best = beam[0]
-                return best[1], best[2], captured
-    if not beam:
-        return tuple(effective_prefix), state, captured
-    best = beam[0]
-    return best[1], best[2], captured
+    """Complete one beam through the same batched implementation."""
+
+    return beam_complete_batch(
+        models,
+        initial_state,
+        [prefix],
+        comparators,
+        max_steps,
+        beam_width,
+        beam_actions,
+        device,
+        capture_length,
+        capture_count,
+        stop_at_capture,
+        score_mode,
+        ensemble_normalization,
+        ensemble_disagreement_weight,
+        beam_genotypes_per_state,
+        beam_actions_per_policy,
+        inversion_counts,
+        beam_potential_weight,
+    )[0]
 
 
 def sample_policy(args: argparse.Namespace) -> int:
@@ -1647,13 +1756,15 @@ def sample_policy(args: argparse.Namespace) -> int:
     )
     print(
         "policy_models={} primary={} ensemble={} normalization={} "
-        "disagreement_weight={} beam_potential_weight={}".format(
+        "disagreement_weight={} beam_potential_weight={} "
+        "episode_batch_size={}".format(
             len(models),
             args.checkpoint,
             [str(path) for path in args.ensemble_checkpoint],
             args.ensemble_normalization,
             args.ensemble_disagreement_weight,
             args.beam_potential_weight,
+            args.episode_batch_size,
         ),
         flush=True,
     )
@@ -1749,47 +1860,70 @@ def sample_policy(args: argparse.Namespace) -> int:
         )
         temporary.replace(args.frontier_output)
 
-    for local_episode in range(args.episodes):
-        episode = (
-            args.episode_offset
-            + local_episode * args.episode_stride
-        )
-        prefix = initial_prefix(
-            episode,
-            args.prefix_mode,
-            len(comparators),
-            parents,
-            comparators,
-            rng,
-            args.prefix_min,
-            args.prefix_max,
-            args.prefix_perturb_probability,
-            args.prefix_perturbations,
-            args.prefix_deletion_probability,
-            args.prefix_deletions,
-            args.parent_commutations,
-        )
-        if args.beam_width > 1:
-            network, state, captured = beam_complete(
-                models,
-                initial,
-                prefix,
-                comparators,
-                args.max_steps,
-                args.beam_width,
-                args.beam_actions,
-                device,
-                args.record_length,
-                args.frontier_per_episode,
-                args.stop_at_record_length,
-                args.beam_score_mode,
-                args.ensemble_normalization,
-                args.ensemble_disagreement_weight,
-                args.beam_genotypes_per_state,
-                args.beam_actions_per_policy,
-                inversion_counts,
-                args.beam_potential_weight,
+    def episode_batches():
+        for batch_begin in range(
+            0, args.episodes, args.episode_batch_size
+        ):
+            entries = []
+            batch_end = min(
+                args.episodes,
+                batch_begin + args.episode_batch_size,
             )
+            for local_episode in range(batch_begin, batch_end):
+                episode = (
+                    args.episode_offset
+                    + local_episode * args.episode_stride
+                )
+                prefix = initial_prefix(
+                    episode,
+                    args.prefix_mode,
+                    len(comparators),
+                    parents,
+                    comparators,
+                    rng,
+                    args.prefix_min,
+                    args.prefix_max,
+                    args.prefix_perturb_probability,
+                    args.prefix_perturbations,
+                    args.prefix_deletion_probability,
+                    args.prefix_deletions,
+                    args.parent_commutations,
+                )
+                entries.append((local_episode, episode, prefix))
+            if args.beam_width > 1:
+                results = beam_complete_batch(
+                    models,
+                    initial,
+                    [entry[2] for entry in entries],
+                    comparators,
+                    args.max_steps,
+                    args.beam_width,
+                    args.beam_actions,
+                    device,
+                    args.record_length,
+                    args.frontier_per_episode,
+                    args.stop_at_record_length,
+                    args.beam_score_mode,
+                    args.ensemble_normalization,
+                    args.ensemble_disagreement_weight,
+                    args.beam_genotypes_per_state,
+                    args.beam_actions_per_policy,
+                    inversion_counts,
+                    args.beam_potential_weight,
+                )
+            else:
+                results = [None] * len(entries)
+            yield from (
+                (local_episode, episode, prefix, result)
+                for (local_episode, episode, prefix), result
+                in zip(entries, results)
+            )
+
+    for local_episode, episode, prefix, beam_result in episode_batches():
+        if args.beam_width > 1:
+            if beam_result is None:
+                raise RuntimeError("batched beam search returned no result")
+            network, state, captured = beam_result
             for frontier_candidate in captured:
                 frontier_score = score_bit_parallel(
                     args.n, frontier_candidate
@@ -2145,6 +2279,15 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--beam-width", type=int, default=1)
     sample.add_argument("--beam-actions", type=int, default=4)
     sample.add_argument(
+        "--episode-batch-size",
+        type=int,
+        default=1,
+        help=(
+            "number of independent beam episodes whose policy states are "
+            "combined into each GPU forward pass"
+        ),
+    )
+    sample.add_argument(
         "--beam-actions-per-policy",
         type=int,
         default=0,
@@ -2250,13 +2393,14 @@ if __name__ == "__main__":
     if arguments.command == "sample" and (
         arguments.frontier_per_mask < 1
         or arguments.frontier_limit < 1
+        or arguments.episode_batch_size < 1
         or arguments.beam_genotypes_per_state < 1
         or arguments.beam_actions < 1
         or arguments.beam_actions_per_policy < 0
     ):
         raise SystemExit(
-            "frontier, beam-action, and per-state capacities must be "
-            "positive; per-policy actions may be zero"
+            "frontier, episode-batch, beam-action, and per-state capacities "
+            "must be positive; per-policy actions may be zero"
         )
     if (
         arguments.command == "sample"
