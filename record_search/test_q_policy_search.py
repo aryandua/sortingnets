@@ -22,6 +22,7 @@ from q_policy_search import (
     effective_action_mask,
     evaluate_policy,
     inversion_count_table,
+    load_model,
     retain_beam_genotype,
     select_beam_actions,
     state_inversion_potential,
@@ -59,6 +60,43 @@ class SetQNetworkTest(unittest.TestCase):
                     tuple(model(tokens, offsets).shape),
                     (2, 6),
                 )
+
+    def test_inference_load_strips_optimizer_tensor_state(self) -> None:
+        model = SetQNetwork(4, 16, [24], pooling="attention")
+        tokens, offsets = self._states()
+        expected = model(tokens, offsets).detach()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "checkpoint.pt"
+            torch.save(
+                {
+                    "n": 4,
+                    "embed_dim": 16,
+                    "hidden_dims": [24],
+                    "state_features": [],
+                    "pooling": "attention",
+                    "model_state_dict": model.state_dict(),
+                    "embedding_optimizer_state_dict": {
+                        "large": torch.ones(32)
+                    },
+                    "dense_optimizer_state_dict": {
+                        "large": torch.ones(32)
+                    },
+                    "epoch": 7,
+                },
+                path,
+            )
+            loaded, metadata = load_model(
+                path, torch.device("cpu")
+            )
+        torch.testing.assert_close(
+            loaded(tokens, offsets), expected
+        )
+        self.assertEqual(metadata["epoch"], 7)
+        self.assertNotIn("model_state_dict", metadata)
+        self.assertNotIn(
+            "embedding_optimizer_state_dict", metadata
+        )
+        self.assertNotIn("dense_optimizer_state_dict", metadata)
 
     def test_attention_pooling_is_permutation_invariant(self) -> None:
         model = SetQNetwork(4, 16, [24], pooling="attention")

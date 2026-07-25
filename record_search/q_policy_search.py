@@ -1137,7 +1137,11 @@ def train_policy(args: argparse.Namespace) -> int:
 def load_model(
     path: Path, device: torch.device
 ) -> tuple[SetQNetwork, dict]:
-    checkpoint = torch.load(path, map_location=device)
+    # Training checkpoints contain two optimizer states that inference never
+    # uses. Loading the archive directly onto CUDA needlessly leaves those
+    # tensors in the caching allocator for the lifetime of every sampler.
+    # Stage on CPU, copy only model weights, and return lightweight metadata.
+    checkpoint = torch.load(path, map_location="cpu")
     model = SetQNetwork(
         int(checkpoint["n"]),
         int(checkpoint["embed_dim"]),
@@ -1147,7 +1151,17 @@ def load_model(
     ).to(device)
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
-    return model, checkpoint
+    metadata = {
+        key: value
+        for key, value in checkpoint.items()
+        if key
+        not in {
+            "model_state_dict",
+            "embedding_optimizer_state_dict",
+            "dense_optimizer_state_dict",
+        }
+    }
+    return model, metadata
 
 
 @torch.no_grad()
