@@ -1,0 +1,40 @@
+{
+  "n": 17,
+  "record_length": 70,
+  "cuts": [
+    67,
+    65,
+    64
+  ],
+  "input_frontier_sha256": [
+    "b02b1ee6423de15d747969c03bf480ee8284736318e843a8615c80c689890f76",
+    "3f00560a9c1e6b62777b1e516364b28f553e779a9bf4752585019aad91d738b5",
+    "5d8d6dc54af00c1dcf2aeb37c0026760131ffc2835768a337451213c45b4cc29"
+  ],
+  "frontier_per_failure_mask": 12,
+  "frontier_limit": 32768,
+  "merged_failure_masks": 29050,
+  "merged_frontier_genotypes": 32768,
+  "best_objective": [
+    2,
+    2
+  ],
+  "merged_frontier": "record_search/n17_q_policy_attention_v6_hybrid_feedback_multicut/frontier/deleted_multicut64_65_67_permask12.json",
+  "merged_frontier_sha256": "5bee47d526cccb860a8356344c1b5778de831517f7f7862aa5a20c8c386fd3a6",
+  "merged_frontier_bytes": 25946902,
+  "known_basin_corpus": "record_search/candidates/n17_rl_q_closed_loop_v5_v4_dqn_hybrid_multicut_post1059_novel_best2.json",
+  "known_basin_corpus_sha256": "5c83251cb50804ddc31242ee0799ef94a200d75d62d19892516bdb3c7cd00dec",
+  "known_matches": 0,
+  "novel_canonical_genotypes": 671,
+  "default_per_mask_four_genotypes": 228,
+  "additional_genotypes_recovered": 443,
+  "novel_output": "record_search/candidates/n17_q_policy_attention_v6_multicut_permask12_new_novel_best2.json",
+  "novel_output_sha256": "7ab12f136dbf79f5b54a9f60e417811164096476f49661a5edcec190e8d4c954",
+  "novel_output_bytes": 2038995,
+  "verification": [
+    "mirror-canonical genotype deduplication",
+    "independent bit-parallel zero-one scoring",
+    "independent vectorized enumeration of all 131072 binary inputs"
+  ],
+  "result": "no length-70 sorter; all 671 retained (2,2) genotypes are independently verified and novel beyond the historical corpus"
+}
