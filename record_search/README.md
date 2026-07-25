@@ -1518,7 +1518,9 @@ per-expert top-k choices are masked to comparators that exactly change the
 current reachable-state set, preventing high-scoring no-ops from exhausting
 an expansion. Inference stages checkpoint archives on CPU and moves only
 model weights to CUDA, so saved optimizer states no longer consume sampler
-GPU memory. Novel basins pass
+GPU memory. Large n=17 shards checkpoint their observational frontier every
+256 episodes rather than repeatedly serializing it every 64; final outputs
+remain atomic. Novel basins pass
 through the standard pivot/top-16 repair, new attention-v6 radius-five and
 radius-six exact queues, and a final arbitrary-comparator SAT/CEGIS boundary.
 
