@@ -37,9 +37,14 @@ while true; do
       kill -0 "${producer_pid}" 2>/dev/null; then
     producer_running=1
   fi
+  gpu_pipeline_complete=0
+  if [[ -z "${producer_pid}" ||
+        "${producer_running}" -eq 0 ||
+        -e "${search_dir}/n17_attention_v6_gpu_pipeline_complete.marker" ]]; then
+    gpu_pipeline_complete=1
+  fi
   if ready &&
-      { [[ -z "${producer_pid}" ]] ||
-        [[ "${producer_running}" -eq 0 ]]; }; then
+      [[ "${gpu_pipeline_complete}" -eq 1 ]]; then
     break
   fi
   if [[ -n "${producer_pid}" &&

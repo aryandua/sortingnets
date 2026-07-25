@@ -53,6 +53,7 @@ if grep -R -q -E "${record_pattern}" \
 fi
 
 cd "${repo_dir}"
+rm -f "${search_dir}/n17_attention_v6_gpu_pipeline_complete.marker"
 parent_sources=(
   "${search_dir}/seeds/n17_attention_v5_v4_dqn_hybrid_feedback_valid71_parents.json"
 )
@@ -232,4 +233,5 @@ if grep -q -E "${record_pattern}" "${radius6_log}"; then
 fi
 summarize_q_queue "${radius6_tag}" "${radius6_templates}" "${radius6_log}"
 
+touch "${search_dir}/n17_attention_v6_gpu_pipeline_complete.marker"
 record_search/run_n17_sat_remote.sh "${radius6_tag}" 8 5
