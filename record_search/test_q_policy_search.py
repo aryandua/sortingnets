@@ -29,6 +29,7 @@ from q_policy_search import (
     verified_parent_networks,
 )
 from q_suffix_dqn import (
+    EffectiveActionCache,
     ReplayBuffer,
     Transition,
     add_replay_copies,
@@ -235,6 +236,14 @@ class SetQNetworkTest(unittest.TestCase):
             ]
         )
         np.testing.assert_array_equal(mask, expected)
+
+    def test_dqn_effective_action_cache_matches_exact_mask(self) -> None:
+        state = np.asarray([0, 2, 5, 8, 15], dtype=np.uint16)
+        comparators = comparator_table(4)
+        cache = EffectiveActionCache(comparators, state.dtype)
+        expected = effective_action_mask(state, comparators)
+        np.testing.assert_array_equal(cache.get(state), expected)
+        self.assertIs(cache.get(state.copy()), cache.get(state))
 
     def test_beam_can_retain_genotype_portfolio_for_one_state(self) -> None:
         state = np.asarray([0, 1], dtype=np.uint16)

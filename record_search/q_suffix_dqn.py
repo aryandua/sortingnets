@@ -26,6 +26,7 @@ from q_policy_search import (
     commute_variant,
     comparator_table,
     demonstration_trajectory,
+    effective_action_mask,
     inversion_count_table,
     load_model,
     mirror_network,
@@ -159,12 +160,7 @@ class EffectiveActionCache:
         state_dtype: np.dtype,
         capacity: int = 100_000,
     ):
-        self.left = np.asarray(
-            [comparator[0] for comparator in comparators], dtype=np.uint8
-        )
-        self.right = np.asarray(
-            [comparator[1] for comparator in comparators], dtype=np.uint8
-        )
+        self.comparators = tuple(comparators)
         self.state_dtype = state_dtype
         self.capacity = capacity
         self.cache: dict[bytes, np.ndarray] = {}
@@ -175,11 +171,7 @@ class EffectiveActionCache:
         if cached is not None:
             return cached
         values = np.frombuffer(key, dtype=self.state_dtype)
-        mask = np.any(
-            (((values[:, None] >> self.left) & 1) == 0)
-            & (((values[:, None] >> self.right) & 1) == 1),
-            axis=0,
-        )
+        mask = effective_action_mask(values, self.comparators)
         if len(self.cache) >= self.capacity:
             self.cache.clear()
         self.cache[key] = mask
