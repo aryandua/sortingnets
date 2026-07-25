@@ -87,12 +87,20 @@ def merge_frontiers(
             "candidate:" + item["candidate_sha256"],
         )
         seen_masks.add(mask_key)
-        genotype = action_key(item)
-        objective = (
+        scalar_objective = (
             int(item["failing_input_count"]),
             int(item["inversion_events"]),
-            genotype,
         )
+        # Most large n=17 shard entries are already strictly worse than the
+        # mature global frontier. Avoid materializing a 70-comparator tuple
+        # unless the scalar objective can still cross the exact cutoff.
+        if (
+            global_cutoff is not None
+            and scalar_objective > global_cutoff[:2]
+        ):
+            continue
+        genotype = action_key(item)
+        objective = scalar_objective + (genotype,)
         if global_cutoff is not None and objective >= global_cutoff:
             continue
         bucket = frontier.setdefault(mask_key, {})
