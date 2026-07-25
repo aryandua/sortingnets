@@ -22,6 +22,15 @@ repo_dir=/workspace/sortingnets-record-search
 search_dir="${repo_dir}/record_search"
 paused_pids="/tmp/${run_tag}_exact_paused.$$.pids"
 
+# Lock before pausing a competing learner. Otherwise a learner that already
+# owns this lock can be stopped indefinitely while this process waits for the
+# lock that only the stopped process can release.
+if [[ "${SORTINGNETS_GPU_LOCK_HELD:-0}" != 1 ]]; then
+  exec 9> /tmp/sortingnets_a100_exclusive.lock
+  flock -x 9
+  export SORTINGNETS_GPU_LOCK_HELD=1
+fi
+
 : > "${paused_pids}"
 while read -r pid stat args; do
   if [[ "${stat}" != T* ]] &&
@@ -45,12 +54,6 @@ resume_learned_searches() {
   rm -f "${paused_pids}"
 }
 trap resume_learned_searches EXIT
-
-if [[ "${SORTINGNETS_GPU_LOCK_HELD:-0}" != 1 ]]; then
-  exec 9> /tmp/sortingnets_a100_exclusive.lock
-  flock -x 9
-  export SORTINGNETS_GPU_LOCK_HELD=1
-fi
 
 cd "${search_dir}" || exit 1
 
