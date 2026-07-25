@@ -59,7 +59,9 @@ exec "${python_bin}" record_search/q_suffix_dqn.py \
   --replay-capacity 400000 \
   --online-replay-repeats 4 \
   --near-frontier-replay-threshold 4 \
-  --near-frontier-replay-repeats 32 \
+  --near-frontier-replay-repeats 4 \
+  --near-frontier-sample-fraction 0.5 \
+  --near-frontier-replay-capacity 100000 \
   --replay-seed-cut 64 \
   --replay-seed-dataset "${replay_seed_dataset}" \
   --replay-seed-dataset-repeats 2500 \

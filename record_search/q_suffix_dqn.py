@@ -76,6 +76,32 @@ class ReplayBuffer:
         return self.size
 
 
+def sample_replay_batch(
+    replay: ReplayBuffer,
+    priority_replay: ReplayBuffer | None,
+    batch_size: int,
+    priority_fraction: float,
+    rng: np.random.Generator,
+) -> list[Transition]:
+    """Mix a guaranteed share of rare outcome-prioritized transitions."""
+
+    priority_size = 0
+    if (
+        priority_replay is not None
+        and len(priority_replay)
+        and priority_fraction > 0.0
+    ):
+        priority_size = min(
+            batch_size,
+            max(1, round(batch_size * priority_fraction)),
+        )
+    batch = replay.sample(batch_size - priority_size, rng)
+    if priority_size:
+        batch.extend(priority_replay.sample(priority_size, rng))
+        rng.shuffle(batch)
+    return batch
+
+
 def add_replay_copies(
     replay: ReplayBuffer,
     transitions: Sequence[Transition],
@@ -427,6 +453,8 @@ def update_q_network(
     online: SetQNetwork,
     target: SetQNetwork,
     replay: ReplayBuffer,
+    priority_replay: ReplayBuffer | None,
+    priority_fraction: float,
     effective_actions: EffectiveActionCache,
     embedding_optimizer: torch.optim.Optimizer,
     dense_optimizer: torch.optim.Optimizer,
@@ -439,7 +467,13 @@ def update_q_network(
     device: torch.device,
     rng: np.random.Generator,
 ) -> tuple[float, float, float]:
-    batch = replay.sample(batch_size, rng)
+    batch = sample_replay_batch(
+        replay,
+        priority_replay,
+        batch_size,
+        priority_fraction,
+        rng,
+    )
     state_tokens, state_offsets = pack_states(
         [transition.state for transition in batch], device
     )
@@ -682,6 +716,25 @@ def main() -> int:
             "near-frontier trajectory"
         ),
     )
+    parser.add_argument(
+        "--near-frontier-sample-fraction",
+        type=float,
+        default=0.0,
+        help=(
+            "guaranteed fraction of each update batch sampled from a "
+            "separate recent near-frontier trajectory buffer; zero disables "
+            "stratified outcome replay"
+        ),
+    )
+    parser.add_argument(
+        "--near-frontier-replay-capacity",
+        type=int,
+        default=100_000,
+        help=(
+            "transition capacity of the separate near-frontier replay "
+            "buffer used by --near-frontier-sample-fraction"
+        ),
+    )
     parser.add_argument("--replay-seed-cut", type=int, default=40)
     parser.add_argument(
         "--replay-seed-workers",
@@ -778,6 +831,14 @@ def main() -> int:
         raise SystemExit(
             "--near-frontier-replay-repeats must be positive"
         )
+    if not 0.0 <= args.near_frontier_sample_fraction <= 1.0:
+        raise SystemExit(
+            "--near-frontier-sample-fraction must lie in [0, 1]"
+        )
+    if args.near_frontier_replay_capacity < 1:
+        raise SystemExit(
+            "--near-frontier-replay-capacity must be positive"
+        )
     if args.failure_score_weight < 0:
         raise SystemExit("failure-score-weight must be nonnegative")
     if args.truncated_repair_threshold < 0:
@@ -859,6 +920,9 @@ def main() -> int:
         else None
     )
     replay = ReplayBuffer(args.replay_capacity)
+    priority_replay = ReplayBuffer(
+        args.near_frontier_replay_capacity
+    )
     if args.replay_seed_dataset is None:
         seeded = seed_demonstrations(
             replay,
@@ -902,7 +966,9 @@ def main() -> int:
     print(
         "parents={} orientations={} learned_parents={} replay_seeded={} "
         "replay_seed_source={} checkpoint_epoch={} resume_episode={} "
-        "resume_updates={} device={}".format(
+        "resume_updates={} device={} near_frontier_threshold={} "
+        "near_frontier_repeats={} near_frontier_sample_fraction={} "
+        "near_frontier_replay_capacity={}".format(
             len(loaded_parents),
             len(parents),
             len(successes),
@@ -912,6 +978,10 @@ def main() -> int:
             starting_episode,
             updates,
             device,
+            args.near_frontier_replay_threshold,
+            args.near_frontier_replay_repeats,
+            args.near_frontier_sample_fraction,
+            args.near_frontier_replay_capacity,
         ),
         flush=True,
     )
@@ -928,6 +998,8 @@ def main() -> int:
                 online,
                 target,
                 replay,
+                priority_replay,
+                args.near_frontier_sample_fraction,
                 effective_actions,
                 embedding_optimizer,
                 dense_optimizer,
@@ -1347,6 +1419,12 @@ def main() -> int:
                     episode_transitions,
                     additional_copies,
                 )
+                if args.near_frontier_sample_fraction > 0.0:
+                    add_replay_copies(
+                        priority_replay,
+                        episode_transitions,
+                        1,
+                    )
             state = next_state
 
             for _ in range(args.updates_per_step):
@@ -1355,6 +1433,8 @@ def main() -> int:
                         online,
                         target,
                         replay,
+                        priority_replay,
+                        args.near_frontier_sample_fraction,
                         effective_actions,
                         embedding_optimizer,
                         dense_optimizer,
@@ -1428,7 +1508,7 @@ def main() -> int:
             )
             print(
                 "episode={} curriculum_min={} epsilon={:.4f} "
-                "replay={} updates={} successes={} best_success={} "
+                "replay={} priority_replay={} updates={} successes={} "
                 "frontier_masks={} frontier_genotypes={} "
                 "best_frontier={} best_truncated={} "
                 "loss={:.5f} td={:.5f} anchor={:.5f} last_success={}".format(
@@ -1436,6 +1516,7 @@ def main() -> int:
                     curriculum_min,
                     epsilon,
                     len(replay),
+                    len(priority_replay),
                     updates,
                     len(successes),
                     best_success_length,

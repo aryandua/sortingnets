@@ -38,6 +38,7 @@ from q_suffix_dqn import (
     choose_epsilon_greedy_action,
     demonstration_anchor_return,
     potential_shaping_reward,
+    sample_replay_batch,
     retain_frontier_candidate,
     seed_demonstration_dataset,
 )
@@ -563,6 +564,52 @@ class SetQNetworkTest(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             add_replay_copies(replay, [transition], -1)
+
+    def test_dqn_stratifies_near_frontier_replay(self) -> None:
+        state = np.asarray([0, 1], dtype=np.uint16)
+        replay = ReplayBuffer(16)
+        priority_replay = ReplayBuffer(16)
+        for action in range(4):
+            replay.add(
+                Transition(
+                    state=state,
+                    action=action,
+                    reward=-1.0,
+                    next_state=state,
+                    done=False,
+                )
+            )
+        priority = Transition(
+            state=state,
+            action=99,
+            reward=-1.0,
+            next_state=state,
+            done=False,
+        )
+        priority_replay.add(priority)
+        rng = np.random.default_rng(7)
+        batch = sample_replay_batch(
+            replay,
+            priority_replay,
+            batch_size=10,
+            priority_fraction=0.4,
+            rng=rng,
+        )
+        self.assertEqual(len(batch), 10)
+        self.assertEqual(
+            sum(transition is priority for transition in batch),
+            4,
+        )
+        uniform = sample_replay_batch(
+            replay,
+            priority_replay,
+            batch_size=10,
+            priority_fraction=0.0,
+            rng=rng,
+        )
+        self.assertTrue(
+            all(transition is not priority for transition in uniform)
+        )
 
     def test_dqn_frontier_retains_distinct_genotypes_per_mask(self) -> None:
         first = ((0, 1), (1, 2))
