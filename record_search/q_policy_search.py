@@ -80,22 +80,43 @@ def state_inversion_potential(
 
 
 @functools.lru_cache(maxsize=None)
-def comparator_endpoint_arrays(
+def comparator_inversion_words(
     comparators: tuple[Comparator, ...],
-) -> tuple[np.ndarray, np.ndarray]:
-    """Cache vectorized endpoints for an immutable comparator table."""
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Precompute compact action masks for every binary output.
 
-    left = np.fromiter(
-        (comparator[0] for comparator in comparators),
-        dtype=np.uint8,
-        count=len(comparators),
+    A comparator is effective for a reachable-state set exactly when at
+    least one output has a zero at its left endpoint and a one at its right
+    endpoint.  Packing those predicates into uint64 words makes each mask
+    query linear in the number of reachable outputs rather than in
+    ``outputs * comparators``.
+    """
+
+    n = 1 + max(
+        endpoint for comparator in comparators for endpoint in comparator
     )
-    right = np.fromiter(
-        (comparator[1] for comparator in comparators),
-        dtype=np.uint8,
-        count=len(comparators),
+    values = np.arange(1 << n, dtype=np.uint32)
+    action_words = np.zeros(
+        (1 << n, (len(comparators) + 63) // 64),
+        dtype=np.uint64,
     )
-    return left, right
+    for action, (left, right) in enumerate(comparators):
+        inverted = (
+            (((values >> left) & 1) == 0)
+            & (((values >> right) & 1) == 1)
+        )
+        action_words[inverted, action // 64] |= (
+            np.uint64(1) << np.uint64(action % 64)
+        )
+    action_indices = np.arange(len(comparators))
+    return (
+        action_words,
+        action_indices // 64,
+        np.left_shift(
+            np.uint64(1),
+            (action_indices % 64).astype(np.uint64),
+        ),
+    )
 
 
 def effective_action_mask(
@@ -104,12 +125,15 @@ def effective_action_mask(
 ) -> np.ndarray:
     """Return exactly the comparators that change this reachable-state set."""
 
-    left, right = comparator_endpoint_arrays(tuple(comparators))
-    return np.any(
-        (((state[:, None] >> left) & 1) == 0)
-        & (((state[:, None] >> right) & 1) == 1),
-        axis=0,
+    action_words, word_indices, bit_masks = comparator_inversion_words(
+        tuple(comparators)
     )
+    present_words = np.bitwise_or.reduce(
+        action_words[state.astype(np.intp, copy=False)],
+        axis=0,
+        initial=np.uint64(0),
+    )
+    return (present_words[word_indices] & bit_masks) != 0
 
 
 def mirror_network(n: int, network: Sequence[Comparator]) -> Network:
