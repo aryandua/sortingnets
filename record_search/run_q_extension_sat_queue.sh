@@ -90,6 +90,10 @@ for entry in "${jobs[@]}"; do
     echo "q-extension template=${index} already complete"
     continue
   fi
+  OPENBLAS_NUM_THREADS=1 \
+  OMP_NUM_THREADS=1 \
+  MKL_NUM_THREADS=1 \
+  NUMEXPR_NUM_THREADS=1 \
   nice -n "${nice_level}" "${python_bin}" record_search/sat_repair.py \
     "${corpus}" "${output}" \
     --n "${n}" \

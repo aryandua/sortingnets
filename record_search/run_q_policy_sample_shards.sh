@@ -12,6 +12,7 @@ seed_base="${8:?seed base is required}"
 shift 8
 
 frontier_per_mask=1
+cpu_threads="${Q_POLICY_CPU_THREADS_PER_SHARD:-1}"
 extra_args=("$@")
 for ((index = 0; index < ${#extra_args[@]}; index++)); do
   argument="${extra_args[index]}"
@@ -28,6 +29,10 @@ for ((index = 0; index < ${#extra_args[@]}; index++)); do
 done
 if [[ ! "${frontier_per_mask}" =~ ^[1-9][0-9]*$ ]]; then
   echo "frontier per-mask count must be positive" >&2
+  exit 2
+fi
+if [[ ! "${cpu_threads}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Q_POLICY_CPU_THREADS_PER_SHARD must be positive" >&2
   exit 2
 fi
 
@@ -87,6 +92,10 @@ for ((shard = 0; shard < shards; shard++)); do
       exit 143
     }
     trap terminate_sampler INT TERM
+    OPENBLAS_NUM_THREADS="${cpu_threads}" \
+    OMP_NUM_THREADS="${cpu_threads}" \
+    MKL_NUM_THREADS="${cpu_threads}" \
+    NUMEXPR_NUM_THREADS="${cpu_threads}" \
     "${python_bin}" record_search/q_policy_search.py sample \
       "${checkpoint}" \
       "${shard_success}" \

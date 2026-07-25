@@ -21,9 +21,9 @@ attention_v5=record_search/n17_q_policy_attention_v5/model/best_validation.pt
 attention_v4=record_search/n17_q_policy_attention_v4/model/best_validation.pt
 late_dqn=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/best_late_validation.pt
 cuts=(67 65 64)
+shard_counts=(16 32 32)
 disagreement_weights=(0.10 0.25 0.40)
 potential_weights=(0.00 0.15 0.30)
-shards=16
 
 summarize_q_queue() {
   local run_tag="${1:?run tag is required}"
@@ -89,6 +89,7 @@ fi
 
 for index in "${!cuts[@]}"; do
   cut="${cuts[index]}"
+  shards="${shard_counts[index]}"
   disagreement_weight="${disagreement_weights[index]}"
   potential_weight="${potential_weights[index]}"
   log="/var/log/portal/sortingnets_${run_name}_cut${cut}.log"
@@ -128,7 +129,9 @@ done
 success_files=()
 near_files=()
 frontier_files=()
-for cut in "${cuts[@]}"; do
+for index in "${!cuts[@]}"; do
+  cut="${cuts[index]}"
+  shards="${shard_counts[index]}"
   suffix="deleted_cut${cut}_sharded${shards}.json"
   success_files+=("${run_dir}/samples/${suffix}")
   near_files+=("${run_dir}/near/${suffix}")
