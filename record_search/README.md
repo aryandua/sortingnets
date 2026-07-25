@@ -1460,6 +1460,10 @@ new `(2,2)` basins; separate local bit-parallel and scalar enumeration
 reproduce every score. Exhaustive one-comparator insertion produces 26,106
 verified size-71 parents. The accumulated learned corpora therefore contain
 1,714 basins and 196,362 verified parents before this wave's exact repair.
+The 223-basin sensitivity ranking yields 14,138 diverse first-edit pivots.
+Including mirror orientations, their exact second-edit scan evaluates
+267,208,200 networks; its saved winner independently bit-parallel- and
+scalar-verifies at `(2,2)`, with no size-70 sorter.
 
 Both the beam sampler and online Double-DQN support
 `--frontier-per-mask`. A value of four retains up to four distinct network
