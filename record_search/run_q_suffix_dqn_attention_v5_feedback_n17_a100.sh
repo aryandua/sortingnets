@@ -63,6 +63,7 @@ exec "${python_bin}" record_search/q_suffix_dqn.py \
   --learning-rate 0.000015 \
   --anchor-weight 0.15 \
   --conservative-weight 0.005 \
+  --frontier-per-mask 4 \
   --frontier-limit 32768 \
   --save-every 100 \
   --log-every 10 \

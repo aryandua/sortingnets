@@ -1418,6 +1418,13 @@ delta with the episode-2,000,
 episode-6,000, and final DQN feedback deltas before the usual deduplicated
 frontier harvest and exact repair boundary.
 
+Both the beam sampler and online Double-DQN support
+`--frontier-per-mask`. A value of four retains up to four distinct network
+genotypes for the same exact failure mask instead of allowing one arbitrary
+representative to erase the others. Merging still enforces the global
+32,768-candidate limit, so the extra structural diversity reaches exact
+repair without unbounded frontier growth.
+
 `merge_q_policy_datasets.py` supports the next closed-loop training round
 without rebuilding every historical trajectory. It deduplicates inputs by
 the exact reachable-state bytes, unions every demonstrated acceptable action,

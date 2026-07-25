@@ -34,6 +34,10 @@ from q_policy_search import (
 )
 from verifier import score_bit_parallel, verify_scalar
 
+Objective = tuple[int, int]
+FrontierEntry = tuple[Objective, Network]
+Frontier = dict[int, dict[Network, FrontierEntry]]
+
 
 @dataclass
 class Transition:
@@ -67,6 +71,32 @@ class ReplayBuffer:
 
     def __len__(self) -> int:
         return self.size
+
+
+def retain_frontier_candidate(
+    frontier: Frontier,
+    failure_mask: int,
+    objective: Objective,
+    candidate: Network,
+    per_mask: int,
+) -> None:
+    """Retain the best distinct genotypes for one exact failure mask."""
+
+    if per_mask < 1:
+        raise ValueError("per-mask frontier capacity must be positive")
+    bucket = frontier.setdefault(failure_mask, {})
+    old = bucket.get(candidate)
+    if old is None or objective < old[0]:
+        bucket[candidate] = (objective, candidate)
+    if len(bucket) > per_mask:
+        worst = max(
+            bucket,
+            key=lambda network: (
+                bucket[network][0],
+                network,
+            ),
+        )
+        del bucket[worst]
 
 
 def write_json_atomic(path: Path, value: object) -> None:
@@ -593,6 +623,15 @@ def main() -> int:
     parser.add_argument("--anchor-weight", type=float, default=0.25)
     parser.add_argument("--conservative-weight", type=float, default=0.01)
     parser.add_argument("--grad-clip", type=float, default=10.0)
+    parser.add_argument(
+        "--frontier-per-mask",
+        type=int,
+        default=1,
+        help=(
+            "retain this many distinct network genotypes for each exact "
+            "failure mask"
+        ),
+    )
     parser.add_argument("--frontier-limit", type=int, default=16_384)
     parser.add_argument("--save-every", type=int, default=250)
     parser.add_argument("--log-every", type=int, default=25)
@@ -655,6 +694,10 @@ def main() -> int:
         raise SystemExit("curriculum-episodes must be nonnegative")
     if args.exploration_top_k < 0:
         raise SystemExit("--exploration-top-k must be nonnegative")
+    if args.frontier_per_mask < 1 or args.frontier_limit < 1:
+        raise SystemExit(
+            "--frontier-per-mask and --frontier-limit must be positive"
+        )
 
     device = torch.device(args.device)
     online, source_metadata = load_model(args.checkpoint, device)
@@ -794,7 +837,7 @@ def main() -> int:
         if updates % args.target_update_every == 0:
             target.load_state_dict(online.state_dict())
 
-    frontier: dict[int, tuple[tuple[int, int], Network]] = {}
+    frontier: Frontier = {}
     best_frontier: tuple[int, int] | None = None
     previous_frontier_path = args.output_dir / "frontier.json"
     if previous_frontier_path.exists():
@@ -815,12 +858,13 @@ def main() -> int:
                 score["failing_input_count"],
                 score["inversion_events"],
             )
-            old = frontier.get(score["failure_mask"])
-            if old is None or (objective, network) < (old[0], old[1]):
-                frontier[score["failure_mask"]] = (
-                    objective,
-                    network,
-                )
+            retain_frontier_candidate(
+                frontier,
+                score["failure_mask"],
+                objective,
+                network,
+                args.frontier_per_mask,
+            )
             if best_frontier is None or objective < best_frontier:
                 best_frontier = objective
     best_success_length = (
@@ -829,9 +873,7 @@ def main() -> int:
         else None
     )
     best_truncated: tuple[int, int] | None = None
-    truncated_frontier: dict[
-        int, tuple[tuple[int, int], Network]
-    ] = {}
+    truncated_frontier: Frontier = {}
     previous_truncated_path = (
         args.output_dir / "truncated_frontier.json"
     )
@@ -853,12 +895,13 @@ def main() -> int:
                 score["failing_input_count"],
                 score["inversion_events"],
             )
-            old = truncated_frontier.get(score["failure_mask"])
-            if old is None or (objective, network) < (old[0], old[1]):
-                truncated_frontier[score["failure_mask"]] = (
-                    objective,
-                    network,
-                )
+            retain_frontier_candidate(
+                truncated_frontier,
+                score["failure_mask"],
+                objective,
+                network,
+                args.frontier_per_mask,
+            )
             if best_truncated is None or objective < best_truncated:
                 best_truncated = objective
 
@@ -872,7 +915,12 @@ def main() -> int:
             args.output_dir / "successes.json", success_output
         )
         ordered_frontier = sorted(
-            frontier.values(), key=lambda item: (item[0], item[1])
+            (
+                entry
+                for bucket in frontier.values()
+                for entry in bucket.values()
+            ),
+            key=lambda item: (item[0], item[1]),
         )[: args.frontier_limit]
         frontier_output = [
             {
@@ -891,7 +939,11 @@ def main() -> int:
             args.output_dir / "frontier.json", frontier_output
         )
         ordered_truncated = sorted(
-            truncated_frontier.values(),
+            (
+                entry
+                for bucket in truncated_frontier.values()
+                for entry in bucket.values()
+            ),
             key=lambda item: (item[0], item[1]),
         )[: args.frontier_limit]
         truncated_output = [
@@ -993,13 +1045,14 @@ def main() -> int:
                     score["failing_input_count"],
                     score["inversion_events"],
                 )
-                old = frontier.get(score["failure_mask"])
                 candidate = tuple(network)
-                if old is None or (objective, candidate) < (old[0], old[1]):
-                    frontier[score["failure_mask"]] = (
-                        objective,
-                        candidate,
-                    )
+                retain_frontier_candidate(
+                    frontier,
+                    score["failure_mask"],
+                    objective,
+                    candidate,
+                    args.frontier_per_mask,
+                )
                 if best_frontier is None or objective < best_frontier:
                     best_frontier = objective
 
@@ -1034,34 +1087,25 @@ def main() -> int:
                 )
                 terminal_candidate = tuple(network)
                 if len(network) == args.record_length:
-                    frontier_old = frontier.get(
-                        terminal_score["failure_mask"]
+                    retain_frontier_candidate(
+                        frontier,
+                        terminal_score["failure_mask"],
+                        terminal_objective,
+                        terminal_candidate,
+                        args.frontier_per_mask,
                     )
-                    if (
-                        frontier_old is None
-                        or (terminal_objective, terminal_candidate)
-                        < (frontier_old[0], frontier_old[1])
-                    ):
-                        frontier[terminal_score["failure_mask"]] = (
-                            terminal_objective,
-                            terminal_candidate,
-                        )
                     if (
                         best_frontier is None
                         or terminal_objective < best_frontier
                     ):
                         best_frontier = terminal_objective
-                old = truncated_frontier.get(
-                    terminal_score["failure_mask"]
+                retain_frontier_candidate(
+                    truncated_frontier,
+                    terminal_score["failure_mask"],
+                    terminal_objective,
+                    terminal_candidate,
+                    args.frontier_per_mask,
                 )
-                if (
-                    old is None
-                    or (terminal_objective, terminal_candidate)
-                    < (old[0], old[1])
-                ):
-                    truncated_frontier[
-                        terminal_score["failure_mask"]
-                    ] = (terminal_objective, terminal_candidate)
                 if (
                     best_truncated is None
                     or terminal_objective < best_truncated
@@ -1132,18 +1176,13 @@ def main() -> int:
                                 repaired_score["failing_input_count"],
                                 repaired_score["inversion_events"],
                             )
-                            repaired_old = frontier.get(
-                                repaired_score["failure_mask"]
+                            retain_frontier_candidate(
+                                frontier,
+                                repaired_score["failure_mask"],
+                                repaired_objective,
+                                repaired,
+                                args.frontier_per_mask,
                             )
-                            if (
-                                repaired_old is None
-                                or (repaired_objective, repaired)
-                                < (repaired_old[0], repaired_old[1])
-                            ):
-                                frontier[repaired_score["failure_mask"]] = (
-                                    repaired_objective,
-                                    repaired,
-                                )
                             if (
                                 best_frontier is None
                                 or repaired_objective < best_frontier
@@ -1260,7 +1299,8 @@ def main() -> int:
             print(
                 "episode={} curriculum_min={} epsilon={:.4f} "
                 "replay={} updates={} successes={} best_success={} "
-                "frontier_masks={} best_frontier={} best_truncated={} "
+                "frontier_masks={} frontier_genotypes={} "
+                "best_frontier={} best_truncated={} "
                 "loss={:.5f} td={:.5f} anchor={:.5f} last_success={}".format(
                     episode + 1,
                     curriculum_min,
@@ -1270,6 +1310,7 @@ def main() -> int:
                     len(successes),
                     best_success_length,
                     len(frontier),
+                    sum(len(bucket) for bucket in frontier.values()),
                     best_frontier,
                     best_truncated,
                     means[0],
@@ -1286,6 +1327,8 @@ def main() -> int:
     print(
         f"episodes={args.episodes} successes={len(successes)} "
         f"best_success={best_success_length} frontier_masks={len(frontier)} "
+        "frontier_genotypes="
+        f"{sum(len(bucket) for bucket in frontier.values())} "
         f"best_frontier={best_frontier} updates={updates}",
         flush=True,
     )

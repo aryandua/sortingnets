@@ -23,6 +23,7 @@ from q_policy_search import (
 from q_suffix_dqn import (
     ReplayBuffer,
     choose_epsilon_greedy_action,
+    retain_frontier_candidate,
     seed_demonstration_dataset,
 )
 
@@ -220,6 +221,21 @@ class SetQNetworkTest(unittest.TestCase):
         self.assertEqual(transition.anchor_return, -1.0)
         self.assertTrue(transition.done)
         self.assertIs(replay.items[0], replay.items[1])
+
+    def test_dqn_frontier_retains_distinct_genotypes_per_mask(self) -> None:
+        first = ((0, 1), (1, 2))
+        second = ((0, 2), (0, 1))
+        third = ((1, 2), (0, 2))
+        frontier = {}
+        retain_frontier_candidate(frontier, 7, (2, 4), first, 2)
+        retain_frontier_candidate(frontier, 7, (2, 3), second, 2)
+        retain_frontier_candidate(frontier, 7, (2, 5), third, 2)
+        self.assertEqual(
+            set(frontier[7]),
+            {first, second},
+        )
+        retain_frontier_candidate(frontier, 7, (2, 2), first, 2)
+        self.assertEqual(frontier[7][first][0], (2, 2))
 
 
 if __name__ == "__main__":
