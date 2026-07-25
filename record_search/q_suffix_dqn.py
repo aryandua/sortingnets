@@ -26,9 +26,11 @@ from q_policy_search import (
     commute_variant,
     comparator_table,
     demonstration_trajectory,
+    inversion_count_table,
     load_model,
     mirror_network,
     network_sha256,
+    state_inversion_potential,
     sorted_state,
     verified_parent_networks,
 )
@@ -334,34 +336,6 @@ def seed_demonstration_dataset(
         for transition in transitions:
             replay.add(transition)
     return len(transitions) * repeats
-
-
-def inversion_count_table(n: int) -> np.ndarray:
-    """Return the thesis dense-reward statistic for every binary output."""
-
-    values = np.arange(1 << n, dtype=np.uint32)
-    counts = np.zeros(1 << n, dtype=np.uint16)
-    for left in range(n):
-        left_zero = ((values >> left) & 1) == 0
-        for right in range(left + 1, n):
-            counts += (
-                left_zero & (((values >> right) & 1) == 1)
-            ).astype(np.uint16)
-    return counts
-
-
-def state_potential(
-    state: np.ndarray,
-    inversion_counts: np.ndarray,
-) -> float:
-    """A zero-at-goal potential derived from the thesis inversion reward."""
-
-    inversion_mass = int(
-        inversion_counts[state.astype(np.int64, copy=False)].sum(
-            dtype=np.uint64
-        )
-    )
-    return -math.log2(1.0 + inversion_mass)
 
 
 def choose_epsilon_greedy_action(
@@ -1246,8 +1220,12 @@ def main() -> int:
             potential_reward = 0.0
             if inversion_counts is not None:
                 potential_reward = args.potential_shaping_weight * (
-                    state_potential(next_state, inversion_counts)
-                    - state_potential(state, inversion_counts)
+                    state_inversion_potential(
+                        next_state, inversion_counts
+                    )
+                    - state_inversion_potential(
+                        state, inversion_counts
+                    )
                 )
             reward = -1.0 + potential_reward - (
                 args.failure_penalty + score_penalty
