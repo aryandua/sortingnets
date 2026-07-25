@@ -1520,6 +1520,15 @@ an expansion. Novel basins pass
 through the standard pivot/top-16 repair, new attention-v6 radius-five and
 radius-six exact queues, and a final arbitrary-comparator SAT/CEGIS boundary.
 
+The attention-v6 replay expands 41,543 verified parents into 3,240,354
+suffix transitions and 24,002 unique states. Merging those with the
+attention-v5 corpus yields 31,848 unique states representing 5,087,550
+original transitions. The held-out acceptable-action accuracy rises from
+`0.6972` at the transferred epoch-43 baseline to `0.7399` at the selected
+epoch-63 checkpoint. `n17_q_policy_attention_v6_training_summary.json`
+records the full validation trace plus SHA-256 hashes for the dataset,
+selected checkpoint, source checkpoint, and training log.
+
 `run_n17_dqn_v6_closed_loop_campaign.sh` keeps that feedback loop open. It
 waits for the attention-v6 checkpoint, merged replay dataset, and verified
 aggregate parents rather than waiting for the independent SAT queue to
