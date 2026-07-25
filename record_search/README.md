@@ -1463,7 +1463,10 @@ verified size-71 parents. The accumulated learned corpora therefore contain
 The 223-basin sensitivity ranking yields 14,138 diverse first-edit pivots.
 Including mirror orientations, their exact second-edit scan evaluates
 267,208,200 networks; its saved winner independently bit-parallel- and
-scalar-verifies at `(2,2)`, with no size-70 sorter.
+scalar-verifies at `(2,2)`, with no size-70 sorter. The complementary
+top-16 two-position queues evaluate 524,774,750 candidates across all 223
+basins. Every saved winner scalar-verifies at `(2,2)` remotely and
+independently bit-parallel- and scalar-verifies locally; no sorter is present.
 
 Both the beam sampler and online Double-DQN support
 `--frontier-per-mask`. A value of four retains up to four distinct network
