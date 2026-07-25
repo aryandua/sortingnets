@@ -440,6 +440,46 @@ def demonstration_trajectory(
     return network, states
 
 
+def demonstration_trajectory_batch(
+    task: tuple[int, tuple[Network, ...], int],
+) -> list[tuple[Network, list[np.ndarray]]]:
+    """Replay a sorted batch while reusing every exact common-prefix state."""
+
+    n, networks, minimum_position = task
+    state_dtype = np.uint16 if n <= 15 else np.uint32
+    previous: Network = ()
+    # cache[position] is the reachable state immediately before the
+    # comparator at that position in ``previous``.
+    cache = [np.arange(1 << n, dtype=state_dtype)]
+    results = []
+    for network in networks:
+        common = 0
+        common_limit = min(len(previous), len(network))
+        while (
+            common < common_limit
+            and previous[common] == network[common]
+        ):
+            common += 1
+        states_by_position = cache[: common + 1]
+        state = states_by_position[-1]
+        for comparator in network[common:]:
+            state = apply_comparator(state, comparator)
+            states_by_position.append(state)
+        if not sorted_state(n, state):
+            raise RuntimeError("demonstration stopped before a sorted state")
+        results.append(
+            (
+                network,
+                states_by_position[
+                    minimum_position : len(network)
+                ],
+            )
+        )
+        previous = network
+        cache = states_by_position
+    return results
+
+
 def build_demonstrations(args: argparse.Namespace) -> int:
     parents = verified_parent_networks(
         args.parents,
@@ -515,19 +555,31 @@ def build_demonstrations(args: argparse.Namespace) -> int:
                 (first_sample, len(network) - args.minimum_position)
             )
 
+    ordered_variants = sorted(variants)
+    batches = [
+        tuple(
+            ordered_variants[
+                start : start + args.trajectory_batch_size
+            ]
+        )
+        for start in range(
+            0, len(ordered_variants), args.trajectory_batch_size
+        )
+    ]
     tasks = [
-        (args.n, network, args.minimum_position)
-        for network in sorted(variants)
+        (args.n, batch, args.minimum_position) for batch in batches
     ]
     if args.workers == 1:
         for task in tasks:
-            append_trajectory(demonstration_trajectory(task))
+            for result in demonstration_trajectory_batch(task):
+                append_trajectory(result)
     else:
         with multiprocessing.Pool(args.workers) as pool:
-            for result in pool.imap(
-                demonstration_trajectory, tasks, chunksize=1
+            for batch_results in pool.imap(
+                demonstration_trajectory_batch, tasks, chunksize=1
             ):
-                append_trajectory(result)
+                for result in batch_results:
+                    append_trajectory(result)
 
     if args.deduplicate_states:
         for entry in unique_states.values():
@@ -591,11 +643,12 @@ def build_demonstrations(args: argparse.Namespace) -> int:
         ),
     )
     print(
-        "parents={} variants={} workers={} minimum_position={} transitions={} samples={} unique_states={} "
+        "parents={} variants={} workers={} trajectory_batch_size={} minimum_position={} transitions={} samples={} unique_states={} "
         "state_tokens={} dataset_mib={:.1f} output={}".format(
             len(parents),
             len(variants),
             args.workers,
+            args.trajectory_batch_size,
             args.minimum_position,
             transition_count,
             len(actions),
@@ -1840,6 +1893,15 @@ def parse_args() -> argparse.Namespace:
         help="parallel deterministic trajectory-replay processes",
     )
     build.add_argument(
+        "--trajectory-batch-size",
+        type=int,
+        default=1,
+        help=(
+            "sorted networks replayed together so their exact common-prefix "
+            "states can be reused"
+        ),
+    )
+    build.add_argument(
         "--minimum-position",
         type=int,
         default=0,
@@ -2052,9 +2114,14 @@ if __name__ == "__main__":
         )
     if (
         arguments.command == "build-demonstrations"
-        and arguments.workers < 1
+        and (
+            arguments.workers < 1
+            or arguments.trajectory_batch_size < 1
+        )
     ):
-        raise SystemExit("--workers must be positive")
+        raise SystemExit(
+            "--workers and --trajectory-batch-size must be positive"
+        )
     if (
         arguments.command == "sample"
         and (

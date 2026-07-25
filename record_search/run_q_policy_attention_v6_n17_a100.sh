@@ -35,6 +35,7 @@ if [[ ! -s "${incremental_dataset}" ]]; then
     --parent-length 71 \
     --commuted-variants 0 \
     --workers 16 \
+    --trajectory-batch-size 64 \
     --minimum-position 32 \
     --deduplicate-states \
     --seed 517268642

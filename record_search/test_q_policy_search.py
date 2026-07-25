@@ -17,6 +17,8 @@ from q_policy_search import (
     apply_comparator,
     combine_policy_values,
     comparator_table,
+    demonstration_trajectory,
+    demonstration_trajectory_batch,
     evaluate_policy,
     inversion_count_table,
     retain_beam_genotype,
@@ -207,6 +209,45 @@ class SetQNetworkTest(unittest.TestCase):
         self.assertLessEqual(metrics["demonstration_accuracy"], 1)
         self.assertGreaterEqual(metrics["acceptable_action_accuracy"], 0)
         self.assertLessEqual(metrics["acceptable_action_accuracy"], 1)
+
+    def test_batched_demonstrations_match_individual_replay(self) -> None:
+        first = (
+            (0, 1),
+            (2, 3),
+            (0, 2),
+            (1, 3),
+            (1, 2),
+        )
+        second = (
+            (2, 3),
+            (0, 1),
+            (0, 2),
+            (1, 3),
+            (1, 2),
+        )
+        networks = tuple(sorted((first, second)))
+        expected = [
+            demonstration_trajectory((4, network, 1))
+            for network in networks
+        ]
+        actual = demonstration_trajectory_batch(
+            (4, networks, 1)
+        )
+        self.assertEqual(
+            [network for network, _states in actual],
+            list(networks),
+        )
+        for (_network, expected_states), (
+            _network,
+            actual_states,
+        ) in zip(expected, actual):
+            self.assertEqual(len(expected_states), len(actual_states))
+            for expected_state, actual_state in zip(
+                expected_states, actual_states
+            ):
+                np.testing.assert_array_equal(
+                    expected_state, actual_state
+                )
 
     def test_trusted_parents_skip_repeated_exact_scoring(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
