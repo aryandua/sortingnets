@@ -19,6 +19,7 @@ from q_policy_search import (
     comparator_table,
     demonstration_trajectory,
     demonstration_trajectory_batch,
+    effective_action_mask,
     evaluate_policy,
     inversion_count_table,
     retain_beam_genotype,
@@ -165,6 +166,37 @@ class SetQNetworkTest(unittest.TestCase):
             actions_per_policy=1,
         )
         np.testing.assert_array_equal(selected, [0, 1, 2, 3])
+
+    def test_beam_action_union_masks_noop_comparators_first(self) -> None:
+        combined = np.asarray([100.0, 4.0, 90.0, 3.0])
+        members = np.asarray(
+            [
+                [200.0, 4.0, 190.0, 3.0],
+                [100.0, 3.0, 90.0, 5.0],
+            ]
+        )
+        selected = select_beam_actions(
+            combined,
+            members,
+            beam_actions=1,
+            actions_per_policy=1,
+            action_mask=np.asarray([False, True, False, True]),
+        )
+        np.testing.assert_array_equal(selected, [1, 3])
+
+    def test_effective_action_mask_matches_exact_transition(self) -> None:
+        state = np.asarray([0, 2, 5, 8, 15], dtype=np.uint16)
+        comparators = comparator_table(4)
+        mask = effective_action_mask(state, comparators)
+        expected = np.asarray(
+            [
+                not np.array_equal(
+                    apply_comparator(state, comparator), state
+                )
+                for comparator in comparators
+            ]
+        )
+        np.testing.assert_array_equal(mask, expected)
 
     def test_beam_can_retain_genotype_portfolio_for_one_state(self) -> None:
         state = np.asarray([0, 1], dtype=np.uint16)

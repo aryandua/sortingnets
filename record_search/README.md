@@ -1513,7 +1513,10 @@ yet again. Sampling treats v6, v5, v4, and the late-horizon Double-DQN as
 heterogeneous experts, preserving two individually preferred actions from
 each model and varying the disagreement bonus by cut. The three cuts also
 use zero, low, and medium weights for the thesis inversion potential as an
-exact dense shaping term on the learned Q-beam ranking. Novel basins pass
+exact dense shaping term on the learned Q-beam ranking. Ensemble and
+per-expert top-k choices are masked to comparators that exactly change the
+current reachable-state set, preventing high-scoring no-ops from exhausting
+an expansion. Novel basins pass
 through the standard pivot/top-16 repair, new attention-v6 radius-five and
 radius-six exact queues, and a final arbitrary-comparator SAT/CEGIS boundary.
 

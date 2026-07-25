@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -76,6 +77,39 @@ def state_inversion_potential(
         )
     )
     return -math.log2(1.0 + inversion_mass)
+
+
+@functools.lru_cache(maxsize=None)
+def comparator_endpoint_arrays(
+    comparators: tuple[Comparator, ...],
+) -> tuple[np.ndarray, np.ndarray]:
+    """Cache vectorized endpoints for an immutable comparator table."""
+
+    left = np.fromiter(
+        (comparator[0] for comparator in comparators),
+        dtype=np.uint8,
+        count=len(comparators),
+    )
+    right = np.fromiter(
+        (comparator[1] for comparator in comparators),
+        dtype=np.uint8,
+        count=len(comparators),
+    )
+    return left, right
+
+
+def effective_action_mask(
+    state: np.ndarray,
+    comparators: Sequence[Comparator],
+) -> np.ndarray:
+    """Return exactly the comparators that change this reachable-state set."""
+
+    left, right = comparator_endpoint_arrays(tuple(comparators))
+    return np.any(
+        (((state[:, None] >> left) & 1) == 0)
+        & (((state[:, None] >> right) & 1) == 1),
+        axis=0,
+    )
 
 
 def mirror_network(n: int, network: Sequence[Comparator]) -> Network:
@@ -503,7 +537,7 @@ def build_demonstrations(args: argparse.Namespace) -> int:
                     )
                 )
 
-    comparators = comparator_table(args.n)
+    comparators = tuple(comparator_table(args.n))
     comparator_ids = {
         comparator: identifier
         for identifier, comparator in enumerate(comparators)
@@ -1231,6 +1265,7 @@ def select_beam_actions(
     member_values: np.ndarray | None,
     beam_actions: int,
     actions_per_policy: int = 0,
+    action_mask: np.ndarray | None = None,
 ) -> np.ndarray:
     """Retain consensus actions plus each ensemble member's favorites.
 
@@ -1240,20 +1275,29 @@ def select_beam_actions(
     path with the combined ensemble value.
     """
 
-    action_count = min(beam_actions, len(values))
+    available = (
+        np.arange(len(values), dtype=np.int64)
+        if action_mask is None
+        else np.flatnonzero(action_mask)
+    )
+    if not len(available):
+        return np.asarray([], dtype=np.int64)
+    action_count = min(beam_actions, len(available))
+    available_values = values[available]
     selected = set(
-        int(action)
-        for action in np.argpartition(
-            values, -action_count
+        int(available[index])
+        for index in np.argpartition(
+            available_values, -action_count
         )[-action_count:]
     )
     if actions_per_policy > 0 and member_values is not None:
-        member_action_count = min(actions_per_policy, len(values))
+        member_action_count = min(actions_per_policy, len(available))
         for policy_values in member_values:
+            available_policy_values = policy_values[available]
             selected.update(
-                int(action)
-                for action in np.argpartition(
-                    policy_values, -member_action_count
+                int(available[index])
+                for index in np.argpartition(
+                    available_policy_values, -member_action_count
                 )[-member_action_count:]
             )
     return np.asarray(
@@ -1467,7 +1511,10 @@ def beam_complete(
                 member_values,
                 beam_actions,
                 beam_actions_per_policy,
+                effective_action_mask(state, comparators),
             )
+            if not len(top_actions):
+                continue
             maximum = float(values[top_actions].max())
             for action in top_actions:
                 next_state = apply_comparator(
@@ -1579,7 +1626,7 @@ def sample_policy(args: argparse.Namespace) -> int:
         args.scalar_parents,
         trusted=args.trusted_parents,
     )
-    comparators = comparator_table(args.n)
+    comparators = tuple(comparator_table(args.n))
     rng = np.random.default_rng(args.seed)
     state_dtype = np.uint16 if args.n <= 15 else np.uint32
     initial = np.arange(1 << args.n, dtype=state_dtype)
@@ -1732,6 +1779,9 @@ def sample_policy(args: argparse.Namespace) -> int:
                     args.ensemble_normalization,
                     args.ensemble_disagreement_weight,
                 )
+                values[
+                    ~effective_action_mask(state, comparators)
+                ] = -np.inf
                 tried = set()
                 while True:
                     action = choose_action(
