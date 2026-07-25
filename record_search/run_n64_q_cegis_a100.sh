@@ -30,6 +30,8 @@ arguments=(
   --temperature-start 1.75
   --temperature-end 0.30
   --exploration-top-k 96
+  --macro-mutation-fraction 0.25
+  --macro-mutations 3
   --sat-every 5
   --sat-candidates 16
   --sat-counterexamples 32

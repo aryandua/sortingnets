@@ -715,6 +715,18 @@ def main() -> int:
     parser.add_argument("--temperature-start", type=float, default=1.5)
     parser.add_argument("--temperature-end", type=float, default=0.35)
     parser.add_argument("--exploration-top-k", type=int, default=64)
+    parser.add_argument(
+        "--macro-mutation-fraction",
+        type=float,
+        default=0.20,
+        help="fraction of children receiving additional Q-guided mutations",
+    )
+    parser.add_argument(
+        "--macro-mutations",
+        type=int,
+        default=3,
+        help="total mutations applied to macro children",
+    )
     parser.add_argument("--sat-every", type=int, default=10)
     parser.add_argument("--sat-candidates", type=int, default=8)
     parser.add_argument("--sat-counterexamples", type=int, default=16)
@@ -742,6 +754,10 @@ def main() -> int:
         raise SystemExit("--elites must be smaller than --population")
     if args.generations < 1:
         raise SystemExit("--generations must be positive")
+    if not 0.0 <= args.macro_mutation_fraction <= 1.0:
+        raise SystemExit("--macro-mutation-fraction must be in [0, 1]")
+    if args.macro_mutations < 1:
+        raise SystemExit("--macro-mutations must be positive")
 
     random.seed(args.seed_value)
     np.random.seed(args.seed_value)
@@ -804,6 +820,8 @@ def main() -> int:
         "seed": args.seed_value,
         "method": "factorized-double-dqn-sat-cegis",
         "counterexample_capacity": args.counterexample_capacity,
+        "macro_mutation_fraction": args.macro_mutation_fraction,
+        "macro_mutations": args.macro_mutations,
     }
     atomic_json(args.output_dir / "manifest.json", metadata)
     start_generation = 1
@@ -940,6 +958,39 @@ def main() -> int:
             device,
         )
 
+        # A minority of children make deeper Q-guided jumps so the search can
+        # cross score valleys that no single replacement improves.
+        macro_count = round(
+            args.population * args.macro_mutation_fraction
+        )
+        macro_rows = np.asarray([], dtype=np.int64)
+        if macro_count and args.macro_mutations > 1:
+            macro_rows = rng.choice(
+                args.population, size=macro_count, replace=False
+            )
+            macro_children = children[macro_rows]
+            macro_features = parent_features[macro_rows]
+            for _ in range(args.macro_mutations - 1):
+                (
+                    macro_children,
+                    macro_parent_indices,
+                    _,
+                    _,
+                ) = propose_mutations(
+                    model,
+                    macro_children,
+                    macro_features,
+                    macro_count,
+                    len(comparators),
+                    epsilon,
+                    temperature,
+                    args.exploration_top_k,
+                    rng,
+                    device,
+                )
+                macro_features = macro_features[macro_parent_indices]
+            children[macro_rows] = macro_children
+
         # Keep ten percent of each generation tied to fresh deletion basins.
         restart_count = max(1, args.population // 10)
         restart_rows = rng.choice(
@@ -969,6 +1020,7 @@ def main() -> int:
         rewards = reward_values(parent_scores, child_scores)
         replay_rows = np.ones(args.population, dtype=bool)
         replay_rows[restart_rows] = False
+        replay_rows[macro_rows] = False
         replay.add_batch(
             parent_states[replay_rows],
             parent_features[replay_rows],
