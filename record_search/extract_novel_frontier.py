@@ -56,6 +56,14 @@ def main() -> int:
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--failures", type=int, required=True)
     parser.add_argument(
+        "--trusted-frontier-scores",
+        action="store_true",
+        help=(
+            "prefilter by the frontier's declared failure count before "
+            "independently rescoring retained candidates"
+        ),
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         default=1,
@@ -79,6 +87,12 @@ def main() -> int:
         entries = data if isinstance(data, list) else [data]
         for entry in entries:
             if not isinstance(entry, dict) or "actions" not in entry:
+                continue
+            if (
+                args.trusted_frontier_scores
+                and "failing_input_count" in entry
+                and int(entry["failing_input_count"]) != args.failures
+            ):
                 continue
             network = tuple(
                 tuple(comparator) for comparator in entry["actions"]

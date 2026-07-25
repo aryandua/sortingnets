@@ -22,6 +22,7 @@ if [[ ! -s "${novel_output}" ]]; then
     --n 17 \
     --length 70 \
     --failures 2 \
+    --trusted-frontier-scores \
     --workers "${workers}"
 fi
 
