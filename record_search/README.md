@@ -1447,6 +1447,11 @@ genotypes for the same exact failure mask instead of allowing one arbitrary
 representative to erase the others. Merging still enforces the global
 32,768-candidate limit, so the extra structural diversity reaches exact
 repair without unbounded frontier growth.
+`--beam-genotypes-per-state` extends the same idea inside one rollout. The
+default remains one Bellman-best path per exact reachable-state set; setting
+it to two preserves an alternate comparator genotype for that state before
+the global beam-width truncation. This deliberately trades a small amount of
+state coverage for local structural diversity in later feedback rounds.
 
 `merge_q_policy_datasets.py` supports the next closed-loop training round
 without rebuilding every historical trajectory. It deduplicates inputs by

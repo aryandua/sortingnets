@@ -18,6 +18,7 @@ from q_policy_search import (
     combine_policy_values,
     comparator_table,
     evaluate_policy,
+    retain_beam_genotype,
     verified_parent_networks,
 )
 from q_suffix_dqn import (
@@ -125,6 +126,23 @@ class SetQNetworkTest(unittest.TestCase):
         torch.testing.assert_close(
             combined, torch.tensor([[1.5, 0.0]])
         )
+
+    def test_beam_can_retain_genotype_portfolio_for_one_state(self) -> None:
+        state = np.asarray([0, 1], dtype=np.uint16)
+        first = ((0, 1),)
+        second = ((0, 2),)
+        third = ((1, 2),)
+        expanded = {}
+        retain_beam_genotype(
+            expanded, b"same", (1.0, first, state), 2
+        )
+        retain_beam_genotype(
+            expanded, b"same", (2.0, second, state), 2
+        )
+        retain_beam_genotype(
+            expanded, b"same", (0.5, third, state), 2
+        )
+        self.assertEqual(set(expanded[b"same"]), {first, second})
 
     def test_policy_validation_metrics_cover_held_out_indices(self) -> None:
         model = SetQNetwork(4, 16, [24], pooling="attention")

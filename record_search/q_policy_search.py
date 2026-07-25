@@ -1240,6 +1240,38 @@ def initial_prefix(
     return prefix
 
 
+def retain_beam_genotype(
+    expanded: dict[
+        bytes,
+        dict[
+            Network,
+            tuple[float, Network, np.ndarray],
+        ],
+    ],
+    state_key: bytes,
+    candidate: tuple[float, Network, np.ndarray],
+    per_state: int,
+) -> None:
+    """Retain structurally distinct paths to the same reachable state."""
+
+    if per_state < 1:
+        raise ValueError("per-state beam capacity must be positive")
+    score, network, _state = candidate
+    bucket = expanded.setdefault(state_key, {})
+    old = bucket.get(network)
+    if old is None or score > old[0]:
+        bucket[network] = candidate
+    if len(bucket) > per_state:
+        worst = max(
+            bucket,
+            key=lambda retained_network: (
+                -bucket[retained_network][0],
+                retained_network,
+            ),
+        )
+        del bucket[worst]
+
+
 def beam_complete(
     models: Sequence[SetQNetwork],
     initial_state: np.ndarray,
@@ -1255,6 +1287,7 @@ def beam_complete(
     score_mode: str = "cumulative-advantage",
     ensemble_normalization: str = "none",
     ensemble_disagreement_weight: float = 0.0,
+    beam_genotypes_per_state: int = 1,
 ) -> tuple[Network, np.ndarray, list[Network]]:
     state = initial_state
     effective_prefix = []
@@ -1273,7 +1306,13 @@ def beam_complete(
             ensemble_normalization,
             ensemble_disagreement_weight,
         )
-        expanded = {}
+        expanded: dict[
+            bytes,
+            dict[
+                Network,
+                tuple[float, Network, np.ndarray],
+            ],
+        ] = {}
         completed = []
         for (score, network, state), values in zip(
             beam, values_batch
@@ -1307,17 +1346,23 @@ def beam_complete(
                     )
                     continue
                 key = next_state.tobytes()
-                old = expanded.get(key)
                 candidate = (next_score, next_network, next_state)
-                if old is None or next_score > old[0]:
-                    expanded[key] = candidate
+                retain_beam_genotype(
+                    expanded,
+                    key,
+                    candidate,
+                    beam_genotypes_per_state,
+                )
         if completed:
             best = max(completed, key=lambda item: item[0])
             return best[1], best[2], captured
         beam = sorted(
-            expanded.values(),
-            key=lambda item: item[0],
-            reverse=True,
+            (
+                candidate
+                for bucket in expanded.values()
+                for candidate in bucket.values()
+            ),
+            key=lambda item: (-item[0], item[1]),
         )[:beam_width]
         if (
             capture_count > 0
@@ -1495,6 +1540,7 @@ def sample_policy(args: argparse.Namespace) -> int:
                 args.beam_score_mode,
                 args.ensemble_normalization,
                 args.ensemble_disagreement_weight,
+                args.beam_genotypes_per_state,
             )
             for frontier_candidate in captured:
                 frontier_score = score_bit_parallel(
@@ -1831,6 +1877,15 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--beam-width", type=int, default=1)
     sample.add_argument("--beam-actions", type=int, default=4)
     sample.add_argument(
+        "--beam-genotypes-per-state",
+        type=int,
+        default=1,
+        help=(
+            "retain this many structurally distinct beam paths for one "
+            "exact reachable-state set"
+        ),
+    )
+    sample.add_argument(
         "--beam-score-mode",
         choices=("cumulative-advantage", "q-value"),
         default="cumulative-advantage",
@@ -1904,9 +1959,10 @@ if __name__ == "__main__":
     if arguments.command == "sample" and (
         arguments.frontier_per_mask < 1
         or arguments.frontier_limit < 1
+        or arguments.beam_genotypes_per_state < 1
     ):
         raise SystemExit(
-            "frontier per-mask count and limit must be positive"
+            "frontier and per-state beam capacities must be positive"
         )
     if (
         arguments.command == "sample"
