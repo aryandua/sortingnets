@@ -29,6 +29,7 @@ output="${run_dir}/samples/deleted_cut${cut}_sharded${shards}.json"
 near="${run_dir}/near/deleted_cut${cut}_sharded${shards}.json"
 frontier="${run_dir}/frontier/deleted_cut${cut}_sharded${shards}.json"
 frontier_per_mask="${Q_POLICY_FRONTIER_PER_MASK:-4}"
+beam_genotypes_per_state="${Q_POLICY_BEAM_GENOTYPES_PER_STATE:-2}"
 
 cd "${repo_dir}"
 if [[ ! -s "${checkpoint}" || ! -s "${parents}" ]]; then
@@ -49,6 +50,10 @@ if [[ "${episodes}" -lt 1 ]]; then
 fi
 if [[ ! "${frontier_per_mask}" =~ ^[1-9][0-9]*$ ]]; then
   echo "Q_POLICY_FRONTIER_PER_MASK must be positive" >&2
+  exit 2
+fi
+if [[ ! "${beam_genotypes_per_state}" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Q_POLICY_BEAM_GENOTYPES_PER_STATE must be positive" >&2
   exit 2
 fi
 mkdir -p "${run_dir}/samples" "${run_dir}/near" "${run_dir}/frontier"
@@ -77,6 +82,7 @@ if [[ ! -s "${output}" || ! -s "${frontier}" ]]; then
     --parent-commutations 16 \
     --beam-width 64 \
     --beam-actions 8 \
+    --beam-genotypes-per-state "${beam_genotypes_per_state}" \
     --beam-score-mode q-value \
     --frontier-per-episode 64 \
     --frontier-per-mask "${frontier_per_mask}" \
