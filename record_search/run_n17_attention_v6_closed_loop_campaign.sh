@@ -17,6 +17,7 @@ run_name=n17_q_policy_attention_v6_hybrid_feedback_multicut
 run_dir="${search_dir}/${run_name}"
 cuts=(67 65 64)
 disagreement_weights=(0.10 0.25 0.40)
+potential_weights=(0.00 0.15 0.30)
 shards=16
 
 summarize_q_queue() {
@@ -83,6 +84,7 @@ fi
 for index in "${!cuts[@]}"; do
   cut="${cuts[index]}"
   disagreement_weight="${disagreement_weights[index]}"
+  potential_weight="${potential_weights[index]}"
   log="/var/log/portal/sortingnets_${run_name}_cut${cut}.log"
   set +e
   record_search/run_with_paused_learners.sh \
@@ -102,6 +104,7 @@ for index in "${!cuts[@]}"; do
     --beam-actions 12 \
     --beam-actions-per-policy 2 \
     --beam-score-mode cumulative-advantage \
+    --beam-potential-weight "${potential_weight}" \
     > "${log}" 2>&1
   status=$?
   set -e

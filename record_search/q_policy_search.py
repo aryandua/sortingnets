@@ -50,6 +50,34 @@ def sorted_state(n: int, state: np.ndarray) -> bool:
     )
 
 
+def inversion_count_table(n: int) -> np.ndarray:
+    """Return the thesis inversion statistic for every binary output."""
+
+    values = np.arange(1 << n, dtype=np.uint32)
+    counts = np.zeros(1 << n, dtype=np.uint16)
+    for left in range(n):
+        left_zero = ((values >> left) & 1) == 0
+        for right in range(left + 1, n):
+            counts += (
+                left_zero & (((values >> right) & 1) == 1)
+            ).astype(np.uint16)
+    return counts
+
+
+def state_inversion_potential(
+    state: np.ndarray,
+    inversion_counts: np.ndarray,
+) -> float:
+    """A zero-at-goal potential derived from the thesis dense reward."""
+
+    inversion_mass = int(
+        inversion_counts[state.astype(np.int64, copy=False)].sum(
+            dtype=np.uint64
+        )
+    )
+    return -math.log2(1.0 + inversion_mass)
+
+
 def mirror_network(n: int, network: Sequence[Comparator]) -> Network:
     return tuple(
         (n - 1 - right, n - 1 - left) for left, right in network
@@ -1333,6 +1361,8 @@ def beam_complete(
     ensemble_disagreement_weight: float = 0.0,
     beam_genotypes_per_state: int = 1,
     beam_actions_per_policy: int = 0,
+    inversion_counts: np.ndarray | None = None,
+    beam_potential_weight: float = 0.0,
 ) -> tuple[Network, np.ndarray, list[Network]]:
     state = initial_state
     effective_prefix = []
@@ -1368,6 +1398,11 @@ def beam_complete(
         for beam_index, ((score, network, state), values) in enumerate(
             zip(beam, values_batch)
         ):
+            current_potential = (
+                state_inversion_potential(state, inversion_counts)
+                if inversion_counts is not None and beam_potential_weight
+                else 0.0
+            )
             member_values = (
                 None
                 if member_values_batch is None
@@ -1397,6 +1432,13 @@ def beam_complete(
                 else:
                     next_score = (
                         score + float(values[action]) - maximum
+                    )
+                if inversion_counts is not None and beam_potential_weight:
+                    next_score += beam_potential_weight * (
+                        state_inversion_potential(
+                            next_state, inversion_counts
+                        )
+                        - current_potential
                     )
                 if sorted_state(models[0].n, next_state):
                     completed.append(
@@ -1459,14 +1501,20 @@ def sample_policy(args: argparse.Namespace) -> int:
                 f"ensemble checkpoint is incompatible: {path}"
             )
         models.append(member)
+    inversion_counts = (
+        inversion_count_table(args.n)
+        if args.beam_potential_weight
+        else None
+    )
     print(
         "policy_models={} primary={} ensemble={} normalization={} "
-        "disagreement_weight={}".format(
+        "disagreement_weight={} beam_potential_weight={}".format(
             len(models),
             args.checkpoint,
             [str(path) for path in args.ensemble_checkpoint],
             args.ensemble_normalization,
             args.ensemble_disagreement_weight,
+            args.beam_potential_weight,
         ),
         flush=True,
     )
@@ -1600,6 +1648,8 @@ def sample_policy(args: argparse.Namespace) -> int:
                 args.ensemble_disagreement_weight,
                 args.beam_genotypes_per_state,
                 args.beam_actions_per_policy,
+                inversion_counts,
+                args.beam_potential_weight,
             )
             for frontier_candidate in captured:
                 frontier_score = score_bit_parallel(
@@ -1962,6 +2012,15 @@ def parse_args() -> argparse.Namespace:
             "current Bellman Q estimate"
         ),
     )
+    sample.add_argument(
+        "--beam-potential-weight",
+        type=float,
+        default=0.0,
+        help=(
+            "nonnegative weight for the thesis inversion-potential gain "
+            "used to shape Q-beam path ranking"
+        ),
+    )
     sample.add_argument("--frontier-per-episode", type=int, default=0)
     sample.add_argument(
         "--frontier-per-mask",
@@ -2044,5 +2103,15 @@ if __name__ == "__main__":
     ):
         raise SystemExit(
             "--ensemble-disagreement-weight must be finite and nonnegative"
+        )
+    if (
+        arguments.command == "sample"
+        and (
+            not math.isfinite(arguments.beam_potential_weight)
+            or arguments.beam_potential_weight < 0
+        )
+    ):
+        raise SystemExit(
+            "--beam-potential-weight must be finite and nonnegative"
         )
     raise SystemExit(arguments.function(arguments))

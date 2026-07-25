@@ -18,8 +18,10 @@ from q_policy_search import (
     combine_policy_values,
     comparator_table,
     evaluate_policy,
+    inversion_count_table,
     retain_beam_genotype,
     select_beam_actions,
+    state_inversion_potential,
     verified_parent_networks,
 )
 from q_suffix_dqn import (
@@ -126,6 +128,22 @@ class SetQNetworkTest(unittest.TestCase):
         )
         torch.testing.assert_close(
             combined, torch.tensor([[1.5, 0.0]])
+        )
+
+    def test_thesis_inversion_potential_rewards_exact_progress(self) -> None:
+        initial = np.arange(1 << 4, dtype=np.uint16)
+        advanced = apply_comparator(initial, (0, 3))
+        counts = inversion_count_table(4)
+        self.assertGreater(
+            state_inversion_potential(advanced, counts),
+            state_inversion_potential(initial, counts),
+        )
+        sorted_outputs = np.asarray(
+            [0, 1, 3, 7, 15], dtype=np.uint16
+        )
+        self.assertEqual(
+            state_inversion_potential(sorted_outputs, counts),
+            0.0,
         )
 
     def test_beam_action_union_preserves_member_favorites(self) -> None:
