@@ -901,6 +901,12 @@ def main() -> int:
         population, comparators, input_gpu, device
     )
     features = score_features(scores, n, len(counterexamples))
+    base_scores = evaluate_population(
+        base_candidates, comparators, input_gpu, device
+    )
+    base_features = score_features(
+        base_scores, n, len(counterexamples)
+    )
     started = time.perf_counter()
     best_seen = (int(scores[:, 0].min()), int(scores[:, 1].min()))
 
@@ -989,10 +995,14 @@ def main() -> int:
         if generation % args.target_update_every == 0:
             target_model.load_state_dict(model.state_dict())
 
-        combined = np.concatenate((elites, children), axis=0)
-        combined_scores = np.concatenate((elite_scores, child_scores), axis=0)
+        combined = np.concatenate(
+            (base_candidates, elites, children), axis=0
+        )
+        combined_scores = np.concatenate(
+            (base_scores, elite_scores, child_scores), axis=0
+        )
         combined_features = np.concatenate(
-            (elite_features, child_features), axis=0
+            (base_features, elite_features, child_features), axis=0
         )
         unique, unique_indices = np.unique(
             combined, axis=0, return_index=True
@@ -1140,6 +1150,12 @@ def main() -> int:
                 features = score_features(
                     scores, n, len(counterexamples)
                 )
+                base_scores = evaluate_population(
+                    base_candidates, comparators, input_gpu, device
+                )
+                base_features = score_features(
+                    base_scores, n, len(counterexamples)
+                )
 
         current_best = (
             int(scores[:, 0].min()),
@@ -1158,9 +1174,18 @@ def main() -> int:
                     )
                 )[0]
             )
+            base_best_index = int(
+                np.lexsort(
+                    (
+                        np.arange(len(base_scores)),
+                        base_scores[:, 1],
+                        base_scores[:, 0],
+                    )
+                )[0]
+            )
             print(
                 "generation={} population={} counterexamples={} "
-                "best=({}, {}) bad_mask={} replay={} "
+                "best=({}, {}) baseline=({}, {}) bad_mask={} replay={} "
                 "epsilon={:.4f} temperature={:.4f} loss={:.6f} "
                 "sat_added={} elapsed={:.1f}".format(
                     generation,
@@ -1168,6 +1193,8 @@ def main() -> int:
                     len(counterexamples),
                     int(scores[best_index, 0]),
                     int(scores[best_index, 1]),
+                    int(base_scores[base_best_index, 0]),
+                    int(base_scores[base_best_index, 1]),
                     int(scores[best_index, 2]),
                     replay.size,
                     epsilon,
