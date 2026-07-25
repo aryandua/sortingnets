@@ -19,6 +19,7 @@ from q_policy_search import (
     comparator_table,
     evaluate_policy,
     retain_beam_genotype,
+    select_beam_actions,
     verified_parent_networks,
 )
 from q_suffix_dqn import (
@@ -126,6 +127,22 @@ class SetQNetworkTest(unittest.TestCase):
         torch.testing.assert_close(
             combined, torch.tensor([[1.5, 0.0]])
         )
+
+    def test_beam_action_union_preserves_member_favorites(self) -> None:
+        combined = np.asarray([4.0, 3.0, 2.0, 1.0])
+        members = np.asarray(
+            [
+                [4.0, 3.0, 20.0, 1.0],
+                [4.0, 3.0, 2.0, 30.0],
+            ]
+        )
+        selected = select_beam_actions(
+            combined,
+            members,
+            beam_actions=2,
+            actions_per_policy=1,
+        )
+        np.testing.assert_array_equal(selected, [0, 1, 2, 3])
 
     def test_beam_can_retain_genotype_portfolio_for_one_state(self) -> None:
         state = np.asarray([0, 1], dtype=np.uint16)

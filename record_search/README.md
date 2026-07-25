@@ -1461,6 +1461,13 @@ default remains one Bellman-best path per exact reachable-state set; setting
 it to two preserves an alternate comparator genotype for that state before
 the global beam-width truncation. This deliberately trades a small amount of
 state coverage for local structural diversity in later feedback rounds.
+`--beam-actions-per-policy` also adds a bounded union of the actions preferred
+by each individual checkpoint to the actions preferred by their ensemble
+score. Every resulting path is still ranked by the combined normalized
+Q-value. This prevents a high-confidence proposal from one attention or
+Double-DQN member from disappearing solely because the other policies average
+it away. The attention-v6 feedback campaign uses two such actions per member
+across the new v6, stable v5/v4, and late-horizon Double-DQN checkpoints.
 
 `merge_q_policy_datasets.py` supports the next closed-loop training round
 without rebuilding every historical trajectory. It deduplicates inputs by
@@ -1475,9 +1482,11 @@ update after the heterogeneous ensemble campaign. It builds demonstrations
 only for the accumulated attention/DQN feedback parents, merges them with
 the attention-v5 state corpus, fine-tunes through epoch 64 with a held-out
 acceptable-action checkpoint, and replays a 128-by-12 beam at cuts 67, 65,
-and 64. Novel basins pass through the standard pivot/top-16 repair, new
-attention-v6 radius-five and radius-six exact queues, and a final
-arbitrary-comparator SAT/CEGIS boundary.
+and 64. Sampling treats v6, v5, v4, and the late-horizon Double-DQN as
+heterogeneous experts, preserving two individually preferred actions from
+each model and varying the disagreement bonus by cut. Novel basins pass
+through the standard pivot/top-16 repair, new attention-v6 radius-five and
+radius-six exact queues, and a final arbitrary-comparator SAT/CEGIS boundary.
 
 `run_n17_dqn_v6_closed_loop_campaign.sh` keeps that feedback loop open. It
 waits for the attention-v6 checkpoint, merged replay dataset, and verified

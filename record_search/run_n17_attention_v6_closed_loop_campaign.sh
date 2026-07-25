@@ -16,6 +16,8 @@ parent_corpus=n17_attention_v6_feedback_valid71_parents.json
 run_name=n17_q_policy_attention_v6_hybrid_feedback_multicut
 run_dir="${search_dir}/${run_name}"
 cuts=(67 65 64)
+disagreement_weights=(0.10 0.25 0.40)
+shards=8
 
 summarize_q_queue() {
   local run_tag="${1:?run tag is required}"
@@ -69,12 +71,18 @@ record_search/run_with_paused_learners.sh \
   "${parent_corpus}" \
   > "${training_log}" 2>&1
 checkpoint=record_search/n17_q_policy_attention_v6/model/best_validation.pt
-if [[ ! -s "${checkpoint}" ]]; then
-  echo "attention-v6 best-validation checkpoint is missing" >&2
+attention_v5=record_search/n17_q_policy_attention_v5/model/best_validation.pt
+attention_v4=record_search/n17_q_policy_attention_v4/model/best_validation.pt
+late_dqn=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/best_late_validation.pt
+if [[ ! -s "${checkpoint}" || ! -s "${attention_v5}" ||
+      ! -s "${attention_v4}" || ! -s "${late_dqn}" ]]; then
+  echo "attention-v6 ensemble checkpoint is missing" >&2
   exit 3
 fi
 
-for cut in "${cuts[@]}"; do
+for index in "${!cuts[@]}"; do
+  cut="${cuts[index]}"
+  disagreement_weight="${disagreement_weights[index]}"
   log="/var/log/portal/sortingnets_${run_name}_cut${cut}.log"
   set +e
   record_search/run_with_paused_learners.sh \
@@ -82,12 +90,18 @@ for cut in "${cuts[@]}"; do
     "${checkpoint}" \
     "${parent_corpus}" \
     "${run_name}" \
-    16 \
+    "${shards}" \
     "${cut}" \
     "$((519268710 + cut))" \
+    --ensemble-checkpoint "${attention_v5}" \
+    --ensemble-checkpoint "${attention_v4}" \
+    --ensemble-checkpoint "${late_dqn}" \
+    --ensemble-normalization zscore \
+    --ensemble-disagreement-weight "${disagreement_weight}" \
     --beam-width 128 \
     --beam-actions 12 \
-    --beam-score-mode q-value \
+    --beam-actions-per-policy 2 \
+    --beam-score-mode cumulative-advantage \
     > "${log}" 2>&1
   status=$?
   set -e
@@ -106,7 +120,7 @@ success_files=()
 near_files=()
 frontier_files=()
 for cut in "${cuts[@]}"; do
-  suffix="deleted_cut${cut}_sharded16.json"
+  suffix="deleted_cut${cut}_sharded${shards}.json"
   success_files+=("${run_dir}/samples/${suffix}")
   near_files+=("${run_dir}/near/${suffix}")
   frontier_files+=("${run_dir}/frontier/${suffix}")

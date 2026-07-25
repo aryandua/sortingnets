@@ -1106,7 +1106,8 @@ def batch_policy_values(
     device: torch.device,
     ensemble_normalization: str = "none",
     ensemble_disagreement_weight: float = 0.0,
-) -> np.ndarray:
+    return_member_values: bool = False,
+) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
     lengths = np.asarray([len(state) for state in states], dtype=np.int64)
     offsets = np.zeros(len(states), dtype=np.int64)
     if len(states) > 1:
@@ -1123,17 +1124,60 @@ def batch_policy_values(
         dtype=torch.bfloat16,
         enabled=device.type == "cuda",
     ):
+        member_values = torch.stack(
+            [
+                model(token_tensor, offset_tensor)
+                for model in models
+            ]
+        )
         values = combine_policy_values(
-            torch.stack(
-                [
-                    model(token_tensor, offset_tensor)
-                    for model in models
-                ]
-            ),
+            member_values,
             ensemble_normalization,
             ensemble_disagreement_weight,
         )
-    return values.float().cpu().numpy()
+    combined_output = values.float().cpu().numpy()
+    if not return_member_values:
+        return combined_output
+    return (
+        combined_output,
+        member_values.float().cpu().numpy(),
+    )
+
+
+def select_beam_actions(
+    values: np.ndarray,
+    member_values: np.ndarray | None,
+    beam_actions: int,
+    actions_per_policy: int = 0,
+) -> np.ndarray:
+    """Retain consensus actions plus each ensemble member's favorites.
+
+    Ensemble averaging can suppress an action strongly preferred by one
+    independently trained policy.  The optional member union preserves a
+    bounded number of those dissenting actions while ranking every expanded
+    path with the combined ensemble value.
+    """
+
+    action_count = min(beam_actions, len(values))
+    selected = set(
+        int(action)
+        for action in np.argpartition(
+            values, -action_count
+        )[-action_count:]
+    )
+    if actions_per_policy > 0 and member_values is not None:
+        member_action_count = min(actions_per_policy, len(values))
+        for policy_values in member_values:
+            selected.update(
+                int(action)
+                for action in np.argpartition(
+                    policy_values, -member_action_count
+                )[-member_action_count:]
+            )
+    return np.asarray(
+        sorted(selected, key=lambda action: (-values[action], action)),
+        dtype=np.int64,
+    )
 
 
 def choose_action(
@@ -1288,6 +1332,7 @@ def beam_complete(
     ensemble_normalization: str = "none",
     ensemble_disagreement_weight: float = 0.0,
     beam_genotypes_per_state: int = 1,
+    beam_actions_per_policy: int = 0,
 ) -> tuple[Network, np.ndarray, list[Network]]:
     state = initial_state
     effective_prefix = []
@@ -1299,13 +1344,19 @@ def beam_complete(
     beam = [(0.0, tuple(effective_prefix), state)]
     captured: list[Network] = []
     while beam and len(beam[0][1]) < max_steps:
-        values_batch = batch_policy_values(
+        policy_output = batch_policy_values(
             models,
             [item[2] for item in beam],
             device,
             ensemble_normalization,
             ensemble_disagreement_weight,
+            return_member_values=beam_actions_per_policy > 0,
         )
+        if beam_actions_per_policy > 0:
+            values_batch, member_values_batch = policy_output
+        else:
+            values_batch = policy_output
+            member_values_batch = None
         expanded: dict[
             bytes,
             dict[
@@ -1314,13 +1365,20 @@ def beam_complete(
             ],
         ] = {}
         completed = []
-        for (score, network, state), values in zip(
-            beam, values_batch
+        for beam_index, ((score, network, state), values) in enumerate(
+            zip(beam, values_batch)
         ):
-            action_count = min(beam_actions, len(values))
-            top_actions = np.argpartition(
-                values, -action_count
-            )[-action_count:]
+            member_values = (
+                None
+                if member_values_batch is None
+                else member_values_batch[:, beam_index, :]
+            )
+            top_actions = select_beam_actions(
+                values,
+                member_values,
+                beam_actions,
+                beam_actions_per_policy,
+            )
             maximum = float(values[top_actions].max())
             for action in top_actions:
                 next_state = apply_comparator(
@@ -1541,6 +1599,7 @@ def sample_policy(args: argparse.Namespace) -> int:
                 args.ensemble_normalization,
                 args.ensemble_disagreement_weight,
                 args.beam_genotypes_per_state,
+                args.beam_actions_per_policy,
             )
             for frontier_candidate in captured:
                 frontier_score = score_bit_parallel(
@@ -1877,6 +1936,15 @@ def parse_args() -> argparse.Namespace:
     sample.add_argument("--beam-width", type=int, default=1)
     sample.add_argument("--beam-actions", type=int, default=4)
     sample.add_argument(
+        "--beam-actions-per-policy",
+        type=int,
+        default=0,
+        help=(
+            "also expand this many top actions from each individual "
+            "ensemble member before ranking paths by the combined score"
+        ),
+    )
+    sample.add_argument(
         "--beam-genotypes-per-state",
         type=int,
         default=1,
@@ -1960,9 +2028,12 @@ if __name__ == "__main__":
         arguments.frontier_per_mask < 1
         or arguments.frontier_limit < 1
         or arguments.beam_genotypes_per_state < 1
+        or arguments.beam_actions < 1
+        or arguments.beam_actions_per_policy < 0
     ):
         raise SystemExit(
-            "frontier and per-state beam capacities must be positive"
+            "frontier, beam-action, and per-state capacities must be "
+            "positive; per-policy actions may be zero"
         )
     if (
         arguments.command == "sample"
