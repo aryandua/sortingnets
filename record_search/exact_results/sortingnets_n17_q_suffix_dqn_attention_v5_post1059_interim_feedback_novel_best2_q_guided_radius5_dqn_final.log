@@ -1,0 +1,12 @@
+make: Entering directory '/workspace/sortingnets-record-search/record_search'
+make: 'gpu_search_n17' is up to date.
+make: Leaving directory '/workspace/sortingnets-record-search/record_search'
+Q-guided radius5 template=0 already complete
+Q-guided radius5 template=1 already complete
+Q-guided radius5 template=2 already complete
+Q-guided radius5 template=3 already complete
+Q-guided radius5 template=4 already complete
+Q-guided radius5 template=5 already complete
+Q-guided radius5 template=6 already complete
+Q-guided radius5 template=7 already complete
+Q-guided radius5 queue shard=0/1 completed without a record

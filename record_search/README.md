@@ -1401,6 +1401,10 @@ After the DQN frontier handoff, the deep-campaign runner feeds any novel
 two-failure basins back through the final online checkpoint's exact
 radius-five and radius-six action pools, then independently verifies and
 archives both queues before terminating.
+The interim episode-2,000/6,000 handoff contains eight distinct `(2,2)`
+basins. Its final-checkpoint radius-five queue evaluates 16,235,112
+candidates and its radius-six queue evaluates 76,491,336; all sixteen saved
+winners independently scalar-verify at `(2,2)`, with no sorter.
 
 `run_n17_attention_ensemble_multicut_campaign.sh` is an offline
 Q-policy handoff. It replays the v5/v4
