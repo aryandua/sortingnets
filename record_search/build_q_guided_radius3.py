@@ -49,18 +49,35 @@ def effective_action_pool(
     comparators: list[tuple[int, int]],
     original_action: int,
     count: int,
+    member_values: np.ndarray | None = None,
+    actions_per_policy: int = 0,
 ) -> list[int]:
-    pool = []
-    for action in np.argsort(values)[::-1]:
-        action_id = int(action)
-        if action_id == original_action:
-            continue
-        next_state = apply_comparator(state, comparators[action_id])
-        if np.array_equal(next_state, state):
-            continue
-        pool.append(action_id)
-        if len(pool) == count:
-            return pool
+    pool: list[int] = []
+
+    def append_ranked(
+        ranked_values: np.ndarray, limit: int
+    ) -> None:
+        added = 0
+        for action in np.argsort(ranked_values)[::-1]:
+            action_id = int(action)
+            if action_id == original_action or action_id in pool:
+                continue
+            next_state = apply_comparator(
+                state, comparators[action_id]
+            )
+            if np.array_equal(next_state, state):
+                continue
+            pool.append(action_id)
+            added += 1
+            if len(pool) == count or added == limit:
+                return
+
+    if actions_per_policy > 0 and member_values is not None:
+        for policy_values in member_values:
+            append_ranked(policy_values, actions_per_policy)
+            if len(pool) == count:
+                return pool
+    append_ranked(values, count)
     return pool
 
 
@@ -88,6 +105,24 @@ def main() -> int:
         help=(
             "seed each pool with retained exact replacement actions "
             "before filling it by Q-value"
+        ),
+    )
+    parser.add_argument(
+        "--actions-per-policy",
+        type=int,
+        default=1,
+        help=(
+            "reserve this many effective replacement actions preferred by "
+            "each individual Q checkpoint before filling by ensemble score"
+        ),
+    )
+    parser.add_argument(
+        "--positions-per-policy",
+        type=int,
+        default=1,
+        help=(
+            "reserve this many mutable positions preferred by each "
+            "individual Q checkpoint before filling by ensemble score"
         ),
     )
     parser.add_argument("--minimum-position", type=int, default=24)
@@ -132,6 +167,8 @@ def main() -> int:
         raise SystemExit("--actions must be positive")
     if not 0 <= args.exact_actions <= args.actions:
         raise SystemExit("--exact-actions must lie in [0, actions]")
+    if args.actions_per_policy < 0 or args.positions_per_policy < 0:
+        raise SystemExit("per-policy capacities must be nonnegative")
     if not 0 <= args.minimum_position < args.length:
         raise SystemExit("--minimum-position is outside the network")
     if args.ensemble_disagreement_weight < 0:
@@ -208,12 +245,15 @@ def main() -> int:
         for comparator in network:
             states.append(state)
             state = apply_comparator(state, comparator)
-        values_by_position = batch_policy_values(
-            models,
-            states,
-            device,
-            args.ensemble_normalization,
-            args.ensemble_disagreement_weight,
+        values_by_position, member_values_by_position = (
+            batch_policy_values(
+                models,
+                states,
+                device,
+                args.ensemble_normalization,
+                args.ensemble_disagreement_weight,
+                return_member_values=True,
+            )
         )
 
         q_rows = []
@@ -228,21 +268,59 @@ def main() -> int:
                 comparators,
                 original_action,
                 args.actions,
+                member_values_by_position[:, position, :],
+                args.actions_per_policy,
             )
+            ensemble_pool = effective_action_pool(
+                state,
+                values,
+                comparators,
+                original_action,
+                1,
+            )
+            member_alternative_advantages = []
+            for policy_values in member_values_by_position[
+                :, position, :
+            ]:
+                member_pool = effective_action_pool(
+                    state,
+                    policy_values,
+                    comparators,
+                    original_action,
+                    1,
+                )
+                member_alternative_advantages.append(
+                    (
+                        float(
+                            policy_values[member_pool[0]]
+                            - policy_values[original_action]
+                        )
+                        if member_pool
+                        else None
+                    )
+                )
             row = {
                 "position": position,
                 "original_action": original_action,
                 "original_q": float(values[original_action]),
                 "effective_alternative_count": len(pool),
+                "member_alternative_advantages": (
+                    member_alternative_advantages
+                ),
             }
-            if pool:
+            if pool and ensemble_pool:
+                best_ensemble_action = ensemble_pool[0]
                 pools_by_position[position] = pool
                 row.update(
                     {
-                        "best_alternative_action": pool[0],
-                        "best_alternative_q": float(values[pool[0]]),
+                        "best_alternative_action": (
+                            best_ensemble_action
+                        ),
+                        "best_alternative_q": float(
+                            values[best_ensemble_action]
+                        ),
                         "alternative_advantage": float(
-                            values[pool[0]]
+                            values[best_ensemble_action]
                             - values[original_action]
                         ),
                     }
@@ -281,6 +359,38 @@ def main() -> int:
                 selected.append(position)
                 exact_positions_added += 1
                 if exact_positions_added == args.exact_positions:
+                    break
+        if args.positions_per_policy > 0:
+            for member_index in range(len(models)):
+                member_positions_added = 0
+                for row in sorted(
+                    (
+                        row
+                        for row in q_rows[args.minimum_position :]
+                        if row["member_alternative_advantages"][
+                            member_index
+                        ]
+                        is not None
+                    ),
+                    key=lambda row: (
+                        -row["member_alternative_advantages"][
+                            member_index
+                        ],
+                        row["position"],
+                    ),
+                ):
+                    position = int(row["position"])
+                    if position in selected:
+                        continue
+                    selected.append(position)
+                    member_positions_added += 1
+                    if (
+                        len(selected) == args.positions
+                        or member_positions_added
+                        == args.positions_per_policy
+                    ):
+                        break
+                if len(selected) == args.positions:
                     break
         for position in ranked_q_positions:
             if position not in selected:
@@ -387,6 +497,8 @@ def main() -> int:
                 "ensemble_disagreement_weight": (
                     args.ensemble_disagreement_weight
                 ),
+                "actions_per_policy": args.actions_per_policy,
+                "positions_per_policy": args.positions_per_policy,
                 "pool_file": pool_path.name,
                 "mutable_positions": selected,
                 "q_action_pools": [
@@ -464,6 +576,8 @@ def main() -> int:
         "exact_positions_per_template": args.exact_positions,
         "actions_per_position": args.actions,
         "exact_actions_per_position": args.exact_actions,
+        "actions_per_policy": args.actions_per_policy,
+        "positions_per_policy": args.positions_per_policy,
         "minimum_q_position": args.minimum_position,
         "output": str(args.output),
     }

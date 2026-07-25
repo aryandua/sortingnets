@@ -1468,6 +1468,10 @@ Q-value. This prevents a high-confidence proposal from one attention or
 Double-DQN member from disappearing solely because the other policies average
 it away. The attention-v6 feedback campaign uses two such actions per member
 across the new v6, stable v5/v4, and late-horizon Double-DQN checkpoints.
+The Q-guided exact-repair template builder applies the same principle at a
+smaller action budget: it reserves one effective replacement and one mutable
+late-network position preferred by each checkpoint before filling the
+remaining pool from the normalized ensemble ranking.
 
 `merge_q_policy_datasets.py` supports the next closed-loop training round
 without rebuilding every historical trajectory. It deduplicates inputs by
