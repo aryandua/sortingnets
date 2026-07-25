@@ -1450,6 +1450,14 @@ and 64. Novel basins pass through the standard pivot/top-16 repair, new
 attention-v6 radius-five and radius-six exact queues, and a final
 arbitrary-comparator SAT/CEGIS boundary.
 
+`run_n17_dqn_v6_closed_loop_campaign.sh` keeps that feedback loop open. It
+waits for the attention-v6 checkpoint, merged replay dataset, and verified
+aggregate parents rather than waiting for the independent SAT queue to
+finish. It then launches a new late-horizon Double-DQN curriculum with
+four-genotype failure-mask portfolios and sends its novel two-failure
+frontier through the same verified-parent harvest and exact radius-two
+repair boundary.
+
 `evaluate_q_policy_checkpoint.py` adds a reproducible validation and atomic
 promotion boundary for online checkpoints. The accompanying
 `run_n17_dqn_late_validation_watcher.sh` evaluates every 500 episodes on the
