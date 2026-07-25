@@ -1395,13 +1395,21 @@ two-failure basins back through the final online checkpoint's exact
 radius-five and radius-six action pools, then independently verifies and
 archives both queues before terminating.
 
-`run_n17_attention_ensemble_multicut_campaign.sh` is the next offline
-Q-policy handoff. It waits for the deep DQN campaign, replays the v5/v4
+`run_n17_attention_ensemble_multicut_campaign.sh` is an offline
+Q-policy handoff. It replays the v5/v4
 ensemble at cuts 67 through 64 over the 6,786 newly verified ensemble
 parents, merges the four failure-mask frontiers, and performs one novel-basin
 harvest and exact radius-two wave. Each GPU phase uses the shared learner
 pause and A100 lock, and an existing record marker prevents queued work from
 continuing after a success.
+
+The completed multicut replay contributes 55 new mirror-canonical `(2,2)`
+basins and 6,445 independently verified size-71 insertion parents, bringing
+the accumulated learned corpora to 1,491 basins and 170,256 parents. Its
+exact pivot pass evaluates 66,099,052 candidates and its 55 targeted
+top-16 passes evaluate another 129,428,750. The saved pivot winner and all
+55 targeted winners independently scalar-verify at `(2,2)`; no size-70
+sorter is present.
 
 `q_policy_search.py sample` also supports scale-robust heterogeneous
 ensembles. `--ensemble-normalization zscore` normalizes each checkpoint over
