@@ -1449,6 +1449,12 @@ cuts 67 through 64. Its verified parent corpus joins the ensemble replay
 delta with the episode-2,000,
 episode-6,000, and final DQN feedback deltas before the usual deduplicated
 frontier harvest and exact repair boundary.
+The completed four-cut sampler retains 32,768 terminal genotypes over 21,804
+failure masks. Independent rescoring and mirror canonicalization identify 223
+new `(2,2)` basins; separate local bit-parallel and scalar enumeration
+reproduce every score. Exhaustive one-comparator insertion produces 26,106
+verified size-71 parents. The accumulated learned corpora therefore contain
+1,714 basins and 196,362 verified parents before this wave's exact repair.
 
 Both the beam sampler and online Double-DQN support
 `--frontier-per-mask`. A value of four retains up to four distinct network
