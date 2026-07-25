@@ -7,6 +7,11 @@ run_tag="${3:?run tag is required}"
 checkpoint="${4:?Q checkpoint path relative to repository is required}"
 seed_base="${5:?seed base is required}"
 source_count="${6:-}"
+if [[ "$#" -ge 6 ]]; then
+  shift 6
+else
+  shift "$#"
+fi
 if [[ "${source_corpus}" == */* || "${template_corpus}" == */* ||
       "${run_tag}" == */* || "${checkpoint}" == /* ]]; then
   echo "corpus/tag arguments must be filenames and checkpoint must be relative" >&2
@@ -40,6 +45,7 @@ if [[ ! -s "${template_path}" ]]; then
     --exact-actions 3 \
     --minimum-position 32 \
     "${source_args[@]}" \
+    "$@" \
     --device cuda
 fi
 

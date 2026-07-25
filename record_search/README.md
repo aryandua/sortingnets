@@ -1411,6 +1411,14 @@ top-16 passes evaluate another 129,428,750. The saved pivot winner and all
 55 targeted winners independently scalar-verify at `(2,2)`; no size-70
 sorter is present.
 
+`build_q_guided_radius3.py` can rank positions and replacement pools with the
+same normalized heterogeneous checkpoint ensemble used by policy sampling.
+`run_n17_multicut_ensemble_deep_repair.sh` applies attention-v5,
+attention-v4, and the late-horizon Double-DQN jointly to the 55 multicut
+basins, then runs exact radius-five, radius-six, and SAT/CEGIS repair. This
+tests larger learned neighborhoods that the radius-two handoff does not
+cover.
+
 `q_policy_search.py sample` also supports scale-robust heterogeneous
 ensembles. `--ensemble-normalization zscore` normalizes each checkpoint over
 the available actions for the current state before averaging, so a

@@ -93,6 +93,24 @@ def main() -> int:
     parser.add_argument("--minimum-position", type=int, default=24)
     parser.add_argument("--source-count", type=int)
     parser.add_argument(
+        "--ensemble-checkpoint",
+        action="append",
+        default=[],
+        type=Path,
+        help="additional compatible Q checkpoint; may be repeated",
+    )
+    parser.add_argument(
+        "--ensemble-normalization",
+        choices=("none", "zscore"),
+        default="none",
+    )
+    parser.add_argument(
+        "--ensemble-disagreement-weight",
+        type=float,
+        default=0.0,
+        help="optimistic standard-deviation bonus across Q checkpoints",
+    )
+    parser.add_argument(
         "--exclude-candidates",
         action="append",
         default=[],
@@ -116,11 +134,31 @@ def main() -> int:
         raise SystemExit("--exact-actions must lie in [0, actions]")
     if not 0 <= args.minimum_position < args.length:
         raise SystemExit("--minimum-position is outside the network")
+    if args.ensemble_disagreement_weight < 0:
+        raise SystemExit(
+            "--ensemble-disagreement-weight must be nonnegative"
+        )
 
     device = torch.device(args.device)
     model, checkpoint = load_model(args.checkpoint, device)
     if model.n != args.n:
         raise SystemExit("checkpoint n does not match --n")
+    models = [model]
+    checkpoints = [(args.checkpoint, checkpoint)]
+    for path in args.ensemble_checkpoint:
+        member, member_checkpoint = load_model(path, device)
+        if (
+            member.n != model.n
+            or member.embed_dim != model.embed_dim
+            or member.hidden_dims != model.hidden_dims
+            or member.state_features != model.state_features
+            or member.pooling != model.pooling
+        ):
+            raise SystemExit(
+                f"ensemble checkpoint is incompatible: {path}"
+            )
+        models.append(member)
+        checkpoints.append((path, member_checkpoint))
     networks = list(load_networks(args.candidates, args.n))
     metadata = source_metadata(args.candidates, len(networks))
     excluded_hashes = {
@@ -171,7 +209,11 @@ def main() -> int:
             states.append(state)
             state = apply_comparator(state, comparator)
         values_by_position = batch_policy_values(
-            [model], states, device
+            models,
+            states,
+            device,
+            args.ensemble_normalization,
+            args.ensemble_disagreement_weight,
         )
 
         q_rows = []
@@ -335,6 +377,16 @@ def main() -> int:
                 "checkpoint_epoch": int(
                     checkpoint.get("epoch", 0)
                 ),
+                "ensemble_checkpoints": [
+                    str(path)
+                    for path in args.ensemble_checkpoint
+                ],
+                "ensemble_normalization": (
+                    args.ensemble_normalization
+                ),
+                "ensemble_disagreement_weight": (
+                    args.ensemble_disagreement_weight
+                ),
                 "pool_file": pool_path.name,
                 "mutable_positions": selected,
                 "q_action_pools": [
@@ -383,6 +435,19 @@ def main() -> int:
         "checkpoint": str(args.checkpoint),
         "checkpoint_sha256": file_sha256(args.checkpoint),
         "checkpoint_epoch": int(checkpoint.get("epoch", 0)),
+        "checkpoints": [
+            {
+                "path": str(path),
+                "sha256": file_sha256(path),
+                "epoch": int(item.get("epoch", 0)),
+                "training_mode": item.get("training_mode"),
+            }
+            for path, item in checkpoints
+        ],
+        "ensemble_normalization": args.ensemble_normalization,
+        "ensemble_disagreement_weight": (
+            args.ensemble_disagreement_weight
+        ),
         "source": str(args.candidates),
         "source_sha256": file_sha256(args.candidates),
         "excluded_corpora": [
