@@ -26,7 +26,10 @@ paused_pids="/tmp/${run_tag}_exact_paused.$$.pids"
 while read -r pid stat args; do
   if [[ "${stat}" != T* ]] &&
       { [[ "${args}" == *"q_policy_search.py sample"* ]] ||
-        [[ "${args}" == *"q_suffix_dqn.py"* ]]; }; then
+        [[ "${args}" == *"q_suffix_dqn.py"* ]] ||
+        { [[ "${args}" == *"/SorterHunter/SorterHunter"* ]] &&
+          { [[ "${args}" == *"/n15_"* ]] ||
+            [[ "${args}" == *"/n16_"* ]]; }; }; }; then
     echo "${pid}" >> "${paused_pids}"
   fi
 done < <(ps -eo pid=,stat=,args=)

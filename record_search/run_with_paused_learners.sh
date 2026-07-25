@@ -16,12 +16,15 @@ if [[ "${SORTINGNETS_GPU_LOCK_HELD:-0}" != 1 ]]; then
   export SORTINGNETS_GPU_LOCK_HELD=1
 fi
 
-paused_pids="/tmp/sortingnets_paused_learners.$$.pids"
+paused_pids="/tmp/sortingnets_paused_gpu_searches.$$.pids"
 : > "${paused_pids}"
 while read -r pid stat args; do
   if [[ "${stat}" != T* ]] &&
       { [[ "${args}" == *"q_policy_search.py sample"* ]] ||
-        [[ "${args}" == *"q_suffix_dqn.py"* ]]; }; then
+        [[ "${args}" == *"q_suffix_dqn.py"* ]] ||
+        { [[ "${args}" == *"/SorterHunter/SorterHunter"* ]] &&
+          { [[ "${args}" == *"/n15_"* ]] ||
+            [[ "${args}" == *"/n16_"* ]]; }; }; }; then
     echo "${pid}" >> "${paused_pids}"
   fi
 done < <(ps -eo pid=,stat=,args=)
@@ -30,12 +33,12 @@ while read -r pid; do
   kill -STOP "${pid}" 2>/dev/null || true
 done < "${paused_pids}"
 
-resume_learners() {
+resume_gpu_searches() {
   while read -r pid; do
     kill -CONT "${pid}" 2>/dev/null || true
   done < "${paused_pids}"
   rm -f "${paused_pids}"
 }
-trap resume_learners EXIT
+trap resume_gpu_searches EXIT
 
 "$@"
