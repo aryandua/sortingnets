@@ -17,7 +17,7 @@ run_name=n17_q_policy_attention_v6_hybrid_feedback_multicut
 run_dir="${search_dir}/${run_name}"
 cuts=(67 65 64)
 disagreement_weights=(0.10 0.25 0.40)
-shards=8
+shards=16
 
 summarize_q_queue() {
   local run_tag="${1:?run tag is required}"
