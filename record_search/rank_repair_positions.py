@@ -187,19 +187,18 @@ def main() -> int:
                 args.actions_per_position,
             )
         )
-    if args.workers == 1:
-        ranked = [rank_candidate(task) for task in tasks]
-    else:
-        with multiprocessing.Pool(args.workers) as pool:
-            ranked = list(
-                pool.imap(rank_candidate, tasks, chunksize=1)
-            )
-    ranked.sort()
-    results = [result for _index, result in ranked]
-    for candidate_index, result in ranked:
+    ranked = []
+
+    def retain_and_report(
+        item: Tuple[int, Dict[str, object]]
+    ) -> None:
+        ranked.append(item)
+        candidate_index, result = item
         print(
-            "candidate={} top_positions={}".format(
+            "candidate={} completed={}/{} top_positions={}".format(
                 candidate_index,
+                len(ranked),
+                len(tasks),
                 ",".join(
                     str(position)
                     for position in result["top_positions"]
@@ -207,6 +206,18 @@ def main() -> int:
             ),
             flush=True,
         )
+
+    if args.workers == 1:
+        for task in tasks:
+            retain_and_report(rank_candidate(task))
+    else:
+        with multiprocessing.Pool(args.workers) as pool:
+            for item in pool.imap_unordered(
+                rank_candidate, tasks, chunksize=1
+            ):
+                retain_and_report(item)
+    ranked.sort()
+    results = [result for _index, result in ranked]
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

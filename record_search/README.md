@@ -1188,6 +1188,10 @@ ranking completed in 466 seconds under concurrent learner load, versus 394
 seconds for a 33-basin run with the previous full-network scorer: about 30%
 less wall time per basin. Randomized equivalence checks and the verifier test
 suite compare the cached-prefix path against full exact rescoring.
+Multiprocess ranking reports each completed candidate immediately while
+retaining deterministic candidate-index ordering in the final atomic output,
+so long feedback waves expose trustworthy progress without publishing a
+partial repair corpus.
 
 The 6,226 verified parents newly contributed by attention-v1, rich-v3, and
 deep DQN are also kept as a compact incremental feedback corpus.
