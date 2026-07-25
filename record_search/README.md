@@ -598,6 +598,13 @@ candidate hash and the exact SAT or UNSAT neighborhood parameters.
 intermediate CEGIS model. This lets a stochastic GPU island continue from a
 useful SAT-designed near miss even when the complete symbolic neighborhood
 eventually proves UNSAT.
+`--rebuild-each-iteration` reconstructs the accumulated CNF before each
+solve, enabling nonincremental backends such as
+`--solver kissat404`. Counterexamples retain insertion order, so enabling
+rebuild does not silently change the default CaDiCaL CEGIS trajectory. The
+incremental backend remains the production default because the n=17 control
+run was faster, but the rebuild mode provides a reproducible solver-diversity
+path for future neighborhoods.
 The shared SAT queue requires a result or report artifact from every worker
 before reporting completion, so an import failure or solver crash cannot
 masquerade as UNSAT. `run_n17_sat_remote.sh` additionally validates and
