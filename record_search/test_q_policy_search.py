@@ -34,6 +34,8 @@ from q_suffix_dqn import (
     Transition,
     add_replay_copies,
     choose_epsilon_greedy_action,
+    demonstration_anchor_return,
+    potential_shaping_reward,
     retain_frontier_candidate,
     seed_demonstration_dataset,
 )
@@ -396,6 +398,87 @@ class SetQNetworkTest(unittest.TestCase):
         self.assertEqual(transition.anchor_return, -1.0)
         self.assertTrue(transition.done)
         self.assertIs(replay.items[0], replay.items[1])
+
+    def test_dqn_demonstration_targets_match_potential_shaping(self) -> None:
+        comparators = comparator_table(3)
+        network = ((0, 1), (1, 2), (0, 1))
+        action_ids = {
+            comparator: index
+            for index, comparator in enumerate(comparators)
+        }
+        initial = np.arange(1 << 3, dtype=np.uint16)
+        first = apply_comparator(initial, network[0])
+        second = apply_comparator(first, network[1])
+        inversion_counts = inversion_count_table(3)
+        weight = 0.5
+        gamma = 0.75
+        with tempfile.TemporaryDirectory() as directory:
+            dataset = Path(directory) / "demonstrations.npz"
+            np.savez(
+                dataset,
+                states=np.concatenate([first, second]),
+                offsets=np.asarray([0, len(first), len(first) + len(second)]),
+                actions=np.asarray(
+                    [action_ids[network[1]], action_ids[network[2]]]
+                ),
+                returns=np.asarray([-2.0, -1.0], dtype=np.float32),
+                n=np.asarray([3]),
+                parent_length=np.asarray([3]),
+                minimum_position=np.asarray([1]),
+            )
+            replay = ReplayBuffer(8)
+            added = seed_demonstration_dataset(
+                replay,
+                dataset,
+                comparators,
+                n=3,
+                parent_length=3,
+                minimum_position=1,
+                inversion_counts=inversion_counts,
+                potential_shaping_weight=weight,
+                gamma=gamma,
+            )
+        self.assertEqual(added, 2)
+        first_transition = replay.items[0]
+        second_transition = replay.items[1]
+        assert first_transition is not None
+        assert second_transition is not None
+        self.assertAlmostEqual(
+            first_transition.reward,
+            -1.0
+            + potential_shaping_reward(
+                first,
+                second,
+                inversion_counts,
+                weight,
+                gamma,
+            ),
+        )
+        self.assertAlmostEqual(
+            first_transition.anchor_return,
+            demonstration_anchor_return(
+                first,
+                2,
+                inversion_counts,
+                weight,
+                gamma,
+            ),
+        )
+        self.assertAlmostEqual(
+            second_transition.anchor_return,
+            demonstration_anchor_return(
+                second,
+                1,
+                inversion_counts,
+                weight,
+                gamma,
+            ),
+        )
+        self.assertAlmostEqual(
+            first_transition.anchor_return,
+            first_transition.reward
+            + gamma * second_transition.anchor_return,
+        )
 
     def test_online_replay_reuses_state_storage(self) -> None:
         state = np.asarray([0, 1], dtype=np.uint16)

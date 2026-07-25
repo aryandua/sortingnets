@@ -137,6 +137,45 @@ def assign_rollout_returns(
         transition.anchor_return = rollout_return
 
 
+def potential_shaping_reward(
+    state: np.ndarray,
+    next_state: np.ndarray,
+    inversion_counts: np.ndarray | None,
+    weight: float,
+    gamma: float,
+) -> float:
+    """Return the potential-based reward increment for one transition."""
+
+    if inversion_counts is None or weight == 0.0:
+        return 0.0
+    return weight * (
+        gamma * state_inversion_potential(next_state, inversion_counts)
+        - state_inversion_potential(state, inversion_counts)
+    )
+
+
+def demonstration_anchor_return(
+    state: np.ndarray,
+    remaining: int,
+    inversion_counts: np.ndarray | None,
+    weight: float,
+    gamma: float,
+) -> float:
+    """Return a shaped exact return for a demonstration ending at the goal."""
+
+    if gamma == 1.0:
+        sparse_return = -float(remaining)
+    else:
+        sparse_return = -(1.0 - gamma**remaining) / (1.0 - gamma)
+    if inversion_counts is None or weight == 0.0:
+        return sparse_return
+    # The demonstration terminates in the sorted state, whose potential is
+    # zero. Potential shaping therefore telescopes to -weight * Phi(state).
+    return sparse_return - weight * state_inversion_potential(
+        state, inversion_counts
+    )
+
+
 def pack_states(
     states: Sequence[np.ndarray], device: torch.device
 ) -> tuple[torch.Tensor, torch.Tensor]:
@@ -185,6 +224,9 @@ def seed_demonstrations(
     n: int,
     minimum_position: int,
     workers: int,
+    inversion_counts: np.ndarray | None = None,
+    potential_shaping_weight: float = 0.0,
+    gamma: float = 1.0,
 ) -> int:
     action_ids = {
         comparator: index
@@ -207,10 +249,23 @@ def seed_demonstrations(
                 Transition(
                     state=state,
                     action=action_ids[parent[position]],
-                    reward=-1.0,
+                    reward=-1.0
+                    + potential_shaping_reward(
+                        state,
+                        next_state,
+                        inversion_counts,
+                        potential_shaping_weight,
+                        gamma,
+                    ),
                     next_state=next_state,
                     done=position + 1 == len(parent),
-                    anchor_return=-float(remaining),
+                    anchor_return=demonstration_anchor_return(
+                        state,
+                        remaining,
+                        inversion_counts,
+                        potential_shaping_weight,
+                        gamma,
+                    ),
                 )
             )
             added += 1
@@ -238,6 +293,9 @@ def seed_demonstration_dataset(
     parent_length: int,
     minimum_position: int,
     repeats: int = 1,
+    inversion_counts: np.ndarray | None = None,
+    potential_shaping_weight: float = 0.0,
+    gamma: float = 1.0,
 ) -> int:
     """Load precomputed demonstration states without replaying every parent."""
 
@@ -314,10 +372,23 @@ def seed_demonstration_dataset(
                 Transition(
                     state=state,
                     action=action,
-                    reward=-1.0,
+                    reward=-1.0
+                    + potential_shaping_reward(
+                        state,
+                        next_state,
+                        inversion_counts,
+                        potential_shaping_weight,
+                        gamma,
+                    ),
                     next_state=next_state,
                     done=done,
-                    anchor_return=anchor_return,
+                    anchor_return=demonstration_anchor_return(
+                        state,
+                        int(remaining),
+                        inversion_counts,
+                        potential_shaping_weight,
+                        gamma,
+                    ),
                 )
             )
     if not transitions:
@@ -395,6 +466,17 @@ def update_q_network(
         device=device,
         dtype=torch.float32,
     )
+    state_masks = np.stack(
+        [
+            effective_actions.get(transition.state)
+            for transition in batch
+        ]
+    )
+    if not state_masks.any(axis=1).all():
+        raise RuntimeError("replay contains a terminal current state")
+    state_mask_tensor = torch.as_tensor(
+        state_masks, device=device, dtype=torch.bool
+    )
 
     embedding_optimizer.zero_grad(set_to_none=True)
     dense_optimizer.zero_grad(set_to_none=True)
@@ -437,8 +519,11 @@ def update_q_network(
             )
         else:
             anchor_loss = chosen.float().sum() * 0.0
+        effective_q_values = q_values.float().masked_fill(
+            ~state_mask_tensor, -torch.inf
+        )
         conservative_loss = (
-            torch.logsumexp(q_values.float(), dim=1) - chosen.float()
+            torch.logsumexp(effective_q_values, dim=1) - chosen.float()
         ).mean()
         loss = (
             td_loss
@@ -768,6 +853,11 @@ def main() -> int:
         comparator: index
         for index, comparator in enumerate(comparators)
     }
+    inversion_counts = (
+        inversion_count_table(args.n)
+        if args.potential_shaping_weight
+        else None
+    )
     replay = ReplayBuffer(args.replay_capacity)
     if args.replay_seed_dataset is None:
         seeded = seed_demonstrations(
@@ -777,6 +867,9 @@ def main() -> int:
             args.n,
             args.replay_seed_cut,
             args.replay_seed_workers,
+            inversion_counts,
+            args.potential_shaping_weight,
+            args.gamma,
         )
         replay_seed_source = "parent-replay"
     else:
@@ -788,14 +881,12 @@ def main() -> int:
             args.parent_length,
             args.replay_seed_cut,
             args.replay_seed_dataset_repeats,
+            inversion_counts,
+            args.potential_shaping_weight,
+            args.gamma,
         )
         replay_seed_source = str(args.replay_seed_dataset)
     effective_actions = EffectiveActionCache(comparators, state_dtype)
-    inversion_counts = (
-        inversion_count_table(args.n)
-        if args.potential_shaping_weight
-        else None
-    )
     rng = np.random.default_rng(args.seed)
     starting_episode = 0
     if (
@@ -1209,16 +1300,13 @@ def main() -> int:
                     args.failure_score_weight
                     * math.log2(1.0 + terminal_objective[0])
                 )
-            potential_reward = 0.0
-            if inversion_counts is not None:
-                potential_reward = args.potential_shaping_weight * (
-                    state_inversion_potential(
-                        next_state, inversion_counts
-                    )
-                    - state_inversion_potential(
-                        state, inversion_counts
-                    )
-                )
+            potential_reward = potential_shaping_reward(
+                state,
+                next_state,
+                inversion_counts,
+                args.potential_shaping_weight,
+                args.gamma,
+            )
             reward = -1.0 + potential_reward - (
                 args.failure_penalty + score_penalty
                 if truncated
