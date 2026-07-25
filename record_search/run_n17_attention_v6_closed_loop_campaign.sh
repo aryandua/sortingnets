@@ -15,6 +15,11 @@ record_pattern='RECORD CANDIDATE FOUND|Q-POLICY RECORD CANDIDATE FOUND|TARGETED 
 parent_corpus=n17_attention_v6_feedback_valid71_parents.json
 run_name=n17_q_policy_attention_v6_hybrid_feedback_multicut
 run_dir="${search_dir}/${run_name}"
+checkpoint=record_search/n17_q_policy_attention_v6/model/best_validation.pt
+demonstrations=record_search/n17_q_policy_attention_v6/demonstrations_post_dqn_hybrid_suffix32_deduplicated.npz
+attention_v5=record_search/n17_q_policy_attention_v5/model/best_validation.pt
+attention_v4=record_search/n17_q_policy_attention_v4/model/best_validation.pt
+late_dqn=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/best_late_validation.pt
 cuts=(67 65 64)
 disagreement_weights=(0.10 0.25 0.40)
 potential_weights=(0.00 0.15 0.30)
@@ -67,16 +72,17 @@ done
   --trusted-verified-inputs
 
 training_log=/var/log/portal/sortingnets_n17_q_policy_attention_v6_training.log
-record_search/run_with_paused_learners.sh \
-  bash record_search/run_q_policy_attention_v6_n17_a100.sh \
-  "${parent_corpus}" \
-  > "${training_log}" 2>&1
-checkpoint=record_search/n17_q_policy_attention_v6/model/best_validation.pt
-attention_v5=record_search/n17_q_policy_attention_v5/model/best_validation.pt
-attention_v4=record_search/n17_q_policy_attention_v4/model/best_validation.pt
-late_dqn=record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/best_late_validation.pt
+if [[ ! -s "${checkpoint}" || ! -s "${demonstrations}" ]]; then
+  record_search/run_with_paused_learners.sh \
+    bash record_search/run_q_policy_attention_v6_n17_a100.sh \
+    "${parent_corpus}" \
+    > "${training_log}" 2>&1
+else
+  echo "reusing completed attention-v6 checkpoint and demonstrations"
+fi
 if [[ ! -s "${checkpoint}" || ! -s "${attention_v5}" ||
-      ! -s "${attention_v4}" || ! -s "${late_dqn}" ]]; then
+      ! -s "${attention_v4}" || ! -s "${late_dqn}" ||
+      ! -s "${demonstrations}" ]]; then
   echo "attention-v6 ensemble checkpoint is missing" >&2
   exit 3
 fi

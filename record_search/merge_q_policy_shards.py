@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 
 def action_key(item: dict[str, Any]) -> tuple[tuple[int, int], ...]:
@@ -33,7 +33,7 @@ def write_json_atomic(path: Path, value: object) -> None:
 
 
 def merge_frontiers(
-    items: list[dict[str, Any]],
+    items: Iterable[dict[str, Any]],
     per_mask: int,
     limit: int,
 ) -> tuple[list[dict[str, Any]], int]:
@@ -44,11 +44,42 @@ def merge_frontiers(
             dict[str, Any],
         ],
     ] = {}
+    seen_masks: set[str] = set()
+    retained = 0
+
+    def prune_global() -> int:
+        ranked = sorted(
+            (
+                (
+                    int(item["failing_input_count"]),
+                    int(item["inversion_events"]),
+                    genotype,
+                    mask_key,
+                )
+                for mask_key, bucket in frontier.items()
+                for genotype, item in bucket.items()
+            )
+        )
+        keep = {
+            (mask_key, genotype)
+            for _failures, _inversions, genotype, mask_key
+            in ranked[:limit]
+        }
+        for mask_key in list(frontier):
+            bucket = frontier[mask_key]
+            for genotype in list(bucket):
+                if (mask_key, genotype) not in keep:
+                    del bucket[genotype]
+            if not bucket:
+                del frontier[mask_key]
+        return len(keep)
+
     for item in items:
         mask_key = item.get(
             "failure_mask_sha256",
             "candidate:" + item["candidate_sha256"],
         )
+        seen_masks.add(mask_key)
         genotype = action_key(item)
         bucket = frontier.setdefault(mask_key, {})
         old = bucket.get(genotype)
@@ -59,6 +90,7 @@ def merge_frontiers(
         )
         if old is None:
             bucket[genotype] = item
+            retained += 1
         else:
             old_objective = (
                 int(old["failing_input_count"]),
@@ -77,6 +109,9 @@ def merge_frontiers(
                 ),
             )
             del bucket[worst]
+            retained -= 1
+        if retained > 2 * limit:
+            retained = prune_global()
     ordered = sorted(
         (
             item
@@ -89,7 +124,7 @@ def merge_frontiers(
             action_key(item),
         ),
     )[:limit]
-    return ordered, len(frontier)
+    return ordered, len(seen_masks)
 
 
 def main() -> int:
@@ -137,11 +172,11 @@ def main() -> int:
         ),
     )
 
-    frontier_items = [
+    frontier_items = (
         item
         for path in args.frontier_files
         for item in read_list(path)
-    ]
+    )
     ordered_frontier, frontier_masks = merge_frontiers(
         frontier_items,
         args.frontier_per_mask,
