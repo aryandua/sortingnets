@@ -107,7 +107,7 @@ def main() -> int:
         "--frontier-files", nargs="+", type=Path, required=True
     )
     parser.add_argument("--frontier-limit", type=int, default=32768)
-    parser.add_argument("--frontier-per-mask", type=int, default=1)
+    parser.add_argument("--frontier-per-mask", type=int, default=4)
     args = parser.parse_args()
     if args.frontier_limit < 1 or args.frontier_per_mask < 1:
         raise SystemExit(

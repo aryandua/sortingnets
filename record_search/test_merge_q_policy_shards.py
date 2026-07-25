@@ -101,8 +101,10 @@ class MergeQPolicyShardsTest(unittest.TestCase):
                 action_b,
             )
             frontier = json.loads(frontier_output.read_text())
-            self.assertEqual(len(frontier), 1)
-            self.assertEqual(frontier[0]["candidate_sha256"], "b")
+            self.assertEqual(
+                [item["candidate_sha256"] for item in frontier],
+                ["b", "a"],
+            )
 
     def test_merge_retains_a_genotype_portfolio_per_mask(self) -> None:
         from merge_q_policy_shards import merge_frontiers
