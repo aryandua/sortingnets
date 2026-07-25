@@ -18,7 +18,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from pysat.card import CardEnc, EncType
 from pysat.formula import IDPool
-from pysat.solvers import Solver
+from pysat.solvers import Solver, SolverNames
 
 from verifier import (
     Comparator,
@@ -291,6 +291,14 @@ def main() -> int:
     parser.add_argument("--iterations", type=int, default=100)
     parser.add_argument("--solver", default="cadical195")
     parser.add_argument(
+        "--rebuild-each-iteration",
+        action="store_true",
+        help=(
+            "rebuild the accumulated CNF before every solve; this enables "
+            "high-performance nonincremental solvers such as Kissat"
+        ),
+    )
+    parser.add_argument(
         "--report",
         type=Path,
         help="optional machine-readable SAT/UNSAT run report",
@@ -301,6 +309,17 @@ def main() -> int:
         help="persist the best exhaustively scored intermediate model",
     )
     args = parser.parse_args()
+    if (
+        args.solver.lower() in SolverNames.kissat404
+        and not args.rebuild_each_iteration
+    ):
+        raise SystemExit(
+            "Kissat requires --rebuild-each-iteration because it does not "
+            "support incremental clause addition"
+        )
+    method = "cnf-cegis-{}".format(args.solver)
+    if args.rebuild_each_iteration:
+        method += "-rebuild"
 
     networks = load_networks(args.candidate, args.n)
     if args.network_index < 0 or args.network_index >= len(networks):
@@ -351,9 +370,7 @@ def main() -> int:
             "n": args.n,
             "length": len(network),
             "valid": score[0] == 0,
-            "method": "cnf-cegis-{}-intermediate".format(
-                args.solver
-            ),
+            "method": method + "-intermediate",
             "source_candidate_sha256": hashlib.sha256(
                 canonical_network
             ).hexdigest(),
@@ -381,7 +398,7 @@ def main() -> int:
             "length": len(original),
             "network_index": args.network_index,
             "result": result,
-            "method": "cnf-cegis-{}".format(args.solver),
+            "method": method,
             "candidate_sha256": hashlib.sha256(
                 canonical_network
             ).hexdigest(),
@@ -398,32 +415,39 @@ def main() -> int:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, indent=2) + "\n")
 
-    problem = SatRepairProblem(
-        args.n,
-        original,
-        args.max_changes,
-        mutable_start,
-        mutable_stop,
-        mutable_positions,
-        args.solver,
+    constrained_order = diverse_counterexamples(
+        initial["failing_inputs"], args.counterexamples
     )
-    try:
-        for value in diverse_counterexamples(
-            initial["failing_inputs"], args.counterexamples
-        ):
-            problem.add_input(value)
+    constrained_inputs = set(constrained_order)
 
+    def build_problem() -> SatRepairProblem:
+        instance = SatRepairProblem(
+            args.n,
+            original,
+            args.max_changes,
+            mutable_start,
+            mutable_stop,
+            mutable_positions,
+            args.solver,
+        )
+        for value in constrained_order:
+            instance.add_input(value)
+        return instance
+
+    problem: Optional[SatRepairProblem] = build_problem()
+    try:
         for iteration in range(1, args.iterations + 1):
+            assert problem is not None
             result, network = problem.solve()
             if result != "sat":
                 write_report(
                     result,
                     iteration,
-                    len(problem.constrained_inputs),
+                    len(constrained_inputs),
                 )
                 print(
                     "iteration={} result={} constrained_inputs={}".format(
-                        iteration, result, len(problem.constrained_inputs)
+                        iteration, result, len(constrained_inputs)
                     ),
                     flush=True,
                 )
@@ -461,7 +485,7 @@ def main() -> int:
                     "n": args.n,
                     "length": len(network),
                     "valid": True,
-                    "method": "cnf-cegis-{}".format(args.solver),
+                    "method": method,
                     "max_changes": args.max_changes,
                     "changed_positions": changes,
                     "actions": [
@@ -472,7 +496,7 @@ def main() -> int:
                 write_report(
                     "valid",
                     iteration,
-                    len(problem.constrained_inputs),
+                    len(constrained_inputs),
                 )
                 print(
                     "VALID NETWORK WRITTEN TO {}".format(args.output),
@@ -480,22 +504,33 @@ def main() -> int:
                 )
                 return 0
 
-            added = 0
-            for value in diverse_counterexamples(
-                verification["failing_inputs"], args.counterexamples
-            ):
-                if value not in problem.constrained_inputs:
-                    problem.add_input(value)
-                    added += 1
-            if added == 0:
+            added_values = [
+                value
+                for value in diverse_counterexamples(
+                    verification["failing_inputs"],
+                    args.counterexamples,
+                )
+                if value not in constrained_inputs
+            ]
+            if not added_values:
                 raise RuntimeError("CEGIS made no progress")
+            constrained_order.extend(added_values)
+            constrained_inputs.update(added_values)
+            if args.rebuild_each_iteration:
+                problem.close()
+                problem = None
+                problem = build_problem()
+            else:
+                for value in added_values:
+                    problem.add_input(value)
     finally:
-        problem.close()
+        if problem is not None:
+            problem.close()
 
     write_report(
         "iteration-limit",
         args.iterations,
-        len(problem.constrained_inputs),
+        len(constrained_inputs),
     )
     print("iteration limit reached", flush=True)
     return 3
