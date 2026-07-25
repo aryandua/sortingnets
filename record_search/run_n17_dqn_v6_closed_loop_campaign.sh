@@ -26,14 +26,24 @@ ready() {
      -s "${search_dir}/seeds/${known_parents}" ]]
 }
 
-while ! ready; do
+while true; do
   if grep -R -q -E "${record_pattern}" \
       /var/log/portal/sortingnets_n17*.log 2>/dev/null; then
     echo "record marker present; attention-v6 DQN continuation not started"
     exit 10
   fi
+  producer_running=0
   if [[ -n "${producer_pid}" ]] &&
-      ! kill -0 "${producer_pid}" 2>/dev/null; then
+      kill -0 "${producer_pid}" 2>/dev/null; then
+    producer_running=1
+  fi
+  if ready &&
+      { [[ -z "${producer_pid}" ]] ||
+        [[ "${producer_running}" -eq 0 ]]; }; then
+    break
+  fi
+  if [[ -n "${producer_pid}" &&
+        "${producer_running}" -eq 0 ]]; then
     echo "attention-v6 producer exited before continuation inputs were ready" >&2
     exit 3
   fi
