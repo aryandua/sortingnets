@@ -18,7 +18,7 @@ arguments=(
   record_search/n64_q_cegis_v1
   --population 8192
   --elites 256
-  --generations 10000
+  --generations 20000
   --replay-capacity 40000
   --batch-size 256
   --updates-per-generation 8
@@ -35,6 +35,8 @@ arguments=(
   --sat-every 5
   --sat-candidates 16
   --sat-counterexamples 32
+  --counterexample-capacity 131072
+  --anchor-counterexamples 65536
   --save-every 10
   --log-every 1
   --solver cadical195

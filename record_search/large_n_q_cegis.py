@@ -85,6 +85,35 @@ def atomic_json(path: Path, value: object) -> None:
     temporary.replace(path)
 
 
+def append_jsonl(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as output:
+        output.write(json.dumps(value, separators=(",", ":")) + "\n")
+
+
+def historical_anchor_sample(
+    master_counterexamples: set[int],
+    base_counterexamples: set[int],
+    recent_counterexamples: Sequence[int],
+    count: int,
+    seed: int,
+) -> set[int]:
+    """Choose a deterministic, persistent sample of older SAT attacks."""
+    if count <= 0:
+        return set()
+    excluded = base_counterexamples | {
+        int(value) for value in recent_counterexamples
+    }
+    available = np.asarray(
+        sorted(master_counterexamples - excluded), dtype=np.uint64
+    )
+    if count >= len(available):
+        return {int(value) for value in available}
+    anchor_rng = np.random.default_rng(seed ^ 0xA64CE615)
+    indices = anchor_rng.choice(len(available), size=count, replace=False)
+    return {int(value) for value in available[indices]}
+
+
 def score_features(
     scores: np.ndarray, n: int, input_count: int
 ) -> np.ndarray:
@@ -633,6 +662,7 @@ def save_checkpoint(
     comparators: np.ndarray,
     counterexamples: Sequence[int],
     master_counterexamples: set[int],
+    anchor_counterexamples: set[int],
     learned_counterexample_order: Sequence[int],
     online: FactorizedMutationQ,
     target: FactorizedMutationQ,
@@ -685,6 +715,9 @@ def save_checkpoint(
         "master_counterexamples": sorted(
             map(int, master_counterexamples)
         ),
+        "anchor_counterexamples": sorted(
+            map(int, anchor_counterexamples)
+        ),
         "learned_counterexample_order": list(
             map(int, learned_counterexample_order)
         ),
@@ -736,6 +769,15 @@ def main() -> int:
         default=65536,
         help="maximum explicit adversarial inputs retained on the GPU",
     )
+    parser.add_argument(
+        "--anchor-counterexamples",
+        type=int,
+        default=0,
+        help=(
+            "persistent historical SAT counterexamples retained alongside "
+            "the deletion census and rolling recent attacks"
+        ),
+    )
     parser.add_argument("--save-every", type=int, default=10)
     parser.add_argument("--log-every", type=int, default=1)
     parser.add_argument("--solver", default="cadical195")
@@ -758,6 +800,8 @@ def main() -> int:
         raise SystemExit("--macro-mutation-fraction must be in [0, 1]")
     if args.macro_mutations < 1:
         raise SystemExit("--macro-mutations must be positive")
+    if args.anchor_counterexamples < 0:
+        raise SystemExit("--anchor-counterexamples cannot be negative")
 
     random.seed(args.seed_value)
     np.random.seed(args.seed_value)
@@ -799,6 +843,14 @@ def main() -> int:
             "--counterexample-capacity cannot be smaller than the "
             "single-deletion census"
         )
+    if (
+        len(base_counterexample_set) + args.anchor_counterexamples
+        > args.counterexample_capacity
+    ):
+        raise SystemExit(
+            "--counterexample-capacity cannot hold the deletion census "
+            "and requested historical anchors"
+        )
     model = FactorizedMutationQ(
         n, target_length, comparators
     ).to(device)
@@ -820,6 +872,7 @@ def main() -> int:
         "seed": args.seed_value,
         "method": "factorized-double-dqn-sat-cegis",
         "counterexample_capacity": args.counterexample_capacity,
+        "anchor_counterexamples": args.anchor_counterexamples,
         "macro_mutation_fraction": args.macro_mutation_fraction,
         "macro_mutations": args.macro_mutations,
     }
@@ -852,6 +905,11 @@ def main() -> int:
                 "master_counterexamples", counterexamples
             )
         }
+        saved_anchors = {
+            int(value)
+            for value in checkpoint.get("anchor_counterexamples", [])
+            if int(value) not in base_counterexample_set
+        }
         learned_counterexample_order = [
             int(value)
             for value in checkpoint.get(
@@ -862,10 +920,36 @@ def main() -> int:
                     if value not in base_counterexample_set
                 ],
             )
-            if int(value) not in base_counterexample_set
+            if (
+                int(value) not in base_counterexample_set
+                and int(value) not in saved_anchors
+            )
+        ]
+        if len(saved_anchors) > args.anchor_counterexamples:
+            saved_anchors = set(
+                sorted(saved_anchors)[: args.anchor_counterexamples]
+            )
+        missing_anchors = args.anchor_counterexamples - len(saved_anchors)
+        if missing_anchors:
+            saved_anchors.update(
+                historical_anchor_sample(
+                    master_counterexample_set,
+                    base_counterexample_set | saved_anchors,
+                    learned_counterexample_order,
+                    missing_anchors,
+                    args.seed_value,
+                )
+            )
+        anchor_counterexample_set = saved_anchors
+        learned_counterexample_order = [
+            value
+            for value in learned_counterexample_order
+            if value not in anchor_counterexample_set
         ]
         recent_capacity = (
-            args.counterexample_capacity - len(base_counterexample_set)
+            args.counterexample_capacity
+            - len(base_counterexample_set)
+            - len(anchor_counterexample_set)
         )
         learned_counterexample_order = (
             learned_counterexample_order[-recent_capacity:]
@@ -873,8 +957,11 @@ def main() -> int:
             else []
         )
         master_counterexample_set.update(base_counterexample_set)
-        active_counterexample_set = base_counterexample_set | set(
-            learned_counterexample_order
+        master_counterexample_set.update(anchor_counterexample_set)
+        active_counterexample_set = (
+            base_counterexample_set
+            | anchor_counterexample_set
+            | set(learned_counterexample_order)
         )
         counterexamples = sorted(active_counterexample_set)
         rng.bit_generator.state = checkpoint["numpy_rng_state"]
@@ -890,6 +977,7 @@ def main() -> int:
     else:
         active_counterexample_set = set(base_counterexample_set)
         master_counterexample_set = set(base_counterexample_set)
+        anchor_counterexample_set: set[int] = set()
         learned_counterexample_order: list[int] = []
         counterexamples = sorted(active_counterexample_set)
         population = base_candidates.copy()
@@ -928,8 +1016,12 @@ def main() -> int:
     started = time.perf_counter()
     best_seen = (int(scores[:, 0].min()), int(scores[:, 1].min()))
 
+    schedule_start_generation = start_generation
     for generation in range(start_generation, args.generations + 1):
-        progress = (generation - 1) / max(1, args.generations - 1)
+        progress = (
+            (generation - schedule_start_generation)
+            / max(1, args.generations - schedule_start_generation)
+        )
         epsilon = args.epsilon_start + progress * (
             args.epsilon_end - args.epsilon_start
         )
@@ -1136,6 +1228,23 @@ def main() -> int:
                     known_failures,
                 )
                 checked += 1
+                if checked == 1:
+                    append_jsonl(
+                        args.output_dir / "sat_best_archive.jsonl",
+                        {
+                            "generation": generation,
+                            "n": n,
+                            "length": target_length,
+                            "failing_counterexamples": int(
+                                scores[index, 0]
+                            ),
+                            "inversion_events": int(scores[index, 1]),
+                            "bad_channel_mask": int(scores[index, 2]),
+                            "network_sha256": candidate_hash,
+                            "actions": comparators[candidate].tolist(),
+                            "primary_verification": result,
+                        },
+                    )
                 if result["valid"]:
                     confirmation = exact_sat_check(
                         n,
@@ -1186,6 +1295,7 @@ def main() -> int:
                 recent_capacity = (
                     args.counterexample_capacity
                     - len(base_counterexample_set)
+                    - len(anchor_counterexample_set)
                 )
                 learned_counterexample_order = (
                     learned_counterexample_order[-recent_capacity:]
@@ -1194,6 +1304,7 @@ def main() -> int:
                 )
                 active_counterexample_set = (
                     base_counterexample_set
+                    | anchor_counterexample_set
                     | set(learned_counterexample_order)
                 )
                 counterexamples = sorted(active_counterexample_set)
@@ -1269,6 +1380,7 @@ def main() -> int:
                 comparators,
                 counterexamples,
                 master_counterexample_set,
+                anchor_counterexample_set,
                 learned_counterexample_order,
                 model,
                 target_model,
@@ -1286,6 +1398,7 @@ def main() -> int:
         comparators,
         counterexamples,
         master_counterexample_set,
+        anchor_counterexample_set,
         learned_counterexample_order,
         model,
         target_model,

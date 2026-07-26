@@ -9,6 +9,7 @@ from large_n_q_cegis import (
     FactorizedMutationQ,
     TransitionReplay,
     comparator_table,
+    historical_anchor_sample,
     propose_mutations,
     known_failing_inputs,
     reward_values,
@@ -17,6 +18,17 @@ from large_n_q_cegis import (
 
 
 class LargeNQCegisTest(unittest.TestCase):
+    def test_historical_anchor_sample_is_stable_and_exclusive(self) -> None:
+        master = set(range(100))
+        base = set(range(10))
+        recent = list(range(90, 100))
+        first = historical_anchor_sample(master, base, recent, 20, 7)
+        second = historical_anchor_sample(master, base, recent, 20, 7)
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 20)
+        self.assertFalse(first & base)
+        self.assertFalse(first & set(recent))
+
     def test_score_features_decodes_bad_channels(self) -> None:
         scores = np.asarray([[2, 3, (1 << 1) | (1 << 4)]], dtype=np.int64)
         features = score_features(scores, n=6, input_count=32)
