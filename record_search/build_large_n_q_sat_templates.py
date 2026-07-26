@@ -14,11 +14,60 @@ from large_n_q_cegis import (
     FactorizedMutationQ,
     atomic_json,
     comparator_table,
+    evaluate_population,
     known_failing_inputs,
     load_seed,
     network_sha256,
     score_features,
 )
+from large_n_gpu_evaluator import input_tensor
+
+
+def load_archived_candidate(
+    path: Path,
+    candidate_sha256: str | None,
+    n: int,
+    target_length: int,
+    pair_to_id: dict[tuple[int, int], int],
+) -> tuple[np.ndarray, dict]:
+    candidates: list[dict] = []
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        if int(item["n"]) != n or int(item["length"]) != target_length:
+            continue
+        if (
+            candidate_sha256 is not None
+            and item["network_sha256"] != candidate_sha256
+        ):
+            continue
+        candidates.append(item)
+    if not candidates:
+        raise ValueError("candidate archive contains no matching network")
+    if candidate_sha256 is None:
+        candidates.sort(
+            key=lambda item: (
+                int(item["failing_counterexamples"]),
+                int(item["inversion_events"]),
+                int(item["generation"]),
+            )
+        )
+    selected = candidates[0]
+    actions = [tuple(map(int, action)) for action in selected["actions"]]
+    if len(actions) != target_length:
+        raise ValueError("archived candidate has the wrong length")
+    try:
+        identifiers = np.asarray(
+            [pair_to_id[action] for action in actions], dtype=np.uint16
+        )
+    except KeyError as error:
+        raise ValueError(
+            "archived candidate contains an invalid comparator"
+        ) from error
+    if network_sha256(actions) != selected["network_sha256"]:
+        raise ValueError("archived candidate hash does not match its actions")
+    return identifiers, selected
 
 
 def main() -> int:
@@ -36,10 +85,26 @@ def main() -> int:
         default=240,
         help="do not synthesize comparators before this target position",
     )
+    parser.add_argument(
+        "--candidate-archive",
+        type=Path,
+        help="JSONL SAT-best archive to use instead of checkpoint population",
+    )
+    parser.add_argument(
+        "--candidate-sha256",
+        help="specific network hash to select from --candidate-archive",
+    )
+    parser.add_argument(
+        "--device",
+        default="cuda",
+        help="device used to rescore an archived candidate",
+    )
     args = parser.parse_args()
+    if args.candidate_sha256 and args.candidate_archive is None:
+        raise SystemExit("--candidate-sha256 requires --candidate-archive")
 
     n, seed_network, _ = load_seed(args.seed)
-    comparators, _ = comparator_table(n)
+    comparators, pair_to_id = comparator_table(n)
     checkpoint = torch.load(
         args.checkpoint, map_location="cpu", weights_only=False
     )
@@ -54,15 +119,35 @@ def main() -> int:
     if not 0 <= args.mutable_start < target_length:
         raise SystemExit("--mutable-start is outside the target network")
 
-    population = checkpoint["population"].cpu().numpy().astype(
-        np.uint16, copy=False
-    )
-    scores = checkpoint["scores"].cpu().numpy().astype(
-        np.int64, copy=False
-    )
     counterexamples = [
         int(value) for value in checkpoint["counterexamples"]
     ]
+    archive_entry = None
+    if args.candidate_archive is None:
+        population = checkpoint["population"].cpu().numpy().astype(
+            np.uint16, copy=False
+        )
+        scores = checkpoint["scores"].cpu().numpy().astype(
+            np.int64, copy=False
+        )
+    else:
+        candidate, archive_entry = load_archived_candidate(
+            args.candidate_archive,
+            args.candidate_sha256,
+            n,
+            target_length,
+            pair_to_id,
+        )
+        population = candidate[None, :]
+        device = torch.device(args.device)
+        if device.type == "cuda" and not torch.cuda.is_available():
+            raise SystemExit("CUDA was requested but is unavailable")
+        scores = evaluate_population(
+            population,
+            comparators,
+            input_tensor(counterexamples, device),
+            device,
+        )
     features = score_features(scores, n, len(counterexamples))
     order = np.lexsort(
         (np.arange(len(scores)), scores[:, 1], scores[:, 0])
@@ -138,6 +223,11 @@ def main() -> int:
                 "template_index": row,
                 "checkpoint_population_index": population_index,
                 "checkpoint_generation": int(checkpoint["generation"]),
+                "archive_generation": (
+                    int(archive_entry["generation"])
+                    if archive_entry is not None
+                    else None
+                ),
                 "n": n,
                 "length": target_length,
                 "snapshot_failing_counterexamples": int(
@@ -163,6 +253,11 @@ def main() -> int:
         "source_sha256": metadata["source_sha256"],
         "checkpoint_generation": int(checkpoint["generation"]),
         "checkpoint_counterexamples": len(counterexamples),
+        "candidate_archive": (
+            str(args.candidate_archive)
+            if args.candidate_archive is not None
+            else None
+        ),
         "template_count": len(templates),
         "mutable_start": args.mutable_start,
         "positions_per_template": args.positions,
