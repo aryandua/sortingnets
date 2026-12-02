@@ -2,6 +2,8 @@
 
 Starting with the [1,411-comparator mesh](data/mesh128-1974-1411.json), Double DQN found two local rewrites that each replace 13 comparators with 12. Applying both gives the [1,409-comparator sorter](sorting_network_128_1409_dqn.json) at depth 30.
 
+[![128-wire sorting network with row sorters in blue, column sorters in orange, and cleanup in green](sorting_network_128_1409_exact.png)](sorting_network_128_1409_exact.png)
+
 ## Replay and verify on a CPU
 
 From the repository root, with Python 3.9 or newer and a C++17 compiler installed, run:
