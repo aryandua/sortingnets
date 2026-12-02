@@ -1,6 +1,6 @@
 # Plotting Scripts Reference
 
-All plotting scripts in this project use standardized styling for consistency. See `PLOT_STANDARDIZATION.md` in the project root for details.
+All plotting scripts in this project use standardized styling for consistency. See `docs/PLOT_STANDARDIZATION.md` for details.
 
 ## Quick Start
 
