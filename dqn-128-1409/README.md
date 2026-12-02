@@ -1,13 +1,13 @@
 # Double DQN replay for the 128-input sorter
 
-Starting with the [1,411-comparator mesh](data/mesh128-1974-1411.json), Double DQN found two local rewrites that each replace 13 comparators with 12. Applying both gives the [1,409-comparator sorter](../../sorting_network_128_1409_dqn.json) at depth 30.
+Starting with the [1,411-comparator mesh](data/mesh128-1974-1411.json), Double DQN found two local rewrites that each replace 13 comparators with 12. Applying both gives the [1,409-comparator sorter](sorting_network_128_1409_dqn.json) at depth 30.
 
 ## Replay and verify on a CPU
 
 From the repository root, with Python 3.9 or newer and a C++17 compiler installed, run:
 
 ```sh
-python3 experiments/dqn-128-1409/replay.py
+python3 dqn-128-1409/replay.py
 ```
 
 The command checks the bundled inputs, reads the move sequences from the saved checkpoint, and reconstructs the network in the original wire order. It compares the result with the repository's comparator list and runs the standalone verifier. The replay runs offline with the Python standard library and the C++ compiler.
@@ -26,7 +26,7 @@ The archived run used an NVIDIA RTX 6000 Ada on Linux x86-64, with Python 3.12.1
 From the repository root, run:
 
 ```sh
-cd experiments/dqn-128-1409
+cd dqn-128-1409
 
 python3.12 -m venv .venv
 . .venv/bin/activate

@@ -12,6 +12,6 @@ The code and results for the thesis are in [thesis/](thesis/).
 
 ## 128-input network
 
-[sorting_network_128_1409_dqn.json](sorting_network_128_1409_dqn.json) is a 128-input sorting network with 1409 comparators (depth 30). It starts from Van Voorhis's mesh construction, which gives 1411 comparators (1419 as tabulated in his 1971 report, less 8 from his 1974 refinement), and removes 2 more with DQN-guided local rewrites. Batcher's odd-even mergesort uses 1471. As far as we know, 1411 was the best previous figure.
+[sorting_network_128_1409_dqn.json](dqn-128-1409/sorting_network_128_1409_dqn.json) is a 128-input sorting network with 1409 comparators (depth 30). It starts from Van Voorhis's mesh construction, which gives 1411 comparators (1419 as tabulated in his 1971 report, less 8 from his 1974 refinement), and removes 2 more with DQN-guided local rewrites. Batcher's odd-even mergesort uses 1471. As far as we know, 1411 was the best previous figure.
 
-[Replay the checkpoint and verify the network on a CPU, or retrain on a GPU.](experiments/dqn-128-1409/README.md)
+[Replay the checkpoint and verify the network on a CPU, or retrain on a GPU.](dqn-128-1409/README.md)

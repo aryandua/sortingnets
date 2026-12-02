@@ -20,7 +20,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 ARCHIVE = DATA / "mesh128-fresh-70241.pt"
-PUBLISHED = ROOT.parents[1] / "sorting_network_128_1409_dqn.json"
+PUBLISHED = ROOT / "sorting_network_128_1409_dqn.json"
 WINNING_TASKS = (2, 17)
 EXPECTED_SHA256 = "fab966ff07129f5fe311377b6876f4bf7a71c0625bfef50187d77e20a7335f17"
 
