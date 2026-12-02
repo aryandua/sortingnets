@@ -1,0 +1,86 @@
+\appendix
+
+\section{Discovered Sorting Networks}
+\label{app:sorting-networks}
+
+This appendix presents the sorting networks discovered by our reinforcement learning approach. Each figure shows the network structure with horizontal wires representing input lines (labeled 0 to $n-1$) and vertical lines representing compare-swap operations. The comparators are arranged sequentially from left to right in the order they are executed.
+
+% Smaller networks (n=7,8)
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{sortingnet_images/n7.png}
+        \caption{7-input, 16 comparators (optimal)}
+        \label{fig:network-n7}
+    \end{subfigure}
+    
+    \vspace{1em}
+    
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{sortingnet_images/n8.png}
+        \caption{8-input, 19 comparators (optimal)}
+        \label{fig:network-n8}
+    \end{subfigure}
+    
+    \caption{Sorting networks for 7 and 8 inputs.}
+    \label{fig:networks-small}
+\end{figure}
+
+% Networks (n=9,10)
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{sortingnet_images/n9.png}
+        \caption{9-input, 25 comparators (optimal)}
+        \label{fig:network-n9}
+    \end{subfigure}
+    
+    \vspace{1em}
+    
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{sortingnet_images/n10.png}
+        \caption{10-input, 29 comparators (optimal)}
+        \label{fig:network-n10}
+    \end{subfigure}
+    
+    \caption{Sorting networks for 9 and 10 inputs.}
+    \label{fig:networks-small-medium}
+\end{figure}
+
+% Medium networks (n=11,12)
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{sortingnet_images/n11.png}
+        \caption{11-input, 35 comparators (optimal)}
+        \label{fig:network-n11}
+    \end{subfigure}
+    
+    \vspace{1em}
+    
+    \begin{subfigure}{\textwidth}
+        \centering
+        \includegraphics[width=0.95\textwidth]{sortingnet_images/n12.png}
+        \caption{12-input, 39 comparators (optimal)}
+        \label{fig:network-n12}
+    \end{subfigure}
+    
+    \caption{Sorting networks for 11 and 12 inputs.}
+    \label{fig:networks-medium}
+\end{figure}
+
+% Larger network (n=14)
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.95\textwidth]{sortingnet_images/n14.png}
+    \caption{14-input sorting network with 51 comparators. This represents a new contribution, improving upon the previous best-known 52-comparator solution.}
+    \label{fig:network-n14}
+\end{figure}
+
+\clearpage
+

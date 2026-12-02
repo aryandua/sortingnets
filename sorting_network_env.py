@@ -5,87 +5,68 @@ from typing import List, Tuple, Optional
 
 import numpy as np
 import torch
-from gym import Env, spaces
-
-
-def get_num_inversions(val: int, n: int) -> int:
-    inversions = 0
-    ones_so_far = 0
-    for i in range(n):
-        if (val >> i) & 1:
-            ones_so_far += 1
-        else:
-            inversions += ones_so_far
-    return inversions
+from gymnasium import Env, spaces
 
 class SortingNetwork(Env):
-    """
-    GPU-friendly Torch environment for learning sorting networks over all 2^n inputs in parallel.
-
-    Observation: LongTensor of shape [2^n], containing the index (0..2^n-1) of each row's current state.
-    Action: Discrete comparator (i, j) with 0 <= i < j < n, applied to all rows simultaneously.
-
-    Rewards:
-      - step_penalty (small negative each step)
-      - +terminal_reward when all rows are sorted
-      - (optional) dense reward proportional to the reduction in total inversion count across all rows
-    """
     metadata = {"render_modes": []}
+
+    def compute_inversions(self, state: int) -> int:
+        num_inversions = 0
+        num_seen_ones = 0
+        for i in range(32, -1, -1):
+            if state & (1 << i):
+                num_seen_ones += 1
+            else:
+                num_inversions += num_seen_ones
+        return num_inversions
+
 
     def __init__(
         self,
-        num_inputs: int,
-        best_known: Optional[int] = None,
-        device: Optional[str | torch.device] = None,
-        *,
-        dense_reward: bool = True,
-        terminal_reward: float = 5.0,
-        step_penalty: float = 1,
-        verbose: bool = False,
-        profile_step: bool = False,
+        move_on_factor: float | dict[int, float] = {4: 1.25, 5: 1.25, 6: 1.5, 7: 1.75, 8: 2.0, 9: 2.0, 10: 2.0, 11: 2.0, 12: 2.0, 13: 2.25, 14: 1.0},
+        
+        terminal_reward: float = 2.0,
+        step_penalty: float = 1.0,
+        visible_n: int = 14,
+        dense_reward: bool = False,
+        dense_reward_weight: float = 1.0,
     ):
         super().__init__()
+        self.visible_n = visible_n
+        expanded_move_on_factor = {}
+        if isinstance(move_on_factor, float) or isinstance(move_on_factor, int):
+            for n in range(visible_n, 16):
+                expanded_move_on_factor[n] = move_on_factor
+            self.move_on_factor = expanded_move_on_factor
+        else:
+            self.move_on_factor = move_on_factor
 
-        self.num_inputs = int(num_inputs)
-        self.best_known = best_known
-        if device is None:
-            device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.device = torch.device(device)
-        self.verbose = verbose
-        self.profile_step = profile_step
-
-        # Reward config
-        self.dense_reward = dense_reward
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.terminal_reward = float(terminal_reward)
-        self.step_penalty = float(step_penalty)
+        self.step_penalty = step_penalty
         
-        # Profiling data
-        self.step_timings = {}
-        self.step_counts = {}
+        self.dense_reward = dense_reward
+        self.dense_reward_weight = dense_reward_weight
 
-        # State/action sizes
-        self.n_states = 1 << self.num_inputs                           # 2^n
-        self.actions = math.comb(self.num_inputs, 2)                    # n choose 2
-
-        # Enumerate comparator pairs (i, j)
+        self.num_actions = math.comb(self.visible_n, 2)
         self.action_pairs: List[Tuple[int, int]] = [
-            (i, j) for i in range(self.num_inputs) for j in range(i + 1, self.num_inputs)
+            (i, j) for i in range(self.visible_n) for j in range(i + 1, self.visible_n)
         ]
-        self.action_space = spaces.Discrete(self.actions)
-
-        # Observation space: indices 0..2^n-1 for each row
+        self.action_space = spaces.Discrete(self.num_actions)
         self.observation_space = spaces.Box(
-            low=0, high=self.n_states - 1, shape=(self.n_states,), dtype=np.int64
+            low=0, high=(1 << self.visible_n) - 1, shape=(1 << self.visible_n,), dtype=np.int64
         )
+        self.state_size = 1 << self.visible_n
+        # Alias for compatibility with trainer expecting state_space
+        self.state_space = self.state_size
 
-        # ---- Precompute transition table on CPU (vectorized), then move to device ----
-        states_np = np.arange(self.n_states, dtype=np.int64)
-        action_step_table_np = np.empty((self.actions, self.n_states), dtype=np.int64)
+        states_np = np.arange(1 << self.visible_n, dtype=np.int64)
+        action_step_table_np = np.empty((self.num_actions, 1 << self.visible_n), dtype=np.int64)
 
         for k, (i, j) in enumerate(self.action_pairs):
             bit_i = (states_np >> i) & 1
             bit_j = (states_np >> j) & 1
-            swap_mask = (bit_i == 1) & (bit_j == 0)
+            swap_mask = (bit_i == 0) & (bit_j == 1)
             next_state = states_np.copy()
             if np.any(swap_mask):
                 next_state[swap_mask] = states_np[swap_mask] ^ ((1 << i) | (1 << j))
@@ -95,82 +76,84 @@ class SortingNetwork(Env):
             self.device
         )  # [A, S] long
 
-        # Precompute inversion counts (CPU) and move to device
-        inversions_np = np.fromiter(
-            (get_num_inversions(s, self.num_inputs) for s in states_np),
-            dtype=np.int32,
-            count=self.n_states,
-        )
-        self.inversions_cache = torch.from_numpy(inversions_np).to(self.device)  # [S]
-        self.is_sorted_cache = self.inversions_cache.eq(0)                       # [S] bool
-
-        # For each (action, state), whether resulting state is sorted
-        # (indexing 1D is_sorted_cache with [A, S] indices yields [A, S] bool)
-        self.action_sorted_table = self.is_sorted_cache[self.action_step_table]  # [A, S]
-
-        # Normalization for dense reward (max inversions per input is n*(n-1)/2)
-        self.max_inv_per_input = self.num_inputs * (self.num_inputs - 1) // 2
-        self.inv_norm = float(self.n_states * self.max_inv_per_input)
+        if self.dense_reward:
+            inversions = [self.compute_inversions(i) for i in range(1 << self.visible_n)]
+            self.inversions_cache = torch.tensor(
+                inversions, dtype=torch.int32, device=self.device
+            )
+            max_inversions_per_input = int(self.inversions_cache.max().item())
+            self.max_inversions = float(max_inversions_per_input * (1 << self.visible_n))
+        self.is_sorted_cache = torch.tensor([(i & (i+1)) == 0 for i in range(1 << self.visible_n)], dtype=torch.bool, device=self.device)
 
         # Mutable env state
-        self.state = torch.arange(self.n_states, dtype=torch.long, device=self.device)
-        self.reset_state = self.state.clone()
+        self.state = torch.arange(1 << self.visible_n, dtype=torch.long, device=self.device)
+        self.best_known_ = {4: 5, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 39, 13: 44, 14: 50 }
         self.actions_taken: List[Tuple[int, int]] = []
 
-        # "Best network so far" bookkeeping
         self.best_actions: List[Tuple[int, int]] = []
         self.best_found: float = float("inf")
 
-        if self.verbose:
-            print(
-                f"✅ Torch SortingNetwork initialized on {self.device}  "
-                f"(n={self.num_inputs}, states={self.n_states}, actions={self.actions})"
-            )
+        print(
+            f"✅ Torch SortingNetwork initialized on {self.device}  "
+            f"(n={self.visible_n}, states={1 << self.visible_n}, actions={self.num_actions})"
+        )
 
-    # ---- Gym API ----
 
     def _get_observation(self) -> torch.Tensor:
-        # Return a view; training never mutates it in-place.
         return self.state
 
     def step(self, action: int):
-        action = int(action)
+        if action >= self.num_actions:
+            return self._get_observation(), -self.step_penalty, False
 
-        # Apply comparator to all rows: new_state = T[action][state]
-        row = self.action_step_table[action]     # [S], long
+        row = self.action_step_table[action]
         new_state = row[self.state]
-        # Done when all rows are sorted after this action
-        done_tensor = self.is_sorted_cache[new_state]   # [S] bool
-        done = bool(torch.all(done_tensor))
+        new_state = torch.unique(new_state)
 
-        # Reward: step penalty + (optional) dense improvement + terminal bonus
+        if self.dense_reward:
+            num_inversions = self.inversions_cache[new_state].sum(dtype=torch.int64)
+        
+        done_tensor = self.is_sorted_cache[new_state]  
+        all_done = torch.all(done_tensor)
+        if all_done.item() == True:
+            done = True
+        else:
+            done = False
+
         reward = -self.step_penalty
         if self.dense_reward:
-            prev_inv = self.inversions_cache[self.state].sum()      # scalar tensor
-            next_inv = self.inversions_cache[new_state].sum()       # scalar tensor
-            delta = (prev_inv.to(torch.float32) - next_inv.to(torch.float32)) / self.inv_norm
-            reward += float(delta.item())
+            reward -= (num_inversions.item() / self.max_inversions) * self.dense_reward_weight
         if done:
             reward += self.terminal_reward
 
         self.state = new_state
         self.actions_taken.append(self.action_pairs[action])
 
-        # Track best
         if done and len(self.actions_taken) < self.best_found:
             self.best_found = len(self.actions_taken)
             self.best_actions = list(self.actions_taken)
-            if self.verbose:
-                print(
-                    f"🎉 New best: {self.best_found} comparators "
-                    f"(target: {self.best_known})"
-                )
+            print(
+                f"🎉 New best: {self.best_found} comparators "
+                f"(target: {self.best_known_[self.visible_n]})"
+            )
 
-        return self._get_observation(), reward, done
+        observation = self._get_observation()
+        if done and len(self.actions_taken) <= int(self.best_known_[self.visible_n] * self.move_on_factor[self.visible_n]):
+            print(f"🎉🎉🎉🎉🎉 Declaring victory for n={self.visible_n} 🎉🎉🎉🎉🎉")
+            print(f"Best actions: {self.best_actions}")
+            self.update_visible_n()
+
+        if self.visible_n >= 13: 
+            if done and len(self.actions_taken) <= int(self.best_known_[self.visible_n] * self.move_on_factor[self.visible_n]) + 1:
+                print(f"Found known optimal for n={self.visible_n}")
+                print(f"Best actions: {self.best_actions}")
+                print("Search continues...")
+
+        return observation, reward, done
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
-        self.state = self.reset_state.clone()
+        self.state = torch.arange(1 << self.visible_n, dtype=torch.long, device=self.device)
         self.actions_taken = []
         return self._get_observation(), {}
 
@@ -180,22 +163,70 @@ class SortingNetwork(Env):
     def close(self):
         pass
 
+    def update_visible_n(self):
+        self.visible_n += 1
+
+        self.num_actions = math.comb(self.visible_n, 2)
+        self.action_pairs: List[Tuple[int, int]] = [
+            (i, j) for i in range(self.visible_n) for j in range(i + 1, self.visible_n)
+        ]
+        self.action_space = spaces.Discrete(self.num_actions)
+        self.observation_space = spaces.Box(
+            low=0, high=(1 << self.visible_n) - 1, shape=(1 << self.visible_n,), dtype=np.int64
+        )
+
+        states_np = np.arange(1 << self.visible_n, dtype=np.int64)
+        action_step_table_np = np.empty((self.num_actions, 1 << self.visible_n), dtype=np.int64)
+
+        for k, (i, j) in enumerate(self.action_pairs):
+            bit_i = (states_np >> i) & 1
+            bit_j = (states_np >> j) & 1
+            swap_mask = (bit_i == 0) & (bit_j == 1)
+            next_state = states_np.copy()
+            if np.any(swap_mask):
+                next_state[swap_mask] = states_np[swap_mask] ^ ((1 << i) | (1 << j))
+            action_step_table_np[k] = next_state
+
+        self.action_step_table = torch.from_numpy(action_step_table_np).to(
+            self.device
+        )  # [A, S] long
+
+        self.is_sorted_cache = torch.tensor([(i & (i+1)) ==0 for i in range(1 << self.visible_n)], dtype=torch.bool, device=self.device)
+
+        if self.dense_reward:
+            inversions = [self.compute_inversions(i) for i in range(1 << self.visible_n)]
+            self.inversions_cache = torch.tensor(
+                inversions, dtype=torch.int32, device=self.device
+            )
+            max_inversions_per_input = int(self.inversions_cache.max().item())
+            self.max_inversions = float(max_inversions_per_input * (1 << self.visible_n))
+
+        # Mutable env state
+        self.state = torch.arange(1 << self.visible_n, dtype=torch.long, device=self.device)
+        self.best_known_ = {4: 6, 5: 9, 6: 12, 7: 16, 8: 19, 9: 25, 10: 29, 11: 35, 12: 39, 13: 45, 14: 51 }
+        self.actions_taken: List[Tuple[int, int]] = []
+
+        self.best_actions: List[Tuple[int, int]] = []
+        self.best_found: float = float("inf")
+
 
 
 # test the environment
 if __name__ == "__main__":
-    env = SortingNetwork(num_inputs=14, dense_reward=False)
+    move_on_factor = 6
+    env = SortingNetwork(move_on_factor=move_on_factor, visible_n=8, terminal_reward=5.0, step_penalty=1.0, dense_reward=True)
     env.reset()
     print(env.state)
     x = None
     num_steps = 0
     import time
     start_time = time.time()
-    for _ in range(10):
+    while env.visible_n <= 14:
         while x is None or not x[2]:
             action = env.action_space.sample()
             x = env.step(action)
             num_steps += 1
+        print(f"Step {num_steps} completed for n={env.visible_n}")
         env.reset()
         x = None
     end_time = time.time()

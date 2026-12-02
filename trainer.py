@@ -10,33 +10,65 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-from deepq_n import QNetwork, ReplayBuffer, AttnBackedQNetwork
+from deepq_n import MLPQNetwork, PartialMLPQNetwork, QNetwork, ReplayBuffer, AttentionQNetwork
+from partial_sorting_network_env import PartialSortingNetwork
 from sorting_network_env import SortingNetwork
 
 def to_torch_obs(obs, device):
     """
-    Convert observation to torch.long (embedding indices) on the given device.
+    Convert observation to torch.long tensor on the given device and return its length.
     """
     if isinstance(obs, torch.Tensor):
-        return obs.to(device=device, dtype=torch.long)
+        obs_tensor = obs.to(device=device, dtype=torch.long)
+    else:
+        obs_np = np.asarray(obs, dtype=np.int64)
+        obs_tensor = torch.as_tensor(obs_np, device=device, dtype=torch.long)
 
-    obs_np = np.asarray(obs, dtype=np.int64)
-    return torch.as_tensor(obs_np, device=device, dtype=torch.long)
+    obs_tensor = obs_tensor.flatten()
+    return obs_tensor, int(obs_tensor.shape[0])
+
+
+def pad_observation(obs: torch.Tensor, target_length: int, pad_value: int) -> torch.Tensor:
+    current_len = obs.shape[0]
+    if current_len > target_length:
+        raise ValueError(
+            f"Observation length {current_len} exceeds expected length {target_length}."
+        )
+    if current_len == target_length:
+        return obs
+    pad = torch.full(
+        (target_length - current_len,),
+        pad_value,
+        device=obs.device,
+        dtype=obs.dtype,
+    )
+    return torch.cat([obs, pad], dim=0)
+
+action_dict = {}
 
 
 @torch.no_grad()
-def _select_action(qnet: nn.Module, obs: torch.Tensor, epsilon: float, action_space_n: int) -> Tuple[int, float]:
+def _select_action(
+    qnet: nn.Module,
+    obs: torch.Tensor,
+    obs_len: int,
+    epsilon: float,
+    action_space_n: int,
+) -> Tuple[int, float]:
     """
     Epsilon-greedy action selection. Returns (action, max_q_for_logging).
     """
     if np.random.rand() < epsilon:
         return np.random.randint(action_space_n), float("nan")
     
-    # Add batch dimension: [2^n] -> [1, 2^n]
     obs_batch = obs.unsqueeze(0)
+    lengths = torch.tensor([obs_len], device=obs.device, dtype=torch.long)
     
-    q_values = qnet(obs_batch)  # [1, action_space]
+    q_values = qnet(obs_batch, lengths)  # [1, action_space]
     max_q, action = torch.max(q_values, dim=1) 
+    if action.item() not in action_dict:
+        action_dict[action.item()] = 0
+    action_dict[action.item()] += 1
     return int(action.item()), float(max_q.item())
 
 
@@ -50,15 +82,23 @@ def _update_q_net(
     """
     One Double-DQN update step.
     """
-    states, actions, rewards, next_states, dones = batch
+    (
+        states,
+        actions,
+        rewards,
+        next_states,
+        dones,
+        state_lengths,
+        next_state_lengths,
+    ) = batch
 
-    q_values = qnet(states)  # [B, action_space]
+    q_values = qnet(states, state_lengths)  # [B, action_space]
     current_q = q_values.gather(1, actions.unsqueeze(1)).squeeze(1)  # [B]
 
     with torch.no_grad():
-        next_q_values = qnet(next_states)  # [B, action_space]
+        next_q_values = qnet(next_states, next_state_lengths)  # [B, action_space]
         next_actions = next_q_values.argmax(dim=1)  # [B]
-        next_target_q_values = target_qnet(next_states)  # [B, action_space]
+        next_target_q_values = target_qnet(next_states, next_state_lengths)  # [B, action_space]
         next_target = next_target_q_values.gather(1, next_actions.unsqueeze(1)).squeeze(1)  # [B]
         target = rewards + gamma * next_target * (1.0 - dones)
 
@@ -73,11 +113,12 @@ def _update_q_net(
 
 
 def train_dqn(
+    n: int,
     env: SortingNetwork,
     qnet: nn.Module,
     target_qnet: nn.Module,
     num_episodes: int = 1000,
-    max_steps_per_episode: int = 200,
+    max_steps_per_episode: int = 256,
     batch_size: int = 16,
     gamma: float = 0.99,
     lr: float = 1e-4,
@@ -89,7 +130,6 @@ def train_dqn(
     device: str | torch.device | None = None,
     save_freq: int = 1000,
     checkpoint_path: str = "checkpoints",
-    diagnostics: bool = True,
     min_buffer_size: int = 0,
 ):
     # ---- Setup ----
@@ -109,21 +149,15 @@ def train_dqn(
 
     optimizer = optim.Adam(qnet.parameters(), lr=lr)
 
-    # Compact dtype based on n (to shrink buffer size): indices are in [0, 2^n-1]
-    n = getattr(env, "num_inputs", None)
-    if n is None:
-        raise ValueError("Environment must expose num_inputs.")
-    if n <= 16:
-        state_dtype = np.uint16
-    elif n <= 32:
-        state_dtype = np.uint32
-    else:
-        state_dtype = np.int64
+    state_dtype = np.uint16
+    state_length = env.state_size
+    pad_token = state_length
 
     replay_buffer = ReplayBuffer(
         capacity=buffer_capacity,
-        state_length=env.n_states,
+        state_length=state_length,
         state_dtype=state_dtype,
+        pad_value=pad_token,
         pin_memory=True,
         device=device,
     )
@@ -137,6 +171,12 @@ def train_dqn(
     all_q_values: List[float] = []
     all_steps: List[int] = []
 
+    # # Track progress for plateau-based epsilon boosts
+    # last_best = float("inf")
+    # last_improve_ep = -1
+    # plateau_patience_episodes = 6000
+    # plateau_epsilon = 0.3
+
     # ---- Training loop ----
     for episode in range(num_episodes):
         episode_start = time.time()
@@ -144,21 +184,46 @@ def train_dqn(
         # Time env reset
         reset_t0 = time.time()
         obs_raw, _ = env.reset()
-        obs = to_torch_obs(obs_raw, device)
+        obs, obs_len = to_torch_obs(obs_raw, device)
         timings["env_reset"] += time.time() - reset_t0
         timing_counts["env_reset"] += 1
 
-        done = False
+        # # -------------------------
+        # #   Plateau-based epsilon bump
+        # # -------------------------
+        # # If best_found has improved since last episode, record it
+        # if env.best_found < last_best:
+        #     last_best = env.best_found
+        #     last_improve_ep = episode
+
+        # # If we've seen at least one finite best and it hasn't improved for a
+        # # while, briefly increase epsilon to encourage fresh exploration.
+        # if last_best < float("inf") and (episode - last_improve_ep) > plateau_patience_episodes:
+        #     if epsilon < plateau_epsilon:
+        #         print(
+        #             f"Plateau detected: no improvement in best_found for "
+        #             f"{plateau_patience_episodes} episodes "
+        #             f"(current best={env.best_found}). "
+        #             f"Bumping epsilon from {epsilon:.3f} to {plateau_epsilon:.3f}"
+        #         )
+        #     epsilon = max(epsilon, plateau_epsilon)
         ep_reward = 0.0
         steps = 0
 
-        while not done and steps < max_steps_per_episode:
+        assumed_n = env.visible_n
+
+        while steps < max_steps_per_episode:
+            if env.visible_n > assumed_n:
+                assumed_n = env.visible_n
+                epsilon = start_epsilon
+                print(f"Resetting epsilon to {epsilon} for n={assumed_n}")
+
             steps += 1
             global_step += 1
 
             # Action selection
             a_sel_t0 = time.time()
-            action, max_q = _select_action(qnet, obs, epsilon, env.action_space.n)
+            action, max_q = _select_action(qnet, obs, obs_len, epsilon, env.action_space.n)
             if not np.isnan(max_q):
                 all_q_values.append(max_q)
             timings["action_selection"] += time.time() - a_sel_t0
@@ -176,20 +241,31 @@ def train_dqn(
 
             # Convert obs for NN (ensures dtype/device)
             conv_t0 = time.time()
-            next_obs = to_torch_obs(next_obs_raw, device)
+            next_obs, next_obs_len = to_torch_obs(next_obs_raw, device)
             timings["obs_conversion"] += time.time() - conv_t0
             timing_counts["obs_conversion"] += 1
 
             # Store transition (move states to CPU compactly)
             rb_t0 = time.time()
-            obs_np = obs.detach().to("cpu", non_blocking=True).numpy().astype(state_dtype, copy=False)
-            next_obs_np = next_obs.detach().to("cpu", non_blocking=True).numpy().astype(state_dtype, copy=False)
+            obs_padded = pad_observation(obs, state_length, pad_token)
+            next_obs_padded = pad_observation(next_obs, state_length, pad_token)
+            obs_np = obs_padded.detach().to("cpu", non_blocking=True).numpy().astype(state_dtype, copy=False)
+            next_obs_np = next_obs_padded.detach().to("cpu", non_blocking=True).numpy().astype(state_dtype, copy=False)
             done_flag = float(done or (steps >= max_steps_per_episode))
-            replay_buffer.push(obs_np, action, reward, next_obs_np, done_flag)
+            replay_buffer.push(
+                obs_np,
+                action,
+                reward,
+                next_obs_np,
+                done_flag,
+                obs_len,
+                next_obs_len,
+            )
             timings["replay_push"] += time.time() - rb_t0
             timing_counts["replay_push"] += 1
 
             obs = next_obs
+            obs_len = next_obs_len
             ep_reward += float(reward)
 
             # Learn
@@ -215,6 +291,9 @@ def train_dqn(
                 timings["target_update"] += time.time() - tgt_t0
                 timing_counts["target_update"] += 1
 
+            if done:
+                break
+
         episode_time = time.time() - episode_start
         timings["episode_total"] += episode_time
         all_rewards.append(ep_reward)
@@ -235,8 +314,9 @@ def train_dqn(
             print(f"  Avg Q-value (last 100):    {avg_q:>8.3f}")
             print(f"  Avg steps (last 10 eps):   {avg_steps_10:>8d}")
             print(f"  Epsilon:                   {epsilon:>8.3f}")
-            print(f"  Best found:                {env.best_found:>8d} comparators")
+            print(f"  Best found:                {env.best_found} comparators")
             print(f"  Learning rate:             {optimizer.param_groups[0]['lr']:>8.6f}")
+            print(f"  Action distribution:        {action_dict}")
 
             # Calculate timing statistics for the last 10 episodes
             total_time = timings["episode_total"]
@@ -303,20 +383,11 @@ def train_dqn(
                 "best_found": env.best_found,
                 "best_actions": env.best_actions,
                 "all_steps": all_steps,
-                "n": env.num_inputs,
+                "assumed_n": assumed_n,
             }
             checkpoint_file = os.path.join(checkpoint_path, f"checkpoint_ep{episode + 1}.pt")
             torch.save(checkpoint, checkpoint_file)
             print(f"💾 Saved checkpoint to {checkpoint_file}")
-
-        # ---- Early stopping ----
-        if env.best_known is not None and env.best_found <= env.best_known:
-            print(
-                f"\n🎉 Found optimal or better solution! "
-                f"{env.best_found} <= {env.best_known}"
-            )
-            print(f"Stopping early at episode {episode + 1}")
-            break
 
     return all_rewards, all_losses, all_q_values
 
@@ -324,59 +395,48 @@ def train_dqn(
 if __name__ == "__main__":
     import cProfile
     import pstats
+    import math
 
     profiler = cProfile.Profile()
     profiler.enable()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    n = 9
-    best_known = 25 # known optimal for n=14
+    # n = 14
+    # env = SortingNetwork(visible_n=12, move_on_factor={12: 1.5, 13: 1.5, 14: 1.0}, dense_reward=True)
+    n=14
+    env = SortingNetwork(visible_n=n, dense_reward=False, move_on_factor=1.0)
 
-    env = SortingNetwork(
-        num_inputs=n,
-        best_known=best_known,
-        device=device,
-        dense_reward=False,
-        terminal_reward=5.0,
-        step_penalty=0.5,
-        verbose=True,
-    )
-
-    qnet = AttnBackedQNetwork(n=n, action_space=env.action_space.n, embed_dim=512, num_heads=16, mlp_dim_multiplier=1).to(device)
-    target_qnet = AttnBackedQNetwork(n=n, action_space=env.action_space.n, embed_dim=512, num_heads=16, mlp_dim_multiplier=1).to(device)
+    qnet = MLPQNetwork(n=n, action_space=math.comb(n, 2), embed_dim=512).to(device)
+    target_qnet = MLPQNetwork(n=n, action_space=math.comb(n, 2), embed_dim=512).to(device)
     target_qnet.load_state_dict(qnet.state_dict())
 
     max_steps = 512
 
     rewards_history, losses_history, q_values_history = train_dqn(
+        n,
         env,
         qnet,
         target_qnet,
-        num_episodes=200000,
+        num_episodes=300_000,
         max_steps_per_episode=max_steps,
-        batch_size=8,
+        batch_size=32,
         gamma=0.99,
-        lr=1e-4,
-        buffer_capacity=2048,          
+        lr=3e-5,
+        buffer_capacity=200_000,
         start_epsilon=1.0,
         end_epsilon=0.01,
-        epsilon_decay_steps=200000,
+        epsilon_decay_steps=15_000_000,
         target_update_freq=100,
         device=device,
         save_freq=1000,
         checkpoint_path="checkpoints",
-        min_buffer_size=2048,
+        min_buffer_size=20_000,
     )
 
     print("\n" + "=" * 50)
     print("Training completed!")
     print("=" * 50)
     print(f"Best discovered comparator count: {env.best_found}")
-    print(f"Target (best known): {best_known}")
-    if env.best_found <= best_known:
-        print("✓ SUCCESS: Found optimal or better solution!")
-    else:
-        print(f"✗ Gap: {env.best_found - best_known} comparators from optimal")
     print(f"\nBest actions sequence ({len(env.best_actions)} comparators):")
     for i, (a, b) in enumerate(env.best_actions, 1):
         print(f"  {i}. Compare-swap({a}, {b})")

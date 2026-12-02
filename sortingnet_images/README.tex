@@ -1,0 +1,85 @@
+% LaTeX Appendix for Sorting Networks
+% ====================================
+
+% USAGE INSTRUCTIONS:
+% -------------------
+% 1. Copy the contents of either appendix.tex or appendix_compact.tex 
+%    into your main LaTeX document (before \end{document})
+%
+% 2. Make sure the sortingnet_images/ directory is in the same location
+%    relative to your main .tex file, OR update the paths in the \includegraphics commands
+%
+% 3. For the compact version (appendix_compact.tex), add to your preamble:
+%    \usepackage{subcaption}
+%
+% 4. Both versions use the graphicx package, which should already be included:
+%    \usepackage{graphicx}
+
+
+% TWO VERSIONS PROVIDED:
+% ----------------------
+
+% appendix.tex:
+%   - One figure per page
+%   - Each network gets its own figure environment
+%   - Better for detailed examination
+%   - Uses [h] placement (here)
+%   - Total: 7 separate figures (n=7,8,9,10,11,12,14)
+
+% appendix_compact.tex:
+%   - Two networks per page using subfigures
+%   - More space-efficient
+%   - Requires \usepackage{subcaption}
+%   - Uses [p] placement (dedicated page)
+%   - Total: 4 figures with subfigures
+
+
+% REQUIRED PACKAGES:
+% ------------------
+% \usepackage{graphicx}              % For \includegraphics (usually already included)
+% \usepackage{subcaption}            % Only needed for appendix_compact.tex
+
+
+% CROSS-REFERENCING:
+% ------------------
+% Both versions provide labels for cross-referencing:
+%   \ref{fig:network-n7}   % Individual network labels
+%   \ref{fig:network-n8}
+%   \ref{fig:network-n9}
+%   \ref{fig:network-n10}
+%   \ref{fig:network-n11}
+%   \ref{fig:network-n12}
+%   \ref{fig:network-n14}
+%
+% Compact version also provides group labels:
+%   \ref{fig:networks-small}         % n=7,8
+%   \ref{fig:networks-small-medium}  % n=9,10
+%   \ref{fig:networks-medium}        % n=11,12
+%   \ref{fig:network-n14}            % n=14 (standalone)
+
+
+% CUSTOMIZATION:
+% --------------
+% You can adjust:
+%   - width=0.95\textwidth  -> Change to 0.8\textwidth, \linewidth, etc.
+%   - [h] or [p] placement  -> Change to [htbp], [!h], etc.
+%   - \vspace{1em}         -> Adjust spacing between subfigures
+%   - Caption text         -> Modify as needed for your paper
+
+
+% EXAMPLE PREAMBLE:
+% -----------------
+% \documentclass{article}
+% \usepackage{graphicx}
+% \usepackage{subcaption}  % If using appendix_compact.tex
+% 
+% \begin{document}
+% 
+% ... your main content ...
+% 
+% \input{sortingnet_images/appendix.tex}
+% % OR
+% % \input{sortingnet_images/appendix_compact.tex}
+% 
+% \end{document}
+
