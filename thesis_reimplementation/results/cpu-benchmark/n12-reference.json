@@ -1,0 +1,74 @@
+{
+  "width": 12,
+  "backend": "reference",
+  "seed": 7789,
+  "versions": {
+    "python": "3.12.6",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "torch": "2.15.0",
+    "torch_cuda": null,
+    "torch_num_threads": 1,
+    "device": "cpu"
+  },
+  "command": [
+    "outputs/replication/benchmark.py",
+    "--width",
+    "12",
+    "--backend",
+    "reference",
+    "--historical-module",
+    "work/historical/deepq_n.py",
+    "--updates",
+    "60",
+    "--repeats",
+    "3",
+    "--output",
+    "outputs/replication/results/cpu-benchmark/n12-reference.json"
+  ],
+  "batch_size": 32,
+  "embedding": 512,
+  "replay_transitions": 3072,
+  "state_token_count_percentiles_50_90_99": [
+    45.0,
+    492.1000000000008,
+    3072.0
+  ],
+  "state_token_count_max": 4096,
+  "warmup_updates": 15,
+  "simulator": [
+    {
+      "count": 3072,
+      "seconds": 0.032116540940478444,
+      "per_second": 95651.64585106891
+    },
+    {
+      "count": 3072,
+      "seconds": 0.035061500035226345,
+      "per_second": 87617.4720680392
+    },
+    {
+      "count": 3072,
+      "seconds": 0.031105791917070746,
+      "per_second": 98759.74250037008
+    }
+  ],
+  "update": [
+    {
+      "count": 60,
+      "seconds": 1.6982345841825008,
+      "per_second": 35.330807980737774
+    },
+    {
+      "count": 60,
+      "seconds": 1.7178868749178946,
+      "per_second": 34.926630429531436
+    },
+    {
+      "count": 60,
+      "seconds": 1.7089858339168131,
+      "per_second": 35.10854145729599
+    }
+  ],
+  "median_transitions_per_second": 95651.64585106891,
+  "median_updates_per_second": 35.10854145729599
+}

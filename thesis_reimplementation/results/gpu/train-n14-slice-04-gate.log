@@ -1,0 +1,4 @@
+2026-12-02T12:35:36Z
+name, uuid, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%]
+NVIDIA RTX 6000 Ada Generation, [device ID redacted], 615.71.09, 49140 MiB, 0 MiB, 0 %
+Launching .venv/bin/python train.py --device cuda --width 14 --seed 1729 --backend optimized --matrix-pool --fused-adam --seconds 1800 --checkpoint-every 200 --log-every 25 --policy-at 100 500 70000 100000 125000 150000 --output results/train-n14 --resume

@@ -1,0 +1,9 @@
+{
+  "title": "Using Deep RL to Discover Sorting Networks",
+  "author": "Aryan Dua",
+  "university_record": "https://apps.cs.utexas.edu/apps/tech-reports/208015",
+  "official_pdf": "https://apps.cs.utexas.edu/apps/sites/default/files/tech_reports/Using_Deep_RL_to_Discover_Sorting_Networks___Aryan_Dua%20Honors_Thesis.pdf",
+  "pdf_sha256": "ee69b5944d4271a7347575f6264b95825a607ee7c84aa7483b0211003537f31e",
+  "historical_encoder_sha256": "bc1308aeebd1ea7e8da24f5b7f4062565430ddb4dc7b478db1b025e2a3160b1d",
+  "historical_trainer_sha256": "96d699894cea24186077d7d489553323afcf3495f8f8798eab373ff92834faa0"
+}

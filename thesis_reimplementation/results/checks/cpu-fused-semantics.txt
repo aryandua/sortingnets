@@ -1,0 +1,2 @@
+Reference passed: scalar state and verifier, widths 4–14; Bellman target and update.
+Optimized passed on cpu: same states and terminals, logits, actions, losses, gradients, and four Adam steps (fused=True).

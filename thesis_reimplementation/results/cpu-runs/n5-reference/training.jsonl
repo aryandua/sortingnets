@@ -1,0 +1,8 @@
+{"episode":1,"steps":17,"updates":0,"return":-15.0,"episode_steps":17,"epsilon":0.999993268,"sorted":true,"loss":null,"mean_selected_q":null}
+{"episode":100,"steps":2845,"updates":0,"return":-13.0,"episode_steps":15,"epsilon":0.99887338,"sorted":true,"loss":null,"mean_selected_q":null}
+{"episode":200,"steps":5620,"updates":0,"return":-20.0,"episode_steps":22,"epsilon":0.99777448,"sorted":true,"loss":null,"mean_selected_q":null}
+{"episode":300,"steps":8530,"updates":0,"return":-24.0,"episode_steps":26,"epsilon":0.99662212,"sorted":true,"loss":null,"mean_selected_q":null}
+{"episode":400,"steps":11143,"updates":1143,"return":-31.0,"episode_steps":33,"epsilon":0.995587372,"sorted":true,"loss":0.07812794297933578,"mean_selected_q":-1.8247177600860596}
+{"episode":500,"steps":13908,"updates":3908,"return":-14.0,"episode_steps":16,"epsilon":0.994492432,"sorted":true,"loss":0.012115467339754105,"mean_selected_q":-2.0480284690856934}
+{"episode":600,"steps":16819,"updates":6819,"return":-76.0,"episode_steps":78,"epsilon":0.993339676,"sorted":true,"loss":0.01699485071003437,"mean_selected_q":-2.130254030227661}
+{"episode":700,"steps":19559,"updates":9559,"return":-33.0,"episode_steps":35,"epsilon":0.992254636,"sorted":true,"loss":0.004109357949346304,"mean_selected_q":-1.767448902130127}
