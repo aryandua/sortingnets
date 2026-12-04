@@ -1,0 +1,4 @@
+Reference passed: scalar state and verifier, widths 4–14; Bellman target and update.
+Published-prefix harness passed with the known suffix and exhaustive verification.
+Fixed-prefix reuse preserves all ordered lists and independently verified successes.
+Archived forward adapter agrees with reference logits, gradients and one matched Adam update.

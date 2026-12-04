@@ -1,0 +1,203 @@
+{
+  "width": 8,
+  "seed": 1729,
+  "backend": "optimized",
+  "stop": "verified_target",
+  "matrix_pool": false,
+  "fused_adam": true,
+  "steps": 1060921,
+  "updates": 1050921,
+  "episodes": 21973,
+  "session_seconds": 446.0996362909209,
+  "elapsed_seconds": 3511.10606216616,
+  "env_steps_per_second": 214.0082444221957,
+  "updates_per_second": 214.0082444221957,
+  "episodes_per_second": 6.148850563534579,
+  "wall_seconds_since_start": 25807.682949781418,
+  "best": {
+    "width": 8,
+    "seed": 1729,
+    "episode": 21973,
+    "steps": 1060921,
+    "elapsed_seconds": 3511.1017147912644,
+    "verified_utc": "2026-12-02T19:02:11.582871+00:00",
+    "wall_seconds_to_verified": 25807.678592920303,
+    "comparators": [
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "valid": true,
+    "input_count": 256,
+    "failed_input_count": 0,
+    "comparator_count": 19,
+    "depth": 6,
+    "counterexample": null
+  },
+  "first_target": {
+    "width": 8,
+    "seed": 1729,
+    "episode": 21973,
+    "steps": 1060921,
+    "elapsed_seconds": 3511.1017147912644,
+    "verified_utc": "2026-12-02T19:02:11.582871+00:00",
+    "wall_seconds_to_verified": 25807.678592920303,
+    "comparators": [
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "valid": true,
+    "input_count": 256,
+    "failed_input_count": 0,
+    "comparator_count": 19,
+    "depth": 6,
+    "counterexample": null
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "width": 14,
+  "backend": "historical",
+  "seed": 7789,
+  "fused_adam": false,
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "torch": "2.9.1+cu128",
+    "torch_cuda": "12.8",
+    "torch_num_threads": 1,
+    "device": "cuda",
+    "gpu": "NVIDIA RTX 6000 Ada Generation"
+  },
+  "command": [
+    "benchmark.py",
+    "--device",
+    "cuda",
+    "--width",
+    "14",
+    "--backend",
+    "historical",
+    "--historical-module",
+    "historical/deepq_n.py",
+    "--updates",
+    "100",
+    "--repeats",
+    "3",
+    "--output",
+    "results/n14-historical-cuda.json"
+  ],
+  "batch_size": 32,
+  "embedding": 512,
+  "replay_transitions": 5125,
+  "state_token_count_percentiles_50_90_99": [
+    21.0,
+    216.0,
+    6338.560000000056
+  ],
+  "state_token_count_max": 16384,
+  "warmup_updates": 15,
+  "simulator": [
+    {
+      "count": 5125,
+      "seconds": 0.4845707651693374,
+      "per_second": 10576.370611646424,
+      "resident_cuda_bytes": 94834688,
+      "peak_cuda_allocated_bytes": 95281664,
+      "peak_cuda_reserved_bytes": 142606336
+    },
+    {
+      "count": 5125,
+      "seconds": 0.46706460090354085,
+      "per_second": 10972.786184364302,
+      "resident_cuda_bytes": 112267264,
+      "peak_cuda_allocated_bytes": 112714240,
+      "peak_cuda_reserved_bytes": 9334423552
+    },
+    {
+      "count": 5125,
+      "seconds": 0.4758276550564915,
+      "per_second": 10770.706463859371,
+      "resident_cuda_bytes": 112922624,
+      "peak_cuda_allocated_bytes": 113369600,
+      "peak_cuda_reserved_bytes": 9336520704
+    }
+  ],
+  "update": [
+    {
+      "count": 100,
+      "seconds": 0.6291005199309438,
+      "per_second": 158.95710912935976,
+      "resident_cuda_bytes": 220456448,
+      "peak_cuda_allocated_bytes": 2506945536,
+      "peak_cuda_reserved_bytes": 9328132096
+    },
+    {
+      "count": 100,
+      "seconds": 0.6303955540060997,
+      "per_second": 158.63056039102776,
+      "resident_cuda_bytes": 219801088,
+      "peak_cuda_allocated_bytes": 2506290176,
+      "peak_cuda_reserved_bytes": 9334423552
+    },
+    {
+      "count": 100,
+      "seconds": 0.6280140960589051,
+      "per_second": 159.23209467358902,
+      "resident_cuda_bytes": 220456448,
+      "peak_cuda_allocated_bytes": 2506945536,
+      "peak_cuda_reserved_bytes": 9336520704
+    }
+  ],
+  "median_transitions_per_second": 10770.706463859371,
+  "median_updates_per_second": 158.95710912935976,
+  "historical_encoder_sha256": "bc1308aeebd1ea7e8da24f5b7f4062565430ddb4dc7b478db1b025e2a3160b1d"
+}
