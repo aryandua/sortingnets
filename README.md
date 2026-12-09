@@ -1,5 +1,19 @@
 # sortingnets
 
+## Search across 32–64 inputs
+
+Two new full sorters improve the smallest comparator counts in [Dobbelaere’s December 8, 2026 collection](https://github.com/bertdobbelaere/SorterHunter/tree/94a27c5c4a75c7719c2acb247e42fc91c3af6c56/Networks/Sorters). A third result improves a count at fixed depth.
+
+| Inputs | Objective | Prior size / layers | New size / layers | Reproduce |
+|---:|---|---:|---:|---|
+| [43](reductions/Sort_43_302_19.json) | Smallest size | 303 / 19 | **302 / 19** | [Wire removal and rewrites](reductions/README.md) |
+| [59](merge59/Sort_59_475_23.json) | Smallest size | 476 / 20 | **475 / 23** | [Four-way merge](merge59/README.md) |
+| [57](learning/Sort_57_455_20.json) | At most 20 layers | 457 / 20 | **455 / 20** | [Learned edit selection](learning/README.md) |
+
+The 59-input circuit trades three extra layers for one fewer comparator. At 57 inputs the smallest unrestricted count remains 453 in 22 layers. The guides include independent exhaustive and SAT checks of all three ordered comparator lists. Optimality remains open.
+
+A [control across all 33 widths](sweep/README.md) found no improvement by deleting a single comparator or bypassing two consecutive comparisons on a shared wire. The [96-run comparison](learning/README.md#paired-trials) found no consistent advantage to learning which comparison to edit. It did yield the 20-layer result at 57. OpenAI Codex assisted with the searches, proofs and implementation.
+
 ## 58-input sorting network
 
 The [complete circuit](merge58/Sort_58_463_21.json) sorts 58 inputs with **463 comparators in 21 layers**. It saves one comparison at the same depth as [Brian Pursley’s 464-comparator network](https://github.com/bertdobbelaere/SorterHunter/blob/94a27c5c4a75c7719c2acb247e42fc91c3af6c56/Networks/Sorters/Sort_58_464_21.json). The four group sorters use 210 comparisons and the merge uses 253.
