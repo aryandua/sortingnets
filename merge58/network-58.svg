@@ -1,0 +1,2552 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1684 1079" width="1684" height="1079" role="img" aria-label="58-input sorting network with 463 comparators in 21 layers."><title>58-input sorting network</title><rect width="100%" height="100%" fill="white"/>
+<text x="29" y="53" fill="#173044" font-size="34" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">58-input sorting network</text>
+<text x="29" y="84" fill="#425d70" font-size="22" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">463 comparators   ·   21 parallel layers</text>
+<line x1="1113" y1="38" x2="1113" y2="62" stroke="#006d72" stroke-width="3"/>
+<circle cx="1113" cy="38" r="5" fill="#006d72"/>
+<circle cx="1113" cy="62" r="5" fill="#006d72"/>
+<text x="1128" y="58" fill="#006d72" font-size="24" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">Group sorts · 210</text>
+<line x1="1406" y1="38" x2="1406" y2="62" stroke="#b84418" stroke-width="3"/>
+<circle cx="1406" cy="38" r="5" fill="#b84418"/>
+<circle cx="1406" cy="62" r="5" fill="#b84418"/>
+<text x="1421" y="58" fill="#b84418" font-size="24" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">Merge · 253</text>
+<text x="78" y="114" fill="#425d70" font-size="16" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">Layer</text>
+<rect x="94" width="76" y="128" height="901" fill="#eff3f6"/>
+<text x="132" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">1</text>
+<text x="198" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">2</text>
+<rect x="226" width="38" y="128" height="901" fill="#eff3f6"/>
+<text x="245" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">3</text>
+<text x="287" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">4</text>
+<rect x="310" width="56" y="128" height="901" fill="#eff3f6"/>
+<text x="338" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">5</text>
+<text x="394" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">6</text>
+<rect x="422" width="56" y="128" height="901" fill="#eff3f6"/>
+<text x="450" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">7</text>
+<text x="511" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">8</text>
+<rect x="544" width="56" y="128" height="901" fill="#eff3f6"/>
+<text x="572" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">9</text>
+<text x="648" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">10</text>
+<rect x="696" width="136" y="128" height="901" fill="#eff3f6"/>
+<text x="764" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">11</text>
+<text x="915" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">12</text>
+<rect x="998" width="166" y="128" height="901" fill="#eff3f6"/>
+<text x="1081" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">13</text>
+<text x="1212" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">14</text>
+<rect x="1260" width="66" y="128" height="901" fill="#eff3f6"/>
+<text x="1293" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">15</text>
+<text x="1369" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">16</text>
+<rect x="1412" width="46" y="128" height="901" fill="#eff3f6"/>
+<text x="1435" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">17</text>
+<text x="1486" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">18</text>
+<rect x="1514" width="38" y="128" height="901" fill="#eff3f6"/>
+<text x="1533" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">19</text>
+<text x="1571" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">20</text>
+<rect x="1590" width="38" y="128" height="901" fill="#eff3f6"/>
+<text x="1609" y="114" fill="#173044" font-size="19" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">21</text>
+<line x1="94" y1="136" x2="1628" y2="136" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="140.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">0</text>
+<text x="1640" y="140.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">0</text>
+<line x1="94" y1="151" x2="1628" y2="151" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="155.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">1</text>
+<text x="1640" y="155.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">1</text>
+<line x1="94" y1="166" x2="1628" y2="166" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="170.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">2</text>
+<text x="1640" y="170.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">2</text>
+<line x1="94" y1="181" x2="1628" y2="181" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="185.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">3</text>
+<text x="1640" y="185.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">3</text>
+<line x1="94" y1="196" x2="1628" y2="196" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="200.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">4</text>
+<text x="1640" y="200.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">4</text>
+<line x1="94" y1="211" x2="1628" y2="211" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="215.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">5</text>
+<text x="1640" y="215.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">5</text>
+<line x1="94" y1="226" x2="1628" y2="226" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="230.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">6</text>
+<text x="1640" y="230.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">6</text>
+<line x1="94" y1="241" x2="1628" y2="241" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="245.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">7</text>
+<text x="1640" y="245.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">7</text>
+<line x1="94" y1="256" x2="1628" y2="256" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="260.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">8</text>
+<text x="1640" y="260.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">8</text>
+<line x1="94" y1="271" x2="1628" y2="271" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="275.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">9</text>
+<text x="1640" y="275.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">9</text>
+<line x1="94" y1="286" x2="1628" y2="286" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="290.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">10</text>
+<text x="1640" y="290.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">10</text>
+<line x1="94" y1="301" x2="1628" y2="301" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="305.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">11</text>
+<text x="1640" y="305.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">11</text>
+<line x1="94" y1="316" x2="1628" y2="316" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="320.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">12</text>
+<text x="1640" y="320.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">12</text>
+<line x1="94" y1="331" x2="1628" y2="331" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="335.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">13</text>
+<text x="1640" y="335.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">13</text>
+<line x1="94" y1="346" x2="1628" y2="346" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="350.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">14</text>
+<text x="1640" y="350.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">14</text>
+<line x1="94" y1="361" x2="1628" y2="361" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="365.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">15</text>
+<text x="1640" y="365.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">15</text>
+<line x1="94" y1="386" x2="1628" y2="386" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="390.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">16</text>
+<text x="1640" y="390.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">16</text>
+<line x1="94" y1="401" x2="1628" y2="401" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="405.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">17</text>
+<text x="1640" y="405.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">17</text>
+<line x1="94" y1="416" x2="1628" y2="416" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="420.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">18</text>
+<text x="1640" y="420.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">18</text>
+<line x1="94" y1="431" x2="1628" y2="431" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="435.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">19</text>
+<text x="1640" y="435.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">19</text>
+<line x1="94" y1="446" x2="1628" y2="446" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="450.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">20</text>
+<text x="1640" y="450.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">20</text>
+<line x1="94" y1="461" x2="1628" y2="461" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="465.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">21</text>
+<text x="1640" y="465.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">21</text>
+<line x1="94" y1="476" x2="1628" y2="476" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="480.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">22</text>
+<text x="1640" y="480.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">22</text>
+<line x1="94" y1="491" x2="1628" y2="491" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="495.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">23</text>
+<text x="1640" y="495.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">23</text>
+<line x1="94" y1="506" x2="1628" y2="506" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="510.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">24</text>
+<text x="1640" y="510.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">24</text>
+<line x1="94" y1="521" x2="1628" y2="521" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="525.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">25</text>
+<text x="1640" y="525.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">25</text>
+<line x1="94" y1="536" x2="1628" y2="536" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="540.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">26</text>
+<text x="1640" y="540.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">26</text>
+<line x1="94" y1="551" x2="1628" y2="551" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="555.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">27</text>
+<text x="1640" y="555.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">27</text>
+<line x1="94" y1="566" x2="1628" y2="566" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="570.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">28</text>
+<text x="1640" y="570.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">28</text>
+<line x1="94" y1="581" x2="1628" y2="581" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="585.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">29</text>
+<text x="1640" y="585.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">29</text>
+<line x1="94" y1="596" x2="1628" y2="596" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="600.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">30</text>
+<text x="1640" y="600.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">30</text>
+<line x1="94" y1="611" x2="1628" y2="611" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="615.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">31</text>
+<text x="1640" y="615.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">31</text>
+<line x1="94" y1="636" x2="1628" y2="636" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="640.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">32</text>
+<text x="1640" y="640.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">32</text>
+<line x1="94" y1="651" x2="1628" y2="651" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="655.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">33</text>
+<text x="1640" y="655.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">33</text>
+<line x1="94" y1="666" x2="1628" y2="666" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="670.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">34</text>
+<text x="1640" y="670.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">34</text>
+<line x1="94" y1="681" x2="1628" y2="681" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="685.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">35</text>
+<text x="1640" y="685.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">35</text>
+<line x1="94" y1="696" x2="1628" y2="696" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="700.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">36</text>
+<text x="1640" y="700.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">36</text>
+<line x1="94" y1="711" x2="1628" y2="711" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="715.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">37</text>
+<text x="1640" y="715.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">37</text>
+<line x1="94" y1="726" x2="1628" y2="726" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="730.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">38</text>
+<text x="1640" y="730.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">38</text>
+<line x1="94" y1="741" x2="1628" y2="741" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="745.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">39</text>
+<text x="1640" y="745.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">39</text>
+<line x1="94" y1="756" x2="1628" y2="756" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="760.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">40</text>
+<text x="1640" y="760.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">40</text>
+<line x1="94" y1="771" x2="1628" y2="771" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="775.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">41</text>
+<text x="1640" y="775.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">41</text>
+<line x1="94" y1="786" x2="1628" y2="786" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="790.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">42</text>
+<text x="1640" y="790.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">42</text>
+<line x1="94" y1="801" x2="1628" y2="801" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="805.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">43</text>
+<text x="1640" y="805.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">43</text>
+<line x1="94" y1="816" x2="1628" y2="816" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="820.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">44</text>
+<text x="1640" y="820.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">44</text>
+<line x1="94" y1="841" x2="1628" y2="841" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="845.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">45</text>
+<text x="1640" y="845.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">45</text>
+<line x1="94" y1="856" x2="1628" y2="856" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="860.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">46</text>
+<text x="1640" y="860.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">46</text>
+<line x1="94" y1="871" x2="1628" y2="871" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="875.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">47</text>
+<text x="1640" y="875.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">47</text>
+<line x1="94" y1="886" x2="1628" y2="886" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="890.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">48</text>
+<text x="1640" y="890.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">48</text>
+<line x1="94" y1="901" x2="1628" y2="901" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="905.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">49</text>
+<text x="1640" y="905.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">49</text>
+<line x1="94" y1="916" x2="1628" y2="916" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="920.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">50</text>
+<text x="1640" y="920.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">50</text>
+<line x1="94" y1="931" x2="1628" y2="931" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="935.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">51</text>
+<text x="1640" y="935.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">51</text>
+<line x1="94" y1="946" x2="1628" y2="946" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="950.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">52</text>
+<text x="1640" y="950.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">52</text>
+<line x1="94" y1="961" x2="1628" y2="961" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="965.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">53</text>
+<text x="1640" y="965.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">53</text>
+<line x1="94" y1="976" x2="1628" y2="976" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="980.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">54</text>
+<text x="1640" y="980.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">54</text>
+<line x1="94" y1="991" x2="1628" y2="991" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="995.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">55</text>
+<text x="1640" y="995.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">55</text>
+<line x1="94" y1="1006" x2="1628" y2="1006" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="1010.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">56</text>
+<text x="1640" y="1010.2" fill="#425d70" font-size="12" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">56</text>
+<line x1="94" y1="1021" x2="1628" y2="1021" stroke="#a9b7c1" stroke-width="0.92"/>
+<text x="82" y="1025.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="end">57</text>
+<text x="1640" y="1025.2" fill="#173044" font-size="12" font-family="DejaVu Sans" font-weight="bold" text-anchor="start">57</text>
+<line x1="47" y1="136" x2="47" y2="361" stroke="#006d72" stroke-width="1.8"/>
+<line x1="47" y1="136" x2="55" y2="136" stroke="#006d72" stroke-width="1.8"/>
+<line x1="47" y1="361" x2="55" y2="361" stroke="#006d72" stroke-width="1.8"/>
+<text x="28" y="254.5" fill="#006d72" font-size="18" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">A</text>
+<line x1="47" y1="386" x2="47" y2="611" stroke="#006d72" stroke-width="1.8"/>
+<line x1="47" y1="386" x2="55" y2="386" stroke="#006d72" stroke-width="1.8"/>
+<line x1="47" y1="611" x2="55" y2="611" stroke="#006d72" stroke-width="1.8"/>
+<text x="28" y="504.5" fill="#006d72" font-size="18" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">B</text>
+<line x1="47" y1="636" x2="47" y2="816" stroke="#006d72" stroke-width="1.8"/>
+<line x1="47" y1="636" x2="55" y2="636" stroke="#006d72" stroke-width="1.8"/>
+<line x1="47" y1="816" x2="55" y2="816" stroke="#006d72" stroke-width="1.8"/>
+<text x="28" y="732" fill="#006d72" font-size="18" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">C</text>
+<line x1="47" y1="841" x2="47" y2="1021" stroke="#006d72" stroke-width="1.8"/>
+<line x1="47" y1="841" x2="55" y2="841" stroke="#006d72" stroke-width="1.8"/>
+<line x1="47" y1="1021" x2="55" y2="1021" stroke="#006d72" stroke-width="1.8"/>
+<text x="28" y="937" fill="#006d72" font-size="18" font-family="DejaVu Sans" font-weight="bold" text-anchor="middle">D</text>
+<g><title>Layer 1, wires 0 and 13</title>
+<line x1="107" y1="136" x2="107" y2="331" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="107" cy="136" r="3.6" fill="#006d72"/>
+<circle cx="107" cy="331" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 1 and 12</title>
+<line x1="117" y1="151" x2="117" y2="316" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="117" cy="151" r="3.6" fill="#006d72"/>
+<circle cx="117" cy="316" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 2 and 15</title>
+<line x1="127" y1="166" x2="127" y2="361" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="127" cy="166" r="3.6" fill="#006d72"/>
+<circle cx="127" cy="361" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 3 and 14</title>
+<line x1="137" y1="181" x2="137" y2="346" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="137" cy="181" r="3.6" fill="#006d72"/>
+<circle cx="137" cy="346" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 4 and 8</title>
+<line x1="147" y1="196" x2="147" y2="256" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="147" cy="196" r="3.6" fill="#006d72"/>
+<circle cx="147" cy="256" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 5 and 6</title>
+<line x1="157" y1="211" x2="157" y2="226" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="157" cy="211" r="3.6" fill="#006d72"/>
+<circle cx="157" cy="226" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 7 and 11</title>
+<line x1="157" y1="241" x2="157" y2="301" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="157" cy="241" r="3.6" fill="#006d72"/>
+<circle cx="157" cy="301" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 9 and 10</title>
+<line x1="147" y1="271" x2="147" y2="286" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="147" cy="271" r="3.6" fill="#006d72"/>
+<circle cx="147" cy="286" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 16 and 29</title>
+<line x1="107" y1="386" x2="107" y2="581" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="107" cy="386" r="3.6" fill="#006d72"/>
+<circle cx="107" cy="581" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 17 and 28</title>
+<line x1="117" y1="401" x2="117" y2="566" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="117" cy="401" r="3.6" fill="#006d72"/>
+<circle cx="117" cy="566" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 18 and 31</title>
+<line x1="127" y1="416" x2="127" y2="611" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="127" cy="416" r="3.6" fill="#006d72"/>
+<circle cx="127" cy="611" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 19 and 30</title>
+<line x1="137" y1="431" x2="137" y2="596" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="137" cy="431" r="3.6" fill="#006d72"/>
+<circle cx="137" cy="596" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 20 and 24</title>
+<line x1="147" y1="446" x2="147" y2="506" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="147" cy="446" r="3.6" fill="#006d72"/>
+<circle cx="147" cy="506" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 21 and 22</title>
+<line x1="157" y1="461" x2="157" y2="476" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="157" cy="461" r="3.6" fill="#006d72"/>
+<circle cx="157" cy="476" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 23 and 27</title>
+<line x1="157" y1="491" x2="157" y2="551" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="157" cy="491" r="3.6" fill="#006d72"/>
+<circle cx="157" cy="551" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 25 and 26</title>
+<line x1="147" y1="521" x2="147" y2="536" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="147" cy="521" r="3.6" fill="#006d72"/>
+<circle cx="147" cy="536" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 32 and 44</title>
+<line x1="107" y1="636" x2="107" y2="816" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="107" cy="636" r="3.6" fill="#006d72"/>
+<circle cx="107" cy="816" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 33 and 39</title>
+<line x1="117" y1="651" x2="117" y2="741" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="117" cy="651" r="3.6" fill="#006d72"/>
+<circle cx="117" cy="741" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 34 and 43</title>
+<line x1="127" y1="666" x2="127" y2="801" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="127" cy="666" r="3.6" fill="#006d72"/>
+<circle cx="127" cy="801" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 35 and 42</title>
+<line x1="137" y1="681" x2="137" y2="786" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="137" cy="681" r="3.6" fill="#006d72"/>
+<circle cx="137" cy="786" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 36 and 38</title>
+<line x1="147" y1="696" x2="147" y2="726" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="147" cy="696" r="3.6" fill="#006d72"/>
+<circle cx="147" cy="726" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 37 and 41</title>
+<line x1="157" y1="711" x2="157" y2="771" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="157" cy="711" r="3.6" fill="#006d72"/>
+<circle cx="157" cy="771" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 45 and 57</title>
+<line x1="107" y1="841" x2="107" y2="1021" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="107" cy="841" r="3.6" fill="#006d72"/>
+<circle cx="107" cy="1021" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 46 and 52</title>
+<line x1="117" y1="856" x2="117" y2="946" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="117" cy="856" r="3.6" fill="#006d72"/>
+<circle cx="117" cy="946" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 47 and 56</title>
+<line x1="127" y1="871" x2="127" y2="1006" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="127" cy="871" r="3.6" fill="#006d72"/>
+<circle cx="127" cy="1006" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 48 and 55</title>
+<line x1="137" y1="886" x2="137" y2="991" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="137" cy="886" r="3.6" fill="#006d72"/>
+<circle cx="137" cy="991" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 49 and 51</title>
+<line x1="147" y1="901" x2="147" y2="931" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="147" cy="901" r="3.6" fill="#006d72"/>
+<circle cx="147" cy="931" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 1, wires 50 and 54</title>
+<line x1="157" y1="916" x2="157" y2="976" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="157" cy="916" r="3.6" fill="#006d72"/>
+<circle cx="157" cy="976" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 0 and 5</title>
+<line x1="183" y1="136" x2="183" y2="211" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="183" cy="136" r="3.6" fill="#006d72"/>
+<circle cx="183" cy="211" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 1 and 7</title>
+<line x1="193" y1="151" x2="193" y2="241" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="193" cy="151" r="3.6" fill="#006d72"/>
+<circle cx="193" cy="241" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 2 and 9</title>
+<line x1="203" y1="166" x2="203" y2="271" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="203" cy="166" r="3.6" fill="#006d72"/>
+<circle cx="203" cy="271" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 3 and 4</title>
+<line x1="213" y1="181" x2="213" y2="196" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="213" cy="181" r="3.6" fill="#006d72"/>
+<circle cx="213" cy="196" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 6 and 13</title>
+<line x1="183" y1="226" x2="183" y2="331" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="183" cy="226" r="3.6" fill="#006d72"/>
+<circle cx="183" cy="331" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 8 and 14</title>
+<line x1="193" y1="256" x2="193" y2="346" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="193" cy="256" r="3.6" fill="#006d72"/>
+<circle cx="193" cy="346" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 10 and 15</title>
+<line x1="203" y1="286" x2="203" y2="361" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="203" cy="286" r="3.6" fill="#006d72"/>
+<circle cx="203" cy="361" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 11 and 12</title>
+<line x1="213" y1="301" x2="213" y2="316" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="213" cy="301" r="3.6" fill="#006d72"/>
+<circle cx="213" cy="316" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 16 and 21</title>
+<line x1="183" y1="386" x2="183" y2="461" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="183" cy="386" r="3.6" fill="#006d72"/>
+<circle cx="183" cy="461" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 17 and 23</title>
+<line x1="193" y1="401" x2="193" y2="491" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="193" cy="401" r="3.6" fill="#006d72"/>
+<circle cx="193" cy="491" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 18 and 25</title>
+<line x1="203" y1="416" x2="203" y2="521" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="203" cy="416" r="3.6" fill="#006d72"/>
+<circle cx="203" cy="521" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 19 and 20</title>
+<line x1="213" y1="431" x2="213" y2="446" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="213" cy="431" r="3.6" fill="#006d72"/>
+<circle cx="213" cy="446" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 22 and 29</title>
+<line x1="183" y1="476" x2="183" y2="581" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="183" cy="476" r="3.6" fill="#006d72"/>
+<circle cx="183" cy="581" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 24 and 30</title>
+<line x1="193" y1="506" x2="193" y2="596" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="193" cy="506" r="3.6" fill="#006d72"/>
+<circle cx="193" cy="596" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 26 and 31</title>
+<line x1="203" y1="536" x2="203" y2="611" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="203" cy="536" r="3.6" fill="#006d72"/>
+<circle cx="203" cy="611" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 27 and 28</title>
+<line x1="213" y1="551" x2="213" y2="566" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="213" cy="551" r="3.6" fill="#006d72"/>
+<circle cx="213" cy="566" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 33 and 40</title>
+<line x1="183" y1="651" x2="183" y2="756" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="183" cy="651" r="3.6" fill="#006d72"/>
+<circle cx="183" cy="756" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 34 and 36</title>
+<line x1="193" y1="666" x2="193" y2="696" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="193" cy="666" r="3.6" fill="#006d72"/>
+<circle cx="193" cy="696" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 35 and 37</title>
+<line x1="203" y1="681" x2="203" y2="711" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="203" cy="681" r="3.6" fill="#006d72"/>
+<circle cx="203" cy="711" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 38 and 43</title>
+<line x1="193" y1="726" x2="193" y2="801" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="193" cy="726" r="3.6" fill="#006d72"/>
+<circle cx="193" cy="801" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 41 and 42</title>
+<line x1="183" y1="771" x2="183" y2="786" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="183" cy="771" r="3.6" fill="#006d72"/>
+<circle cx="183" cy="786" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 46 and 53</title>
+<line x1="183" y1="856" x2="183" y2="961" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="183" cy="856" r="3.6" fill="#006d72"/>
+<circle cx="183" cy="961" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 47 and 49</title>
+<line x1="193" y1="871" x2="193" y2="901" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="193" cy="871" r="3.6" fill="#006d72"/>
+<circle cx="193" cy="901" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 48 and 50</title>
+<line x1="203" y1="886" x2="203" y2="916" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="203" cy="886" r="3.6" fill="#006d72"/>
+<circle cx="203" cy="916" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 51 and 56</title>
+<line x1="193" y1="931" x2="193" y2="1006" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="193" cy="931" r="3.6" fill="#006d72"/>
+<circle cx="193" cy="1006" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 2, wires 54 and 55</title>
+<line x1="183" y1="976" x2="183" y2="991" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="183" cy="976" r="3.6" fill="#006d72"/>
+<circle cx="183" cy="991" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 0 and 1</title>
+<line x1="240" y1="136" x2="240" y2="151" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="136" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="151" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 2 and 3</title>
+<line x1="240" y1="166" x2="240" y2="181" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="166" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="181" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 4 and 5</title>
+<line x1="240" y1="196" x2="240" y2="211" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="196" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="211" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 6 and 8</title>
+<line x1="240" y1="226" x2="240" y2="256" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="226" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="256" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 7 and 9</title>
+<line x1="250" y1="241" x2="250" y2="271" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="250" cy="241" r="3.6" fill="#006d72"/>
+<circle cx="250" cy="271" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 10 and 11</title>
+<line x1="240" y1="286" x2="240" y2="301" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="286" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="301" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 12 and 13</title>
+<line x1="240" y1="316" x2="240" y2="331" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="316" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="331" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 14 and 15</title>
+<line x1="240" y1="346" x2="240" y2="361" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="346" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="361" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 16 and 17</title>
+<line x1="240" y1="386" x2="240" y2="401" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="386" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="401" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 18 and 19</title>
+<line x1="240" y1="416" x2="240" y2="431" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="416" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="431" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 20 and 21</title>
+<line x1="240" y1="446" x2="240" y2="461" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="446" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="461" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 22 and 24</title>
+<line x1="240" y1="476" x2="240" y2="506" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="476" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="506" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 23 and 25</title>
+<line x1="250" y1="491" x2="250" y2="521" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="250" cy="491" r="3.6" fill="#006d72"/>
+<circle cx="250" cy="521" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 26 and 27</title>
+<line x1="240" y1="536" x2="240" y2="551" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="536" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="551" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 28 and 29</title>
+<line x1="240" y1="566" x2="240" y2="581" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="566" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="581" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 30 and 31</title>
+<line x1="240" y1="596" x2="240" y2="611" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="596" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="611" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 32 and 33</title>
+<line x1="240" y1="636" x2="240" y2="651" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="636" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="651" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 34 and 35</title>
+<line x1="240" y1="666" x2="240" y2="681" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="666" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="681" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 36 and 37</title>
+<line x1="240" y1="696" x2="240" y2="711" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="696" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="711" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 38 and 41</title>
+<line x1="240" y1="726" x2="240" y2="771" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="726" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="771" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 40 and 44</title>
+<line x1="250" y1="756" x2="250" y2="816" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="250" cy="756" r="3.6" fill="#006d72"/>
+<circle cx="250" cy="816" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 42 and 43</title>
+<line x1="240" y1="786" x2="240" y2="801" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="786" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="801" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 45 and 46</title>
+<line x1="240" y1="841" x2="240" y2="856" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="841" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="856" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 47 and 48</title>
+<line x1="240" y1="871" x2="240" y2="886" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="871" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="886" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 49 and 50</title>
+<line x1="240" y1="901" x2="240" y2="916" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="901" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="916" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 51 and 54</title>
+<line x1="240" y1="931" x2="240" y2="976" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="931" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="976" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 53 and 57</title>
+<line x1="250" y1="961" x2="250" y2="1021" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="250" cy="961" r="3.6" fill="#006d72"/>
+<circle cx="250" cy="1021" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 3, wires 55 and 56</title>
+<line x1="240" y1="991" x2="240" y2="1006" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="240" cy="991" r="3.6" fill="#006d72"/>
+<circle cx="240" cy="1006" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 0 and 2</title>
+<line x1="277" y1="136" x2="277" y2="166" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="136" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="166" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 1 and 3</title>
+<line x1="287" y1="151" x2="287" y2="181" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="151" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="181" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 4 and 10</title>
+<line x1="277" y1="196" x2="277" y2="286" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="196" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="286" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 5 and 11</title>
+<line x1="287" y1="211" x2="287" y2="301" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="211" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="301" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 6 and 7</title>
+<line x1="297" y1="226" x2="297" y2="241" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="297" cy="226" r="3.6" fill="#006d72"/>
+<circle cx="297" cy="241" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 8 and 9</title>
+<line x1="297" y1="256" x2="297" y2="271" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="297" cy="256" r="3.6" fill="#006d72"/>
+<circle cx="297" cy="271" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 12 and 14</title>
+<line x1="277" y1="316" x2="277" y2="346" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="316" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="346" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 13 and 15</title>
+<line x1="287" y1="331" x2="287" y2="361" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="331" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="361" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 16 and 18</title>
+<line x1="277" y1="386" x2="277" y2="416" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="386" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="416" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 17 and 19</title>
+<line x1="287" y1="401" x2="287" y2="431" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="401" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="431" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 20 and 26</title>
+<line x1="277" y1="446" x2="277" y2="536" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="446" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="536" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 21 and 27</title>
+<line x1="287" y1="461" x2="287" y2="551" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="461" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="551" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 22 and 23</title>
+<line x1="297" y1="476" x2="297" y2="491" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="297" cy="476" r="3.6" fill="#006d72"/>
+<circle cx="297" cy="491" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 24 and 25</title>
+<line x1="297" y1="506" x2="297" y2="521" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="297" cy="506" r="3.6" fill="#006d72"/>
+<circle cx="297" cy="521" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 28 and 30</title>
+<line x1="277" y1="566" x2="277" y2="596" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="566" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="596" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 29 and 31</title>
+<line x1="287" y1="581" x2="287" y2="611" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="581" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="611" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 32 and 34</title>
+<line x1="277" y1="636" x2="277" y2="666" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="636" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="666" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 33 and 36</title>
+<line x1="287" y1="651" x2="287" y2="696" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="651" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="696" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 35 and 39</title>
+<line x1="277" y1="681" x2="277" y2="741" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="681" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="741" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 38 and 40</title>
+<line x1="287" y1="726" x2="287" y2="756" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="726" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="756" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 45 and 47</title>
+<line x1="277" y1="841" x2="277" y2="871" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="841" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="871" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 46 and 49</title>
+<line x1="287" y1="856" x2="287" y2="901" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="856" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="901" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 48 and 52</title>
+<line x1="277" y1="886" x2="277" y2="946" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="277" cy="886" r="3.6" fill="#006d72"/>
+<circle cx="277" cy="946" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 4, wires 51 and 53</title>
+<line x1="287" y1="931" x2="287" y2="961" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="287" cy="931" r="3.6" fill="#006d72"/>
+<circle cx="287" cy="961" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 0 and 16</title>
+<line x1="323" y1="136" x2="323" y2="386" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="323" cy="136" r="3.6" fill="#b84418"/>
+<circle cx="323" cy="386" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 5, wires 1 and 2</title>
+<line x1="333" y1="151" x2="333" y2="166" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="333" cy="151" r="3.6" fill="#006d72"/>
+<circle cx="333" cy="166" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 3 and 12</title>
+<line x1="333" y1="181" x2="333" y2="316" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="333" cy="181" r="3.6" fill="#006d72"/>
+<circle cx="333" cy="316" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 4 and 6</title>
+<line x1="343" y1="196" x2="343" y2="226" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="343" cy="196" r="3.6" fill="#006d72"/>
+<circle cx="343" cy="226" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 5 and 7</title>
+<line x1="353" y1="211" x2="353" y2="241" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="353" cy="211" r="3.6" fill="#006d72"/>
+<circle cx="353" cy="241" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 8 and 10</title>
+<line x1="343" y1="256" x2="343" y2="286" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="343" cy="256" r="3.6" fill="#006d72"/>
+<circle cx="343" cy="286" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 9 and 11</title>
+<line x1="353" y1="271" x2="353" y2="301" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="353" cy="271" r="3.6" fill="#006d72"/>
+<circle cx="353" cy="301" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 13 and 14</title>
+<line x1="333" y1="331" x2="333" y2="346" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="333" cy="331" r="3.6" fill="#006d72"/>
+<circle cx="333" cy="346" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 15 and 31</title>
+<line x1="333" y1="361" x2="333" y2="611" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="333" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="333" cy="611" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 5, wires 17 and 18</title>
+<line x1="323" y1="401" x2="323" y2="416" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="323" cy="401" r="3.6" fill="#006d72"/>
+<circle cx="323" cy="416" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 19 and 28</title>
+<line x1="323" y1="431" x2="323" y2="566" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="323" cy="431" r="3.6" fill="#006d72"/>
+<circle cx="323" cy="566" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 20 and 22</title>
+<line x1="343" y1="446" x2="343" y2="476" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="343" cy="446" r="3.6" fill="#006d72"/>
+<circle cx="343" cy="476" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 21 and 23</title>
+<line x1="353" y1="461" x2="353" y2="491" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="353" cy="461" r="3.6" fill="#006d72"/>
+<circle cx="353" cy="491" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 24 and 26</title>
+<line x1="343" y1="506" x2="343" y2="536" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="343" cy="506" r="3.6" fill="#006d72"/>
+<circle cx="343" cy="536" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 25 and 27</title>
+<line x1="353" y1="521" x2="353" y2="551" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="353" cy="521" r="3.6" fill="#006d72"/>
+<circle cx="353" cy="551" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 29 and 30</title>
+<line x1="323" y1="581" x2="323" y2="596" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="323" cy="581" r="3.6" fill="#006d72"/>
+<circle cx="323" cy="596" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 32 and 45</title>
+<line x1="323" y1="636" x2="323" y2="841" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="323" cy="636" r="3.6" fill="#b84418"/>
+<circle cx="323" cy="841" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 5, wires 33 and 38</title>
+<line x1="333" y1="651" x2="333" y2="726" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="333" cy="651" r="3.6" fill="#006d72"/>
+<circle cx="333" cy="726" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 34 and 35</title>
+<line x1="343" y1="666" x2="343" y2="681" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="343" cy="666" r="3.6" fill="#006d72"/>
+<circle cx="343" cy="681" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 36 and 41</title>
+<line x1="343" y1="696" x2="343" y2="771" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="343" cy="696" r="3.6" fill="#006d72"/>
+<circle cx="343" cy="771" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 37 and 40</title>
+<line x1="353" y1="711" x2="353" y2="756" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="353" cy="711" r="3.6" fill="#006d72"/>
+<circle cx="353" cy="756" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 39 and 44</title>
+<line x1="333" y1="741" x2="333" y2="816" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="333" cy="741" r="3.6" fill="#006d72"/>
+<circle cx="333" cy="816" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 46 and 51</title>
+<line x1="323" y1="856" x2="323" y2="931" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="323" cy="856" r="3.6" fill="#006d72"/>
+<circle cx="323" cy="931" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 47 and 48</title>
+<line x1="333" y1="871" x2="333" y2="886" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="333" cy="871" r="3.6" fill="#006d72"/>
+<circle cx="333" cy="886" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 49 and 54</title>
+<line x1="333" y1="901" x2="333" y2="976" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="333" cy="901" r="3.6" fill="#006d72"/>
+<circle cx="333" cy="976" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 50 and 53</title>
+<line x1="343" y1="916" x2="343" y2="961" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="343" cy="916" r="3.6" fill="#006d72"/>
+<circle cx="343" cy="961" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 5, wires 52 and 57</title>
+<line x1="323" y1="946" x2="323" y2="1021" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="323" cy="946" r="3.6" fill="#006d72"/>
+<circle cx="323" cy="1021" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 0 and 32</title>
+<line x1="379" y1="136" x2="379" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="379" cy="136" r="3.6" fill="#b84418"/>
+<circle cx="379" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 6, wires 1 and 4</title>
+<line x1="389" y1="151" x2="389" y2="196" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="389" cy="151" r="3.6" fill="#006d72"/>
+<circle cx="389" cy="196" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 2 and 6</title>
+<line x1="399" y1="166" x2="399" y2="226" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="399" cy="166" r="3.6" fill="#006d72"/>
+<circle cx="399" cy="226" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 5 and 8</title>
+<line x1="389" y1="211" x2="389" y2="256" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="389" cy="211" r="3.6" fill="#006d72"/>
+<circle cx="389" cy="256" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 7 and 10</title>
+<line x1="399" y1="241" x2="399" y2="286" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="399" cy="241" r="3.6" fill="#006d72"/>
+<circle cx="399" cy="286" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 9 and 13</title>
+<line x1="389" y1="271" x2="389" y2="331" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="389" cy="271" r="3.6" fill="#006d72"/>
+<circle cx="389" cy="331" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 11 and 14</title>
+<line x1="399" y1="301" x2="399" y2="346" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="399" cy="301" r="3.6" fill="#006d72"/>
+<circle cx="399" cy="346" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 16 and 45</title>
+<line x1="389" y1="386" x2="389" y2="841" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="389" cy="386" r="3.6" fill="#b84418"/>
+<circle cx="389" cy="841" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 6, wires 17 and 20</title>
+<line x1="399" y1="401" x2="399" y2="446" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="399" cy="401" r="3.6" fill="#006d72"/>
+<circle cx="399" cy="446" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 18 and 22</title>
+<line x1="409" y1="416" x2="409" y2="476" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="409" cy="416" r="3.6" fill="#006d72"/>
+<circle cx="409" cy="476" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 21 and 24</title>
+<line x1="399" y1="461" x2="399" y2="506" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="399" cy="461" r="3.6" fill="#006d72"/>
+<circle cx="399" cy="506" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 23 and 26</title>
+<line x1="409" y1="491" x2="409" y2="536" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="409" cy="491" r="3.6" fill="#006d72"/>
+<circle cx="409" cy="536" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 25 and 29</title>
+<line x1="399" y1="521" x2="399" y2="581" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="399" cy="521" r="3.6" fill="#006d72"/>
+<circle cx="399" cy="581" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 27 and 30</title>
+<line x1="409" y1="551" x2="409" y2="596" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="409" cy="551" r="3.6" fill="#006d72"/>
+<circle cx="409" cy="596" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 33 and 34</title>
+<line x1="379" y1="651" x2="379" y2="666" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="379" cy="651" r="3.6" fill="#006d72"/>
+<circle cx="379" cy="666" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 35 and 38</title>
+<line x1="379" y1="681" x2="379" y2="726" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="379" cy="681" r="3.6" fill="#006d72"/>
+<circle cx="379" cy="726" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 36 and 37</title>
+<line x1="399" y1="696" x2="399" y2="711" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="399" cy="696" r="3.6" fill="#006d72"/>
+<circle cx="399" cy="711" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 39 and 42</title>
+<line x1="379" y1="741" x2="379" y2="786" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="379" cy="741" r="3.6" fill="#006d72"/>
+<circle cx="379" cy="786" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 43 and 44</title>
+<line x1="379" y1="801" x2="379" y2="816" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="379" cy="801" r="3.6" fill="#006d72"/>
+<circle cx="379" cy="816" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 46 and 47</title>
+<line x1="379" y1="856" x2="379" y2="871" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="379" cy="856" r="3.6" fill="#006d72"/>
+<circle cx="379" cy="871" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 48 and 51</title>
+<line x1="379" y1="886" x2="379" y2="931" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="379" cy="886" r="3.6" fill="#006d72"/>
+<circle cx="379" cy="931" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 49 and 50</title>
+<line x1="389" y1="901" x2="389" y2="916" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="389" cy="901" r="3.6" fill="#006d72"/>
+<circle cx="389" cy="916" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 52 and 55</title>
+<line x1="379" y1="946" x2="379" y2="991" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="379" cy="946" r="3.6" fill="#006d72"/>
+<circle cx="379" cy="991" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 6, wires 56 and 57</title>
+<line x1="379" y1="1006" x2="379" y2="1021" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="379" cy="1006" r="3.6" fill="#006d72"/>
+<circle cx="379" cy="1021" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 1 and 17</title>
+<line x1="435" y1="151" x2="435" y2="401" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="435" cy="151" r="3.6" fill="#b84418"/>
+<circle cx="435" cy="401" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 7, wires 2 and 4</title>
+<line x1="445" y1="166" x2="445" y2="196" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="445" cy="166" r="3.6" fill="#006d72"/>
+<circle cx="445" cy="196" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 3 and 6</title>
+<line x1="455" y1="181" x2="455" y2="226" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="455" cy="181" r="3.6" fill="#006d72"/>
+<circle cx="455" cy="226" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 9 and 12</title>
+<line x1="445" y1="271" x2="445" y2="316" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="445" cy="271" r="3.6" fill="#006d72"/>
+<circle cx="445" cy="316" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 11 and 13</title>
+<line x1="455" y1="301" x2="455" y2="331" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="455" cy="301" r="3.6" fill="#006d72"/>
+<circle cx="455" cy="331" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 14 and 30</title>
+<line x1="445" y1="346" x2="445" y2="596" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="445" cy="346" r="3.6" fill="#b84418"/>
+<circle cx="445" cy="596" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 7, wires 16 and 32</title>
+<line x1="455" y1="386" x2="455" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="455" cy="386" r="3.6" fill="#b84418"/>
+<circle cx="455" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 7, wires 18 and 20</title>
+<line x1="435" y1="416" x2="435" y2="446" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="435" cy="416" r="3.6" fill="#006d72"/>
+<circle cx="435" cy="446" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 19 and 22</title>
+<line x1="465" y1="431" x2="465" y2="476" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="465" cy="431" r="3.6" fill="#006d72"/>
+<circle cx="465" cy="476" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 25 and 28</title>
+<line x1="435" y1="521" x2="435" y2="566" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="435" cy="521" r="3.6" fill="#006d72"/>
+<circle cx="435" cy="566" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 27 and 29</title>
+<line x1="465" y1="551" x2="465" y2="581" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="465" cy="551" r="3.6" fill="#006d72"/>
+<circle cx="465" cy="581" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 33 and 46</title>
+<line x1="435" y1="651" x2="435" y2="856" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="435" cy="651" r="3.6" fill="#b84418"/>
+<circle cx="435" cy="856" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 7, wires 34 and 35</title>
+<line x1="445" y1="666" x2="445" y2="681" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="445" cy="666" r="3.6" fill="#006d72"/>
+<circle cx="445" cy="681" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 38 and 39</title>
+<line x1="445" y1="726" x2="445" y2="741" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="445" cy="726" r="3.6" fill="#006d72"/>
+<circle cx="445" cy="741" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 40 and 42</title>
+<line x1="445" y1="756" x2="445" y2="786" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="445" cy="756" r="3.6" fill="#006d72"/>
+<circle cx="445" cy="786" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 41 and 43</title>
+<line x1="455" y1="771" x2="455" y2="801" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="455" cy="771" r="3.6" fill="#006d72"/>
+<circle cx="455" cy="801" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 44 and 57</title>
+<line x1="445" y1="816" x2="445" y2="1021" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="445" cy="816" r="3.6" fill="#b84418"/>
+<circle cx="445" cy="1021" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 7, wires 47 and 48</title>
+<line x1="435" y1="871" x2="435" y2="886" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="435" cy="871" r="3.6" fill="#006d72"/>
+<circle cx="435" cy="886" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 51 and 52</title>
+<line x1="435" y1="931" x2="435" y2="946" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="435" cy="931" r="3.6" fill="#006d72"/>
+<circle cx="435" cy="946" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 53 and 55</title>
+<line x1="435" y1="961" x2="435" y2="991" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="435" cy="961" r="3.6" fill="#006d72"/>
+<circle cx="435" cy="991" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 7, wires 54 and 56</title>
+<line x1="455" y1="976" x2="455" y2="1006" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="455" cy="976" r="3.6" fill="#006d72"/>
+<circle cx="455" cy="1006" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 1 and 33</title>
+<line x1="491" y1="151" x2="491" y2="651" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="491" cy="151" r="3.6" fill="#b84418"/>
+<circle cx="491" cy="651" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 8, wires 2 and 18</title>
+<line x1="501" y1="166" x2="501" y2="416" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="501" cy="166" r="3.6" fill="#b84418"/>
+<circle cx="501" cy="416" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 8, wires 3 and 5</title>
+<line x1="511" y1="181" x2="511" y2="211" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="511" cy="181" r="3.6" fill="#006d72"/>
+<circle cx="511" cy="211" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 6 and 8</title>
+<line x1="511" y1="226" x2="511" y2="256" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="511" cy="226" r="3.6" fill="#006d72"/>
+<circle cx="511" cy="256" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 7 and 9</title>
+<line x1="521" y1="241" x2="521" y2="271" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="521" cy="241" r="3.6" fill="#006d72"/>
+<circle cx="521" cy="271" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 10 and 12</title>
+<line x1="511" y1="286" x2="511" y2="316" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="511" cy="286" r="3.6" fill="#006d72"/>
+<circle cx="511" cy="316" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 13 and 29</title>
+<line x1="511" y1="331" x2="511" y2="581" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="511" cy="331" r="3.6" fill="#b84418"/>
+<circle cx="511" cy="581" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 8, wires 17 and 46</title>
+<line x1="521" y1="401" x2="521" y2="856" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="521" cy="401" r="3.6" fill="#b84418"/>
+<circle cx="521" cy="856" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 8, wires 19 and 21</title>
+<line x1="501" y1="431" x2="501" y2="461" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="501" cy="431" r="3.6" fill="#006d72"/>
+<circle cx="501" cy="461" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 22 and 24</title>
+<line x1="501" y1="476" x2="501" y2="506" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="501" cy="476" r="3.6" fill="#006d72"/>
+<circle cx="501" cy="506" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 23 and 25</title>
+<line x1="531" y1="491" x2="531" y2="521" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="531" cy="491" r="3.6" fill="#006d72"/>
+<circle cx="531" cy="521" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 26 and 28</title>
+<line x1="501" y1="536" x2="501" y2="566" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="501" cy="536" r="3.6" fill="#006d72"/>
+<circle cx="501" cy="566" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 34 and 47</title>
+<line x1="491" y1="666" x2="491" y2="871" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="491" cy="666" r="3.6" fill="#b84418"/>
+<circle cx="491" cy="871" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 8, wires 36 and 38</title>
+<line x1="501" y1="696" x2="501" y2="726" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="501" cy="696" r="3.6" fill="#006d72"/>
+<circle cx="501" cy="726" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 37 and 39</title>
+<line x1="511" y1="711" x2="511" y2="741" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="511" cy="711" r="3.6" fill="#006d72"/>
+<circle cx="511" cy="741" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 40 and 41</title>
+<line x1="501" y1="756" x2="501" y2="771" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="501" cy="756" r="3.6" fill="#006d72"/>
+<circle cx="501" cy="771" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 42 and 43</title>
+<line x1="501" y1="786" x2="501" y2="801" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="501" cy="786" r="3.6" fill="#006d72"/>
+<circle cx="501" cy="801" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 49 and 51</title>
+<line x1="491" y1="901" x2="491" y2="931" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="491" cy="901" r="3.6" fill="#006d72"/>
+<circle cx="491" cy="931" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 50 and 52</title>
+<line x1="501" y1="916" x2="501" y2="946" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="501" cy="916" r="3.6" fill="#006d72"/>
+<circle cx="501" cy="946" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 53 and 54</title>
+<line x1="491" y1="961" x2="491" y2="976" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="491" cy="961" r="3.6" fill="#006d72"/>
+<circle cx="491" cy="976" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 8, wires 55 and 56</title>
+<line x1="491" y1="991" x2="491" y2="1006" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="491" cy="991" r="3.6" fill="#006d72"/>
+<circle cx="491" cy="1006" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 2 and 34</title>
+<line x1="557" y1="166" x2="557" y2="666" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="557" cy="166" r="3.6" fill="#b84418"/>
+<circle cx="557" cy="666" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 9, wires 3 and 4</title>
+<line x1="567" y1="181" x2="567" y2="196" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="181" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="196" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 5 and 6</title>
+<line x1="567" y1="211" x2="567" y2="226" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="211" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="226" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 7 and 8</title>
+<line x1="567" y1="241" x2="567" y2="256" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="241" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="256" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 9 and 10</title>
+<line x1="567" y1="271" x2="567" y2="286" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="271" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="286" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 11 and 12</title>
+<line x1="567" y1="301" x2="567" y2="316" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="301" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="316" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 17 and 33</title>
+<line x1="567" y1="401" x2="567" y2="651" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="567" cy="401" r="3.6" fill="#b84418"/>
+<circle cx="567" cy="651" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 9, wires 18 and 47</title>
+<line x1="577" y1="416" x2="577" y2="871" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="577" cy="416" r="3.6" fill="#b84418"/>
+<circle cx="577" cy="871" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 9, wires 19 and 20</title>
+<line x1="587" y1="431" x2="587" y2="446" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="587" cy="431" r="3.6" fill="#006d72"/>
+<circle cx="587" cy="446" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 21 and 22</title>
+<line x1="587" y1="461" x2="587" y2="476" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="587" cy="461" r="3.6" fill="#006d72"/>
+<circle cx="587" cy="476" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 23 and 24</title>
+<line x1="587" y1="491" x2="587" y2="506" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="587" cy="491" r="3.6" fill="#006d72"/>
+<circle cx="587" cy="506" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 25 and 26</title>
+<line x1="587" y1="521" x2="587" y2="536" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="587" cy="521" r="3.6" fill="#006d72"/>
+<circle cx="587" cy="536" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 27 and 28</title>
+<line x1="587" y1="551" x2="587" y2="566" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="587" cy="551" r="3.6" fill="#006d72"/>
+<circle cx="587" cy="566" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 35 and 36</title>
+<line x1="557" y1="681" x2="557" y2="696" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="557" cy="681" r="3.6" fill="#006d72"/>
+<circle cx="557" cy="696" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 37 and 38</title>
+<line x1="557" y1="711" x2="557" y2="726" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="557" cy="711" r="3.6" fill="#006d72"/>
+<circle cx="557" cy="726" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 39 and 40</title>
+<line x1="557" y1="741" x2="557" y2="756" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="557" cy="741" r="3.6" fill="#006d72"/>
+<circle cx="557" cy="756" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 41 and 42</title>
+<line x1="557" y1="771" x2="557" y2="786" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="557" cy="771" r="3.6" fill="#006d72"/>
+<circle cx="557" cy="786" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 43 and 56</title>
+<line x1="557" y1="801" x2="557" y2="1006" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="557" cy="801" r="3.6" fill="#b84418"/>
+<circle cx="557" cy="1006" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 9, wires 48 and 49</title>
+<line x1="567" y1="886" x2="567" y2="901" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="886" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="901" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 50 and 51</title>
+<line x1="567" y1="916" x2="567" y2="931" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="916" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="931" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 52 and 53</title>
+<line x1="567" y1="946" x2="567" y2="961" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="946" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="961" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 9, wires 54 and 55</title>
+<line x1="567" y1="976" x2="567" y2="991" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="567" cy="976" r="3.6" fill="#006d72"/>
+<circle cx="567" cy="991" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 10, wires 2 and 32</title>
+<line x1="613" y1="166" x2="613" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="613" cy="166" r="3.6" fill="#b84418"/>
+<circle cx="613" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 3 and 19</title>
+<line x1="623" y1="181" x2="623" y2="431" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="623" cy="181" r="3.6" fill="#b84418"/>
+<circle cx="623" cy="431" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 4 and 20</title>
+<line x1="633" y1="196" x2="633" y2="446" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="633" cy="196" r="3.6" fill="#b84418"/>
+<circle cx="633" cy="446" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 5 and 21</title>
+<line x1="643" y1="211" x2="643" y2="461" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="643" cy="211" r="3.6" fill="#b84418"/>
+<circle cx="643" cy="461" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 6 and 7</title>
+<line x1="653" y1="226" x2="653" y2="241" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="653" cy="226" r="3.6" fill="#006d72"/>
+<circle cx="653" cy="241" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 10, wires 8 and 9</title>
+<line x1="653" y1="256" x2="653" y2="271" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="653" cy="256" r="3.6" fill="#006d72"/>
+<circle cx="653" cy="271" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 10, wires 10 and 26</title>
+<line x1="653" y1="286" x2="653" y2="536" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="653" cy="286" r="3.6" fill="#b84418"/>
+<circle cx="653" cy="536" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 11 and 43</title>
+<line x1="663" y1="301" x2="663" y2="801" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="663" cy="301" r="3.6" fill="#b84418"/>
+<circle cx="663" cy="801" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 12 and 28</title>
+<line x1="673" y1="316" x2="673" y2="566" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="673" cy="316" r="3.6" fill="#b84418"/>
+<circle cx="673" cy="566" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 18 and 34</title>
+<line x1="683" y1="416" x2="683" y2="666" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="683" cy="416" r="3.6" fill="#b84418"/>
+<circle cx="683" cy="666" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 22 and 23</title>
+<line x1="623" y1="476" x2="623" y2="491" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="623" cy="476" r="3.6" fill="#006d72"/>
+<circle cx="623" cy="491" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 10, wires 24 and 25</title>
+<line x1="623" y1="506" x2="623" y2="521" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="623" cy="506" r="3.6" fill="#006d72"/>
+<circle cx="623" cy="521" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 10, wires 35 and 48</title>
+<line x1="613" y1="681" x2="613" y2="886" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="613" cy="681" r="3.6" fill="#b84418"/>
+<circle cx="613" cy="886" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 36 and 49</title>
+<line x1="623" y1="696" x2="623" y2="901" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="623" cy="696" r="3.6" fill="#b84418"/>
+<circle cx="623" cy="901" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 37 and 50</title>
+<line x1="633" y1="711" x2="633" y2="916" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="633" cy="711" r="3.6" fill="#b84418"/>
+<circle cx="633" cy="916" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 38 and 39</title>
+<line x1="643" y1="726" x2="643" y2="741" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="643" cy="726" r="3.6" fill="#006d72"/>
+<circle cx="643" cy="741" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 10, wires 40 and 41</title>
+<line x1="643" y1="756" x2="643" y2="771" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="643" cy="756" r="3.6" fill="#006d72"/>
+<circle cx="643" cy="771" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 10, wires 42 and 55</title>
+<line x1="643" y1="786" x2="643" y2="991" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="643" cy="786" r="3.6" fill="#b84418"/>
+<circle cx="643" cy="991" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 10, wires 51 and 52</title>
+<line x1="613" y1="931" x2="613" y2="946" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="613" cy="931" r="3.6" fill="#006d72"/>
+<circle cx="613" cy="946" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 10, wires 53 and 54</title>
+<line x1="613" y1="961" x2="613" y2="976" stroke="#006d72" stroke-width="2.35"/>
+<circle cx="613" cy="961" r="3.6" fill="#006d72"/>
+<circle cx="613" cy="976" r="3.6" fill="#006d72"/>
+</g>
+<g><title>Layer 11, wires 3 and 35</title>
+<line x1="709" y1="181" x2="709" y2="681" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="709" cy="181" r="3.6" fill="#b84418"/>
+<circle cx="709" cy="681" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 4 and 36</title>
+<line x1="719" y1="196" x2="719" y2="696" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="719" cy="196" r="3.6" fill="#b84418"/>
+<circle cx="719" cy="696" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 6 and 22</title>
+<line x1="729" y1="226" x2="729" y2="476" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="729" cy="226" r="3.6" fill="#b84418"/>
+<circle cx="729" cy="476" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 7 and 23</title>
+<line x1="739" y1="241" x2="739" y2="491" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="739" cy="241" r="3.6" fill="#b84418"/>
+<circle cx="739" cy="491" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 8 and 24</title>
+<line x1="749" y1="256" x2="749" y2="506" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="749" cy="256" r="3.6" fill="#b84418"/>
+<circle cx="749" cy="506" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 9 and 25</title>
+<line x1="759" y1="271" x2="759" y2="521" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="759" cy="271" r="3.6" fill="#b84418"/>
+<circle cx="759" cy="521" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 10 and 42</title>
+<line x1="769" y1="286" x2="769" y2="786" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="769" cy="286" r="3.6" fill="#b84418"/>
+<circle cx="769" cy="786" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 11 and 27</title>
+<line x1="779" y1="301" x2="779" y2="551" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="779" cy="301" r="3.6" fill="#b84418"/>
+<circle cx="779" cy="551" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 12 and 44</title>
+<line x1="789" y1="316" x2="789" y2="816" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="789" cy="316" r="3.6" fill="#b84418"/>
+<circle cx="789" cy="816" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 13 and 21</title>
+<line x1="799" y1="331" x2="799" y2="461" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="799" cy="331" r="3.6" fill="#b84418"/>
+<circle cx="799" cy="461" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 19 and 48</title>
+<line x1="809" y1="431" x2="809" y2="886" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="809" cy="431" r="3.6" fill="#b84418"/>
+<circle cx="809" cy="886" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 20 and 49</title>
+<line x1="819" y1="446" x2="819" y2="901" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="819" cy="446" r="3.6" fill="#b84418"/>
+<circle cx="819" cy="901" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 28 and 57</title>
+<line x1="729" y1="566" x2="729" y2="1021" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="729" cy="566" r="3.6" fill="#b84418"/>
+<circle cx="729" cy="1021" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 30 and 55</title>
+<line x1="739" y1="596" x2="739" y2="991" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="739" cy="596" r="3.6" fill="#b84418"/>
+<circle cx="739" cy="991" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 33 and 37</title>
+<line x1="749" y1="651" x2="749" y2="711" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="749" cy="651" r="3.6" fill="#b84418"/>
+<circle cx="749" cy="711" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 38 and 51</title>
+<line x1="709" y1="726" x2="709" y2="931" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="709" cy="726" r="3.6" fill="#b84418"/>
+<circle cx="709" cy="931" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 39 and 52</title>
+<line x1="719" y1="741" x2="719" y2="946" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="719" cy="741" r="3.6" fill="#b84418"/>
+<circle cx="719" cy="946" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 40 and 53</title>
+<line x1="749" y1="756" x2="749" y2="961" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="749" cy="756" r="3.6" fill="#b84418"/>
+<circle cx="749" cy="961" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 11, wires 41 and 54</title>
+<line x1="759" y1="771" x2="759" y2="976" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="759" cy="771" r="3.6" fill="#b84418"/>
+<circle cx="759" cy="976" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 3 and 17</title>
+<line x1="845" y1="181" x2="845" y2="401" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="845" cy="181" r="3.6" fill="#b84418"/>
+<circle cx="845" cy="401" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 4 and 16</title>
+<line x1="855" y1="196" x2="855" y2="386" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="855" cy="196" r="3.6" fill="#b84418"/>
+<circle cx="855" cy="386" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 5 and 33</title>
+<line x1="865" y1="211" x2="865" y2="651" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="865" cy="211" r="3.6" fill="#b84418"/>
+<circle cx="865" cy="651" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 6 and 38</title>
+<line x1="875" y1="226" x2="875" y2="726" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="875" cy="226" r="3.6" fill="#b84418"/>
+<circle cx="875" cy="726" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 7 and 39</title>
+<line x1="885" y1="241" x2="885" y2="741" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="885" cy="241" r="3.6" fill="#b84418"/>
+<circle cx="885" cy="741" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 8 and 40</title>
+<line x1="895" y1="256" x2="895" y2="756" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="895" cy="256" r="3.6" fill="#b84418"/>
+<circle cx="895" cy="756" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 10 and 34</title>
+<line x1="905" y1="286" x2="905" y2="666" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="905" cy="286" r="3.6" fill="#b84418"/>
+<circle cx="905" cy="666" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 12 and 36</title>
+<line x1="915" y1="316" x2="915" y2="696" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="915" cy="316" r="3.6" fill="#b84418"/>
+<circle cx="915" cy="696" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 13 and 37</title>
+<line x1="925" y1="331" x2="925" y2="711" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="925" cy="331" r="3.6" fill="#b84418"/>
+<circle cx="925" cy="711" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 14 and 51</title>
+<line x1="935" y1="346" x2="935" y2="931" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="935" cy="346" r="3.6" fill="#b84418"/>
+<circle cx="935" cy="931" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 15 and 23</title>
+<line x1="945" y1="361" x2="945" y2="491" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="945" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="945" cy="491" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 19 and 35</title>
+<line x1="845" y1="431" x2="845" y2="681" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="845" cy="431" r="3.6" fill="#b84418"/>
+<circle cx="845" cy="681" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 24 and 53</title>
+<line x1="855" y1="506" x2="855" y2="961" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="855" cy="506" r="3.6" fill="#b84418"/>
+<circle cx="855" cy="961" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 25 and 50</title>
+<line x1="945" y1="521" x2="945" y2="916" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="945" cy="521" r="3.6" fill="#b84418"/>
+<circle cx="945" cy="916" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 26 and 42</title>
+<line x1="955" y1="536" x2="955" y2="786" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="955" cy="536" r="3.6" fill="#b84418"/>
+<circle cx="955" cy="786" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 28 and 44</title>
+<line x1="965" y1="566" x2="965" y2="816" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="965" cy="566" r="3.6" fill="#b84418"/>
+<circle cx="965" cy="816" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 29 and 54</title>
+<line x1="975" y1="581" x2="975" y2="976" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="975" cy="581" r="3.6" fill="#b84418"/>
+<circle cx="975" cy="976" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 31 and 57</title>
+<line x1="985" y1="611" x2="985" y2="1021" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="985" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="985" cy="1021" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 41 and 46</title>
+<line x1="845" y1="771" x2="845" y2="856" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="845" cy="771" r="3.6" fill="#b84418"/>
+<circle cx="845" cy="856" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 12, wires 43 and 48</title>
+<line x1="865" y1="801" x2="865" y2="886" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="865" cy="801" r="3.6" fill="#b84418"/>
+<circle cx="865" cy="886" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 1 and 4</title>
+<line x1="1011" y1="151" x2="1011" y2="196" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1011" cy="151" r="3.6" fill="#b84418"/>
+<circle cx="1011" cy="196" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 5 and 17</title>
+<line x1="1011" y1="211" x2="1011" y2="401" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1011" cy="211" r="3.6" fill="#b84418"/>
+<circle cx="1011" cy="401" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 6 and 18</title>
+<line x1="1021" y1="226" x2="1021" y2="416" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1021" cy="226" r="3.6" fill="#b84418"/>
+<circle cx="1021" cy="416" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 7 and 19</title>
+<line x1="1031" y1="241" x2="1031" y2="431" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1031" cy="241" r="3.6" fill="#b84418"/>
+<circle cx="1031" cy="431" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 8 and 32</title>
+<line x1="1041" y1="256" x2="1041" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1041" cy="256" r="3.6" fill="#b84418"/>
+<circle cx="1041" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 9 and 41</title>
+<line x1="1051" y1="271" x2="1051" y2="771" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1051" cy="271" r="3.6" fill="#b84418"/>
+<circle cx="1051" cy="771" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 11 and 35</title>
+<line x1="1061" y1="301" x2="1061" y2="681" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1061" cy="301" r="3.6" fill="#b84418"/>
+<circle cx="1061" cy="681" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 12 and 20</title>
+<line x1="1071" y1="316" x2="1071" y2="446" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1071" cy="316" r="3.6" fill="#b84418"/>
+<circle cx="1071" cy="446" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 15 and 52</title>
+<line x1="1081" y1="361" x2="1081" y2="946" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1081" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="1081" cy="946" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 21 and 46</title>
+<line x1="1011" y1="461" x2="1011" y2="856" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1011" cy="461" r="3.6" fill="#b84418"/>
+<circle cx="1011" cy="856" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 22 and 38</title>
+<line x1="1021" y1="476" x2="1021" y2="726" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1021" cy="476" r="3.6" fill="#b84418"/>
+<circle cx="1021" cy="726" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 23 and 56</title>
+<line x1="1031" y1="491" x2="1031" y2="1006" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1031" cy="491" r="3.6" fill="#b84418"/>
+<circle cx="1031" cy="1006" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 24 and 40</title>
+<line x1="1071" y1="506" x2="1071" y2="756" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1071" cy="506" r="3.6" fill="#b84418"/>
+<circle cx="1071" cy="756" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 25 and 33</title>
+<line x1="1091" y1="521" x2="1091" y2="651" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1091" cy="521" r="3.6" fill="#b84418"/>
+<circle cx="1091" cy="651" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 26 and 47</title>
+<line x1="1101" y1="536" x2="1101" y2="871" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1101" cy="536" r="3.6" fill="#b84418"/>
+<circle cx="1101" cy="871" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 27 and 43</title>
+<line x1="1111" y1="551" x2="1111" y2="801" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1111" cy="551" r="3.6" fill="#b84418"/>
+<circle cx="1111" cy="801" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 28 and 49</title>
+<line x1="1121" y1="566" x2="1121" y2="901" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1121" cy="566" r="3.6" fill="#b84418"/>
+<circle cx="1121" cy="901" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 29 and 37</title>
+<line x1="1131" y1="581" x2="1131" y2="711" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1131" cy="581" r="3.6" fill="#b84418"/>
+<circle cx="1131" cy="711" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 30 and 51</title>
+<line x1="1141" y1="596" x2="1141" y2="931" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1141" cy="596" r="3.6" fill="#b84418"/>
+<circle cx="1141" cy="931" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 31 and 48</title>
+<line x1="1151" y1="611" x2="1151" y2="886" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1151" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="1151" cy="886" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 13, wires 44 and 55</title>
+<line x1="1021" y1="816" x2="1021" y2="991" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1021" cy="816" r="3.6" fill="#b84418"/>
+<circle cx="1021" cy="991" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 2 and 4</title>
+<line x1="1177" y1="166" x2="1177" y2="196" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1177" cy="166" r="3.6" fill="#b84418"/>
+<circle cx="1177" cy="196" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 8 and 16</title>
+<line x1="1177" y1="256" x2="1177" y2="386" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1177" cy="256" r="3.6" fill="#b84418"/>
+<circle cx="1177" cy="386" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 9 and 17</title>
+<line x1="1187" y1="271" x2="1187" y2="401" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1187" cy="271" r="3.6" fill="#b84418"/>
+<circle cx="1187" cy="401" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 10 and 18</title>
+<line x1="1197" y1="286" x2="1197" y2="416" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1197" cy="286" r="3.6" fill="#b84418"/>
+<circle cx="1197" cy="416" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 11 and 19</title>
+<line x1="1207" y1="301" x2="1207" y2="431" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1207" cy="301" r="3.6" fill="#b84418"/>
+<circle cx="1207" cy="431" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 13 and 25</title>
+<line x1="1217" y1="331" x2="1217" y2="521" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1217" cy="331" r="3.6" fill="#b84418"/>
+<circle cx="1217" cy="521" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 14 and 22</title>
+<line x1="1227" y1="346" x2="1227" y2="476" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1227" cy="346" r="3.6" fill="#b84418"/>
+<circle cx="1227" cy="476" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 20 and 36</title>
+<line x1="1177" y1="446" x2="1177" y2="696" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1177" cy="446" r="3.6" fill="#b84418"/>
+<circle cx="1177" cy="696" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 21 and 29</title>
+<line x1="1187" y1="461" x2="1187" y2="581" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1187" cy="461" r="3.6" fill="#b84418"/>
+<circle cx="1187" cy="581" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 23 and 39</title>
+<line x1="1197" y1="491" x2="1197" y2="741" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1197" cy="491" r="3.6" fill="#b84418"/>
+<circle cx="1197" cy="741" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 24 and 45</title>
+<line x1="1207" y1="506" x2="1207" y2="841" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1207" cy="506" r="3.6" fill="#b84418"/>
+<circle cx="1207" cy="841" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 26 and 34</title>
+<line x1="1217" y1="536" x2="1217" y2="666" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1217" cy="536" r="3.6" fill="#b84418"/>
+<circle cx="1217" cy="666" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 27 and 35</title>
+<line x1="1227" y1="551" x2="1227" y2="681" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1227" cy="551" r="3.6" fill="#b84418"/>
+<circle cx="1227" cy="681" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 30 and 38</title>
+<line x1="1187" y1="596" x2="1187" y2="726" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1187" cy="596" r="3.6" fill="#b84418"/>
+<circle cx="1187" cy="726" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 31 and 52</title>
+<line x1="1237" y1="611" x2="1237" y2="946" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1237" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="1237" cy="946" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 33 and 41</title>
+<line x1="1247" y1="651" x2="1247" y2="771" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1247" cy="651" r="3.6" fill="#b84418"/>
+<circle cx="1247" cy="771" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 37 and 46</title>
+<line x1="1177" y1="711" x2="1177" y2="856" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1177" cy="711" r="3.6" fill="#b84418"/>
+<circle cx="1177" cy="856" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 42 and 51</title>
+<line x1="1187" y1="786" x2="1187" y2="931" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1187" cy="786" r="3.6" fill="#b84418"/>
+<circle cx="1187" cy="931" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 44 and 53</title>
+<line x1="1197" y1="816" x2="1197" y2="961" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1197" cy="816" r="3.6" fill="#b84418"/>
+<circle cx="1197" cy="961" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 14, wires 48 and 56</title>
+<line x1="1177" y1="886" x2="1177" y2="1006" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1177" cy="886" r="3.6" fill="#b84418"/>
+<circle cx="1177" cy="1006" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 7 and 9</title>
+<line x1="1273" y1="241" x2="1273" y2="271" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1273" cy="241" r="3.6" fill="#b84418"/>
+<circle cx="1273" cy="271" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 14 and 26</title>
+<line x1="1273" y1="346" x2="1273" y2="536" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1273" cy="346" r="3.6" fill="#b84418"/>
+<circle cx="1273" cy="536" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 15 and 23</title>
+<line x1="1283" y1="361" x2="1283" y2="491" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1283" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="1283" cy="491" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 17 and 25</title>
+<line x1="1293" y1="401" x2="1293" y2="521" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1293" cy="401" r="3.6" fill="#b84418"/>
+<circle cx="1293" cy="521" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 21 and 33</title>
+<line x1="1303" y1="461" x2="1303" y2="651" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1303" cy="461" r="3.6" fill="#b84418"/>
+<circle cx="1303" cy="651" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 22 and 30</title>
+<line x1="1313" y1="476" x2="1313" y2="596" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1313" cy="476" r="3.6" fill="#b84418"/>
+<circle cx="1313" cy="596" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 24 and 32</title>
+<line x1="1283" y1="506" x2="1283" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1283" cy="506" r="3.6" fill="#b84418"/>
+<circle cx="1283" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 28 and 36</title>
+<line x1="1273" y1="566" x2="1273" y2="696" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1273" cy="566" r="3.6" fill="#b84418"/>
+<circle cx="1273" cy="696" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 29 and 41</title>
+<line x1="1293" y1="581" x2="1293" y2="771" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1293" cy="581" r="3.6" fill="#b84418"/>
+<circle cx="1293" cy="771" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 37 and 50</title>
+<line x1="1273" y1="711" x2="1273" y2="916" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1273" cy="711" r="3.6" fill="#b84418"/>
+<circle cx="1273" cy="916" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 39 and 43</title>
+<line x1="1283" y1="741" x2="1283" y2="801" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1283" cy="741" r="3.6" fill="#b84418"/>
+<circle cx="1283" cy="801" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 40 and 45</title>
+<line x1="1303" y1="756" x2="1303" y2="841" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1303" cy="756" r="3.6" fill="#b84418"/>
+<circle cx="1303" cy="841" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 42 and 47</title>
+<line x1="1293" y1="786" x2="1293" y2="871" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1293" cy="786" r="3.6" fill="#b84418"/>
+<circle cx="1293" cy="871" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 44 and 49</title>
+<line x1="1283" y1="816" x2="1283" y2="901" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1283" cy="816" r="3.6" fill="#b84418"/>
+<circle cx="1283" cy="901" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 48 and 54</title>
+<line x1="1293" y1="886" x2="1293" y2="976" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1293" cy="886" r="3.6" fill="#b84418"/>
+<circle cx="1293" cy="976" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 51 and 53</title>
+<line x1="1273" y1="931" x2="1273" y2="961" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1273" cy="931" r="3.6" fill="#b84418"/>
+<circle cx="1273" cy="961" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 15, wires 55 and 56</title>
+<line x1="1273" y1="991" x2="1273" y2="1006" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1273" cy="991" r="3.6" fill="#b84418"/>
+<circle cx="1273" cy="1006" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 12 and 24</title>
+<line x1="1339" y1="316" x2="1339" y2="506" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1339" cy="316" r="3.6" fill="#b84418"/>
+<circle cx="1339" cy="506" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 13 and 17</title>
+<line x1="1349" y1="331" x2="1349" y2="401" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1349" cy="331" r="3.6" fill="#b84418"/>
+<circle cx="1349" cy="401" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 14 and 18</title>
+<line x1="1359" y1="346" x2="1359" y2="416" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1359" cy="346" r="3.6" fill="#b84418"/>
+<circle cx="1359" cy="416" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 15 and 27</title>
+<line x1="1369" y1="361" x2="1369" y2="551" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1369" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="1369" cy="551" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 20 and 32</title>
+<line x1="1349" y1="446" x2="1349" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1349" cy="446" r="3.6" fill="#b84418"/>
+<circle cx="1349" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 21 and 25</title>
+<line x1="1359" y1="461" x2="1359" y2="521" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1359" cy="461" r="3.6" fill="#b84418"/>
+<circle cx="1359" cy="521" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 22 and 34</title>
+<line x1="1379" y1="476" x2="1379" y2="666" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1379" cy="476" r="3.6" fill="#b84418"/>
+<circle cx="1379" cy="666" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 23 and 35</title>
+<line x1="1389" y1="491" x2="1389" y2="681" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1389" cy="491" r="3.6" fill="#b84418"/>
+<circle cx="1389" cy="681" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 28 and 40</title>
+<line x1="1339" y1="566" x2="1339" y2="756" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1339" cy="566" r="3.6" fill="#b84418"/>
+<circle cx="1339" cy="756" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 29 and 33</title>
+<line x1="1359" y1="581" x2="1359" y2="651" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1359" cy="581" r="3.6" fill="#b84418"/>
+<circle cx="1359" cy="651" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 30 and 42</title>
+<line x1="1369" y1="596" x2="1369" y2="786" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1369" cy="596" r="3.6" fill="#b84418"/>
+<circle cx="1369" cy="786" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 31 and 39</title>
+<line x1="1399" y1="611" x2="1399" y2="741" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1399" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="1399" cy="741" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 36 and 45</title>
+<line x1="1349" y1="696" x2="1349" y2="841" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1349" cy="696" r="3.6" fill="#b84418"/>
+<circle cx="1349" cy="841" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 37 and 41</title>
+<line x1="1359" y1="711" x2="1359" y2="771" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1359" cy="711" r="3.6" fill="#b84418"/>
+<circle cx="1359" cy="771" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 38 and 47</title>
+<line x1="1379" y1="726" x2="1379" y2="871" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1379" cy="726" r="3.6" fill="#b84418"/>
+<circle cx="1379" cy="871" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 43 and 52</title>
+<line x1="1339" y1="801" x2="1339" y2="946" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1339" cy="801" r="3.6" fill="#b84418"/>
+<circle cx="1339" cy="946" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 16, wires 54 and 55</title>
+<line x1="1339" y1="976" x2="1339" y2="991" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1339" cy="976" r="3.6" fill="#b84418"/>
+<circle cx="1339" cy="991" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 9 and 13</title>
+<line x1="1425" y1="271" x2="1425" y2="331" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1425" cy="271" r="3.6" fill="#b84418"/>
+<circle cx="1425" cy="331" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 11 and 17</title>
+<line x1="1435" y1="301" x2="1435" y2="401" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1435" cy="301" r="3.6" fill="#b84418"/>
+<circle cx="1435" cy="401" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 12 and 16</title>
+<line x1="1445" y1="316" x2="1445" y2="386" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1445" cy="316" r="3.6" fill="#b84418"/>
+<circle cx="1445" cy="386" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 15 and 19</title>
+<line x1="1425" y1="361" x2="1425" y2="431" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1425" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="1425" cy="431" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 20 and 24</title>
+<line x1="1425" y1="446" x2="1425" y2="506" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1425" cy="446" r="3.6" fill="#b84418"/>
+<circle cx="1425" cy="506" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 22 and 26</title>
+<line x1="1435" y1="476" x2="1435" y2="536" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1435" cy="476" r="3.6" fill="#b84418"/>
+<circle cx="1435" cy="536" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 23 and 27</title>
+<line x1="1445" y1="491" x2="1445" y2="551" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1445" cy="491" r="3.6" fill="#b84418"/>
+<circle cx="1445" cy="551" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 28 and 32</title>
+<line x1="1425" y1="566" x2="1425" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1425" cy="566" r="3.6" fill="#b84418"/>
+<circle cx="1425" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 30 and 34</title>
+<line x1="1435" y1="596" x2="1435" y2="666" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1435" cy="596" r="3.6" fill="#b84418"/>
+<circle cx="1435" cy="666" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 31 and 35</title>
+<line x1="1445" y1="611" x2="1445" y2="681" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1445" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="1445" cy="681" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 36 and 40</title>
+<line x1="1425" y1="696" x2="1425" y2="756" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1425" cy="696" r="3.6" fill="#b84418"/>
+<circle cx="1425" cy="756" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 38 and 42</title>
+<line x1="1435" y1="726" x2="1435" y2="786" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1435" cy="726" r="3.6" fill="#b84418"/>
+<circle cx="1435" cy="786" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 39 and 46</title>
+<line x1="1445" y1="741" x2="1445" y2="856" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1445" cy="741" r="3.6" fill="#b84418"/>
+<circle cx="1445" cy="856" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 43 and 50</title>
+<line x1="1425" y1="801" x2="1425" y2="916" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1425" cy="801" r="3.6" fill="#b84418"/>
+<circle cx="1425" cy="916" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 44 and 45</title>
+<line x1="1435" y1="816" x2="1435" y2="841" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1435" cy="816" r="3.6" fill="#b84418"/>
+<circle cx="1435" cy="841" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 47 and 49</title>
+<line x1="1435" y1="871" x2="1435" y2="901" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1435" cy="871" r="3.6" fill="#b84418"/>
+<circle cx="1435" cy="901" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 17, wires 48 and 52</title>
+<line x1="1445" y1="886" x2="1445" y2="946" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1445" cy="886" r="3.6" fill="#b84418"/>
+<circle cx="1445" cy="946" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 6 and 12</title>
+<line x1="1471" y1="226" x2="1471" y2="316" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1471" cy="226" r="3.6" fill="#b84418"/>
+<circle cx="1471" cy="316" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 10 and 16</title>
+<line x1="1481" y1="286" x2="1481" y2="386" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1481" cy="286" r="3.6" fill="#b84418"/>
+<circle cx="1481" cy="386" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 11 and 13</title>
+<line x1="1491" y1="301" x2="1491" y2="331" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1491" cy="301" r="3.6" fill="#b84418"/>
+<circle cx="1491" cy="331" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 14 and 20</title>
+<line x1="1471" y1="346" x2="1471" y2="446" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1471" cy="346" r="3.6" fill="#b84418"/>
+<circle cx="1471" cy="446" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 15 and 21</title>
+<line x1="1491" y1="361" x2="1491" y2="461" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1491" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="1491" cy="461" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 18 and 24</title>
+<line x1="1481" y1="416" x2="1481" y2="506" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1481" cy="416" r="3.6" fill="#b84418"/>
+<circle cx="1481" cy="506" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 19 and 25</title>
+<line x1="1501" y1="431" x2="1501" y2="521" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1501" cy="431" r="3.6" fill="#b84418"/>
+<circle cx="1501" cy="521" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 22 and 28</title>
+<line x1="1471" y1="476" x2="1471" y2="566" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1471" cy="476" r="3.6" fill="#b84418"/>
+<circle cx="1471" cy="566" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 23 and 29</title>
+<line x1="1491" y1="491" x2="1491" y2="581" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1491" cy="491" r="3.6" fill="#b84418"/>
+<circle cx="1491" cy="581" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 26 and 32</title>
+<line x1="1481" y1="536" x2="1481" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1481" cy="536" r="3.6" fill="#b84418"/>
+<circle cx="1481" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 27 and 33</title>
+<line x1="1501" y1="551" x2="1501" y2="651" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1501" cy="551" r="3.6" fill="#b84418"/>
+<circle cx="1501" cy="651" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 30 and 36</title>
+<line x1="1471" y1="596" x2="1471" y2="696" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1471" cy="596" r="3.6" fill="#b84418"/>
+<circle cx="1471" cy="696" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 31 and 37</title>
+<line x1="1491" y1="611" x2="1491" y2="711" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1491" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="1491" cy="711" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 34 and 40</title>
+<line x1="1481" y1="666" x2="1481" y2="756" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1481" cy="666" r="3.6" fill="#b84418"/>
+<circle cx="1481" cy="756" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 35 and 41</title>
+<line x1="1501" y1="681" x2="1501" y2="771" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1501" cy="681" r="3.6" fill="#b84418"/>
+<circle cx="1501" cy="771" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 38 and 44</title>
+<line x1="1471" y1="726" x2="1471" y2="816" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1471" cy="726" r="3.6" fill="#b84418"/>
+<circle cx="1471" cy="816" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 39 and 43</title>
+<line x1="1491" y1="741" x2="1491" y2="801" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1491" cy="741" r="3.6" fill="#b84418"/>
+<circle cx="1491" cy="801" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 42 and 45</title>
+<line x1="1481" y1="786" x2="1481" y2="841" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1481" cy="786" r="3.6" fill="#b84418"/>
+<circle cx="1481" cy="841" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 46 and 50</title>
+<line x1="1471" y1="856" x2="1471" y2="916" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1471" cy="856" r="3.6" fill="#b84418"/>
+<circle cx="1471" cy="916" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 48 and 49</title>
+<line x1="1481" y1="886" x2="1481" y2="901" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1481" cy="886" r="3.6" fill="#b84418"/>
+<circle cx="1481" cy="901" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 18, wires 52 and 53</title>
+<line x1="1471" y1="946" x2="1471" y2="961" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1471" cy="946" r="3.6" fill="#b84418"/>
+<circle cx="1471" cy="961" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 6 and 8</title>
+<line x1="1528" y1="226" x2="1528" y2="256" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="226" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="256" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 10 and 12</title>
+<line x1="1528" y1="286" x2="1528" y2="316" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="286" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="316" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 14 and 16</title>
+<line x1="1528" y1="346" x2="1528" y2="386" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="346" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="386" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 15 and 17</title>
+<line x1="1538" y1="361" x2="1538" y2="401" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1538" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="1538" cy="401" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 18 and 20</title>
+<line x1="1528" y1="416" x2="1528" y2="446" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="416" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="446" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 19 and 21</title>
+<line x1="1538" y1="431" x2="1538" y2="461" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1538" cy="431" r="3.6" fill="#b84418"/>
+<circle cx="1538" cy="461" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 22 and 24</title>
+<line x1="1528" y1="476" x2="1528" y2="506" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="476" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="506" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 23 and 25</title>
+<line x1="1538" y1="491" x2="1538" y2="521" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1538" cy="491" r="3.6" fill="#b84418"/>
+<circle cx="1538" cy="521" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 26 and 28</title>
+<line x1="1528" y1="536" x2="1528" y2="566" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="536" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="566" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 27 and 29</title>
+<line x1="1538" y1="551" x2="1538" y2="581" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1538" cy="551" r="3.6" fill="#b84418"/>
+<circle cx="1538" cy="581" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 30 and 32</title>
+<line x1="1528" y1="596" x2="1528" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="596" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 31 and 33</title>
+<line x1="1538" y1="611" x2="1538" y2="651" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1538" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="1538" cy="651" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 34 and 36</title>
+<line x1="1528" y1="666" x2="1528" y2="696" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="666" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="696" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 35 and 37</title>
+<line x1="1538" y1="681" x2="1538" y2="711" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1538" cy="681" r="3.6" fill="#b84418"/>
+<circle cx="1538" cy="711" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 38 and 40</title>
+<line x1="1528" y1="726" x2="1528" y2="756" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="726" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="756" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 39 and 41</title>
+<line x1="1538" y1="741" x2="1538" y2="771" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1538" cy="741" r="3.6" fill="#b84418"/>
+<circle cx="1538" cy="771" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 42 and 44</title>
+<line x1="1528" y1="786" x2="1528" y2="816" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="786" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="816" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 43 and 45</title>
+<line x1="1538" y1="801" x2="1538" y2="841" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1538" cy="801" r="3.6" fill="#b84418"/>
+<circle cx="1538" cy="841" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 46 and 47</title>
+<line x1="1528" y1="856" x2="1528" y2="871" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="856" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="871" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 50 and 51</title>
+<line x1="1528" y1="916" x2="1528" y2="931" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="916" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="931" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 19, wires 53 and 54</title>
+<line x1="1528" y1="961" x2="1528" y2="976" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1528" cy="961" r="3.6" fill="#b84418"/>
+<circle cx="1528" cy="976" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 3 and 6</title>
+<line x1="1566" y1="181" x2="1566" y2="226" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="181" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="226" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 5 and 8</title>
+<line x1="1576" y1="211" x2="1576" y2="256" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="211" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="256" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 7 and 10</title>
+<line x1="1566" y1="241" x2="1566" y2="286" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="241" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="286" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 9 and 12</title>
+<line x1="1576" y1="271" x2="1576" y2="316" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="271" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="316" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 11 and 14</title>
+<line x1="1566" y1="301" x2="1566" y2="346" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="301" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="346" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 13 and 16</title>
+<line x1="1576" y1="331" x2="1576" y2="386" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="331" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="386" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 15 and 18</title>
+<line x1="1566" y1="361" x2="1566" y2="416" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="416" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 17 and 20</title>
+<line x1="1576" y1="401" x2="1576" y2="446" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="401" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="446" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 19 and 22</title>
+<line x1="1566" y1="431" x2="1566" y2="476" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="431" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="476" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 21 and 24</title>
+<line x1="1576" y1="461" x2="1576" y2="506" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="461" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="506" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 23 and 26</title>
+<line x1="1566" y1="491" x2="1566" y2="536" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="491" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="536" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 25 and 28</title>
+<line x1="1576" y1="521" x2="1576" y2="566" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="521" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="566" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 27 and 30</title>
+<line x1="1566" y1="551" x2="1566" y2="596" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="551" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="596" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 29 and 32</title>
+<line x1="1576" y1="581" x2="1576" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="581" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 31 and 34</title>
+<line x1="1566" y1="611" x2="1566" y2="666" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="666" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 33 and 36</title>
+<line x1="1576" y1="651" x2="1576" y2="696" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="651" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="696" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 35 and 38</title>
+<line x1="1566" y1="681" x2="1566" y2="726" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="681" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="726" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 37 and 40</title>
+<line x1="1576" y1="711" x2="1576" y2="756" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="711" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="756" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 39 and 42</title>
+<line x1="1566" y1="741" x2="1566" y2="786" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="741" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="786" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 41 and 44</title>
+<line x1="1576" y1="771" x2="1576" y2="816" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="771" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="816" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 43 and 46</title>
+<line x1="1566" y1="801" x2="1566" y2="856" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="801" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="856" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 45 and 47</title>
+<line x1="1576" y1="841" x2="1576" y2="871" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="841" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="871" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 48 and 50</title>
+<line x1="1566" y1="886" x2="1566" y2="916" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1566" cy="886" r="3.6" fill="#b84418"/>
+<circle cx="1566" cy="916" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 20, wires 49 and 51</title>
+<line x1="1576" y1="901" x2="1576" y2="931" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1576" cy="901" r="3.6" fill="#b84418"/>
+<circle cx="1576" cy="931" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 3 and 4</title>
+<line x1="1609" y1="181" x2="1609" y2="196" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="181" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="196" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 5 and 6</title>
+<line x1="1609" y1="211" x2="1609" y2="226" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="211" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="226" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 7 and 8</title>
+<line x1="1609" y1="241" x2="1609" y2="256" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="241" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="256" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 9 and 10</title>
+<line x1="1609" y1="271" x2="1609" y2="286" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="271" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="286" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 11 and 12</title>
+<line x1="1609" y1="301" x2="1609" y2="316" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="301" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="316" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 13 and 14</title>
+<line x1="1609" y1="331" x2="1609" y2="346" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="331" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="346" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 15 and 16</title>
+<line x1="1609" y1="361" x2="1609" y2="386" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="361" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="386" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 17 and 18</title>
+<line x1="1609" y1="401" x2="1609" y2="416" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="401" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="416" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 19 and 20</title>
+<line x1="1609" y1="431" x2="1609" y2="446" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="431" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="446" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 21 and 22</title>
+<line x1="1609" y1="461" x2="1609" y2="476" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="461" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="476" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 23 and 24</title>
+<line x1="1609" y1="491" x2="1609" y2="506" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="491" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="506" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 25 and 26</title>
+<line x1="1609" y1="521" x2="1609" y2="536" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="521" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="536" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 27 and 28</title>
+<line x1="1609" y1="551" x2="1609" y2="566" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="551" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="566" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 29 and 30</title>
+<line x1="1609" y1="581" x2="1609" y2="596" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="581" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="596" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 31 and 32</title>
+<line x1="1609" y1="611" x2="1609" y2="636" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="611" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="636" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 33 and 34</title>
+<line x1="1609" y1="651" x2="1609" y2="666" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="651" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="666" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 35 and 36</title>
+<line x1="1609" y1="681" x2="1609" y2="696" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="681" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="696" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 37 and 38</title>
+<line x1="1609" y1="711" x2="1609" y2="726" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="711" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="726" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 39 and 40</title>
+<line x1="1609" y1="741" x2="1609" y2="756" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="741" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="756" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 41 and 42</title>
+<line x1="1609" y1="771" x2="1609" y2="786" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="771" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="786" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 43 and 44</title>
+<line x1="1609" y1="801" x2="1609" y2="816" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="801" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="816" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 45 and 46</title>
+<line x1="1609" y1="841" x2="1609" y2="856" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="841" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="856" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 47 and 48</title>
+<line x1="1609" y1="871" x2="1609" y2="886" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="871" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="886" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 49 and 50</title>
+<line x1="1609" y1="901" x2="1609" y2="916" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="901" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="916" r="3.6" fill="#b84418"/>
+</g>
+<g><title>Layer 21, wires 51 and 52</title>
+<line x1="1609" y1="931" x2="1609" y2="946" stroke="#b84418" stroke-width="2.35"/>
+<circle cx="1609" cy="931" r="3.6" fill="#b84418"/>
+<circle cx="1609" cy="946" r="3.6" fill="#b84418"/>
+</g>
+<text x="94" y="1060" fill="#425d70" font-size="19" font-family="DejaVu Sans" font-weight="normal" text-anchor="start">Read left to right. Each comparator sends the smaller value to the upper dot.</text>
+<text x="1628" y="1060" fill="#425d70" font-size="17" font-family="DejaVu Sans" font-weight="normal" text-anchor="end">Wire numbers 0–57</text>
+</svg>

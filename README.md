@@ -1,5 +1,13 @@
 # sortingnets
 
+## 58-input sorting network
+
+The [complete circuit](merge58/Sort_58_463_21.json) sorts 58 inputs with **463 comparators in 21 layers**. It saves one comparison at the same depth as [Brian Pursley’s 464-comparator network](https://github.com/bertdobbelaere/SorterHunter/blob/94a27c5c4a75c7719c2acb247e42fc91c3af6c56/Networks/Sorters/Sort_58_464_21.json). The four group sorters use 210 comparisons and the merge uses 253.
+
+[![58-input network with four group sorters in teal and the merge in orange](merge58/network-58.svg)](merge58/network-58.svg)
+
+[Reproduce the CPU search and verify the circuit](merge58/README.md). The search uses four-wire rewrites and simulated annealing. The result establishes an upper bound of 463. The minimum remains open.
+
 ## Thesis
 
 **Autonomous Discovery of Sorting Networks with Deep Reinforcement Learning**
