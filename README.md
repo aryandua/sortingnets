@@ -8,6 +8,15 @@ The [complete circuit](merge58/Sort_58_463_21.json) sorts 58 inputs with **463 c
 
 [Reproduce the CPU search and verify the circuit](merge58/README.md). The search uses four-wire rewrites and simulated annealing. The result establishes an upper bound of 463. The minimum remains open.
 
+## 128- and 256-input networks
+
+| Full network | Comparators | Layers | Comparisons saved at the same depth |
+|---|---:|---:|---:|
+| [128 inputs](mesh/networks/128.json) | **1,403** | 30 | 6 |
+| [256 inputs](mesh/networks/256.json) | **3,627** | 38 | 12 |
+
+[Search code, proofs and comparison sources](mesh/README.md). Both networks use a shorter circuit for sorting an 8 × 8 matrix whose rows and columns are already sorted. The CPU search is independent of the earlier learned policy.
+
 ## Thesis
 
 **Autonomous Discovery of Sorting Networks with Deep Reinforcement Learning**
@@ -18,7 +27,7 @@ Aryan Dua, Turing Scholars honors thesis, University of Texas at Austin, Decembe
 
 The code and results for the thesis are in [thesis/](thesis/).
 
-## 128-input network
+## Earlier 128-input Double DQN network
 
 [sorting_network_128_1409_dqn.json](dqn-128-1409/sorting_network_128_1409_dqn.json) is a 128-input sorting network with 1409 comparators (depth 30). It starts from Van Voorhis's mesh construction, which gives 1411 comparators (1419 as tabulated in his 1971 report, less 8 from his 1974 refinement), and removes 2 more with DQN-guided local rewrites. Batcher's odd-even mergesort uses 1471. As far as we know, 1411 was the best previous figure.
 
