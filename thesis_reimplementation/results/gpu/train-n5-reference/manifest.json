@@ -1,0 +1,48 @@
+{
+  "config": {
+    "width": 5,
+    "seed": 1729,
+    "episode_limit": 0,
+    "step_limit": 128,
+    "replay_size": 10000,
+    "decay_steps": 2500000,
+    "warmup": 10000,
+    "batch": 32,
+    "target_interval": 100,
+    "embedding": 512,
+    "hidden": 512,
+    "lr": 3e-05,
+    "gamma": 0.99,
+    "epsilon_floor": 0.01,
+    "step_penalty": 1.0,
+    "terminal_bonus": 2.0,
+    "fused_adam": false,
+    "matrix_pool": false
+  },
+  "backend": "reference",
+  "started_utc": "2026-12-02T11:57:30.005881+00:00",
+  "versions": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "torch": "2.9.1+cu128",
+    "torch_cuda": "12.8",
+    "torch_num_threads": 1,
+    "device": "cuda",
+    "gpu": "NVIDIA RTX 6000 Ada Generation"
+  },
+  "command": [
+    "train.py",
+    "--device",
+    "cuda",
+    "--width",
+    "5",
+    "--seed",
+    "1729",
+    "--backend",
+    "reference",
+    "--seconds",
+    "60",
+    "--output",
+    "results/train-n5-reference"
+  ]
+}

@@ -1,0 +1,1 @@
+{"method":"q-pooled-symbolic-sat-cegis","source_templates":"record_search/n64_q_cegis_v1/repair_64_q24_a32_start448_templates.json","source_sha256":"744af55e3355a469632c7ea25294bb8b6743fe296e477682a6a01a3093fafb7c","n":64,"length":520,"template_count":1,"max_changes":8,"iterations":100,"solver":"cadical195","verification_solver":"kissat404"}

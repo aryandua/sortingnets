@@ -1,0 +1,123 @@
+{
+  "width": 5,
+  "seed": 1729,
+  "backend": "optimized",
+  "stop": "verified_target",
+  "steps": 21704,
+  "updates": 11704,
+  "episodes": 783,
+  "session_seconds": 22.080881689907983,
+  "elapsed_seconds": 22.080881689907983,
+  "env_steps_per_second": 982.9317644466962,
+  "updates_per_second": 530.0512979673854,
+  "episodes_per_second": 35.46054052533004,
+  "wall_seconds_since_start": 22.0839262008667,
+  "best": {
+    "width": 5,
+    "seed": 1729,
+    "episode": 783,
+    "steps": 21704,
+    "elapsed_seconds": 22.079915988026187,
+    "verified_utc": "2026-12-02T11:59:05.932037+00:00",
+    "wall_seconds_to_verified": 22.08295512199402,
+    "comparators": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "valid": true,
+    "input_count": 32,
+    "failed_input_count": 0,
+    "comparator_count": 9,
+    "depth": 6,
+    "counterexample": null
+  },
+  "first_target": {
+    "width": 5,
+    "seed": 1729,
+    "episode": 783,
+    "steps": 21704,
+    "elapsed_seconds": 22.079915988026187,
+    "verified_utc": "2026-12-02T11:59:05.932037+00:00",
+    "wall_seconds_to_verified": 22.08295512199402,
+    "comparators": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "valid": true,
+    "input_count": 32,
+    "failed_input_count": 0,
+    "comparator_count": 9,
+    "depth": 6,
+    "counterexample": null
+  },
+  "peak_cuda_allocated_bytes": 31230976,
+  "peak_cuda_reserved_bytes": 35651584
+}

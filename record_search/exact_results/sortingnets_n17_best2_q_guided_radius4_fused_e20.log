@@ -1,0 +1,23 @@
+candidate=0 score=(2,2) positions=0,1,27,30,40,47,51,64,65,66,67,68 combinations=68886
+candidate=1 score=(2,2) positions=0,8,12,27,40,47,51,64,65,66,67,68 combinations=68886
+templates=2 output=/workspace/sortingnets-record-search/record_search/candidates/n17_best2_q_guided_radius4_fused_e20_templates.json manifest=/workspace/sortingnets-record-search/record_search/candidates/n17_best2_q_guided_radius4_fused_e20_templates.manifest.json
+make: Entering directory '/workspace/sortingnets-record-search/record_search'
+make: 'gpu_search_n17' is up to date.
+make: Leaving directory '/workspace/sortingnets-record-search/record_search'
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=350268642
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius4 centers=1 diversity=genotypes
+radius4-guided complete generation=0 positions=12 evaluated=1038312 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=160203 candidates/s
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=350268643
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(2,2)
+intensification centers=0 diversity=genotypes
+radius4 centers=1 diversity=genotypes
+radius4-guided complete generation=0 positions=12 evaluated=1038312 start=(2,2) best=(2,2)
+checkpoint generation=1 stagnation=1 rate=152136 candidates/s
+Q-guided radius4 queue completed without a record

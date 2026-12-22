@@ -1,0 +1,7882 @@
+[
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 0,
+    "candidate_sha256": "71bf6ce23f753d2cac29e2a84919b85d7cce3fbab922a64d3eba607db076f51e",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template0.pool",
+    "mutable_positions": [
+      32,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      48
+    ],
+    "q_action_pools": [
+      {
+        "position": 32,
+        "original_action": 85,
+        "original_q": -59.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -38.25,
+        "alternative_advantage": 21.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          118,
+          72,
+          0,
+          32
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 37,
+        "original_action": 91,
+        "original_q": -40.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -33.0,
+        "alternative_advantage": 7.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          123,
+          117,
+          72,
+          47,
+          102
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 38,
+        "original_action": 124,
+        "original_q": -65.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -33.25,
+        "alternative_advantage": 32.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          123,
+          117,
+          72,
+          102,
+          32
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 39,
+        "original_action": 130,
+        "original_q": -40.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -32.25,
+        "alternative_advantage": 8.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          118,
+          47,
+          123,
+          72,
+          102
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 40,
+        "original_action": 16,
+        "original_q": -37.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -29.75,
+        "alternative_advantage": 8.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          47,
+          118,
+          72,
+          102,
+          123
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 41,
+        "original_action": 86,
+        "original_q": -66.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -29.25,
+        "alternative_advantage": 36.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          47,
+          118,
+          102,
+          72,
+          32
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 42,
+        "original_action": 48,
+        "original_q": -37.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -28.75,
+        "alternative_advantage": 8.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          47,
+          118,
+          102,
+          72,
+          123
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 43,
+        "original_action": 74,
+        "original_q": -39.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -25.75,
+        "alternative_advantage": 13.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          47,
+          118,
+          123,
+          102,
+          32
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 61,
+        "original_q": -39.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -28.875,
+        "alternative_advantage": 10.875,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          32,
+          47,
+          116,
+          122,
+          123
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 48,
+        "original_action": 35,
+        "original_q": -58.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 93,
+        "best_alternative_q": -27.75,
+        "alternative_advantage": 30.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          93,
+          133,
+          32,
+          33,
+          102,
+          109
+        ],
+        "comparators": [
+          [
+            7,
+            10
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            11
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      41,
+      38,
+      48,
+      32,
+      43,
+      44,
+      42,
+      39,
+      40,
+      37,
+      33,
+      34,
+      36,
+      45,
+      51,
+      35,
+      50,
+      52,
+      53,
+      49,
+      58,
+      54,
+      47,
+      59,
+      61,
+      56,
+      46,
+      55,
+      64,
+      65,
+      62,
+      67,
+      68,
+      69,
+      63,
+      66,
+      60,
+      57
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        12,
+        13
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 1,
+    "candidate_sha256": "1962a3df9ece78c9a6f8cde268ccea531785a52e576ee1036fc3e4f4d2849149",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template1.pool",
+    "mutable_positions": [
+      34,
+      36,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "q_action_pools": [
+      {
+        "position": 34,
+        "original_action": 85,
+        "original_q": -58.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -38.0,
+        "alternative_advantage": 20.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          47,
+          72,
+          123,
+          102
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 36,
+        "original_action": 16,
+        "original_q": -42.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -34.75,
+        "alternative_advantage": 8.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          123,
+          47,
+          72,
+          83
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "position": 38,
+        "original_action": 91,
+        "original_q": -40.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -33.0,
+        "alternative_advantage": 7.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          123,
+          72,
+          47,
+          32
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 39,
+        "original_action": 48,
+        "original_q": -41.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -31.75,
+        "alternative_advantage": 10.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          123,
+          117,
+          72,
+          32,
+          102
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 40,
+        "original_action": 124,
+        "original_q": -61.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -30.75,
+        "alternative_advantage": 30.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          123,
+          117,
+          32,
+          72,
+          93
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            7,
+            10
+          ]
+        ]
+      },
+      {
+        "position": 41,
+        "original_action": 61,
+        "original_q": -47.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -29.875,
+        "alternative_advantage": 17.875,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          118,
+          47,
+          32,
+          72,
+          123
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 42,
+        "original_action": 130,
+        "original_q": -37.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -28.5,
+        "alternative_advantage": 8.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          118,
+          93,
+          47,
+          32,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "position": 43,
+        "original_action": 86,
+        "original_q": -60.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -26.125,
+        "alternative_advantage": 33.875,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          32,
+          118,
+          102,
+          93,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 74,
+        "original_q": -37.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -24.875,
+        "alternative_advantage": 12.625,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          118,
+          47,
+          32,
+          93,
+          123
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 45,
+        "original_action": 35,
+        "original_q": -62.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -27.5,
+        "alternative_advantage": 34.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          116,
+          32,
+          123,
+          47,
+          93
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            7,
+            10
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      45,
+      43,
+      40,
+      34,
+      41,
+      44,
+      39,
+      42,
+      36,
+      38,
+      32,
+      35,
+      37,
+      49,
+      46,
+      62,
+      33,
+      58,
+      51,
+      56,
+      55,
+      59,
+      50,
+      52,
+      54,
+      61,
+      48,
+      47,
+      64,
+      69,
+      53,
+      65,
+      57,
+      66,
+      67,
+      60,
+      63,
+      68
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        8,
+        9
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 2,
+    "candidate_sha256": "79286966b2d00d62a0cfdd7b2c5325e4b5868da879caf3b2fdcd4d91110c2039",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template2.pool",
+    "mutable_positions": [
+      35,
+      36,
+      37,
+      38,
+      40,
+      41,
+      42,
+      43,
+      44,
+      49
+    ],
+    "q_action_pools": [
+      {
+        "position": 35,
+        "original_action": 91,
+        "original_q": -45.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -36.75,
+        "alternative_advantage": 8.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          72,
+          123,
+          47,
+          83
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "position": 36,
+        "original_action": 45,
+        "original_q": -42.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -37.25,
+        "alternative_advantage": 4.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          47,
+          72,
+          83,
+          102
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 37,
+        "original_action": 124,
+        "original_q": -69.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -34.75,
+        "alternative_advantage": 34.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          47,
+          123,
+          72,
+          83
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "position": 38,
+        "original_action": 16,
+        "original_q": -41.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -32.75,
+        "alternative_advantage": 8.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          118,
+          83,
+          72,
+          102
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 40,
+        "original_action": 130,
+        "original_q": -39.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -31.25,
+        "alternative_advantage": 8.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          47,
+          117,
+          72,
+          123,
+          102
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 41,
+        "original_action": 74,
+        "original_q": -44.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -29.25,
+        "alternative_advantage": 15.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          47,
+          118,
+          102,
+          72,
+          32
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 42,
+        "original_action": 61,
+        "original_q": -47.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -30.75,
+        "alternative_advantage": 16.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          32,
+          122,
+          72,
+          102
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 43,
+        "original_action": 48,
+        "original_q": -35.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -30.5,
+        "alternative_advantage": 5.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          47,
+          32,
+          122,
+          123,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 86,
+        "original_q": -58.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -29.5,
+        "alternative_advantage": 29.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          32,
+          122,
+          93,
+          123,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "position": 49,
+        "original_action": 35,
+        "original_q": -56.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 93,
+        "best_alternative_q": -28.25,
+        "alternative_advantage": 28.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          93,
+          109,
+          101,
+          102,
+          72,
+          33
+        ],
+        "comparators": [
+          [
+            7,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      37,
+      44,
+      49,
+      42,
+      41,
+      35,
+      38,
+      40,
+      43,
+      36,
+      39,
+      47,
+      50,
+      33,
+      46,
+      62,
+      60,
+      32,
+      53,
+      34,
+      54,
+      51,
+      45,
+      48,
+      66,
+      59,
+      55,
+      69,
+      56,
+      65,
+      68,
+      57,
+      64,
+      52,
+      61,
+      67,
+      63,
+      58
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        2,
+        14
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        12,
+        13
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 3,
+    "candidate_sha256": "01c504c2cdb532829b8a97982f6a1c5b1b56bfa7d1d05111f82ba24dd56e19db",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template3.pool",
+    "mutable_positions": [
+      33,
+      34,
+      39,
+      41,
+      42,
+      44,
+      45,
+      46,
+      49,
+      56
+    ],
+    "q_action_pools": [
+      {
+        "position": 33,
+        "original_action": 128,
+        "original_q": -43.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -38.25,
+        "alternative_advantage": 5.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          0,
+          72,
+          47,
+          127
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            12,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 34,
+        "original_action": 74,
+        "original_q": -56.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -38.0,
+        "alternative_advantage": 18.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          0,
+          72,
+          47,
+          45
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 39,
+        "original_action": 61,
+        "original_q": -52.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -34.0,
+        "alternative_advantage": 18.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          72,
+          32,
+          47,
+          16,
+          102
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 41,
+        "original_action": 130,
+        "original_q": -37.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -32.25,
+        "alternative_advantage": 5.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          32,
+          72,
+          118,
+          102,
+          117
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            10,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 42,
+        "original_action": 58,
+        "original_q": -39.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -34.25,
+        "alternative_advantage": 5.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          117,
+          32,
+          72,
+          102,
+          60
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 86,
+        "original_q": -57.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -28.75,
+        "alternative_advantage": 29.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          32,
+          123,
+          72,
+          102,
+          122
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            11,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 45,
+        "original_action": 124,
+        "original_q": -52.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -27.75,
+        "alternative_advantage": 24.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          123,
+          32,
+          116,
+          118,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "position": 46,
+        "original_action": 133,
+        "original_q": -31.875,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -25.375,
+        "alternative_advantage": 6.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          116,
+          32,
+          122,
+          123,
+          118
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 49,
+        "original_action": 35,
+        "original_q": -54.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 116,
+        "best_alternative_q": -23.0,
+        "alternative_advantage": 31.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          116,
+          117,
+          17,
+          123,
+          102,
+          122
+        ],
+        "comparators": [
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            11,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 56,
+        "original_action": 130,
+        "original_q": -21.375,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 101,
+        "best_alternative_q": -16.25,
+        "alternative_advantage": 5.125,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          101,
+          45,
+          72,
+          102,
+          93,
+          109
+        ],
+        "comparators": [
+          [
+            8,
+            10
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            9,
+            11
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      49,
+      44,
+      45,
+      39,
+      34,
+      46,
+      41,
+      42,
+      33,
+      56,
+      43,
+      40,
+      35,
+      52,
+      47,
+      38,
+      51,
+      36,
+      50,
+      60,
+      63,
+      48,
+      58,
+      55,
+      59,
+      64,
+      65,
+      54,
+      66,
+      62,
+      68,
+      69,
+      32,
+      37,
+      57,
+      61,
+      67,
+      53
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        12,
+        13
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 4,
+    "candidate_sha256": "f94be9b58637e33260db362739d31d06d9adadf866fb16e4def7b73e637e21ac",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template4.pool",
+    "mutable_positions": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      49
+    ],
+    "q_action_pools": [
+      {
+        "position": 36,
+        "original_action": 100,
+        "original_q": -44.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -35.5,
+        "alternative_advantage": 8.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          72,
+          128,
+          33,
+          102,
+          126
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 37,
+        "original_action": 126,
+        "original_q": -42.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -34.75,
+        "alternative_advantage": 8.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          72,
+          128,
+          33,
+          117,
+          102
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 38,
+        "original_action": 19,
+        "original_q": -69.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -33.25,
+        "alternative_advantage": 35.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          33,
+          102,
+          133
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "position": 39,
+        "original_action": 31,
+        "original_q": -41.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -32.5,
+        "alternative_advantage": 9.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          33,
+          102,
+          133
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "position": 40,
+        "original_action": 111,
+        "original_q": -38.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -28.75,
+        "alternative_advantage": 10.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          118,
+          102,
+          16
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "position": 41,
+        "original_action": 133,
+        "original_q": -36.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -27.0,
+        "alternative_advantage": 9.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          118,
+          72,
+          102,
+          46
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      {
+        "position": 42,
+        "original_action": 103,
+        "original_q": -39.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -25.75,
+        "alternative_advantage": 13.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          118,
+          72,
+          102,
+          16
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "position": 43,
+        "original_action": 63,
+        "original_q": -47.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -23.75,
+        "alternative_advantage": 24.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          118,
+          46,
+          123
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 85,
+        "original_q": -39.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -22.375,
+        "alternative_advantage": 16.875,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          118,
+          46,
+          123
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 49,
+        "original_action": 112,
+        "original_q": -37.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -24.25,
+        "alternative_advantage": 13.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          123,
+          71,
+          127,
+          82,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      38,
+      43,
+      44,
+      42,
+      49,
+      40,
+      39,
+      41,
+      36,
+      37,
+      50,
+      34,
+      45,
+      46,
+      47,
+      33,
+      35,
+      57,
+      52,
+      48,
+      51,
+      32,
+      66,
+      55,
+      65,
+      56,
+      61,
+      63,
+      60,
+      62,
+      53,
+      64,
+      54,
+      59,
+      58,
+      69,
+      67,
+      68
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        7
+      ],
+      [
+        5,
+        16
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        13,
+        16
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 5,
+    "candidate_sha256": "458c5a9a15e9e3eb09c461686e1cc94c2462888dab600f16f6dfe958ae08573c",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template5.pool",
+    "mutable_positions": [
+      32,
+      33,
+      35,
+      39,
+      41,
+      42,
+      44,
+      45,
+      50,
+      54
+    ],
+    "q_action_pools": [
+      {
+        "position": 32,
+        "original_action": 85,
+        "original_q": -59.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -37.5,
+        "alternative_advantage": 21.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          134,
+          93,
+          32
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 33,
+        "original_action": 111,
+        "original_q": -46.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -37.75,
+        "alternative_advantage": 8.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          134,
+          72,
+          93,
+          123
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 35,
+        "original_action": 74,
+        "original_q": -53.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 134,
+        "best_alternative_q": -37.75,
+        "alternative_advantage": 16.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          134,
+          72,
+          47,
+          117,
+          102,
+          83
+        ],
+        "comparators": [
+          [
+            14,
+            16
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "position": 39,
+        "original_action": 61,
+        "original_q": -53.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -36.0,
+        "alternative_advantage": 17.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          72,
+          16,
+          32,
+          102,
+          60
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "position": 41,
+        "original_action": 124,
+        "original_q": -62.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -33.75,
+        "alternative_advantage": 28.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          72,
+          32,
+          102,
+          115,
+          117
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 42,
+        "original_action": 58,
+        "original_q": -38.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -33.75,
+        "alternative_advantage": 4.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          117,
+          32,
+          72,
+          47,
+          48
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 86,
+        "original_q": -60.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -29.875,
+        "alternative_advantage": 30.375,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          123,
+          32,
+          47,
+          122,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "position": 45,
+        "original_action": 130,
+        "original_q": -34.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -29.375,
+        "alternative_advantage": 4.875,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          123,
+          116,
+          32,
+          102,
+          122
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            11,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 50,
+        "original_action": 35,
+        "original_q": -54.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 116,
+        "best_alternative_q": -24.125,
+        "alternative_advantage": 29.875,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          116,
+          117,
+          102,
+          122,
+          123,
+          60
+        ],
+        "comparators": [
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "position": 54,
+        "original_action": 130,
+        "original_q": -25.375,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 116,
+        "best_alternative_q": -19.875,
+        "alternative_advantage": 5.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          116,
+          117,
+          101,
+          72,
+          59,
+          118
+        ],
+        "comparators": [
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            10,
+            14
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      44,
+      50,
+      41,
+      32,
+      39,
+      35,
+      33,
+      54,
+      45,
+      42,
+      40,
+      55,
+      46,
+      53,
+      43,
+      51,
+      62,
+      52,
+      38,
+      34,
+      47,
+      48,
+      37,
+      57,
+      59,
+      66,
+      49,
+      69,
+      65,
+      68,
+      64,
+      56,
+      61,
+      36,
+      60,
+      67,
+      63,
+      58
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        11,
+        16
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        12,
+        13
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 6,
+    "candidate_sha256": "901e809c5ff6601f2899190c5fd73f9947d458c4d68174aa873e928af122aac2",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template6.pool",
+    "mutable_positions": [
+      32,
+      35,
+      39,
+      40,
+      42,
+      44,
+      48,
+      49,
+      50,
+      52
+    ],
+    "q_action_pools": [
+      {
+        "position": 32,
+        "original_action": 128,
+        "original_q": -45.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 134,
+        "best_alternative_q": -40.75,
+        "alternative_advantage": 4.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          134,
+          0,
+          72,
+          47,
+          117,
+          118
+        ],
+        "comparators": [
+          [
+            14,
+            16
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 35,
+        "original_action": 74,
+        "original_q": -55.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -36.75,
+        "alternative_advantage": 18.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          72,
+          123,
+          47,
+          83
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "position": 39,
+        "original_action": 124,
+        "original_q": -63.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -33.75,
+        "alternative_advantage": 30.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          72,
+          32,
+          118,
+          16,
+          47
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "position": 40,
+        "original_action": 61,
+        "original_q": -49.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -32.25,
+        "alternative_advantage": 17.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          123,
+          72,
+          117,
+          32,
+          16
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "position": 42,
+        "original_action": 86,
+        "original_q": -63.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -32.25,
+        "alternative_advantage": 30.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          123,
+          122,
+          47,
+          16,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 48,
+        "original_q": -32.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -28.125,
+        "alternative_advantage": 4.625,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          47,
+          116,
+          123,
+          32,
+          122
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 48,
+        "original_action": 35,
+        "original_q": -55.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 116,
+        "best_alternative_q": -25.75,
+        "alternative_advantage": 30.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          116,
+          109,
+          117,
+          47,
+          102,
+          101
+        ],
+        "comparators": [
+          [
+            10,
+            12
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            10
+          ]
+        ]
+      },
+      {
+        "position": 49,
+        "original_action": 58,
+        "original_q": -29.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 116,
+        "best_alternative_q": -24.0,
+        "alternative_advantage": 5.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          116,
+          109,
+          117,
+          72,
+          102,
+          47
+        ],
+        "comparators": [
+          [
+            10,
+            12
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "position": 50,
+        "original_action": 31,
+        "original_q": -26.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -21.875,
+        "alternative_advantage": 4.125,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          116,
+          109,
+          71,
+          102,
+          101
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            10
+          ]
+        ]
+      },
+      {
+        "position": 52,
+        "original_action": 130,
+        "original_q": -29.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 101,
+        "best_alternative_q": -24.125,
+        "alternative_advantage": 5.125,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          101,
+          109,
+          71,
+          59,
+          72,
+          102
+        ],
+        "comparators": [
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      42,
+      39,
+      48,
+      35,
+      40,
+      52,
+      49,
+      44,
+      32,
+      50,
+      47,
+      41,
+      45,
+      36,
+      37,
+      59,
+      43,
+      54,
+      55,
+      56,
+      46,
+      53,
+      69,
+      51,
+      68,
+      64,
+      65,
+      33,
+      38,
+      62,
+      63,
+      66,
+      58,
+      34,
+      61,
+      67,
+      60,
+      57
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 7,
+    "candidate_sha256": "db190e7ce7227c0f461f9275cf6fd5411a5d84beb471f004adcac993a3691e0a",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template7.pool",
+    "mutable_positions": [
+      35,
+      36,
+      37,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      50
+    ],
+    "q_action_pools": [
+      {
+        "position": 35,
+        "original_action": 85,
+        "original_q": -56.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -37.0,
+        "alternative_advantage": 19.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          118,
+          117,
+          72,
+          123,
+          102
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 36,
+        "original_action": 91,
+        "original_q": -42.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -35.0,
+        "alternative_advantage": 7.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          47,
+          123,
+          72,
+          83
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "position": 37,
+        "original_action": 74,
+        "original_q": -49.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -35.0,
+        "alternative_advantage": 14.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          47,
+          123,
+          72,
+          83
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "position": 40,
+        "original_action": 61,
+        "original_q": -50.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -33.25,
+        "alternative_advantage": 16.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          72,
+          32,
+          118,
+          117,
+          102
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 41,
+        "original_action": 58,
+        "original_q": -39.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -32.25,
+        "alternative_advantage": 7.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          32,
+          72,
+          118,
+          102,
+          117
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            10,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 43,
+        "original_action": 35,
+        "original_q": -66.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -30.25,
+        "alternative_advantage": 35.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          118,
+          117,
+          32,
+          72,
+          102
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 124,
+        "original_q": -52.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 123,
+        "best_alternative_q": -27.25,
+        "alternative_advantage": 24.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          123,
+          118,
+          32,
+          117,
+          72,
+          93
+        ],
+        "comparators": [
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            7,
+            10
+          ]
+        ]
+      },
+      {
+        "position": 45,
+        "original_action": 130,
+        "original_q": -32.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -26.25,
+        "alternative_advantage": 6.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          118,
+          47,
+          123,
+          32,
+          71
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            7
+          ]
+        ]
+      },
+      {
+        "position": 46,
+        "original_action": 71,
+        "original_q": -31.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -24.25,
+        "alternative_advantage": 6.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          32,
+          122,
+          123,
+          102,
+          72
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "position": 50,
+        "original_action": 86,
+        "original_q": -45.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -24.5,
+        "alternative_advantage": 21.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          32,
+          101,
+          31,
+          93,
+          118
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            10,
+            14
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      43,
+      44,
+      50,
+      35,
+      40,
+      37,
+      41,
+      36,
+      46,
+      45,
+      42,
+      39,
+      53,
+      49,
+      34,
+      55,
+      33,
+      54,
+      60,
+      47,
+      51,
+      48,
+      32,
+      57,
+      59,
+      38,
+      62,
+      66,
+      65,
+      69,
+      68,
+      52,
+      63,
+      56,
+      67,
+      61,
+      64,
+      58
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        12,
+        13
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 8,
+    "candidate_sha256": "395b7bd1f3e95efd5d198151654e0c8cdb4456a6a94b76cce089cf48f910378e",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template8.pool",
+    "mutable_positions": [
+      35,
+      36,
+      39,
+      40,
+      41,
+      42,
+      43,
+      45,
+      48,
+      61
+    ],
+    "q_action_pools": [
+      {
+        "position": 35,
+        "original_action": 130,
+        "original_q": -47.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -37.0,
+        "alternative_advantage": 10.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          117,
+          72,
+          47,
+          123,
+          45
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "position": 36,
+        "original_action": 74,
+        "original_q": -53.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 117,
+        "best_alternative_q": -35.75,
+        "alternative_advantage": 17.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          117,
+          118,
+          47,
+          72,
+          45,
+          83
+        ],
+        "comparators": [
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "position": 39,
+        "original_action": 86,
+        "original_q": -71.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -37.0,
+        "alternative_advantage": 34.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          72,
+          91,
+          117,
+          32,
+          123
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 40,
+        "original_action": 124,
+        "original_q": -65.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -35.0,
+        "alternative_advantage": 30.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          72,
+          32,
+          123,
+          91,
+          117
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            10,
+            13
+          ]
+        ]
+      },
+      {
+        "position": 41,
+        "original_action": 91,
+        "original_q": -36.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -29.125,
+        "alternative_advantage": 7.125,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          122,
+          32,
+          102
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 42,
+        "original_action": 122,
+        "original_q": -35.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -30.375,
+        "alternative_advantage": 4.875,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          16,
+          123,
+          102
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 43,
+        "original_action": 48,
+        "original_q": -35.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -28.5,
+        "alternative_advantage": 7.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          72,
+          117,
+          102,
+          109,
+          116
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            12
+          ]
+        ]
+      },
+      {
+        "position": 45,
+        "original_action": 61,
+        "original_q": -38.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 116,
+        "best_alternative_q": -29.875,
+        "alternative_advantage": 8.375,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          116,
+          72,
+          93,
+          117,
+          118,
+          133
+        ],
+        "comparators": [
+          [
+            10,
+            12
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "position": 48,
+        "original_action": 35,
+        "original_q": -57.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 93,
+        "best_alternative_q": -26.0,
+        "alternative_advantage": 31.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          93,
+          133,
+          32,
+          72,
+          33,
+          17
+        ],
+        "comparators": [
+          [
+            7,
+            10
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "position": 61,
+        "original_action": 108,
+        "original_q": -16.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 70,
+        "best_alternative_q": -11.9375,
+        "alternative_advantage": 4.5625,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          70,
+          91,
+          109,
+          101,
+          122,
+          121
+        ],
+        "comparators": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            12
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      39,
+      48,
+      40,
+      36,
+      35,
+      45,
+      43,
+      41,
+      42,
+      61,
+      54,
+      50,
+      37,
+      44,
+      55,
+      34,
+      51,
+      52,
+      57,
+      32,
+      38,
+      53,
+      59,
+      69,
+      56,
+      63,
+      67,
+      68,
+      49,
+      65,
+      46,
+      33,
+      47,
+      62,
+      66,
+      60,
+      64,
+      58
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        0,
+        13
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  {
+    "n": 17,
+    "length": 70,
+    "source_candidate_index": 9,
+    "candidate_sha256": "04987239b6a4e31aaba0f1b8b8d927f9f18725efaa96185712d0a8fd581a7d79",
+    "failing_input_count": 2,
+    "inversion_events": 2,
+    "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+    "checkpoint_epoch": 0,
+    "pool_file": "template9.pool",
+    "mutable_positions": [
+      32,
+      33,
+      36,
+      38,
+      40,
+      43,
+      44,
+      46,
+      47,
+      48
+    ],
+    "q_action_pools": [
+      {
+        "position": 32,
+        "original_action": 48,
+        "original_q": -48.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -39.5,
+        "alternative_advantage": 8.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          123,
+          72,
+          0,
+          118,
+          135
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            15,
+            16
+          ]
+        ]
+      },
+      {
+        "position": 33,
+        "original_action": 1,
+        "original_q": -43.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -36.25,
+        "alternative_advantage": 7.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          123,
+          72,
+          118,
+          93,
+          135
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            15,
+            16
+          ]
+        ]
+      },
+      {
+        "position": 36,
+        "original_action": 85,
+        "original_q": -55.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -35.5,
+        "alternative_advantage": 20.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          135,
+          72,
+          100,
+          102,
+          118
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            10,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 38,
+        "original_action": 19,
+        "original_q": -71.0,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -35.75,
+        "alternative_advantage": 35.25,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          135,
+          132,
+          72,
+          117,
+          33
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "position": 40,
+        "original_action": 63,
+        "original_q": -55.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -33.75,
+        "alternative_advantage": 21.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          117,
+          72,
+          133,
+          33,
+          31
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "position": 43,
+        "original_action": 133,
+        "original_q": -33.25,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -28.125,
+        "alternative_advantage": 5.125,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          118,
+          117,
+          72,
+          46,
+          16
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "position": 44,
+        "original_action": 46,
+        "original_q": -31.125,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -25.375,
+        "alternative_advantage": 5.75,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          118,
+          117,
+          72,
+          123,
+          102
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 46,
+        "original_action": 131,
+        "original_q": -31.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 118,
+        "best_alternative_q": -24.5,
+        "alternative_advantage": 7.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          118,
+          47,
+          117,
+          123,
+          72,
+          102
+        ],
+        "comparators": [
+          [
+            10,
+            14
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      },
+      {
+        "position": 47,
+        "original_action": 103,
+        "original_q": -32.5,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -24.0,
+        "alternative_advantage": 8.5,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          118,
+          117,
+          123,
+          72,
+          127
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            12,
+            14
+          ]
+        ]
+      },
+      {
+        "position": 48,
+        "original_action": 112,
+        "original_q": -35.75,
+        "effective_alternative_count": 6,
+        "best_alternative_action": 47,
+        "best_alternative_q": -22.75,
+        "alternative_advantage": 13.0,
+        "exact_seeded_actions": 0,
+        "action_ids": [
+          47,
+          72,
+          127,
+          123,
+          118,
+          117
+        ],
+        "comparators": [
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            13
+          ]
+        ]
+      }
+    ],
+    "ranked_q_positions": [
+      38,
+      40,
+      36,
+      48,
+      32,
+      47,
+      33,
+      46,
+      44,
+      43,
+      50,
+      41,
+      42,
+      51,
+      45,
+      39,
+      35,
+      37,
+      52,
+      53,
+      49,
+      56,
+      66,
+      55,
+      34,
+      63,
+      68,
+      62,
+      61,
+      57,
+      58,
+      64,
+      67,
+      54,
+      65,
+      59,
+      69,
+      60
+    ],
+    "ranked_exact_positions": [],
+    "actions": [
+      [
+        1,
+        3
+      ],
+      [
+        5,
+        16
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  }
+]

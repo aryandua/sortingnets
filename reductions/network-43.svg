@@ -1,0 +1,475 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1251" height="854" viewBox="0 0 1251 854" role="img" aria-labelledby="ttl d">
+<title id="ttl">43-input sorting network with 302 comparators and 19 layers</title>
+<desc id="d">Read from left to right. Each pair of dots marks a comparator. Seven orange comparators on wires 34 through 42 replace eight, saving one comparison.</desc>
+<rect width="100%" height="100%" fill="#fff"/><g font-family="DejaVu Sans,sans-serif" fill="#1b394e">
+<text x="22" y="42" font-size="28" font-weight="bold">43-input sorting network</text>
+<text x="22" y="71" font-size="20" >302 comparators  ·  19 parallel layers</text>
+<text x="1209" y="43" font-size="20" text-anchor="end" fill="#c0430a" font-weight="bold">7 comparisons replace 8</text>
+<text x="1209" y="69" font-size="17" text-anchor="end">Rewrites on wires 34–42 are shown in orange.</text>
+<rect x="65" y="110" width="34" height="694" fill="#edf3f4"/>
+<text x="82" y="100" font-size="17" text-anchor="middle" font-weight="bold">1</text>
+<text x="116" y="100" font-size="17" text-anchor="middle" font-weight="bold">2</text>
+<rect x="133" y="110" width="48" height="694" fill="#edf3f4"/>
+<text x="157" y="100" font-size="17" text-anchor="middle" font-weight="bold">3</text>
+<text x="223" y="100" font-size="17" text-anchor="middle" font-weight="bold">4</text>
+<rect x="265" y="110" width="174" height="694" fill="#edf3f4"/>
+<text x="352" y="100" font-size="17" text-anchor="middle" font-weight="bold">5</text>
+<text x="472" y="100" font-size="17" text-anchor="middle" font-weight="bold">6</text>
+<rect x="505" y="110" width="48" height="694" fill="#edf3f4"/>
+<text x="529" y="100" font-size="17" text-anchor="middle" font-weight="bold">7</text>
+<text x="595" y="100" font-size="17" text-anchor="middle" font-weight="bold">8</text>
+<rect x="637" y="110" width="93" height="694" fill="#edf3f4"/>
+<text x="683.5" y="100" font-size="17" text-anchor="middle" font-weight="bold">9</text>
+<text x="767.5" y="100" font-size="17" text-anchor="middle" font-weight="bold">10</text>
+<rect x="805" y="110" width="66" height="694" fill="#edf3f4"/>
+<text x="838" y="100" font-size="17" text-anchor="middle" font-weight="bold">11</text>
+<text x="895" y="100" font-size="17" text-anchor="middle" font-weight="bold">12</text>
+<rect x="919" y="110" width="57" height="694" fill="#edf3f4"/>
+<text x="947.5" y="100" font-size="17" text-anchor="middle" font-weight="bold">13</text>
+<text x="995.5" y="100" font-size="17" text-anchor="middle" font-weight="bold">14</text>
+<rect x="1015" y="110" width="39" height="694" fill="#edf3f4"/>
+<text x="1034.5" y="100" font-size="17" text-anchor="middle" font-weight="bold">15</text>
+<text x="1073.5" y="100" font-size="17" text-anchor="middle" font-weight="bold">16</text>
+<rect x="1093" y="110" width="48" height="694" fill="#edf3f4"/>
+<text x="1117" y="100" font-size="17" text-anchor="middle" font-weight="bold">17</text>
+<text x="1158" y="100" font-size="17" text-anchor="middle" font-weight="bold">18</text>
+<rect x="1175" y="110" width="34" height="694" fill="#edf3f4"/>
+<text x="1192" y="100" font-size="17" text-anchor="middle" font-weight="bold">19</text>
+<text x="51" y="100" font-size="15" text-anchor="end">Layer</text>
+<path d="M65 121H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="126" font-size="12" text-anchor="end">0</text>
+<text x="1218" y="126" font-size="12" >0</text>
+<path d="M65 137H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="142" font-size="12" text-anchor="end">1</text>
+<text x="1218" y="142" font-size="12" >1</text>
+<path d="M65 153H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="158" font-size="12" text-anchor="end">2</text>
+<text x="1218" y="158" font-size="12" >2</text>
+<path d="M65 169H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="174" font-size="12" text-anchor="end">3</text>
+<text x="1218" y="174" font-size="12" >3</text>
+<path d="M65 185H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="190" font-size="12" text-anchor="end">4</text>
+<text x="1218" y="190" font-size="12" >4</text>
+<path d="M65 201H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="206" font-size="12" text-anchor="end">5</text>
+<text x="1218" y="206" font-size="12" >5</text>
+<path d="M65 217H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="222" font-size="12" text-anchor="end">6</text>
+<text x="1218" y="222" font-size="12" >6</text>
+<path d="M65 233H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="238" font-size="12" text-anchor="end">7</text>
+<text x="1218" y="238" font-size="12" >7</text>
+<path d="M65 249H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="254" font-size="12" text-anchor="end">8</text>
+<text x="1218" y="254" font-size="12" >8</text>
+<path d="M65 265H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="270" font-size="12" text-anchor="end">9</text>
+<text x="1218" y="270" font-size="12" >9</text>
+<path d="M65 281H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="286" font-size="12" text-anchor="end">10</text>
+<text x="1218" y="286" font-size="12" >10</text>
+<path d="M65 297H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="302" font-size="12" text-anchor="end">11</text>
+<text x="1218" y="302" font-size="12" >11</text>
+<path d="M65 313H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="318" font-size="12" text-anchor="end">12</text>
+<text x="1218" y="318" font-size="12" >12</text>
+<path d="M65 329H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="334" font-size="12" text-anchor="end">13</text>
+<text x="1218" y="334" font-size="12" >13</text>
+<path d="M65 345H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="350" font-size="12" text-anchor="end">14</text>
+<text x="1218" y="350" font-size="12" >14</text>
+<path d="M65 361H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="366" font-size="12" text-anchor="end">15</text>
+<text x="1218" y="366" font-size="12" >15</text>
+<path d="M65 377H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="382" font-size="12" text-anchor="end">16</text>
+<text x="1218" y="382" font-size="12" >16</text>
+<path d="M65 393H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="398" font-size="12" text-anchor="end">17</text>
+<text x="1218" y="398" font-size="12" >17</text>
+<path d="M65 409H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="414" font-size="12" text-anchor="end">18</text>
+<text x="1218" y="414" font-size="12" >18</text>
+<path d="M65 425H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="430" font-size="12" text-anchor="end">19</text>
+<text x="1218" y="430" font-size="12" >19</text>
+<path d="M65 441H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="446" font-size="12" text-anchor="end">20</text>
+<text x="1218" y="446" font-size="12" >20</text>
+<path d="M65 457H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="462" font-size="12" text-anchor="end">21</text>
+<text x="1218" y="462" font-size="12" >21</text>
+<path d="M65 473H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="478" font-size="12" text-anchor="end">22</text>
+<text x="1218" y="478" font-size="12" >22</text>
+<path d="M65 489H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="494" font-size="12" text-anchor="end">23</text>
+<text x="1218" y="494" font-size="12" >23</text>
+<path d="M65 505H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="510" font-size="12" text-anchor="end">24</text>
+<text x="1218" y="510" font-size="12" >24</text>
+<path d="M65 521H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="526" font-size="12" text-anchor="end">25</text>
+<text x="1218" y="526" font-size="12" >25</text>
+<path d="M65 537H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="542" font-size="12" text-anchor="end">26</text>
+<text x="1218" y="542" font-size="12" >26</text>
+<path d="M65 553H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="558" font-size="12" text-anchor="end">27</text>
+<text x="1218" y="558" font-size="12" >27</text>
+<path d="M65 569H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="574" font-size="12" text-anchor="end">28</text>
+<text x="1218" y="574" font-size="12" >28</text>
+<path d="M65 585H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="590" font-size="12" text-anchor="end">29</text>
+<text x="1218" y="590" font-size="12" >29</text>
+<path d="M65 601H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="606" font-size="12" text-anchor="end">30</text>
+<text x="1218" y="606" font-size="12" >30</text>
+<path d="M65 617H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="622" font-size="12" text-anchor="end">31</text>
+<text x="1218" y="622" font-size="12" >31</text>
+<path d="M65 633H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="638" font-size="12" text-anchor="end">32</text>
+<text x="1218" y="638" font-size="12" >32</text>
+<path d="M65 649H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="654" font-size="12" text-anchor="end">33</text>
+<text x="1218" y="654" font-size="12" >33</text>
+<path d="M65 665H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="670" font-size="12" text-anchor="end">34</text>
+<text x="1218" y="670" font-size="12" >34</text>
+<path d="M65 681H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="686" font-size="12" text-anchor="end">35</text>
+<text x="1218" y="686" font-size="12" >35</text>
+<path d="M65 697H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="702" font-size="12" text-anchor="end">36</text>
+<text x="1218" y="702" font-size="12" >36</text>
+<path d="M65 713H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="718" font-size="12" text-anchor="end">37</text>
+<text x="1218" y="718" font-size="12" >37</text>
+<path d="M65 729H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="734" font-size="12" text-anchor="end">38</text>
+<text x="1218" y="734" font-size="12" >38</text>
+<path d="M65 745H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="750" font-size="12" text-anchor="end">39</text>
+<text x="1218" y="750" font-size="12" >39</text>
+<path d="M65 761H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="766" font-size="12" text-anchor="end">40</text>
+<text x="1218" y="766" font-size="12" >40</text>
+<path d="M65 777H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="782" font-size="12" text-anchor="end">41</text>
+<text x="1218" y="782" font-size="12" >41</text>
+<path d="M65 793H1209" stroke="#afbec6" stroke-width="0.9"/>
+<text x="54" y="798" font-size="12" text-anchor="end">42</text>
+<text x="1218" y="798" font-size="12" >42</text>
+<g fill="#23647c" stroke="#23647c" stroke-width="1.7">
+<g><title>Layer 1, wires 0 and 1</title><path d="M82 121V137"/><circle cx="82" cy="121" r="2.5"/><circle cx="82" cy="137" r="2.5"/></g>
+<g><title>Layer 1, wires 2 and 3</title><path d="M82 153V169"/><circle cx="82" cy="153" r="2.5"/><circle cx="82" cy="169" r="2.5"/></g>
+<g><title>Layer 1, wires 4 and 5</title><path d="M82 185V201"/><circle cx="82" cy="185" r="2.5"/><circle cx="82" cy="201" r="2.5"/></g>
+<g><title>Layer 1, wires 6 and 7</title><path d="M82 217V233"/><circle cx="82" cy="217" r="2.5"/><circle cx="82" cy="233" r="2.5"/></g>
+<g><title>Layer 1, wires 8 and 9</title><path d="M82 249V265"/><circle cx="82" cy="249" r="2.5"/><circle cx="82" cy="265" r="2.5"/></g>
+<g><title>Layer 1, wires 10 and 11</title><path d="M82 281V297"/><circle cx="82" cy="281" r="2.5"/><circle cx="82" cy="297" r="2.5"/></g>
+<g><title>Layer 1, wires 12 and 13</title><path d="M82 313V329"/><circle cx="82" cy="313" r="2.5"/><circle cx="82" cy="329" r="2.5"/></g>
+<g><title>Layer 1, wires 14 and 15</title><path d="M82 345V361"/><circle cx="82" cy="345" r="2.5"/><circle cx="82" cy="361" r="2.5"/></g>
+<g><title>Layer 1, wires 17 and 18</title><path d="M82 393V409"/><circle cx="82" cy="393" r="2.5"/><circle cx="82" cy="409" r="2.5"/></g>
+<g><title>Layer 1, wires 19 and 20</title><path d="M82 425V441"/><circle cx="82" cy="425" r="2.5"/><circle cx="82" cy="441" r="2.5"/></g>
+<g><title>Layer 1, wires 21 and 22</title><path d="M82 457V473"/><circle cx="82" cy="457" r="2.5"/><circle cx="82" cy="473" r="2.5"/></g>
+<g><title>Layer 1, wires 23 and 24</title><path d="M82 489V505"/><circle cx="82" cy="489" r="2.5"/><circle cx="82" cy="505" r="2.5"/></g>
+<g><title>Layer 1, wires 25 and 26</title><path d="M82 521V537"/><circle cx="82" cy="521" r="2.5"/><circle cx="82" cy="537" r="2.5"/></g>
+<g><title>Layer 1, wires 27 and 28</title><path d="M82 553V569"/><circle cx="82" cy="553" r="2.5"/><circle cx="82" cy="569" r="2.5"/></g>
+<g><title>Layer 1, wires 29 and 30</title><path d="M82 585V601"/><circle cx="82" cy="585" r="2.5"/><circle cx="82" cy="601" r="2.5"/></g>
+<g><title>Layer 1, wires 31 and 32</title><path d="M82 617V633"/><circle cx="82" cy="617" r="2.5"/><circle cx="82" cy="633" r="2.5"/></g>
+<g><title>Layer 1, wires 33 and 34</title><path d="M82 649V665"/><circle cx="82" cy="649" r="2.5"/><circle cx="82" cy="665" r="2.5"/></g>
+<g><title>Layer 1, wires 35 and 36</title><path d="M82 681V697"/><circle cx="82" cy="681" r="2.5"/><circle cx="82" cy="697" r="2.5"/></g>
+<g><title>Layer 1, wires 37 and 38</title><path d="M82 713V729"/><circle cx="82" cy="713" r="2.5"/><circle cx="82" cy="729" r="2.5"/></g>
+<g><title>Layer 1, wires 39 and 40</title><path d="M82 745V761"/><circle cx="82" cy="745" r="2.5"/><circle cx="82" cy="761" r="2.5"/></g>
+<g><title>Layer 1, wires 41 and 42</title><path d="M82 777V793"/><circle cx="82" cy="777" r="2.5"/><circle cx="82" cy="793" r="2.5"/></g>
+<g><title>Layer 2, wires 0 and 2</title><path d="M111.5 121V153"/><circle cx="111.5" cy="121" r="2.5"/><circle cx="111.5" cy="153" r="2.5"/></g>
+<g><title>Layer 2, wires 1 and 3</title><path d="M120.5 137V169"/><circle cx="120.5" cy="137" r="2.5"/><circle cx="120.5" cy="169" r="2.5"/></g>
+<g><title>Layer 2, wires 4 and 6</title><path d="M111.5 185V217"/><circle cx="111.5" cy="185" r="2.5"/><circle cx="111.5" cy="217" r="2.5"/></g>
+<g><title>Layer 2, wires 5 and 7</title><path d="M120.5 201V233"/><circle cx="120.5" cy="201" r="2.5"/><circle cx="120.5" cy="233" r="2.5"/></g>
+<g><title>Layer 2, wires 8 and 10</title><path d="M111.5 249V281"/><circle cx="111.5" cy="249" r="2.5"/><circle cx="111.5" cy="281" r="2.5"/></g>
+<g><title>Layer 2, wires 9 and 11</title><path d="M120.5 265V297"/><circle cx="120.5" cy="265" r="2.5"/><circle cx="120.5" cy="297" r="2.5"/></g>
+<g><title>Layer 2, wires 12 and 14</title><path d="M111.5 313V345"/><circle cx="111.5" cy="313" r="2.5"/><circle cx="111.5" cy="345" r="2.5"/></g>
+<g><title>Layer 2, wires 13 and 15</title><path d="M120.5 329V361"/><circle cx="120.5" cy="329" r="2.5"/><circle cx="120.5" cy="361" r="2.5"/></g>
+<g><title>Layer 2, wires 16 and 17</title><path d="M111.5 377V393"/><circle cx="111.5" cy="377" r="2.5"/><circle cx="111.5" cy="393" r="2.5"/></g>
+<g><title>Layer 2, wires 19 and 21</title><path d="M111.5 425V457"/><circle cx="111.5" cy="425" r="2.5"/><circle cx="111.5" cy="457" r="2.5"/></g>
+<g><title>Layer 2, wires 20 and 22</title><path d="M120.5 441V473"/><circle cx="120.5" cy="441" r="2.5"/><circle cx="120.5" cy="473" r="2.5"/></g>
+<g><title>Layer 2, wires 23 and 25</title><path d="M111.5 489V521"/><circle cx="111.5" cy="489" r="2.5"/><circle cx="111.5" cy="521" r="2.5"/></g>
+<g><title>Layer 2, wires 24 and 26</title><path d="M120.5 505V537"/><circle cx="120.5" cy="505" r="2.5"/><circle cx="120.5" cy="537" r="2.5"/></g>
+<g><title>Layer 2, wires 27 and 29</title><path d="M111.5 553V585"/><circle cx="111.5" cy="553" r="2.5"/><circle cx="111.5" cy="585" r="2.5"/></g>
+<g><title>Layer 2, wires 28 and 30</title><path d="M120.5 569V601"/><circle cx="120.5" cy="569" r="2.5"/><circle cx="120.5" cy="601" r="2.5"/></g>
+<g><title>Layer 2, wires 31 and 33</title><path d="M111.5 617V649"/><circle cx="111.5" cy="617" r="2.5"/><circle cx="111.5" cy="649" r="2.5"/></g>
+<g><title>Layer 2, wires 32 and 34</title><path d="M120.5 633V665"/><circle cx="120.5" cy="633" r="2.5"/><circle cx="120.5" cy="665" r="2.5"/></g>
+<g><title>Layer 2, wires 35 and 37</title><path d="M111.5 681V713"/><circle cx="111.5" cy="681" r="2.5"/><circle cx="111.5" cy="713" r="2.5"/></g>
+<g><title>Layer 2, wires 36 and 38</title><path d="M120.5 697V729"/><circle cx="120.5" cy="697" r="2.5"/><circle cx="120.5" cy="729" r="2.5"/></g>
+<g><title>Layer 2, wires 39 and 41</title><path d="M111.5 745V777"/><circle cx="111.5" cy="745" r="2.5"/><circle cx="111.5" cy="777" r="2.5"/></g>
+<g><title>Layer 2, wires 40 and 42</title><path d="M120.5 761V793"/><circle cx="120.5" cy="761" r="2.5"/><circle cx="120.5" cy="793" r="2.5"/></g>
+<g><title>Layer 3, wires 0 and 4</title><path d="M143.5 121V185"/><circle cx="143.5" cy="121" r="2.5"/><circle cx="143.5" cy="185" r="2.5"/></g>
+<g><title>Layer 3, wires 1 and 5</title><path d="M152.5 137V201"/><circle cx="152.5" cy="137" r="2.5"/><circle cx="152.5" cy="201" r="2.5"/></g>
+<g><title>Layer 3, wires 2 and 6</title><path d="M161.5 153V217"/><circle cx="161.5" cy="153" r="2.5"/><circle cx="161.5" cy="217" r="2.5"/></g>
+<g><title>Layer 3, wires 3 and 7</title><path d="M170.5 169V233"/><circle cx="170.5" cy="169" r="2.5"/><circle cx="170.5" cy="233" r="2.5"/></g>
+<g><title>Layer 3, wires 8 and 12</title><path d="M143.5 249V313"/><circle cx="143.5" cy="249" r="2.5"/><circle cx="143.5" cy="313" r="2.5"/></g>
+<g><title>Layer 3, wires 9 and 13</title><path d="M152.5 265V329"/><circle cx="152.5" cy="265" r="2.5"/><circle cx="152.5" cy="329" r="2.5"/></g>
+<g><title>Layer 3, wires 10 and 14</title><path d="M161.5 281V345"/><circle cx="161.5" cy="281" r="2.5"/><circle cx="161.5" cy="345" r="2.5"/></g>
+<g><title>Layer 3, wires 11 and 15</title><path d="M170.5 297V361"/><circle cx="170.5" cy="297" r="2.5"/><circle cx="170.5" cy="361" r="2.5"/></g>
+<g><title>Layer 3, wires 16 and 23</title><path d="M143.5 377V489"/><circle cx="143.5" cy="377" r="2.5"/><circle cx="143.5" cy="489" r="2.5"/></g>
+<g><title>Layer 3, wires 17 and 25</title><path d="M152.5 393V521"/><circle cx="152.5" cy="393" r="2.5"/><circle cx="152.5" cy="521" r="2.5"/></g>
+<g><title>Layer 3, wires 18 and 24</title><path d="M161.5 409V505"/><circle cx="161.5" cy="409" r="2.5"/><circle cx="161.5" cy="505" r="2.5"/></g>
+<g><title>Layer 3, wires 27 and 31</title><path d="M143.5 553V617"/><circle cx="143.5" cy="553" r="2.5"/><circle cx="143.5" cy="617" r="2.5"/></g>
+<g><title>Layer 3, wires 28 and 32</title><path d="M152.5 569V633"/><circle cx="152.5" cy="569" r="2.5"/><circle cx="152.5" cy="633" r="2.5"/></g>
+<g><title>Layer 3, wires 29 and 33</title><path d="M161.5 585V649"/><circle cx="161.5" cy="585" r="2.5"/><circle cx="161.5" cy="649" r="2.5"/></g>
+<g><title>Layer 3, wires 30 and 34</title><path d="M170.5 601V665"/><circle cx="170.5" cy="601" r="2.5"/><circle cx="170.5" cy="665" r="2.5"/></g>
+<g><title>Layer 3, wires 35 and 39</title><path d="M143.5 681V745"/><circle cx="143.5" cy="681" r="2.5"/><circle cx="143.5" cy="745" r="2.5"/></g>
+<g><title>Layer 3, wires 36 and 40</title><path d="M152.5 697V761"/><circle cx="152.5" cy="697" r="2.5"/><circle cx="152.5" cy="761" r="2.5"/></g>
+<g><title>Layer 3, wires 37 and 41</title><path d="M161.5 713V777"/><circle cx="161.5" cy="713" r="2.5"/><circle cx="161.5" cy="777" r="2.5"/></g>
+<g><title>Layer 3, wires 38 and 42</title><path d="M170.5 729V793"/><circle cx="170.5" cy="729" r="2.5"/><circle cx="170.5" cy="793" r="2.5"/></g>
+<g><title>Layer 4, wires 0 and 8</title><path d="M191.5 121V249"/><circle cx="191.5" cy="121" r="2.5"/><circle cx="191.5" cy="249" r="2.5"/></g>
+<g><title>Layer 4, wires 1 and 9</title><path d="M200.5 137V265"/><circle cx="200.5" cy="137" r="2.5"/><circle cx="200.5" cy="265" r="2.5"/></g>
+<g><title>Layer 4, wires 2 and 10</title><path d="M209.5 153V281"/><circle cx="209.5" cy="153" r="2.5"/><circle cx="209.5" cy="281" r="2.5"/></g>
+<g><title>Layer 4, wires 3 and 11</title><path d="M218.5 169V297"/><circle cx="218.5" cy="169" r="2.5"/><circle cx="218.5" cy="297" r="2.5"/></g>
+<g><title>Layer 4, wires 4 and 12</title><path d="M227.5 185V313"/><circle cx="227.5" cy="185" r="2.5"/><circle cx="227.5" cy="313" r="2.5"/></g>
+<g><title>Layer 4, wires 5 and 13</title><path d="M236.5 201V329"/><circle cx="236.5" cy="201" r="2.5"/><circle cx="236.5" cy="329" r="2.5"/></g>
+<g><title>Layer 4, wires 6 and 14</title><path d="M245.5 217V345"/><circle cx="245.5" cy="217" r="2.5"/><circle cx="245.5" cy="345" r="2.5"/></g>
+<g><title>Layer 4, wires 7 and 15</title><path d="M254.5 233V361"/><circle cx="254.5" cy="233" r="2.5"/><circle cx="254.5" cy="361" r="2.5"/></g>
+<g><title>Layer 4, wires 16 and 19</title><path d="M191.5 377V425"/><circle cx="191.5" cy="377" r="2.5"/><circle cx="191.5" cy="425" r="2.5"/></g>
+<g><title>Layer 4, wires 17 and 23</title><path d="M200.5 393V489"/><circle cx="200.5" cy="393" r="2.5"/><circle cx="200.5" cy="489" r="2.5"/></g>
+<g><title>Layer 4, wires 18 and 20</title><path d="M209.5 409V441"/><circle cx="209.5" cy="409" r="2.5"/><circle cx="209.5" cy="441" r="2.5"/></g>
+<g><title>Layer 4, wires 21 and 25</title><path d="M191.5 457V521"/><circle cx="191.5" cy="457" r="2.5"/><circle cx="191.5" cy="521" r="2.5"/></g>
+<g><title>Layer 4, wires 24 and 26</title><path d="M200.5 505V537"/><circle cx="200.5" cy="505" r="2.5"/><circle cx="200.5" cy="537" r="2.5"/></g>
+<g><title>Layer 4, wires 27 and 35</title><path d="M191.5 553V681"/><circle cx="191.5" cy="553" r="2.5"/><circle cx="191.5" cy="681" r="2.5"/></g>
+<g><title>Layer 4, wires 28 and 36</title><path d="M200.5 569V697"/><circle cx="200.5" cy="569" r="2.5"/><circle cx="200.5" cy="697" r="2.5"/></g>
+<g><title>Layer 4, wires 29 and 37</title><path d="M209.5 585V713"/><circle cx="209.5" cy="585" r="2.5"/><circle cx="209.5" cy="713" r="2.5"/></g>
+<g><title>Layer 4, wires 30 and 38</title><path d="M218.5 601V729"/><circle cx="218.5" cy="601" r="2.5"/><circle cx="218.5" cy="729" r="2.5"/></g>
+<g><title>Layer 4, wires 31 and 39</title><path d="M227.5 617V745"/><circle cx="227.5" cy="617" r="2.5"/><circle cx="227.5" cy="745" r="2.5"/></g>
+<g><title>Layer 4, wires 32 and 40</title><path d="M236.5 633V761"/><circle cx="236.5" cy="633" r="2.5"/><circle cx="236.5" cy="761" r="2.5"/></g>
+<g><title>Layer 4, wires 33 and 41</title><path d="M245.5 649V777"/><circle cx="245.5" cy="649" r="2.5"/><circle cx="245.5" cy="777" r="2.5"/></g>
+<g><title>Layer 4, wires 34 and 42</title><path d="M254.5 665V793"/><circle cx="254.5" cy="665" r="2.5"/><circle cx="254.5" cy="793" r="2.5"/></g>
+<g><title>Layer 5, wires 0 and 27</title><path d="M275.5 121V553"/><circle cx="275.5" cy="121" r="2.5"/><circle cx="275.5" cy="553" r="2.5"/></g>
+<g><title>Layer 5, wires 1 and 28</title><path d="M284.5 137V569"/><circle cx="284.5" cy="137" r="2.5"/><circle cx="284.5" cy="569" r="2.5"/></g>
+<g><title>Layer 5, wires 2 and 29</title><path d="M293.5 153V585"/><circle cx="293.5" cy="153" r="2.5"/><circle cx="293.5" cy="585" r="2.5"/></g>
+<g><title>Layer 5, wires 3 and 30</title><path d="M302.5 169V601"/><circle cx="302.5" cy="169" r="2.5"/><circle cx="302.5" cy="601" r="2.5"/></g>
+<g><title>Layer 5, wires 4 and 31</title><path d="M311.5 185V617"/><circle cx="311.5" cy="185" r="2.5"/><circle cx="311.5" cy="617" r="2.5"/></g>
+<g><title>Layer 5, wires 5 and 32</title><path d="M320.5 201V633"/><circle cx="320.5" cy="201" r="2.5"/><circle cx="320.5" cy="633" r="2.5"/></g>
+<g><title>Layer 5, wires 6 and 33</title><path d="M329.5 217V649"/><circle cx="329.5" cy="217" r="2.5"/><circle cx="329.5" cy="649" r="2.5"/></g>
+<g><title>Layer 5, wires 7 and 34</title><path d="M338.5 233V665"/><circle cx="338.5" cy="233" r="2.5"/><circle cx="338.5" cy="665" r="2.5"/></g>
+<g><title>Layer 5, wires 8 and 35</title><path d="M347.5 249V681"/><circle cx="347.5" cy="249" r="2.5"/><circle cx="347.5" cy="681" r="2.5"/></g>
+<g><title>Layer 5, wires 9 and 36</title><path d="M356.5 265V697"/><circle cx="356.5" cy="265" r="2.5"/><circle cx="356.5" cy="697" r="2.5"/></g>
+<g><title>Layer 5, wires 10 and 37</title><path d="M365.5 281V713"/><circle cx="365.5" cy="281" r="2.5"/><circle cx="365.5" cy="713" r="2.5"/></g>
+<g><title>Layer 5, wires 11 and 38</title><path d="M374.5 297V729"/><circle cx="374.5" cy="297" r="2.5"/><circle cx="374.5" cy="729" r="2.5"/></g>
+<g><title>Layer 5, wires 12 and 39</title><path d="M383.5 313V745"/><circle cx="383.5" cy="313" r="2.5"/><circle cx="383.5" cy="745" r="2.5"/></g>
+<g><title>Layer 5, wires 13 and 40</title><path d="M392.5 329V761"/><circle cx="392.5" cy="329" r="2.5"/><circle cx="392.5" cy="761" r="2.5"/></g>
+<g><title>Layer 5, wires 14 and 41</title><path d="M401.5 345V777"/><circle cx="401.5" cy="345" r="2.5"/><circle cx="401.5" cy="777" r="2.5"/></g>
+<g><title>Layer 5, wires 15 and 42</title><path d="M410.5 361V793"/><circle cx="410.5" cy="361" r="2.5"/><circle cx="410.5" cy="793" r="2.5"/></g>
+<g><title>Layer 5, wires 17 and 21</title><path d="M419.5 393V457"/><circle cx="419.5" cy="393" r="2.5"/><circle cx="419.5" cy="457" r="2.5"/></g>
+<g><title>Layer 5, wires 18 and 19</title><path d="M428.5 409V425"/><circle cx="428.5" cy="409" r="2.5"/><circle cx="428.5" cy="425" r="2.5"/></g>
+<g><title>Layer 5, wires 20 and 26</title><path d="M428.5 441V537"/><circle cx="428.5" cy="441" r="2.5"/><circle cx="428.5" cy="537" r="2.5"/></g>
+<g><title>Layer 5, wires 22 and 25</title><path d="M419.5 473V521"/><circle cx="419.5" cy="473" r="2.5"/><circle cx="419.5" cy="521" r="2.5"/></g>
+<g><title>Layer 6, wires 0 and 16</title><path d="M449.5 121V377"/><circle cx="449.5" cy="121" r="2.5"/><circle cx="449.5" cy="377" r="2.5"/></g>
+<g><title>Layer 6, wires 1 and 2</title><path d="M458.5 137V153"/><circle cx="458.5" cy="137" r="2.5"/><circle cx="458.5" cy="153" r="2.5"/></g>
+<g><title>Layer 6, wires 3 and 12</title><path d="M458.5 169V313"/><circle cx="458.5" cy="169" r="2.5"/><circle cx="458.5" cy="313" r="2.5"/></g>
+<g><title>Layer 6, wires 4 and 8</title><path d="M467.5 185V249"/><circle cx="467.5" cy="185" r="2.5"/><circle cx="467.5" cy="249" r="2.5"/></g>
+<g><title>Layer 6, wires 5 and 10</title><path d="M476.5 201V281"/><circle cx="476.5" cy="201" r="2.5"/><circle cx="476.5" cy="281" r="2.5"/></g>
+<g><title>Layer 6, wires 6 and 9</title><path d="M485.5 217V265"/><circle cx="485.5" cy="217" r="2.5"/><circle cx="485.5" cy="265" r="2.5"/></g>
+<g><title>Layer 6, wires 7 and 11</title><path d="M494.5 233V297"/><circle cx="494.5" cy="233" r="2.5"/><circle cx="494.5" cy="297" r="2.5"/></g>
+<g><title>Layer 6, wires 13 and 14</title><path d="M458.5 329V345"/><circle cx="458.5" cy="329" r="2.5"/><circle cx="458.5" cy="345" r="2.5"/></g>
+<g><title>Layer 6, wires 17 and 18</title><path d="M449.5 393V409"/><circle cx="449.5" cy="393" r="2.5"/><circle cx="449.5" cy="409" r="2.5"/></g>
+<g><title>Layer 6, wires 19 and 23</title><path d="M449.5 425V489"/><circle cx="449.5" cy="425" r="2.5"/><circle cx="449.5" cy="489" r="2.5"/></g>
+<g><title>Layer 6, wires 22 and 24</title><path d="M458.5 473V505"/><circle cx="458.5" cy="473" r="2.5"/><circle cx="458.5" cy="505" r="2.5"/></g>
+<g><title>Layer 6, wires 25 and 26</title><path d="M449.5 521V537"/><circle cx="449.5" cy="521" r="2.5"/><circle cx="449.5" cy="537" r="2.5"/></g>
+<g><title>Layer 6, wires 28 and 29</title><path d="M449.5 569V585"/><circle cx="449.5" cy="569" r="2.5"/><circle cx="449.5" cy="585" r="2.5"/></g>
+<g><title>Layer 6, wires 30 and 39</title><path d="M449.5 601V745"/><circle cx="449.5" cy="601" r="2.5"/><circle cx="449.5" cy="745" r="2.5"/></g>
+<g><title>Layer 6, wires 31 and 35</title><path d="M458.5 617V681"/><circle cx="458.5" cy="617" r="2.5"/><circle cx="458.5" cy="681" r="2.5"/></g>
+<g><title>Layer 6, wires 32 and 37</title><path d="M467.5 633V713"/><circle cx="467.5" cy="633" r="2.5"/><circle cx="467.5" cy="713" r="2.5"/></g>
+<g><title>Layer 6, wires 33 and 36</title><path d="M476.5 649V697"/><circle cx="476.5" cy="649" r="2.5"/><circle cx="476.5" cy="697" r="2.5"/></g>
+<g><title>Layer 6, wires 34 and 38</title><path d="M485.5 665V729"/><circle cx="485.5" cy="665" r="2.5"/><circle cx="485.5" cy="729" r="2.5"/></g>
+<g><title>Layer 6, wires 40 and 41</title><path d="M449.5 761V777"/><circle cx="449.5" cy="761" r="2.5"/><circle cx="449.5" cy="777" r="2.5"/></g>
+<g><title>Layer 7, wires 5 and 6</title><path d="M515.5 201V217"/><circle cx="515.5" cy="201" r="2.5"/><circle cx="515.5" cy="217" r="2.5"/></g>
+<g><title>Layer 7, wires 9 and 10</title><path d="M515.5 265V281"/><circle cx="515.5" cy="265" r="2.5"/><circle cx="515.5" cy="281" r="2.5"/></g>
+<g><title>Layer 7, wires 11 and 13</title><path d="M515.5 297V329"/><circle cx="515.5" cy="297" r="2.5"/><circle cx="515.5" cy="329" r="2.5"/></g>
+<g><title>Layer 7, wires 15 and 40</title><path d="M515.5 361V761"/><circle cx="515.5" cy="361" r="2.5"/><circle cx="515.5" cy="761" r="2.5"/></g>
+<g><title>Layer 7, wires 16 and 27</title><path d="M524.5 377V553"/><circle cx="524.5" cy="377" r="2.5"/><circle cx="524.5" cy="553" r="2.5"/></g>
+<g><title>Layer 7, wires 18 and 19</title><path d="M533.5 409V425"/><circle cx="533.5" cy="409" r="2.5"/><circle cx="533.5" cy="425" r="2.5"/></g>
+<g><title>Layer 7, wires 20 and 23</title><path d="M533.5 441V489"/><circle cx="533.5" cy="441" r="2.5"/><circle cx="533.5" cy="489" r="2.5"/></g>
+<g><title>Layer 7, wires 21 and 22</title><path d="M542.5 457V473"/><circle cx="542.5" cy="457" r="2.5"/><circle cx="542.5" cy="473" r="2.5"/></g>
+<g><title>Layer 7, wires 24 and 25</title><path d="M533.5 505V521"/><circle cx="533.5" cy="505" r="2.5"/><circle cx="533.5" cy="521" r="2.5"/></g>
+<g><title>Layer 7, wires 29 and 31</title><path d="M524.5 585V617"/><circle cx="524.5" cy="585" r="2.5"/><circle cx="524.5" cy="617" r="2.5"/></g>
+<g><title>Layer 7, wires 32 and 33</title><path d="M524.5 633V649"/><circle cx="524.5" cy="633" r="2.5"/><circle cx="524.5" cy="649" r="2.5"/></g>
+<g><title>Layer 7, wires 36 and 37</title><path d="M524.5 697V713"/><circle cx="524.5" cy="697" r="2.5"/><circle cx="524.5" cy="713" r="2.5"/></g>
+<g><title>Layer 8, wires 2 and 27</title><path d="M563.5 153V553"/><circle cx="563.5" cy="153" r="2.5"/><circle cx="563.5" cy="553" r="2.5"/></g>
+<g><title>Layer 8, wires 7 and 20</title><path d="M572.5 233V441"/><circle cx="572.5" cy="233" r="2.5"/><circle cx="572.5" cy="441" r="2.5"/></g>
+<g><title>Layer 8, wires 8 and 19</title><path d="M581.5 249V425"/><circle cx="581.5" cy="249" r="2.5"/><circle cx="581.5" cy="425" r="2.5"/></g>
+<g><title>Layer 8, wires 12 and 23</title><path d="M590.5 313V489"/><circle cx="590.5" cy="313" r="2.5"/><circle cx="590.5" cy="489" r="2.5"/></g>
+<g><title>Layer 8, wires 13 and 26</title><path d="M599.5 329V537"/><circle cx="599.5" cy="329" r="2.5"/><circle cx="599.5" cy="537" r="2.5"/></g>
+<g><title>Layer 8, wires 14 and 25</title><path d="M608.5 345V521"/><circle cx="608.5" cy="345" r="2.5"/><circle cx="608.5" cy="521" r="2.5"/></g>
+<g><title>Layer 8, wires 17 and 29</title><path d="M617.5 393V585"/><circle cx="617.5" cy="393" r="2.5"/><circle cx="617.5" cy="585" r="2.5"/></g>
+<g><title>Layer 8, wires 18 and 28</title><path d="M626.5 409V569"/><circle cx="626.5" cy="409" r="2.5"/><circle cx="626.5" cy="569" r="2.5"/></g>
+<g><title>Layer 8, wires 21 and 30</title><path d="M572.5 457V601"/><circle cx="572.5" cy="457" r="2.5"/><circle cx="572.5" cy="601" r="2.5"/></g>
+<g><title>Layer 8, wires 22 and 35</title><path d="M581.5 473V681"/><circle cx="581.5" cy="473" r="2.5"/><circle cx="581.5" cy="681" r="2.5"/></g>
+<g><title>Layer 8, wires 24 and 34</title><path d="M590.5 505V665"/><circle cx="590.5" cy="505" r="2.5"/><circle cx="590.5" cy="665" r="2.5"/></g>
+<g><title>Layer 9, wires 1 and 17</title><path d="M647.5 137V393"/><circle cx="647.5" cy="137" r="2.5"/><circle cx="647.5" cy="393" r="2.5"/></g>
+<g><title>Layer 9, wires 2 and 8</title><path d="M656.5 153V249"/><circle cx="656.5" cy="153" r="2.5"/><circle cx="656.5" cy="249" r="2.5"/></g>
+<g><title>Layer 9, wires 3 and 21</title><path d="M665.5 169V457"/><circle cx="665.5" cy="169" r="2.5"/><circle cx="665.5" cy="457" r="2.5"/></g>
+<g><title>Layer 9, wires 4 and 18</title><path d="M674.5 185V409"/><circle cx="674.5" cy="185" r="2.5"/><circle cx="674.5" cy="409" r="2.5"/></g>
+<g><title>Layer 9, wires 6 and 22</title><path d="M683.5 217V473"/><circle cx="683.5" cy="217" r="2.5"/><circle cx="683.5" cy="473" r="2.5"/></g>
+<g><title>Layer 9, wires 11 and 24</title><path d="M656.5 297V505"/><circle cx="656.5" cy="297" r="2.5"/><circle cx="656.5" cy="505" r="2.5"/></g>
+<g><title>Layer 9, wires 12 and 27</title><path d="M692.5 313V553"/><circle cx="692.5" cy="313" r="2.5"/><circle cx="692.5" cy="553" r="2.5"/></g>
+<g><title>Layer 9, wires 13 and 28</title><path d="M701.5 329V569"/><circle cx="701.5" cy="329" r="2.5"/><circle cx="701.5" cy="569" r="2.5"/></g>
+<g><title>Layer 9, wires 14 and 29</title><path d="M710.5 345V585"/><circle cx="710.5" cy="345" r="2.5"/><circle cx="710.5" cy="585" r="2.5"/></g>
+<g><title>Layer 9, wires 15 and 30</title><path d="M719.5 361V601"/><circle cx="719.5" cy="361" r="2.5"/><circle cx="719.5" cy="601" r="2.5"/></g>
+<g><title>Layer 9, wires 19 and 31</title><path d="M647.5 425V617"/><circle cx="647.5" cy="425" r="2.5"/><circle cx="647.5" cy="617" r="2.5"/></g>
+<g><title>Layer 9, wires 20 and 36</title><path d="M674.5 441V697"/><circle cx="674.5" cy="441" r="2.5"/><circle cx="674.5" cy="697" r="2.5"/></g>
+<g><title>Layer 9, wires 23 and 39</title><path d="M665.5 489V745"/><circle cx="665.5" cy="489" r="2.5"/><circle cx="665.5" cy="745" r="2.5"/></g>
+<g><title>Layer 9, wires 25 and 38</title><path d="M656.5 521V729"/><circle cx="656.5" cy="521" r="2.5"/><circle cx="656.5" cy="729" r="2.5"/></g>
+<g><title>Layer 9, wires 26 and 41</title><path d="M683.5 537V777"/><circle cx="683.5" cy="537" r="2.5"/><circle cx="683.5" cy="777" r="2.5"/></g>
+<g><title>Layer 9, wires 34 and 40</title><path d="M647.5 665V761"/><circle cx="647.5" cy="665" r="2.5"/><circle cx="647.5" cy="761" r="2.5"/></g>
+<g><title>Layer 10, wires 3 and 17</title><path d="M740.5 169V393"/><circle cx="740.5" cy="169" r="2.5"/><circle cx="740.5" cy="393" r="2.5"/></g>
+<g><title>Layer 10, wires 4 and 16</title><path d="M749.5 185V377"/><circle cx="749.5" cy="185" r="2.5"/><circle cx="749.5" cy="377" r="2.5"/></g>
+<g><title>Layer 10, wires 6 and 18</title><path d="M758.5 217V409"/><circle cx="758.5" cy="217" r="2.5"/><circle cx="758.5" cy="409" r="2.5"/></g>
+<g><title>Layer 10, wires 7 and 21</title><path d="M767.5 233V457"/><circle cx="767.5" cy="233" r="2.5"/><circle cx="767.5" cy="457" r="2.5"/></g>
+<g><title>Layer 10, wires 8 and 12</title><path d="M776.5 249V313"/><circle cx="776.5" cy="249" r="2.5"/><circle cx="776.5" cy="313" r="2.5"/></g>
+<g><title>Layer 10, wires 9 and 14</title><path d="M785.5 265V345"/><circle cx="785.5" cy="265" r="2.5"/><circle cx="785.5" cy="345" r="2.5"/></g>
+<g><title>Layer 10, wires 10 and 27</title><path d="M794.5 281V553"/><circle cx="794.5" cy="281" r="2.5"/><circle cx="794.5" cy="553" r="2.5"/></g>
+<g><title>Layer 10, wires 13 and 19</title><path d="M776.5 329V425"/><circle cx="776.5" cy="329" r="2.5"/><circle cx="776.5" cy="425" r="2.5"/></g>
+<g><title>Layer 10, wires 15 and 32</title><path d="M785.5 361V633"/><circle cx="785.5" cy="361" r="2.5"/><circle cx="785.5" cy="633" r="2.5"/></g>
+<g><title>Layer 10, wires 23 and 35</title><path d="M740.5 489V681"/><circle cx="740.5" cy="489" r="2.5"/><circle cx="740.5" cy="681" r="2.5"/></g>
+<g><title>Layer 10, wires 24 and 29</title><path d="M749.5 505V585"/><circle cx="749.5" cy="505" r="2.5"/><circle cx="749.5" cy="585" r="2.5"/></g>
+<g><title>Layer 10, wires 25 and 36</title><path d="M758.5 521V697"/><circle cx="758.5" cy="521" r="2.5"/><circle cx="758.5" cy="697" r="2.5"/></g>
+<g><title>Layer 10, wires 26 and 39</title><path d="M767.5 537V745"/><circle cx="767.5" cy="537" r="2.5"/><circle cx="767.5" cy="745" r="2.5"/></g>
+<g><title>Layer 10, wires 28 and 33</title><path d="M776.5 569V649"/><circle cx="776.5" cy="569" r="2.5"/><circle cx="776.5" cy="649" r="2.5"/></g>
+<g><title>Layer 10, wires 30 and 34</title><path d="M749.5 601V665"/><circle cx="749.5" cy="601" r="2.5"/><circle cx="749.5" cy="665" r="2.5"/></g>
+<g><title>Layer 11, wires 1 and 4</title><path d="M815.5 137V185"/><circle cx="815.5" cy="137" r="2.5"/><circle cx="815.5" cy="185" r="2.5"/></g>
+<g><title>Layer 11, wires 2 and 16</title><path d="M824.5 153V377"/><circle cx="824.5" cy="153" r="2.5"/><circle cx="824.5" cy="377" r="2.5"/></g>
+<g><title>Layer 11, wires 5 and 7</title><path d="M815.5 201V233"/><circle cx="815.5" cy="201" r="2.5"/><circle cx="815.5" cy="233" r="2.5"/></g>
+<g><title>Layer 11, wires 6 and 8</title><path d="M833.5 217V249"/><circle cx="833.5" cy="217" r="2.5"/><circle cx="833.5" cy="249" r="2.5"/></g>
+<g><title>Layer 11, wires 9 and 17</title><path d="M815.5 265V393"/><circle cx="815.5" cy="265" r="2.5"/><circle cx="815.5" cy="393" r="2.5"/></g>
+<g><title>Layer 11, wires 10 and 22</title><path d="M833.5 281V473"/><circle cx="833.5" cy="281" r="2.5"/><circle cx="833.5" cy="473" r="2.5"/></g>
+<g><title>Layer 11, wires 11 and 15</title><path d="M842.5 297V361"/><circle cx="842.5" cy="297" r="2.5"/><circle cx="842.5" cy="361" r="2.5"/></g>
+<g><title>Layer 11, wires 12 and 18</title><path d="M851.5 313V409"/><circle cx="851.5" cy="313" r="2.5"/><circle cx="851.5" cy="409" r="2.5"/></g>
+<g><title>Layer 11, wires 14 and 21</title><path d="M860.5 345V457"/><circle cx="860.5" cy="345" r="2.5"/><circle cx="860.5" cy="457" r="2.5"/></g>
+<g><title>Layer 11, wires 20 and 32</title><path d="M815.5 441V633"/><circle cx="815.5" cy="441" r="2.5"/><circle cx="815.5" cy="633" r="2.5"/></g>
+<g><title>Layer 11, wires 23 and 28</title><path d="M824.5 489V569"/><circle cx="824.5" cy="489" r="2.5"/><circle cx="824.5" cy="569" r="2.5"/></g>
+<g><title>Layer 11, wires 25 and 30</title><path d="M833.5 521V601"/><circle cx="833.5" cy="521" r="2.5"/><circle cx="833.5" cy="601" r="2.5"/></g>
+<g><title>Layer 11, wires 26 and 33</title><path d="M842.5 537V649"/><circle cx="842.5" cy="537" r="2.5"/><circle cx="842.5" cy="649" r="2.5"/></g>
+<g><title>Layer 11, wires 27 and 31</title><path d="M851.5 553V617"/><circle cx="851.5" cy="553" r="2.5"/><circle cx="851.5" cy="617" r="2.5"/></g>
+<g><title>Layer 11, wires 34 and 36</title><path d="M815.5 665V697"/><circle cx="815.5" cy="665" r="2.5"/><circle cx="815.5" cy="697" r="2.5"/></g>
+<g><title>Layer 11, wires 35 and 37</title><path d="M824.5 681V713"/><circle cx="824.5" cy="681" r="2.5"/><circle cx="824.5" cy="713" r="2.5"/></g>
+<g><title>Layer 12, wires 2 and 4</title><path d="M881.5 153V185"/><circle cx="881.5" cy="153" r="2.5"/><circle cx="881.5" cy="185" r="2.5"/></g>
+<g><title>Layer 12, wires 3 and 16</title><path d="M890.5 169V377"/><circle cx="890.5" cy="169" r="2.5"/><circle cx="890.5" cy="377" r="2.5"/></g>
+<g><title>Layer 12, wires 7 and 11</title><path d="M881.5 233V297"/><circle cx="881.5" cy="233" r="2.5"/><circle cx="881.5" cy="297" r="2.5"/></g>
+<g><title>Layer 12, wires 8 and 12</title><path d="M899.5 249V313"/><circle cx="899.5" cy="249" r="2.5"/><circle cx="899.5" cy="313" r="2.5"/></g>
+<g><title>Layer 12, wires 10 and 13</title><path d="M908.5 281V329"/><circle cx="908.5" cy="281" r="2.5"/><circle cx="908.5" cy="329" r="2.5"/></g>
+<g><title>Layer 12, wires 14 and 15</title><path d="M881.5 345V361"/><circle cx="881.5" cy="345" r="2.5"/><circle cx="881.5" cy="361" r="2.5"/></g>
+<g><title>Layer 12, wires 19 and 22</title><path d="M881.5 425V473"/><circle cx="881.5" cy="425" r="2.5"/><circle cx="881.5" cy="473" r="2.5"/></g>
+<g><title>Layer 12, wires 20 and 24</title><path d="M890.5 441V505"/><circle cx="890.5" cy="441" r="2.5"/><circle cx="890.5" cy="505" r="2.5"/></g>
+<g><title>Layer 12, wires 27 and 28</title><path d="M881.5 553V569"/><circle cx="881.5" cy="553" r="2.5"/><circle cx="881.5" cy="569" r="2.5"/></g>
+<g><title>Layer 12, wires 29 and 32</title><path d="M881.5 585V633"/><circle cx="881.5" cy="585" r="2.5"/><circle cx="881.5" cy="633" r="2.5"/></g>
+<g><title>Layer 12, wires 30 and 34</title><path d="M890.5 601V665"/><circle cx="890.5" cy="601" r="2.5"/><circle cx="890.5" cy="665" r="2.5"/></g>
+<g><title>Layer 12, wires 31 and 35</title><path d="M899.5 617V681"/><circle cx="899.5" cy="617" r="2.5"/><circle cx="899.5" cy="681" r="2.5"/></g>
+<g><title>Layer 12, wires 33 and 37</title><path d="M881.5 649V713"/><circle cx="881.5" cy="649" r="2.5"/><circle cx="881.5" cy="713" r="2.5"/></g>
+<g><title>Layer 12, wires 38 and 40</title><path d="M881.5 729V761"/><circle cx="881.5" cy="729" r="2.5"/><circle cx="881.5" cy="761" r="2.5"/></g>
+<g><title>Layer 13, wires 3 and 5</title><path d="M929.5 169V201"/><circle cx="929.5" cy="169" r="2.5"/><circle cx="929.5" cy="201" r="2.5"/></g>
+<g><title>Layer 13, wires 6 and 16</title><path d="M929.5 217V377"/><circle cx="929.5" cy="217" r="2.5"/><circle cx="929.5" cy="377" r="2.5"/></g>
+<g><title>Layer 13, wires 10 and 12</title><path d="M938.5 281V313"/><circle cx="938.5" cy="281" r="2.5"/><circle cx="938.5" cy="313" r="2.5"/></g>
+<g><title>Layer 13, wires 11 and 20</title><path d="M947.5 297V441"/><circle cx="947.5" cy="297" r="2.5"/><circle cx="947.5" cy="441" r="2.5"/></g>
+<g><title>Layer 13, wires 13 and 18</title><path d="M938.5 329V409"/><circle cx="938.5" cy="329" r="2.5"/><circle cx="938.5" cy="409" r="2.5"/></g>
+<g><title>Layer 13, wires 14 and 17</title><path d="M956.5 345V393"/><circle cx="956.5" cy="345" r="2.5"/><circle cx="956.5" cy="393" r="2.5"/></g>
+<g><title>Layer 13, wires 15 and 21</title><path d="M965.5 361V457"/><circle cx="965.5" cy="361" r="2.5"/><circle cx="965.5" cy="457" r="2.5"/></g>
+<g><title>Layer 13, wires 22 and 31</title><path d="M929.5 473V617"/><circle cx="929.5" cy="473" r="2.5"/><circle cx="929.5" cy="617" r="2.5"/></g>
+<g><title>Layer 13, wires 23 and 27</title><path d="M938.5 489V553"/><circle cx="938.5" cy="489" r="2.5"/><circle cx="938.5" cy="553" r="2.5"/></g>
+<g><title>Layer 13, wires 25 and 29</title><path d="M947.5 521V585"/><circle cx="947.5" cy="521" r="2.5"/><circle cx="947.5" cy="585" r="2.5"/></g>
+<g><title>Layer 13, wires 26 and 28</title><path d="M956.5 537V569"/><circle cx="956.5" cy="537" r="2.5"/><circle cx="956.5" cy="569" r="2.5"/></g>
+<g><title>Layer 13, wires 30 and 32</title><path d="M938.5 601V633"/><circle cx="938.5" cy="601" r="2.5"/><circle cx="938.5" cy="633" r="2.5"/></g>
+<g><title>Layer 13, wires 38 and 39</title><path d="M929.5 729V745"/><circle cx="929.5" cy="729" r="2.5"/><circle cx="929.5" cy="745" r="2.5"/></g>
+<g><title>Layer 13, wires 40 and 41</title><path d="M929.5 761V777"/><circle cx="929.5" cy="761" r="2.5"/><circle cx="929.5" cy="777" r="2.5"/></g>
+<g><title>Layer 14, wires 3 and 4</title><path d="M986.5 169V185"/><circle cx="986.5" cy="169" r="2.5"/><circle cx="986.5" cy="185" r="2.5"/></g>
+<g><title>Layer 14, wires 5 and 9</title><path d="M986.5 201V265"/><circle cx="986.5" cy="201" r="2.5"/><circle cx="986.5" cy="265" r="2.5"/></g>
+<g><title>Layer 14, wires 7 and 14</title><path d="M995.5 233V345"/><circle cx="995.5" cy="233" r="2.5"/><circle cx="995.5" cy="345" r="2.5"/></g>
+<g><title>Layer 14, wires 8 and 16</title><path d="M1004.5 249V377"/><circle cx="1004.5" cy="249" r="2.5"/><circle cx="1004.5" cy="377" r="2.5"/></g>
+<g><title>Layer 14, wires 11 and 17</title><path d="M986.5 297V393"/><circle cx="986.5" cy="297" r="2.5"/><circle cx="986.5" cy="393" r="2.5"/></g>
+<g><title>Layer 14, wires 15 and 20</title><path d="M995.5 361V441"/><circle cx="995.5" cy="361" r="2.5"/><circle cx="995.5" cy="441" r="2.5"/></g>
+<g><title>Layer 14, wires 19 and 23</title><path d="M986.5 425V489"/><circle cx="986.5" cy="425" r="2.5"/><circle cx="986.5" cy="489" r="2.5"/></g>
+<g><title>Layer 14, wires 21 and 24</title><path d="M995.5 457V505"/><circle cx="995.5" cy="457" r="2.5"/><circle cx="995.5" cy="505" r="2.5"/></g>
+<g><title>Layer 14, wires 22 and 27</title><path d="M1004.5 473V553"/><circle cx="1004.5" cy="473" r="2.5"/><circle cx="1004.5" cy="553" r="2.5"/></g>
+<g><title>Layer 14, wires 26 and 31</title><path d="M986.5 537V617"/><circle cx="986.5" cy="537" r="2.5"/><circle cx="986.5" cy="617" r="2.5"/></g>
+<g><title>Layer 14, wires 28 and 35</title><path d="M995.5 569V681"/><circle cx="995.5" cy="569" r="2.5"/><circle cx="995.5" cy="681" r="2.5"/></g>
+<g><title>Layer 14, wires 32 and 37</title><path d="M986.5 633V713"/><circle cx="986.5" cy="633" r="2.5"/><circle cx="986.5" cy="713" r="2.5"/></g>
+<g><title>Layer 15, wires 4 and 6</title><path d="M1025.5 185V217"/><circle cx="1025.5" cy="185" r="2.5"/><circle cx="1025.5" cy="217" r="2.5"/></g>
+<g><title>Layer 15, wires 5 and 10</title><path d="M1034.5 201V281"/><circle cx="1034.5" cy="201" r="2.5"/><circle cx="1034.5" cy="281" r="2.5"/></g>
+<g><title>Layer 15, wires 9 and 16</title><path d="M1025.5 265V377"/><circle cx="1025.5" cy="265" r="2.5"/><circle cx="1025.5" cy="377" r="2.5"/></g>
+<g><title>Layer 15, wires 13 and 19</title><path d="M1034.5 329V425"/><circle cx="1034.5" cy="329" r="2.5"/><circle cx="1034.5" cy="425" r="2.5"/></g>
+<g><title>Layer 15, wires 15 and 17</title><path d="M1043.5 361V393"/><circle cx="1043.5" cy="361" r="2.5"/><circle cx="1043.5" cy="393" r="2.5"/></g>
+<g><title>Layer 15, wires 18 and 23</title><path d="M1025.5 409V489"/><circle cx="1025.5" cy="409" r="2.5"/><circle cx="1025.5" cy="489" r="2.5"/></g>
+<g><title>Layer 15, wires 21 and 25</title><path d="M1034.5 457V521"/><circle cx="1034.5" cy="457" r="2.5"/><circle cx="1034.5" cy="521" r="2.5"/></g>
+<g><title>Layer 15, wires 24 and 29</title><path d="M1025.5 505V585"/><circle cx="1025.5" cy="505" r="2.5"/><circle cx="1025.5" cy="585" r="2.5"/></g>
+<g><title>Layer 15, wires 26 and 27</title><path d="M1034.5 537V553"/><circle cx="1034.5" cy="537" r="2.5"/><circle cx="1034.5" cy="553" r="2.5"/></g>
+<g><title>Layer 15, wires 33 and 34</title><path d="M1025.5 649V665"/><circle cx="1025.5" cy="649" r="2.5"/><circle cx="1025.5" cy="665" r="2.5"/></g>
+<g><title>Layer 16, wires 5 and 8</title><path d="M1064.5 201V249"/><circle cx="1064.5" cy="201" r="2.5"/><circle cx="1064.5" cy="249" r="2.5"/></g>
+<g><title>Layer 16, wires 7 and 13</title><path d="M1073.5 233V329"/><circle cx="1073.5" cy="233" r="2.5"/><circle cx="1073.5" cy="329" r="2.5"/></g>
+<g><title>Layer 16, wires 11 and 19</title><path d="M1064.5 297V425"/><circle cx="1064.5" cy="297" r="2.5"/><circle cx="1064.5" cy="425" r="2.5"/></g>
+<g><title>Layer 16, wires 12 and 16</title><path d="M1082.5 313V377"/><circle cx="1082.5" cy="313" r="2.5"/><circle cx="1082.5" cy="377" r="2.5"/></g>
+<g><title>Layer 16, wires 14 and 18</title><path d="M1073.5 345V409"/><circle cx="1073.5" cy="345" r="2.5"/><circle cx="1073.5" cy="409" r="2.5"/></g>
+<g><title>Layer 16, wires 20 and 21</title><path d="M1064.5 441V457"/><circle cx="1064.5" cy="441" r="2.5"/><circle cx="1064.5" cy="457" r="2.5"/></g>
+<g><title>Layer 16, wires 22 and 23</title><path d="M1064.5 473V489"/><circle cx="1064.5" cy="473" r="2.5"/><circle cx="1064.5" cy="489" r="2.5"/></g>
+<g><title>Layer 16, wires 24 and 31</title><path d="M1064.5 505V617"/><circle cx="1064.5" cy="505" r="2.5"/><circle cx="1064.5" cy="617" r="2.5"/></g>
+<g><title>Layer 16, wires 25 and 28</title><path d="M1073.5 521V569"/><circle cx="1073.5" cy="521" r="2.5"/><circle cx="1073.5" cy="569" r="2.5"/></g>
+<g><title>Layer 16, wires 29 and 35</title><path d="M1073.5 585V681"/><circle cx="1073.5" cy="585" r="2.5"/><circle cx="1073.5" cy="681" r="2.5"/></g>
+<g><title>Layer 16, wires 30 and 33</title><path d="M1082.5 601V649"/><circle cx="1082.5" cy="601" r="2.5"/><circle cx="1082.5" cy="649" r="2.5"/></g>
+<g><title>Layer 17, wires 5 and 6</title><path d="M1103.5 201V217"/><circle cx="1103.5" cy="201" r="2.5"/><circle cx="1103.5" cy="217" r="2.5"/></g>
+<g><title>Layer 17, wires 7 and 10</title><path d="M1103.5 233V281"/><circle cx="1103.5" cy="233" r="2.5"/><circle cx="1103.5" cy="281" r="2.5"/></g>
+<g><title>Layer 17, wires 11 and 16</title><path d="M1103.5 297V377"/><circle cx="1103.5" cy="297" r="2.5"/><circle cx="1103.5" cy="377" r="2.5"/></g>
+<g><title>Layer 17, wires 13 and 14</title><path d="M1112.5 329V345"/><circle cx="1112.5" cy="329" r="2.5"/><circle cx="1112.5" cy="345" r="2.5"/></g>
+<g><title>Layer 17, wires 15 and 22</title><path d="M1112.5 361V473"/><circle cx="1112.5" cy="361" r="2.5"/><circle cx="1112.5" cy="473" r="2.5"/></g>
+<g><title>Layer 17, wires 17 and 23</title><path d="M1103.5 393V489"/><circle cx="1103.5" cy="393" r="2.5"/><circle cx="1103.5" cy="489" r="2.5"/></g>
+<g><title>Layer 17, wires 18 and 19</title><path d="M1121.5 409V425"/><circle cx="1121.5" cy="409" r="2.5"/><circle cx="1121.5" cy="425" r="2.5"/></g>
+<g><title>Layer 17, wires 20 and 26</title><path d="M1121.5 441V537"/><circle cx="1121.5" cy="441" r="2.5"/><circle cx="1121.5" cy="537" r="2.5"/></g>
+<g><title>Layer 17, wires 21 and 27</title><path d="M1130.5 457V553"/><circle cx="1130.5" cy="457" r="2.5"/><circle cx="1130.5" cy="553" r="2.5"/></g>
+<g><title>Layer 17, wires 24 and 25</title><path d="M1103.5 505V521"/><circle cx="1103.5" cy="505" r="2.5"/><circle cx="1103.5" cy="521" r="2.5"/></g>
+<g><title>Layer 17, wires 28 and 29</title><path d="M1103.5 569V585"/><circle cx="1103.5" cy="569" r="2.5"/><circle cx="1103.5" cy="585" r="2.5"/></g>
+<g><title>Layer 17, wires 30 and 31</title><path d="M1103.5 601V617"/><circle cx="1103.5" cy="601" r="2.5"/><circle cx="1103.5" cy="617" r="2.5"/></g>
+<g><title>Layer 17, wires 32 and 35</title><path d="M1103.5 633V681"/><circle cx="1103.5" cy="633" r="2.5"/><circle cx="1103.5" cy="681" r="2.5"/></g>
+<g><title>Layer 17, wires 37 and 38</title><path d="M1103.5 713V729"/><circle cx="1103.5" cy="713" r="2.5"/><circle cx="1103.5" cy="729" r="2.5"/></g>
+<g><title>Layer 18, wires 7 and 9</title><path d="M1153.5 233V265"/><circle cx="1153.5" cy="233" r="2.5"/><circle cx="1153.5" cy="265" r="2.5"/></g>
+<g><title>Layer 18, wires 10 and 12</title><path d="M1153.5 281V313"/><circle cx="1153.5" cy="281" r="2.5"/><circle cx="1153.5" cy="313" r="2.5"/></g>
+<g><title>Layer 18, wires 11 and 13</title><path d="M1162.5 297V329"/><circle cx="1162.5" cy="297" r="2.5"/><circle cx="1162.5" cy="329" r="2.5"/></g>
+<g><title>Layer 18, wires 14 and 16</title><path d="M1153.5 345V377"/><circle cx="1153.5" cy="345" r="2.5"/><circle cx="1153.5" cy="377" r="2.5"/></g>
+<g><title>Layer 18, wires 15 and 18</title><path d="M1162.5 361V409"/><circle cx="1162.5" cy="361" r="2.5"/><circle cx="1162.5" cy="409" r="2.5"/></g>
+<g><title>Layer 18, wires 17 and 19</title><path d="M1153.5 393V425"/><circle cx="1153.5" cy="393" r="2.5"/><circle cx="1153.5" cy="425" r="2.5"/></g>
+<g><title>Layer 18, wires 20 and 22</title><path d="M1153.5 441V473"/><circle cx="1153.5" cy="441" r="2.5"/><circle cx="1153.5" cy="473" r="2.5"/></g>
+<g><title>Layer 18, wires 21 and 23</title><path d="M1162.5 457V489"/><circle cx="1162.5" cy="457" r="2.5"/><circle cx="1162.5" cy="489" r="2.5"/></g>
+<g><title>Layer 18, wires 24 and 26</title><path d="M1153.5 505V537"/><circle cx="1153.5" cy="505" r="2.5"/><circle cx="1153.5" cy="537" r="2.5"/></g>
+<g><title>Layer 18, wires 25 and 27</title><path d="M1162.5 521V553"/><circle cx="1162.5" cy="521" r="2.5"/><circle cx="1162.5" cy="553" r="2.5"/></g>
+<g><title>Layer 18, wires 28 and 30</title><path d="M1153.5 569V601"/><circle cx="1153.5" cy="569" r="2.5"/><circle cx="1153.5" cy="601" r="2.5"/></g>
+<g><title>Layer 18, wires 29 and 31</title><path d="M1162.5 585V617"/><circle cx="1162.5" cy="585" r="2.5"/><circle cx="1162.5" cy="617" r="2.5"/></g>
+<g><title>Layer 18, wires 32 and 33</title><path d="M1153.5 633V649"/><circle cx="1153.5" cy="633" r="2.5"/><circle cx="1153.5" cy="649" r="2.5"/></g>
+<g><title>Layer 18, wires 34 and 35</title><path d="M1153.5 665V681"/><circle cx="1153.5" cy="665" r="2.5"/><circle cx="1153.5" cy="681" r="2.5"/></g>
+<g><title>Layer 19, wires 7 and 8</title><path d="M1192 233V249"/><circle cx="1192" cy="233" r="2.5"/><circle cx="1192" cy="249" r="2.5"/></g>
+<g><title>Layer 19, wires 9 and 10</title><path d="M1192 265V281"/><circle cx="1192" cy="265" r="2.5"/><circle cx="1192" cy="281" r="2.5"/></g>
+<g><title>Layer 19, wires 11 and 12</title><path d="M1192 297V313"/><circle cx="1192" cy="297" r="2.5"/><circle cx="1192" cy="313" r="2.5"/></g>
+<g><title>Layer 19, wires 13 and 14</title><path d="M1192 329V345"/><circle cx="1192" cy="329" r="2.5"/><circle cx="1192" cy="345" r="2.5"/></g>
+<g><title>Layer 19, wires 15 and 16</title><path d="M1192 361V377"/><circle cx="1192" cy="361" r="2.5"/><circle cx="1192" cy="377" r="2.5"/></g>
+<g><title>Layer 19, wires 17 and 18</title><path d="M1192 393V409"/><circle cx="1192" cy="393" r="2.5"/><circle cx="1192" cy="409" r="2.5"/></g>
+<g><title>Layer 19, wires 19 and 20</title><path d="M1192 425V441"/><circle cx="1192" cy="425" r="2.5"/><circle cx="1192" cy="441" r="2.5"/></g>
+<g><title>Layer 19, wires 21 and 22</title><path d="M1192 457V473"/><circle cx="1192" cy="457" r="2.5"/><circle cx="1192" cy="473" r="2.5"/></g>
+<g><title>Layer 19, wires 23 and 24</title><path d="M1192 489V505"/><circle cx="1192" cy="489" r="2.5"/><circle cx="1192" cy="505" r="2.5"/></g>
+<g><title>Layer 19, wires 25 and 26</title><path d="M1192 521V537"/><circle cx="1192" cy="521" r="2.5"/><circle cx="1192" cy="537" r="2.5"/></g>
+<g><title>Layer 19, wires 27 and 28</title><path d="M1192 553V569"/><circle cx="1192" cy="553" r="2.5"/><circle cx="1192" cy="569" r="2.5"/></g>
+<g><title>Layer 19, wires 29 and 30</title><path d="M1192 585V601"/><circle cx="1192" cy="585" r="2.5"/><circle cx="1192" cy="601" r="2.5"/></g>
+<g><title>Layer 19, wires 31 and 32</title><path d="M1192 617V633"/><circle cx="1192" cy="617" r="2.5"/><circle cx="1192" cy="633" r="2.5"/></g>
+<g><title>Layer 19, wires 33 and 34</title><path d="M1192 649V665"/><circle cx="1192" cy="649" r="2.5"/><circle cx="1192" cy="665" r="2.5"/></g>
+<g><title>Layer 19, wires 35 and 36</title><path d="M1192 681V697"/><circle cx="1192" cy="681" r="2.5"/><circle cx="1192" cy="697" r="2.5"/></g>
+</g>
+<g fill="#c0430a" stroke="#c0430a" stroke-width="3.2">
+<g><title>Layer 10, wires 41 and 42</title><path d="M740.5 777V793"/><circle cx="740.5" cy="777" r="2.5"/><circle cx="740.5" cy="793" r="2.5"/></g>
+<g><title>Layer 11, wires 38 and 41</title><path d="M815.5 729V777"/><circle cx="815.5" cy="729" r="2.5"/><circle cx="815.5" cy="777" r="2.5"/></g>
+<g><title>Layer 14, wires 34 and 38</title><path d="M1004.5 665V729"/><circle cx="1004.5" cy="665" r="2.5"/><circle cx="1004.5" cy="729" r="2.5"/></g>
+<g><title>Layer 15, wires 36 and 37</title><path d="M1025.5 697V713"/><circle cx="1025.5" cy="697" r="2.5"/><circle cx="1025.5" cy="713" r="2.5"/></g>
+<g><title>Layer 16, wires 36 and 38</title><path d="M1064.5 697V729"/><circle cx="1064.5" cy="697" r="2.5"/><circle cx="1064.5" cy="729" r="2.5"/></g>
+<g><title>Layer 16, wires 37 and 39</title><path d="M1073.5 713V745"/><circle cx="1073.5" cy="713" r="2.5"/><circle cx="1073.5" cy="745" r="2.5"/></g>
+<g><title>Layer 17, wires 39 and 40</title><path d="M1103.5 745V761"/><circle cx="1103.5" cy="745" r="2.5"/><circle cx="1103.5" cy="761" r="2.5"/></g>
+</g>
+<text x="65" y="833" font-size="18" >Read left to right. Each comparator sends the smaller value to its upper dot.</text>
+</g></svg>

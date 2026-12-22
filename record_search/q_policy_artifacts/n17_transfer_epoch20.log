@@ -1,0 +1,22 @@
+parents=1 variants=8194 workers=16 minimum_position=32 transitions=319566 unique_states=4114 state_tokens=57326586 dataset_mib=264.5 output=/workspace/sortingnets-record-search/record_search/n17_q_policy_transfer/demonstrations_suffix32.npz
+upgraded checkpoint n=16 -> 17 state_features=['cardinality', 'inversion'] -> ['cardinality', 'inversion'] expanded=['embedding.weight', 'inversion_pool.weight', 'linear_proj.weight', 'linear_proj.bias']
+epoch=1 loss=3.153783 demonstration_accuracy=0.2274 acceptable_action_accuracy=0.8455
+epoch=2 loss=1.583495 demonstration_accuracy=0.2671 acceptable_action_accuracy=0.9792
+epoch=3 loss=1.482001 demonstration_accuracy=0.2779 acceptable_action_accuracy=0.9853
+epoch=4 loss=1.446786 demonstration_accuracy=0.2863 acceptable_action_accuracy=0.9881
+epoch=5 loss=1.431604 demonstration_accuracy=0.2917 acceptable_action_accuracy=0.9899
+epoch=6 loss=1.422725 demonstration_accuracy=0.2928 acceptable_action_accuracy=0.9912
+epoch=7 loss=1.417136 demonstration_accuracy=0.2936 acceptable_action_accuracy=0.9927
+epoch=8 loss=1.413078 demonstration_accuracy=0.2948 acceptable_action_accuracy=0.9939
+epoch=9 loss=1.410024 demonstration_accuracy=0.2952 acceptable_action_accuracy=0.9952
+epoch=10 loss=1.407699 demonstration_accuracy=0.2955 acceptable_action_accuracy=0.9957
+epoch=11 loss=1.405806 demonstration_accuracy=0.2954 acceptable_action_accuracy=0.9961
+epoch=12 loss=1.404222 demonstration_accuracy=0.2940 acceptable_action_accuracy=0.9965
+epoch=13 loss=1.402927 demonstration_accuracy=0.2945 acceptable_action_accuracy=0.9967
+epoch=14 loss=1.401919 demonstration_accuracy=0.2950 acceptable_action_accuracy=0.9968
+epoch=15 loss=1.400928 demonstration_accuracy=0.2946 acceptable_action_accuracy=0.9971
+epoch=16 loss=1.399869 demonstration_accuracy=0.2955 acceptable_action_accuracy=0.9972
+epoch=17 loss=1.399272 demonstration_accuracy=0.2938 acceptable_action_accuracy=0.9973
+epoch=18 loss=1.398449 demonstration_accuracy=0.2949 acceptable_action_accuracy=0.9974
+epoch=19 loss=1.397812 demonstration_accuracy=0.2953 acceptable_action_accuracy=0.9975
+epoch=20 loss=1.397172 demonstration_accuracy=0.2929 acceptable_action_accuracy=0.9976

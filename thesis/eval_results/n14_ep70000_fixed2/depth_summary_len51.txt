@@ -1,0 +1,4 @@
+Networks: 138
+Depth min/mean/max: 10 / 10.00 / 10
+Depth counts:
+  10: 138

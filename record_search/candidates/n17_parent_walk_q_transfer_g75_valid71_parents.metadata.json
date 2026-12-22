@@ -1,0 +1,16 @@
+{
+  "n": 17,
+  "length": 71,
+  "input_networks": 7936,
+  "unique_networks": 7060,
+  "include_mirrors": false,
+  "scalar_verified": false,
+  "sources": [
+    {
+      "path": "/tmp/n17_parent_walk_q_transfer_g75_promising_parents_checkpoint.txt",
+      "generation": 75,
+      "checkpoint_sha256": "f371c03323c5275ca9af5cf87d163da5ce72ea368cdea15a3e277194f3d602e1",
+      "population": 7936
+    }
+  ]
+}

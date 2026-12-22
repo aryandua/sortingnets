@@ -1,0 +1,26 @@
+diff --git a/SorterHunter.cpp b/SorterHunter.cpp
+index 02a8a5b..d2de716 100644
+--- a/SorterHunter.cpp
++++ b/SorterHunter.cpp
+@@ -60,0 +61,3 @@ uint64_t RestartRate;     ///< Return to initial conditions each ... iterations
++uint64_t SnapshotRate;    ///< Report every ... accepted valid networks (0=never)
++uint64_t AcceptedCount=0; ///< Accepted valid networks since program start
++u32 SnapshotMaxSize=0;    ///< Report snapshots no larger than this (0=unlimited)
+@@ -512,0 +516,12 @@ static void checkImproved(const Network_t &nw)
++static void checkSnapshot(const Network_t &nw)
++{
++	AcceptedCount++;
++	if((SnapshotRate==0) || ((AcceptedCount%SnapshotRate)!=0))
++		return;
++	if((SnapshotMaxSize>0) && (nw.size()>SnapshotMaxSize))
++		return;
++	u32 depth=computeDepth(nw);
++	printf(" {'N':%u,'L':%lu,'D':%u,'sw':'%s_snapshot','ESC':%u,'Prefix':%lu,'Postfix':%lu,'nw':",N,nw.size(),depth,VERSION,EscapeRate,prefix.size(),postfix.size());
++	printnw(nw);
++}
++
+@@ -582,0 +598,2 @@ int main(int argc, char *argv[])
++	SnapshotRate=cp.getInt("SnapshotRate",0);
++	SnapshotMaxSize=cp.getInt("SnapshotMaxSize",0);
+@@ -745,0 +763 @@ int main(int argc, char *argv[])
++				checkSnapshot(totalnw);

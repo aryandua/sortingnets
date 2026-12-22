@@ -1,0 +1,283 @@
+{
+  "width": 10,
+  "seed": 1729,
+  "backend": "optimized",
+  "stop": "verified_target",
+  "matrix_pool": false,
+  "fused_adam": true,
+  "steps": 1793050,
+  "updates": 1783050,
+  "episodes": 30382,
+  "session_seconds": 5589.395562292077,
+  "elapsed_seconds": 8654.40348399966,
+  "env_steps_per_second": 206.2675627715314,
+  "updates_per_second": 206.2675627715314,
+  "episodes_per_second": 4.183994447945274,
+  "wall_seconds_since_start": 30942.3382730484,
+  "best": {
+    "width": 10,
+    "seed": 1729,
+    "episode": 30382,
+    "steps": 1793050,
+    "elapsed_seconds": 8654.401039874647,
+    "verified_utc": "2026-12-02T20:30:00.144863+00:00",
+    "wall_seconds_to_verified": 30942.335822105408,
+    "comparators": [
+      [
+        6,
+        7
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "valid": true,
+    "input_count": 1024,
+    "failed_input_count": 0,
+    "comparator_count": 29,
+    "depth": 8,
+    "counterexample": null
+  },
+  "first_target": {
+    "width": 10,
+    "seed": 1729,
+    "episode": 30382,
+    "steps": 1793050,
+    "elapsed_seconds": 8654.401039874647,
+    "verified_utc": "2026-12-02T20:30:00.144863+00:00",
+    "wall_seconds_to_verified": 30942.335822105408,
+    "comparators": [
+      [
+        6,
+        7
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "valid": true,
+    "input_count": 1024,
+    "failed_input_count": 0,
+    "comparator_count": 29,
+    "depth": 8,
+    "counterexample": null
+  }
+}

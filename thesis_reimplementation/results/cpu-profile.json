@@ -1,0 +1,63 @@
+{
+  "width": 12,
+  "backend_pair": [
+    "reference",
+    "optimized"
+  ],
+  "seed": 1729,
+  "transition_count": 10200,
+  "warmup_steps": 10000,
+  "updates": 200,
+  "profiler": "CPython cProfile",
+  "result": {
+    "reference": {
+      "padded_embedding": {
+        "calls": 400,
+        "self_seconds": 0.907243211,
+        "inclusive_seconds": 0.907243211
+      },
+      "pool_sum": {
+        "calls": 400,
+        "self_seconds": 2.827915216,
+        "inclusive_seconds": 2.827915216
+      },
+      "backward": {
+        "calls": 200,
+        "self_seconds": 0.6241790730000001,
+        "inclusive_seconds": 0.6241790730000001
+      },
+      "adam": {
+        "calls": 200,
+        "self_seconds": 0.064943006,
+        "inclusive_seconds": 0.477813496
+      },
+      "torch_unique": {
+        "calls": 10200,
+        "self_seconds": 0.051376079000000005,
+        "inclusive_seconds": 0.051376079000000005
+      }
+    },
+    "optimized": {
+      "embedding_bag": {
+        "calls": 400,
+        "self_seconds": 0.516429881,
+        "inclusive_seconds": 0.516429881
+      },
+      "backward": {
+        "calls": 200,
+        "self_seconds": 0.35305308500000004,
+        "inclusive_seconds": 0.35305308500000004
+      },
+      "adam": {
+        "calls": 200,
+        "self_seconds": 0.172599153,
+        "inclusive_seconds": 1.236588328
+      },
+      "numpy_unique": {
+        "calls": 4227,
+        "self_seconds": 0.007960204,
+        "inclusive_seconds": 0.12852311700000002
+      }
+    }
+  }
+}

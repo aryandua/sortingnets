@@ -1,0 +1,29 @@
+{
+  "n": 15,
+  "parent_length": 56,
+  "valid_parents": 663,
+  "mirror_augmented_variants": 1160,
+  "transitions": 64960,
+  "unique_states": 35921,
+  "state_tokens": 173735156,
+  "bytes": 355211855,
+  "multi_action_targets": true,
+  "dataset": {
+    "sha256": "0480549ee45f1f3e04c0330520401c6301aba7daa3928228bc7c5301805b947d",
+    "remote_path": "/workspace/sortingnets-record-search/record_search/n15_q_policy/n15_demonstrations_v4.npz"
+  },
+  "sources": [
+    {
+      "path": "record_search/seeds/n15_multilevel_56.json",
+      "sha256": "4545d51bad5d8c476622533013b982ff6226c7481486b209617fae75e0c03e07"
+    },
+    {
+      "path": "record_search/seeds/n15_parent_walk_promising_latest_56.json",
+      "sha256": "abaf9e4ae59bbf80af20c670a4cb0295f5680b7466b69bdb84314c91219b2b81"
+    },
+    {
+      "path": "record_search/seeds/n15_q_suffix_dqn_episode600_56.json",
+      "sha256": "55b71f8a3aa5f7f7057360fb30b764620a4467ceb4a65a03bb9dc57fa517adf6"
+    }
+  ]
+}

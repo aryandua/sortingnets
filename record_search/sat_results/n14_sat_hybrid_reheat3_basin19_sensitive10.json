@@ -1,0 +1,26 @@
+{
+  "n": 14,
+  "length": 50,
+  "network_index": 19,
+  "result": "unsat",
+  "method": "cnf-cegis-cadical195",
+  "candidate_sha256": "c61443159c24ac00ef20f9504557a0a3b1562bbe35f35d3839dc6adba5d01770",
+  "initial_failing_input_count": 3,
+  "max_changes": 10,
+  "mutable_start": 0,
+  "mutable_stop": 48,
+  "mutable_positions": [
+    0,
+    1,
+    5,
+    6,
+    19,
+    21,
+    29,
+    34,
+    37,
+    47
+  ],
+  "iterations": 6,
+  "constrained_input_count": 301
+}

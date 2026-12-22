@@ -1,0 +1,13 @@
+{
+  "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_policy_transfer/model/checkpoint_epoch20.pt",
+  "checkpoint_sha256": "b7279704531066d484687eec8107f8279095aef6ca027ace8ff833944b0e9031",
+  "checkpoint_epoch": 20,
+  "source": "/workspace/sortingnets-record-search/record_search/candidates/n17_parent_walk_insertions_latest263_first32_internal_top12_templates.json",
+  "source_sha256": "2496a0a587730d07d50aa4c99eacbd9fb20f28aaae1d18af307fa6e698c43988",
+  "templates": 32,
+  "positions_per_template": 12,
+  "exact_positions_per_template": 6,
+  "actions_per_position": 16,
+  "minimum_q_position": 32,
+  "output": "/workspace/sortingnets-record-search/record_search/candidates/n17_parent_walk_insertions_latest263_first32_q_guided_radius3_e20_templates.json"
+}

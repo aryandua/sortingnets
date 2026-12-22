@@ -1,0 +1,14 @@
+make: Entering directory '/workspace/sortingnets-record-search/record_search'
+make: 'gpu_search_n17' is up to date.
+make: Leaving directory '/workspace/sortingnets-record-search/record_search'
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=360268642
+loaded 1 unique target-length candidate networks (orientation preserved)
+deletion baseline best=(4,4)
+intensification centers=0 diversity=genotypes
+radius4 centers=1 diversity=genotypes
+radius4-guided generation=0 evaluated=10092544 best=(4,4)
+radius4-guided generation=0 evaluated=20054016 best=(4,4)
+radius4-guided complete generation=0 positions=12 evaluated=21162240 start=(4,4) best=(4,4)
+checkpoint generation=1 stagnation=1 rate=186610 candidates/s
+Q-guided radius4 queue completed without a record

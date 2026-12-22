@@ -1,0 +1,20 @@
+parents=23682 variants=47364 workers=16 minimum_position=32 transitions=1847196 samples=25710 unique_states=25710 state_tokens=8327450 dataset_mib=35.4 output=/workspace/sortingnets-record-search/record_search/n17_q_policy_attention_v5/demonstrations_post1059_feedback23682_suffix32_deduplicated.npz
+training_samples=24424 validation_samples=1286
+epoch=36 baseline_validation_loss=1.669880 baseline_validation_demonstration_accuracy=0.4518 baseline_validation_acceptable_action_accuracy=0.6314
+epoch=37 loss=1.653424 demonstration_accuracy=0.4607 acceptable_action_accuracy=0.6377
+epoch=37 validation_loss=1.622825 validation_demonstration_accuracy=0.4712 validation_acceptable_action_accuracy=0.6547
+epoch=38 loss=1.614787 demonstration_accuracy=0.4735 acceptable_action_accuracy=0.6502
+epoch=38 validation_loss=1.596231 validation_demonstration_accuracy=0.4782 validation_acceptable_action_accuracy=0.6625
+epoch=39 loss=1.587610 demonstration_accuracy=0.4823 acceptable_action_accuracy=0.6608
+epoch=39 validation_loss=1.573222 validation_demonstration_accuracy=0.4883 validation_acceptable_action_accuracy=0.6765
+epoch=40 loss=1.565038 demonstration_accuracy=0.4890 acceptable_action_accuracy=0.6685
+epoch=40 validation_loss=1.557769 validation_demonstration_accuracy=0.4852 validation_acceptable_action_accuracy=0.6765
+epoch=41 loss=1.546069 demonstration_accuracy=0.4959 acceptable_action_accuracy=0.6741
+epoch=41 validation_loss=1.543342 validation_demonstration_accuracy=0.4907 validation_acceptable_action_accuracy=0.6820
+epoch=42 loss=1.529491 demonstration_accuracy=0.4982 acceptable_action_accuracy=0.6759
+epoch=42 validation_loss=1.530970 validation_demonstration_accuracy=0.4969 validation_acceptable_action_accuracy=0.6866
+epoch=43 loss=1.513974 demonstration_accuracy=0.5046 acceptable_action_accuracy=0.6820
+epoch=43 validation_loss=1.517364 validation_demonstration_accuracy=0.5008 validation_acceptable_action_accuracy=0.6975
+epoch=44 loss=1.500302 demonstration_accuracy=0.5107 acceptable_action_accuracy=0.6871
+epoch=44 validation_loss=1.505267 validation_demonstration_accuracy=0.5000 validation_acceptable_action_accuracy=0.6928
+n17 attention-v5 incremental policy training complete

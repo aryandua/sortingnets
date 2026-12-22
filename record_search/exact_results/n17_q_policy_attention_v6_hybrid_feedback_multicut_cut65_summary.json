@@ -1,0 +1,50 @@
+{
+  "n": 17,
+  "record_length": 70,
+  "cut": 65,
+  "episodes": 41543,
+  "shards": 32,
+  "seed_base": 519268775,
+  "parent_corpus": "record_search/seeds/n17_attention_v6_feedback_valid71_parents.json",
+  "parent_corpus_sha256": "544a67b9f1dd78b8436d5c7a7c9d140cc67b612dbba86133374406d3822642dc",
+  "parent_count": 41543,
+  "primary_checkpoint": "record_search/n17_q_policy_attention_v6/model/best_validation.pt",
+  "primary_checkpoint_sha256": "f0985dc86e2c066f3501a87a5e6200088ba4135b80bec0c81edddc1645487ede",
+  "ensemble_normalization": "zscore",
+  "ensemble_disagreement_weight": 0.25,
+  "beam_width": 128,
+  "beam_actions": 12,
+  "beam_actions_per_policy": 2,
+  "beam_genotypes_per_state": 2,
+  "beam_score_mode": "cumulative-advantage",
+  "beam_potential_weight": 0.15,
+  "successes": 0,
+  "frontier_failure_masks": 481783,
+  "retained_frontier_genotypes": 32768,
+  "retained_best_2_2_genotypes": 228,
+  "merged_success_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "merged_near_sha256": "b73c1bd6ef967c329f91585129e319115139c7e8a72674354c6a81bfe3f12935",
+  "merged_frontier_sha256": "3f00560a9c1e6b62777b1e516364b28f553e779a9bf4752585019aad91d738b5",
+  "merged_frontier_bytes": 25980517,
+  "known_basin_corpora": [
+    "record_search/candidates/n17_rl_q_closed_loop_v5_v4_dqn_hybrid_multicut_post1059_novel_best2.json",
+    "record_search/candidates/n17_q_policy_attention_v6_cut67_interim_new_novel_best2.json"
+  ],
+  "known_basin_corpus_sha256": [
+    "5c83251cb50804ddc31242ee0799ef94a200d75d62d19892516bdb3c7cd00dec",
+    "f38ef31eba7171ab9d4cfad9e617cf5b939c1951cc44a1bd0f4e10a1ccfe410c"
+  ],
+  "known_matches": 0,
+  "novel_canonical_genotypes": 228,
+  "novel_output": "record_search/candidates/n17_q_policy_attention_v6_cut65_interim_new_novel_best2.json",
+  "novel_output_sha256": "c027458f399c6646d739358bcd3b0a1aedd0d2cb440810e91aed4f5dcd309a9f",
+  "novel_output_bytes": 692839,
+  "log": "record_search/exact_results/sortingnets_n17_q_policy_attention_v6_hybrid_feedback_multicut_cut65.log",
+  "log_sha256": "ec67262859c0581a721181f1c6ce13e1a0ae1600d70c92ceccf2ff8186a58de4",
+  "log_bytes": 350584,
+  "verification": [
+    "independent bit-parallel zero-one scoring",
+    "independent vectorized enumeration of all 131072 binary inputs"
+  ],
+  "result": "no length-70 sorter; all 228 retained (2,2) genotypes are novel beyond the historical and cut-67 corpora"
+}

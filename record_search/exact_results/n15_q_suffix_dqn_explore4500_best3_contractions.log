@@ -1,0 +1,22 @@
+Q-best3 contraction starting block=2
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=274268644
+contiguous contraction complete sources=1 block=2->1 evaluated=5775 best=(7,12)
+Q-best3 contraction completed block=2
+Q-best3 contraction starting block=3
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=274268645
+contiguous contraction complete sources=1 block=3->2 evaluated=595350 best=(7,12)
+Q-best3 contraction completed block=3
+Q-best3 contraction starting block=4
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=274268646
+contraction evaluated=10092544 best=(67,105)
+contraction evaluated=20054016 best=(67,105)
+contraction evaluated=30015488 best=(67,105)
+contraction evaluated=40108032 best=(67,105)
+contraction evaluated=50069504 best=(67,105)
+contraction evaluated=60030976 best=(7,12)
+contiguous contraction complete sources=1 block=4->3 evaluated=61354125 best=(7,12)
+Q-best3 contraction completed block=4
+Q-best3 contraction queue exhausted without a record

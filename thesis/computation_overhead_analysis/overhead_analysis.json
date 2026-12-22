@@ -1,0 +1,47 @@
+{
+  "n12": {
+    "total_episodes": 2559.0,
+    "total_q_updates": 1909454.0,
+    "total_env_steps": 1909454.0,
+    "q_updates_per_step": 1.0,
+    "time_per_q_update_ms": 3.653209765723605,
+    "time_per_env_step_ms": 0.10657287371154266,
+    "actual_time_per_episode_s": 0.3220140679953107,
+    "accounted_time_s": 0.0,
+    "actual_total_time_s": 824.034,
+    "unaccounted_time_s": 824.034,
+    "unaccounted_percentage": 100.0,
+    "q_update_time_s": 6975.636,
+    "env_step_time_s": 203.49599999999998
+  },
+  "n13": {
+    "total_episodes": 11811.0,
+    "total_q_updates": 7409623.0,
+    "total_env_steps": 7409623.0,
+    "q_updates_per_step": 1.0,
+    "time_per_q_update_ms": 7.5196186094758115,
+    "time_per_env_step_ms": 0.08537222474071894,
+    "actual_time_per_episode_s": 0.5270871221742442,
+    "accounted_time_s": 0.0,
+    "actual_total_time_s": 6225.4259999999995,
+    "unaccounted_time_s": 6225.4259999999995,
+    "unaccounted_percentage": 100.0,
+    "q_update_time_s": 55717.53899999999,
+    "env_step_time_s": 632.576
+  },
+  "n14": {
+    "total_episodes": 13688.0,
+    "total_q_updates": 10333309.0,
+    "total_env_steps": 10333309.0,
+    "q_updates_per_step": 1.0,
+    "time_per_q_update_ms": 13.922956431478049,
+    "time_per_env_step_ms": 0.09444525466140613,
+    "actual_time_per_episode_s": 1.1412212887200468,
+    "accounted_time_s": 0.0,
+    "actual_total_time_s": 15621.037,
+    "unaccounted_time_s": 15621.037,
+    "unaccounted_percentage": 100.0,
+    "q_update_time_s": 143870.211,
+    "env_step_time_s": 975.932
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "n": 17,
+  "record_length": 70,
+  "parent_length": 71,
+  "historical_basin_corpus": "record_search/candidates/n17_rl_q_closed_loop_v5_v4_dqn_hybrid_multicut_post1059_novel_best2.json",
+  "historical_basin_count": 1714,
+  "historical_basin_sha256": "5c83251cb50804ddc31242ee0799ef94a200d75d62d19892516bdb3c7cd00dec",
+  "attention_v6_basin_corpus": "record_search/candidates/n17_q_policy_attention_v6_multicut_permask12_new_novel_best2.json",
+  "attention_v6_basin_count": 671,
+  "attention_v6_basin_sha256": "7ab12f136dbf79f5b54a9f60e417811164096476f49661a5edcec190e8d4c954",
+  "aggregate_basin_corpus": "record_search/candidates/n17_rl_q_closed_loop_v6_hybrid_post1059_novel_best2.json",
+  "aggregate_basin_count": 2385,
+  "aggregate_basin_sha256": "6627d68fcb006f607bebda67035d7c49206c54df42a21e46bd89aecdcd05f7ba",
+  "historical_parent_corpus": "record_search/seeds/n17_rl_q_closed_loop_v5_v4_dqn_hybrid_multicut_post1059_verified71_parents.json",
+  "historical_parent_count": 196362,
+  "historical_parent_sha256": "76160eef9a243d219315f6f97ad238f56c6f9bbbbc135a27ee9568e4d5cf8847",
+  "attention_v6_parent_delta": "record_search/seeds/n17_q_policy_attention_v6_multicut_permask12_new_novel_best2_valid71_insertions.json",
+  "attention_v6_parent_delta_count": 78182,
+  "attention_v6_parent_delta_sha256": "caf8bcec91f36883d39051d340f99e16b0112db3456d2d7b191cc1092ac0c5ff",
+  "aggregate_parent_corpus": "record_search/seeds/n17_rl_q_closed_loop_v6_hybrid_post1059_verified71_parents.json",
+  "aggregate_parent_count": 274544,
+  "aggregate_parent_sha256": "a97fde978c67a8d475bd05cf8347d84d511ce119f346cde23cf6e7764d6ced23",
+  "verification": [
+    "all basin inputs independently zero-one verified before trusted exact merge",
+    "all parent inputs independently zero-one verified before trusted deduplicating merge",
+    "aggregate basin corpus re-scored with the exact bit-parallel verifier"
+  ]
+}

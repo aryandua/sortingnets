@@ -1,0 +1,773 @@
+Using device: cuda
+======================================================================
+Training Sorting Network for n=9
+======================================================================
+  Inputs (n): 9
+  Best known solution: 25 comparators
+  Device: cuda
+
+Environment setup:
+  Observation size: 4,608 floats (18.00 KB)
+  Action space: 36 possible comparators
+
+Q-Network: 3,166,244 parameters
+
+Training configuration:
+  Episodes: 500
+  Max steps per episode: 200
+  Batch size: 32
+  Learning rate: 0.0001
+  Epsilon decay steps: 100000
+======================================================================
+
+✓ Mixed precision training: True
+✓ Learning frequency: every 4 steps
+
+🎉 New best found: 34 comparators (target: 25)
+🎉 New best found: 31 comparators (target: 25)
+Episode 10/500:
+  Avg reward (last 10): 4.349
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.000
+  Avg steps (last 10): 33
+  Epsilon: 0.997
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 53.2% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03125
+
+Episode 20/500:
+  Avg reward (last 10): 4.331
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.000
+  Avg steps (last 10): 34
+  Epsilon: 0.994
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02778
+
+Episode 30/500:
+  Avg reward (last 10): 4.347
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.000
+  Avg steps (last 10): 34
+  Epsilon: 0.991
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 40/500:
+  Avg reward (last 10): 4.322
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.000
+  Avg steps (last 10): 34
+  Epsilon: 0.988
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 50/500:
+  Avg reward (last 10): 4.360
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.000
+  Avg steps (last 10): 33
+  Epsilon: 0.985
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 60/500:
+  Avg reward (last 10): 4.322
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.033
+  Avg steps (last 10): 34
+  Epsilon: 0.982
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02778
+
+Episode 70/500:
+  Avg reward (last 10): 4.351
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.033
+  Avg steps (last 10): 33
+  Epsilon: 0.979
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.5% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 80/500:
+  Avg reward (last 10): 4.355
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.034
+  Avg steps (last 10): 33
+  Epsilon: 0.975
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.5% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 90/500:
+  Avg reward (last 10): 4.346
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.034
+  Avg steps (last 10): 34
+  Epsilon: 0.972
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 50.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 100/500:
+  Avg reward (last 10): 4.331
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.034
+  Avg steps (last 10): 34
+  Epsilon: 0.969
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 53.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Timing Statistics (seconds):
+  action_selection: 1.054 (41.9%)
+  diagnostics: 0.666 (26.4%)
+  env_step: 0.688 (27.3%)
+  episode_total: 2.517 (100.0%)
+  replay_push: 0.103 (4.1%)
+  step_total: 2.515 (99.9%)
+  target_update: 0.001 (0.0%)
+
+Saved checkpoint to checkpoints_n9_short/checkpoint_ep100.pt
+Episode 110/500:
+  Avg reward (last 10): 4.313
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.034
+  Avg steps (last 10): 34
+  Epsilon: 0.966
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.8% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 120/500:
+  Avg reward (last 10): 4.334
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.036
+  Avg steps (last 10): 34
+  Epsilon: 0.963
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.1% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 130/500:
+  Avg reward (last 10): 4.368
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.036
+  Avg steps (last 10): 33
+  Epsilon: 0.960
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.5% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 140/500:
+  Avg reward (last 10): 4.403
+  Avg loss (last 100): 0.0000
+  Avg Q-value (last 100): 0.035
+  Avg steps (last 10): 32
+  Epsilon: 0.957
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 150/500:
+  Avg reward (last 10): 4.338
+  Avg loss (last 100): 0.1153
+  Avg Q-value (last 100): 0.035
+  Avg steps (last 10): 34
+  Epsilon: 0.954
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.0% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 160/500:
+  Avg reward (last 10): 4.320
+  Avg loss (last 100): 0.1015
+  Avg Q-value (last 100): 0.035
+  Avg steps (last 10): 34
+  Epsilon: 0.951
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.6% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 170/500:
+  Avg reward (last 10): 4.326
+  Avg loss (last 100): 0.1249
+  Avg Q-value (last 100): 0.035
+  Avg steps (last 10): 34
+  Epsilon: 0.948
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.2% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 180/500:
+  Avg reward (last 10): 4.352
+  Avg loss (last 100): 0.1277
+  Avg Q-value (last 100): 0.031
+  Avg steps (last 10): 33
+  Epsilon: 0.945
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.6% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 190/500:
+  Avg reward (last 10): 4.345
+  Avg loss (last 100): 0.1444
+  Avg Q-value (last 100): 0.063
+  Avg steps (last 10): 34
+  Epsilon: 0.942
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 50.8% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 200/500:
+  Avg reward (last 10): 4.338
+  Avg loss (last 100): 0.1268
+  Avg Q-value (last 100): 0.063
+  Avg steps (last 10): 34
+  Epsilon: 0.939
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.9% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Timing Statistics (seconds):
+  action_selection: 2.807 (33.0%)
+  diagnostics: 1.801 (21.2%)
+  env_step: 1.805 (21.2%)
+  episode_total: 8.495 (100.0%)
+  learning: 1.873 (22.0%)
+  replay_push: 0.193 (2.3%)
+  step_total: 8.490 (99.9%)
+  target_update: 0.001 (0.0%)
+
+Saved checkpoint to checkpoints_n9_short/checkpoint_ep200.pt
+Episode 210/500:
+  Avg reward (last 10): 4.358
+  Avg loss (last 100): 0.1192
+  Avg Q-value (last 100): 0.060
+  Avg steps (last 10): 33
+  Epsilon: 0.936
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 50.7% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 220/500:
+  Avg reward (last 10): 4.324
+  Avg loss (last 100): 0.0872
+  Avg Q-value (last 100): 0.053
+  Avg steps (last 10): 34
+  Epsilon: 0.933
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 230/500:
+  Avg reward (last 10): 4.358
+  Avg loss (last 100): 0.1030
+  Avg Q-value (last 100): 0.048
+  Avg steps (last 10): 33
+  Epsilon: 0.930
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 240/500:
+  Avg reward (last 10): 4.337
+  Avg loss (last 100): 0.0907
+  Avg Q-value (last 100): 0.045
+  Avg steps (last 10): 34
+  Epsilon: 0.926
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 250/500:
+  Avg reward (last 10): 4.337
+  Avg loss (last 100): 0.0834
+  Avg Q-value (last 100): 0.032
+  Avg steps (last 10): 34
+  Epsilon: 0.923
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.5% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 260/500:
+  Avg reward (last 10): 4.337
+  Avg loss (last 100): 0.0421
+  Avg Q-value (last 100): 0.024
+  Avg steps (last 10): 34
+  Epsilon: 0.920
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.0% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 270/500:
+  Avg reward (last 10): 4.362
+  Avg loss (last 100): 0.0411
+  Avg Q-value (last 100): 0.014
+  Avg steps (last 10): 33
+  Epsilon: 0.917
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.7% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 280/500:
+  Avg reward (last 10): 4.340
+  Avg loss (last 100): 0.0426
+  Avg Q-value (last 100): 0.011
+  Avg steps (last 10): 34
+  Epsilon: 0.914
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.5% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 290/500:
+  Avg reward (last 10): 4.329
+  Avg loss (last 100): 0.0419
+  Avg Q-value (last 100): -0.004
+  Avg steps (last 10): 34
+  Epsilon: 0.911
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.8% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 300/500:
+  Avg reward (last 10): 4.316
+  Avg loss (last 100): 0.0409
+  Avg Q-value (last 100): -0.001
+  Avg steps (last 10): 34
+  Epsilon: 0.908
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.7% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Timing Statistics (seconds):
+  action_selection: 5.816 (31.2%)
+  diagnostics: 3.644 (19.6%)
+  env_step: 3.563 (19.1%)
+  episode_total: 18.623 (100.0%)
+  learning: 5.290 (28.4%)
+  replay_push: 0.282 (1.5%)
+  step_total: 18.616 (100.0%)
+  target_update: 0.002 (0.0%)
+
+Saved checkpoint to checkpoints_n9_short/checkpoint_ep300.pt
+Episode 310/500:
+  Avg reward (last 10): 4.361
+  Avg loss (last 100): 0.0408
+  Avg Q-value (last 100): -0.002
+  Avg steps (last 10): 33
+  Epsilon: 0.905
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.6% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 320/500:
+  Avg reward (last 10): 4.387
+  Avg loss (last 100): 0.0384
+  Avg Q-value (last 100): -0.008
+  Avg steps (last 10): 33
+  Epsilon: 0.902
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 53.1% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03125
+
+Episode 330/500:
+  Avg reward (last 10): 4.338
+  Avg loss (last 100): 0.0371
+  Avg Q-value (last 100): -0.015
+  Avg steps (last 10): 34
+  Epsilon: 0.899
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02778
+
+Episode 340/500:
+  Avg reward (last 10): 4.340
+  Avg loss (last 100): 0.0367
+  Avg Q-value (last 100): -0.019
+  Avg steps (last 10): 34
+  Epsilon: 0.896
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 350/500:
+  Avg reward (last 10): 4.341
+  Avg loss (last 100): 0.0346
+  Avg Q-value (last 100): -0.021
+  Avg steps (last 10): 34
+  Epsilon: 0.893
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02778
+
+Episode 360/500:
+  Avg reward (last 10): 4.331
+  Avg loss (last 100): 0.0345
+  Avg Q-value (last 100): -0.023
+  Avg steps (last 10): 34
+  Epsilon: 0.890
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 370/500:
+  Avg reward (last 10): 4.316
+  Avg loss (last 100): 0.0337
+  Avg Q-value (last 100): -0.022
+  Avg steps (last 10): 34
+  Epsilon: 0.887
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 380/500:
+  Avg reward (last 10): 4.320
+  Avg loss (last 100): 0.0329
+  Avg Q-value (last 100): -0.025
+  Avg steps (last 10): 34
+  Epsilon: 0.883
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.1% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 390/500:
+  Avg reward (last 10): 4.350
+  Avg loss (last 100): 0.0321
+  Avg Q-value (last 100): -0.027
+  Avg steps (last 10): 33
+  Epsilon: 0.880
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.6% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 400/500:
+  Avg reward (last 10): 4.345
+  Avg loss (last 100): 0.0305
+  Avg Q-value (last 100): -0.026
+  Avg steps (last 10): 34
+  Epsilon: 0.877
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Timing Statistics (seconds):
+  action_selection: 8.032 (30.3%)
+  diagnostics: 5.083 (19.2%)
+  env_step: 4.893 (18.5%)
+  episode_total: 26.508 (100.0%)
+  learning: 8.093 (30.5%)
+  replay_push: 0.367 (1.4%)
+  step_total: 26.498 (100.0%)
+  target_update: 0.003 (0.0%)
+
+Saved checkpoint to checkpoints_n9_short/checkpoint_ep400.pt
+Episode 410/500:
+  Avg reward (last 10): 4.337
+  Avg loss (last 100): 0.0291
+  Avg Q-value (last 100): -0.028
+  Avg steps (last 10): 34
+  Epsilon: 0.874
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.5% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 420/500:
+  Avg reward (last 10): 4.322
+  Avg loss (last 100): 0.0277
+  Avg Q-value (last 100): -0.028
+  Avg steps (last 10): 34
+  Epsilon: 0.871
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 430/500:
+  Avg reward (last 10): 4.325
+  Avg loss (last 100): 0.0276
+  Avg Q-value (last 100): -0.033
+  Avg steps (last 10): 34
+  Epsilon: 0.868
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.1% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 440/500:
+  Avg reward (last 10): 4.332
+  Avg loss (last 100): 0.0263
+  Avg Q-value (last 100): -0.039
+  Avg steps (last 10): 34
+  Epsilon: 0.865
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.8% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 450/500:
+  Avg reward (last 10): 4.322
+  Avg loss (last 100): 0.0254
+  Avg Q-value (last 100): -0.044
+  Avg steps (last 10): 34
+  Epsilon: 0.862
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.8% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02857
+
+Episode 460/500:
+  Avg reward (last 10): 4.356
+  Avg loss (last 100): 0.0246
+  Avg Q-value (last 100): -0.047
+  Avg steps (last 10): 33
+  Epsilon: 0.859
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.3% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 470/500:
+  Avg reward (last 10): 4.340
+  Avg loss (last 100): 0.0223
+  Avg Q-value (last 100): -0.057
+  Avg steps (last 10): 34
+  Epsilon: 0.856
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 52.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.03030
+
+Episode 480/500:
+  Avg reward (last 10): 4.326
+  Avg loss (last 100): 0.0216
+  Avg Q-value (last 100): -0.068
+  Avg steps (last 10): 34
+  Epsilon: 0.853
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.5% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Episode 490/500:
+  Avg reward (last 10): 4.295
+  Avg loss (last 100): 0.0182
+  Avg Q-value (last 100): -0.083
+  Avg steps (last 10): 35
+  Epsilon: 0.850
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.4% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02778
+
+Episode 500/500:
+  Avg reward (last 10): 4.328
+  Avg loss (last 100): 0.0175
+  Avg Q-value (last 100): -0.099
+  Avg steps (last 10): 34
+  Epsilon: 0.846
+  Best found: 31 comparators
+  LR: 0.000100
+  Diagnostics:
+    Avg valid actions: 51.1% of action space
+    No-op rate: 0.0%
+    Avg Δinversions (normalized): 0.02941
+
+Timing Statistics (seconds):
+  action_selection: 10.564 (29.6%)
+  diagnostics: 6.722 (18.8%)
+  env_step: 6.458 (18.1%)
+  episode_total: 35.700 (100.0%)
+  learning: 11.450 (32.1%)
+  replay_push: 0.455 (1.3%)
+  step_total: 35.688 (100.0%)
+  target_update: 0.003 (0.0%)
+
+Saved checkpoint to checkpoints_n9_short/checkpoint_ep500.pt
+
+======================================================================
+Training completed!
+======================================================================
+Best discovered: 31 comparators
+Target (best known): 25 comparators
+❌ Gap: 6 comparators from optimal
+
+Best actions sequence (31 comparators):
+  1. Compare-swap(4, 5)
+  2. Compare-swap(2, 3)
+  3. Compare-swap(1, 6)
+  4. Compare-swap(1, 5)
+  5. Compare-swap(2, 6)
+  6. Compare-swap(4, 7)
+  7. Compare-swap(0, 3)
+  8. Compare-swap(4, 6)
+  9. Compare-swap(0, 2)
+  10. Compare-swap(3, 6)
+  11. Compare-swap(5, 7)
+  12. Compare-swap(0, 4)
+  13. Compare-swap(2, 3)
+  14. Compare-swap(2, 5)
+  15. Compare-swap(5, 8)
+  16. Compare-swap(1, 5)
+  17. Compare-swap(6, 8)
+  18. Compare-swap(3, 6)
+  19. Compare-swap(3, 7)
+  20. Compare-swap(3, 4)
+  21. Compare-swap(2, 3)
+  22. Compare-swap(4, 5)
+  23. Compare-swap(0, 4)
+  24. Compare-swap(5, 6)
+  25. Compare-swap(1, 2)
+  26. Compare-swap(7, 8)
+  27. Compare-swap(6, 7)
+  28. Compare-swap(0, 1)
+  29. Compare-swap(2, 4)
+  30. Compare-swap(2, 3)
+  31. Compare-swap(3, 4)
+
+Final model saved to checkpoints_n9_short/final_model_n9.pt

@@ -1,0 +1,84 @@
+{
+  "log": "record_search/exact_results/sortingnets_n17_q_policy_attention_v5_training.log",
+  "log_sha256": "d903c131803fbb8f80c1cfee4290c23e750e3d57f50603fb61d694d2241b5aae",
+  "dataset": "record_search/n17_q_policy_attention_v5/demonstrations_post1059_feedback23682_suffix32_deduplicated.npz",
+  "dataset_sha256": "9cc7b17d96627038105bcbc5253380f9fc9c4b5cc8a33d6052d65a0e40402723",
+  "dataset_bytes": 37169147,
+  "n": 17,
+  "parent_length": 71,
+  "minimum_position": 32,
+  "original_transitions": 1847196,
+  "deduplicated_states": 25710,
+  "state_tokens": 8327450,
+  "selected_checkpoint": "record_search/n17_q_policy_attention_v5/model/best_validation.pt",
+  "selected_checkpoint_sha256": "c342460a281bb40004df73196d4143fd98b7c732fa513434b9f259bca9abcf0b",
+  "selected_checkpoint_bytes": 813007411,
+  "training_samples": 24424,
+  "validation_samples": 1286,
+  "baseline": {
+    "epoch": 36,
+    "loss": 1.66988,
+    "demonstration_accuracy": 0.4518,
+    "acceptable_action_accuracy": 0.6314
+  },
+  "validation_epochs": [
+    {
+      "epoch": 37,
+      "loss": 1.622825,
+      "demonstration_accuracy": 0.4712,
+      "acceptable_action_accuracy": 0.6547
+    },
+    {
+      "epoch": 38,
+      "loss": 1.596231,
+      "demonstration_accuracy": 0.4782,
+      "acceptable_action_accuracy": 0.6625
+    },
+    {
+      "epoch": 39,
+      "loss": 1.573222,
+      "demonstration_accuracy": 0.4883,
+      "acceptable_action_accuracy": 0.6765
+    },
+    {
+      "epoch": 40,
+      "loss": 1.557769,
+      "demonstration_accuracy": 0.4852,
+      "acceptable_action_accuracy": 0.6765
+    },
+    {
+      "epoch": 41,
+      "loss": 1.543342,
+      "demonstration_accuracy": 0.4907,
+      "acceptable_action_accuracy": 0.682
+    },
+    {
+      "epoch": 42,
+      "loss": 1.53097,
+      "demonstration_accuracy": 0.4969,
+      "acceptable_action_accuracy": 0.6866
+    },
+    {
+      "epoch": 43,
+      "loss": 1.517364,
+      "demonstration_accuracy": 0.5008,
+      "acceptable_action_accuracy": 0.6975
+    },
+    {
+      "epoch": 44,
+      "loss": 1.505267,
+      "demonstration_accuracy": 0.5,
+      "acceptable_action_accuracy": 0.6928
+    }
+  ],
+  "selected": {
+    "epoch": 43,
+    "loss": 1.517364,
+    "demonstration_accuracy": 0.5008,
+    "acceptable_action_accuracy": 0.6975
+  },
+  "acceptable_accuracy_absolute_gain": 0.0661,
+  "acceptable_accuracy_relative_gain": 0.104688,
+  "source_checkpoint": "record_search/n17_q_policy_attention_v4/model/best_validation.pt",
+  "source_checkpoint_sha256": "fdd56f6b223b06bcfef71549e590c132f8348e52a494503cbba3a192459778e3"
+}

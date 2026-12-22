@@ -1,0 +1,9 @@
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=257268642
+contraction evaluated=10092544 best=(133,133)
+contraction evaluated=20054016 best=(56,82)
+contraction evaluated=30015488 best=(37,56)
+contraction evaluated=40108032 best=(37,56)
+contraction evaluated=50069504 best=(37,56)
+contraction evaluated=60030976 best=(7,12)
+contiguous contraction complete sources=1 block=4->3 evaluated=61354125 best=(7,12)

@@ -1,0 +1,126 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Starting parallel grid sweep with 2 workers
+
+Total experiments: 216
+
+Already completed: 0/216
+Remaining: 216/216
+
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Starting batch: experiments [0, 1]
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+======================================================================
+EXPERIMENT 0
+======================================================================
+Config: {
+  "num_episodes": 2000,
+  "max_steps": 250,
+  "buffer_capacity": 100000,
+  "epsilon_decay_steps": 80000,
+  "target_update_freq": 1000,
+  "lr": 0.0001,
+  "layer_size": 512,
+  "num_layers": 3,
+  "batch_size": 256,
+  "end_epsilon": 0.02,
+  "gamma": 0.98
+}
+
+======================================================================
+EXPERIMENT 1
+======================================================================
+Config: {
+  "num_episodes": 2000,
+  "max_steps": 250,
+  "buffer_capacity": 100000,
+  "epsilon_decay_steps": 80000,
+  "target_update_freq": 1000,
+  "lr": 0.0001,
+  "layer_size": 512,
+  "num_layers": 3,
+  "batch_size": 256,
+  "end_epsilon": 0.02,
+  "gamma": 0.99
+}
+
+Q-Network: 118,013,019 parameters
+
+Q-Network: 118,013,019 parameters
+
+/workspace/sortingnets/sortingnets/trainer.py:71: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler() if use_mixed_precision else None
+✓ GPU tensor mode enabled - avoiding CPU↔GPU transfers
+✓ Mixed precision training: True
+✓ Learning frequency: every 4 steps
+
+/workspace/sortingnets/sortingnets/trainer.py:71: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler() if use_mixed_precision else None
+✓ GPU tensor mode enabled - avoiding CPU↔GPU transfers
+✓ Mixed precision training: True
+✓ Learning frequency: every 4 steps
+
+/workspace/sortingnets/sortingnets/trainer.py:220: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+/workspace/sortingnets/sortingnets/trainer.py:220: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+Episode 10/2000:
+  Avg reward (last 10): -27.244
+  Avg loss (last 100): 0.0005
+  Avg Q-value (last 100): 0.140
+  Epsilon: 0.969
+  Best found: inf comparators
+  LR: 0.000100
+
+Episode 20/2000:
+  Avg reward (last 10): -29.620
+  Avg loss (last 100): 0.0013
+  Avg Q-value (last 100): 0.102
+  Epsilon: 0.939
+  Best found: inf comparators
+  LR: 0.000100
+
+Episode 30/2000:
+  Avg reward (last 10): -29.913
+  Avg loss (last 100): 0.0014
+  Avg Q-value (last 100): 0.002
+  Epsilon: 0.908
+  Best found: inf comparators
+  LR: 0.000100
+
+Episode 40/2000:
+  Avg reward (last 10): -30.140
+  Avg loss (last 100): 0.0008
+  Avg Q-value (last 100): -0.226
+  Epsilon: 0.877
+  Best found: inf comparators
+  LR: 0.000100
+
+Episode 50/2000:
+  Avg reward (last 10): -29.412
+  Avg loss (last 100): 0.0006
+  Avg Q-value (last 100): -0.286
+  Epsilon: 0.847
+  Best found: inf comparators
+  LR: 0.000100
+
+Episode 10/2000:
+  Avg reward (last 10): -27.202
+  Avg loss (last 100): 0.0004
+  Avg Q-value (last 100): 0.120
+  Epsilon: 0.969
+  Best found: inf comparators
+  LR: 0.000100
+

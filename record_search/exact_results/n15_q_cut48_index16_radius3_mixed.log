@@ -1,0 +1,21 @@
+GPU: NVIDIA A100 80GB PCIe (compute 8.0)
+population=8192 batch=131072 rng_seed=252268642
+loaded 2 unique target-length candidate+mirror networks
+deletion baseline best=(7,12)
+intensification centers=0 diversity=genotypes
+radius3 centers=1 diversity=genotypes
+radius3-window generation=0 evaluated=10092544 best=(7,12)
+radius3-window generation=0 evaluated=20054016 best=(7,12)
+radius3-window generation=0 evaluated=30015488 best=(7,12)
+radius3-window generation=0 evaluated=40108032 best=(7,12)
+radius3-window generation=0 evaluated=50069504 best=(7,12)
+radius3-window generation=0 evaluated=60030976 best=(7,12)
+radius3-window generation=0 evaluated=70123520 best=(7,12)
+radius3-window generation=0 evaluated=80084992 best=(7,12)
+radius3-window generation=0 evaluated=90046464 best=(7,12)
+radius3-window generation=0 evaluated=100007936 best=(7,12)
+radius3-window generation=0 evaluated=110100480 best=(7,12)
+radius3-window generation=0 evaluated=120061952 best=(7,12)
+radius3-window generation=0 evaluated=130023424 best=(7,12)
+radius3-window complete generation=0 positions=[1,20,21,23,25,31,33,39,41,46] evaluated=134983680 start=(7,12) best=(7,12)
+checkpoint generation=1 stagnation=1 rate=252870 candidates/s

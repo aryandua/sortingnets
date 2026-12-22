@@ -1,0 +1,310 @@
+{
+  "left": "record_search/candidates/n17_q_policy_attention_v3_cut66_incremental_6605_parents_cut68_complete_novel_best2_attention_v2_q_radius3_p12a16.json",
+  "right": "record_search/candidates/n17_q_policy_attention_v3_cut66_incremental_6605_parents_cut68_complete_novel_best2_attention_v3_q_radius3_p12a16.json",
+  "templates": 33,
+  "left_combinations": 14823341,
+  "right_combinations": 15318566,
+  "overlap_combinations": 6676735,
+  "left_only_combinations": 8146606,
+  "right_only_combinations": 8641831,
+  "union_combinations": 23465172,
+  "per_template": [
+    {
+      "candidate_sha256": "0046f44d3a4cbe824dc1c7e02fdde747d3e701b257590450e0dd3a520112709d",
+      "left_combinations": 624381,
+      "right_combinations": 624381,
+      "overlap_combinations": 262679,
+      "left_only_combinations": 361702,
+      "right_only_combinations": 361702,
+      "union_combinations": 986083
+    },
+    {
+      "candidate_sha256": "03bbf3145eedb134e8661dc19631960ee55b8fa192bb6d92436f946b4248607d",
+      "left_combinations": 412908,
+      "right_combinations": 412908,
+      "overlap_combinations": 260328,
+      "left_only_combinations": 152580,
+      "right_only_combinations": 152580,
+      "union_combinations": 565488
+    },
+    {
+      "candidate_sha256": "0f283cf2e5c720591746da08a940fff621eac281b2d105307b06bb62273d9860",
+      "left_combinations": 379570,
+      "right_combinations": 379570,
+      "overlap_combinations": 230910,
+      "left_only_combinations": 148660,
+      "right_only_combinations": 148660,
+      "union_combinations": 528230
+    },
+    {
+      "candidate_sha256": "126a1e6dcde14cfbb78bd4c0f088b5b2712c5e343ceb5e0eeb60805ef4ff71cb",
+      "left_combinations": 370908,
+      "right_combinations": 370908,
+      "overlap_combinations": 146127,
+      "left_only_combinations": 224781,
+      "right_only_combinations": 224781,
+      "union_combinations": 595689
+    },
+    {
+      "candidate_sha256": "151837a9583df55eab79c471feb7d5a8a896cc455285ce8d52823bb3bf8226d2",
+      "left_combinations": 404395,
+      "right_combinations": 404395,
+      "overlap_combinations": 159524,
+      "left_only_combinations": 244871,
+      "right_only_combinations": 244871,
+      "union_combinations": 649266
+    },
+    {
+      "candidate_sha256": "1546a85c376ba97693234b3a10b85d456dc5b53e282c40fd2eed7f9426b082c4",
+      "left_combinations": 568580,
+      "right_combinations": 568580,
+      "overlap_combinations": 167777,
+      "left_only_combinations": 400803,
+      "right_only_combinations": 400803,
+      "union_combinations": 969383
+    },
+    {
+      "candidate_sha256": "34ff59fcbf57b31f157cd421af130141ce33e3b47fb6168ec2d74d0141404734",
+      "left_combinations": 365070,
+      "right_combinations": 539069,
+      "overlap_combinations": 168205,
+      "left_only_combinations": 196865,
+      "right_only_combinations": 370864,
+      "union_combinations": 735934
+    },
+    {
+      "candidate_sha256": "39ce85541eedbf41f71bf8f988c6b046d56d2522af929407af00d8b7f0017226",
+      "left_combinations": 527770,
+      "right_combinations": 527770,
+      "overlap_combinations": 158831,
+      "left_only_combinations": 368939,
+      "right_only_combinations": 368939,
+      "union_combinations": 896709
+    },
+    {
+      "candidate_sha256": "3a77fc0189d8f74351baf65a9f6bb42b806d55c87cd39de32a95de4ac06078e3",
+      "left_combinations": 379570,
+      "right_combinations": 379570,
+      "overlap_combinations": 158750,
+      "left_only_combinations": 220820,
+      "right_only_combinations": 220820,
+      "union_combinations": 600390
+    },
+    {
+      "candidate_sha256": "41a5c2f8aa567a4bc7f2956245d7e6941dbfe97d52c621d23477904cc3ab7cc7",
+      "left_combinations": 466800,
+      "right_combinations": 466800,
+      "overlap_combinations": 202305,
+      "left_only_combinations": 264495,
+      "right_only_combinations": 264495,
+      "union_combinations": 731295
+    },
+    {
+      "candidate_sha256": "51ff8d4697982ad1229a2fbd7f05a379ef7caa23bfda3660751ee756395a158d",
+      "left_combinations": 538616,
+      "right_combinations": 538616,
+      "overlap_combinations": 353006,
+      "left_only_combinations": 185610,
+      "right_only_combinations": 185610,
+      "union_combinations": 724226
+    },
+    {
+      "candidate_sha256": "575b08963605ef8af1432328875758a680a40a2c6dc785d993aedfd25c354ba9",
+      "left_combinations": 370908,
+      "right_combinations": 558060,
+      "overlap_combinations": 237462,
+      "left_only_combinations": 133446,
+      "right_only_combinations": 320598,
+      "union_combinations": 691506
+    },
+    {
+      "candidate_sha256": "62775266137767a7826d77f276568fc28cff7f495b4643e1f794e4b10dd7e5e9",
+      "left_combinations": 395346,
+      "right_combinations": 395346,
+      "overlap_combinations": 150876,
+      "left_only_combinations": 244470,
+      "right_only_combinations": 244470,
+      "union_combinations": 639816
+    },
+    {
+      "candidate_sha256": "79ab42ce720069c2909f9ec3f7b3ec6912afc758ef23eeeb17b3235ce964642c",
+      "left_combinations": 527190,
+      "right_combinations": 527190,
+      "overlap_combinations": 154410,
+      "left_only_combinations": 372780,
+      "right_only_combinations": 372780,
+      "union_combinations": 899970
+    },
+    {
+      "candidate_sha256": "804c26e797b0e5a45e1029bbaed7c174eb21fb064d5a0a6b89dcdb92cec3058d",
+      "left_combinations": 356905,
+      "right_combinations": 356905,
+      "overlap_combinations": 225470,
+      "left_only_combinations": 131435,
+      "right_only_combinations": 131435,
+      "union_combinations": 488340
+    },
+    {
+      "candidate_sha256": "80ecebf4deeb5be3cee87442fb533a8f7026c78e0f990e3de115cc2c08dc26dd",
+      "left_combinations": 557752,
+      "right_combinations": 557752,
+      "overlap_combinations": 242924,
+      "left_only_combinations": 314828,
+      "right_only_combinations": 314828,
+      "union_combinations": 872580
+    },
+    {
+      "candidate_sha256": "8354124048d35ba001e516a9e8f813c343cd86f7ad9d3b3166f202e1509876b6",
+      "left_combinations": 348612,
+      "right_combinations": 451296,
+      "overlap_combinations": 180320,
+      "left_only_combinations": 168292,
+      "right_only_combinations": 270976,
+      "union_combinations": 619588
+    },
+    {
+      "candidate_sha256": "8d52b28e331d7b62cd97e84bd93f5494d30b4155351bc0a52315fb31360bf05b",
+      "left_combinations": 451296,
+      "right_combinations": 451296,
+      "overlap_combinations": 184786,
+      "left_only_combinations": 266510,
+      "right_only_combinations": 266510,
+      "union_combinations": 717806
+    },
+    {
+      "candidate_sha256": "9280f5b4b18e8dddb161f7f18cea0f111fba1d2c2b9304479cd8e85ace91eb55",
+      "left_combinations": 546924,
+      "right_combinations": 546924,
+      "overlap_combinations": 344282,
+      "left_only_combinations": 202642,
+      "right_only_combinations": 202642,
+      "union_combinations": 749566
+    },
+    {
+      "candidate_sha256": "950f74d59e9d9cbabe5ad68b0fb0fc2f1d6bacfaca409195b80466ab63222746",
+      "left_combinations": 356905,
+      "right_combinations": 356905,
+      "overlap_combinations": 146750,
+      "left_only_combinations": 210155,
+      "right_only_combinations": 210155,
+      "union_combinations": 567060
+    },
+    {
+      "candidate_sha256": "97af543288fa5265af1261d16f001fbe5bfaffa0f3e032fcb372b7a1c360bb8a",
+      "left_combinations": 379570,
+      "right_combinations": 372015,
+      "overlap_combinations": 225376,
+      "left_only_combinations": 154194,
+      "right_only_combinations": 146639,
+      "union_combinations": 526209
+    },
+    {
+      "candidate_sha256": "990f8c943689e2349142c459aaebb42d4e9f246c7acbdf6d36cee055e9de8907",
+      "left_combinations": 458868,
+      "right_combinations": 458868,
+      "overlap_combinations": 281168,
+      "left_only_combinations": 177700,
+      "right_only_combinations": 177700,
+      "union_combinations": 636568
+    },
+    {
+      "candidate_sha256": "a3470eba07681e73606cfef03233df4b13d98d2300da3768982216a9e30fcc08",
+      "left_combinations": 495564,
+      "right_combinations": 495564,
+      "overlap_combinations": 228944,
+      "left_only_combinations": 266620,
+      "right_only_combinations": 266620,
+      "union_combinations": 762184
+    },
+    {
+      "candidate_sha256": "b1714e7b8a305ff6cc9bf86d1c4074d95f21f756e5cb29064cb4e5578dd6740c",
+      "left_combinations": 457528,
+      "right_combinations": 457528,
+      "overlap_combinations": 183198,
+      "left_only_combinations": 274330,
+      "right_only_combinations": 274330,
+      "union_combinations": 731858
+    },
+    {
+      "candidate_sha256": "b2f574c96e63c498b74127be7dd78f12af1400e52e007f6d75b0a6580d812de5",
+      "left_combinations": 356905,
+      "right_combinations": 356905,
+      "overlap_combinations": 146750,
+      "left_only_combinations": 210155,
+      "right_only_combinations": 210155,
+      "union_combinations": 567060
+    },
+    {
+      "candidate_sha256": "c468d5190c5a5b4c642fdd8f2339ba489a01b85a1d94d321eab52222fbe1a347",
+      "left_combinations": 451296,
+      "right_combinations": 451296,
+      "overlap_combinations": 189516,
+      "left_only_combinations": 261780,
+      "right_only_combinations": 261780,
+      "union_combinations": 713076
+    },
+    {
+      "candidate_sha256": "de5de5cf0455116b5f653607cd8a4fd9092d04d0579c474fc44221143508f1b4",
+      "left_combinations": 356401,
+      "right_combinations": 395346,
+      "overlap_combinations": 100556,
+      "left_only_combinations": 255845,
+      "right_only_combinations": 294790,
+      "union_combinations": 651191
+    },
+    {
+      "candidate_sha256": "e722d93c66ae7aac18529002fe33191a79c57716e172b7f0e8fd0c02c81b3342",
+      "left_combinations": 429708,
+      "right_combinations": 429708,
+      "overlap_combinations": 284526,
+      "left_only_combinations": 145182,
+      "right_only_combinations": 145182,
+      "union_combinations": 574890
+    },
+    {
+      "candidate_sha256": "e9e74321c504a37d713a5e027a1a91321abd849a152bdc49d37321e574ea21f8",
+      "left_combinations": 429220,
+      "right_combinations": 429220,
+      "overlap_combinations": 185846,
+      "left_only_combinations": 243374,
+      "right_only_combinations": 243374,
+      "union_combinations": 672594
+    },
+    {
+      "candidate_sha256": "f3cd7c63965c647dfed511c2d6643b6d11e3b8676074740593ed7a857420a09c",
+      "left_combinations": 441276,
+      "right_combinations": 441276,
+      "overlap_combinations": 69396,
+      "left_only_combinations": 371880,
+      "right_only_combinations": 371880,
+      "union_combinations": 813156
+    },
+    {
+      "candidate_sha256": "f40eec35e78dbcc0f6b823c26198e2be98ae1a79d753da85b22c1096ec545081",
+      "left_combinations": 602423,
+      "right_combinations": 602423,
+      "overlap_combinations": 256560,
+      "left_only_combinations": 345863,
+      "right_only_combinations": 345863,
+      "union_combinations": 948286
+    },
+    {
+      "candidate_sha256": "f9aed01ffc3448a7c111fa327d4a1ce8d06a17bd28305531c2aefafaef3c3fe5",
+      "left_combinations": 650700,
+      "right_combinations": 650700,
+      "overlap_combinations": 303035,
+      "left_only_combinations": 347665,
+      "right_only_combinations": 347665,
+      "union_combinations": 998365
+    },
+    {
+      "candidate_sha256": "fd93f5c8a68a79fa75010562f17c5365d9cb8e85f6c7ab3b6db3f9dddfa0affd",
+      "left_combinations": 363476,
+      "right_combinations": 363476,
+      "overlap_combinations": 86142,
+      "left_only_combinations": 277334,
+      "right_only_combinations": 277334,
+      "union_combinations": 640810
+    }
+  ]
+}

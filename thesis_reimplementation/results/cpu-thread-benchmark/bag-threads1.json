@@ -1,0 +1,67 @@
+{
+  "width": 14,
+  "backend": "optimized",
+  "seed": 7789,
+  "fused_adam": true,
+  "matrix_pool": false,
+  "versions": {
+    "python": "3.12.6",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "torch": "2.15.0",
+    "torch_cuda": null,
+    "torch_num_threads": 1,
+    "device": "cpu"
+  },
+  "command": [
+    "outputs/replication/benchmark.py",
+    "--width",
+    "14",
+    "--backend",
+    "optimized",
+    "--fused-adam",
+    "--threads",
+    "1",
+    "--updates",
+    "24",
+    "--repeats",
+    "2",
+    "--output",
+    "work/cpu-thread-bench/bag-threads1.json"
+  ],
+  "batch_size": 32,
+  "embedding": 512,
+  "replay_transitions": 5125,
+  "state_token_count_percentiles_50_90_99": [
+    21.0,
+    216.0,
+    6338.560000000056
+  ],
+  "state_token_count_max": 16384,
+  "warmup_updates": 15,
+  "simulator": [
+    {
+      "count": 5125,
+      "seconds": 0.07448312500491738,
+      "per_second": 68807.53190285245
+    },
+    {
+      "count": 5125,
+      "seconds": 0.06116174999624491,
+      "per_second": 83794.2014464049
+    }
+  ],
+  "update": [
+    {
+      "count": 24,
+      "seconds": 0.3420958339702338,
+      "per_second": 70.1557798043465
+    },
+    {
+      "count": 24,
+      "seconds": 0.3832831250037998,
+      "per_second": 62.61689710383693
+    }
+  ],
+  "median_transitions_per_second": 76300.86667462868,
+  "median_updates_per_second": 66.38633845409171
+}

@@ -1,0 +1,27 @@
+{
+  "n": 13,
+  "length": 44,
+  "result": "no-record-in-neighborhood",
+  "method": "exact-gpu-radius-one-two-three",
+  "candidate_sha256": "018d6501935ae6f61fb7efcd5a8c106d094c10541921fcfe6b721bcbfd03f914",
+  "initial_failing_input_count": 8,
+  "initial_inversion_events": 8,
+  "radius_one_evaluated": 6776,
+  "radius_two_and_relocation_evaluated": 5762680,
+  "radius_three_evaluated": 54783960,
+  "radius_three_positions": [
+    2,
+    6,
+    9,
+    11,
+    14,
+    20,
+    22,
+    23,
+    27,
+    29
+  ],
+  "best_failing_input_count": 8,
+  "best_inversion_events": 8,
+  "checkpoint_sha256": "a9d762a52a28e77310349c4fb0105047414c639177e851298bbc1a663ba7c588"
+}

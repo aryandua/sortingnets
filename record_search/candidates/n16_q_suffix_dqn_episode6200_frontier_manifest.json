@@ -1,0 +1,10 @@
+{
+  "source": "frozen n16 Q-suffix DQN frontier at save milestone 6200",
+  "remote_path": "record_search/candidates/n16_q_suffix_dqn_episode6200_frontier.json",
+  "sha256": "589c5c5e252bfd52224802dfb377877c99f991f33e21d92205a1013fffd0958e",
+  "entries": 3720,
+  "best_failing_input_count": 44,
+  "best_inversion_events": 68,
+  "novel_mirror_canonical_best44_genotypes": 2,
+  "derived_corpus": "n16_q_suffix_dqn_episode6200_novel_best44.json"
+}

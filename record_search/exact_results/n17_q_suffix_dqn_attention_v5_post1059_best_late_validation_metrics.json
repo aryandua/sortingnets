@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/latest.pt",
+  "checkpoint_sha256": "ecdaf1b2025136e9faee894b1f7c87c1edf2197d91ad1c4bb2209cfb2d2dc0b9",
+  "dataset": "/workspace/sortingnets-record-search/record_search/n17_q_policy_attention_v5/demonstrations_post1059_feedback23682_suffix32_deduplicated.npz",
+  "dqn_episode": 9600,
+  "dqn_updates": 34967,
+  "metrics": {
+    "acceptable_action_accuracy": 0.96875,
+    "demonstration_accuracy": 0.9296875,
+    "loss": 0.8496034145355225
+  },
+  "minimum_position": 64,
+  "promoted": true,
+  "promoted_checkpoint": "/workspace/sortingnets-record-search/record_search/n17_q_suffix_dqn_attention_v5_post1059_feedback_delta23682_parents/best_late_validation.pt",
+  "promotion_key": [
+    0.96875,
+    -0.8496034145355225
+  ],
+  "samples": 128
+}

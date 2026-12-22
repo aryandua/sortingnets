@@ -1,0 +1,15 @@
+{
+  "n": 14,
+  "length": 50,
+  "result": "no-sorting-network",
+  "method": "exhaustive-gpu-radius-two-plus-relocation",
+  "source": "n14_sat_hybrid_reheat8_best3_basins.json",
+  "source_sha256": "05f35f968d78ddaa85ae91b62e90d680a3e1b513b54d2de88a612924229d598d",
+  "source_candidate_count": 39,
+  "loaded_candidate_and_mirror_count": 78,
+  "center_count": 39,
+  "evaluated_per_center": 10153675,
+  "exact_neighborhood_evaluations": 395993325,
+  "final_best_failing_input_count": 3,
+  "final_best_inversion_events": 4
+}

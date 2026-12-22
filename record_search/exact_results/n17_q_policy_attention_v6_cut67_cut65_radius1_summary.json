@@ -1,0 +1,44 @@
+{
+  "n": 17,
+  "record_length": 70,
+  "source_corpora": [
+    {
+      "path": "record_search/candidates/n17_q_policy_attention_v6_cut67_interim_new_novel_best2.json",
+      "sha256": "f38ef31eba7171ab9d4cfad9e617cf5b939c1951cc44a1bd0f4e10a1ccfe410c",
+      "candidates": 228
+    },
+    {
+      "path": "record_search/candidates/n17_q_policy_attention_v6_cut65_interim_new_novel_best2.json",
+      "sha256": "c027458f399c6646d739358bcd3b0a1aedd0d2cb440810e91aed4f5dcd309a9f",
+      "candidates": 228
+    }
+  ],
+  "unique_source_candidates": 456,
+  "replacement_positions_per_candidate": 70,
+  "alternative_comparators_per_position": 135,
+  "exact_radius1_replacements_scored": 4309200,
+  "scoring": "exact bit-parallel prefix/suffix scoring over all 131072 binary inputs",
+  "radius1_records": 0,
+  "best_radius1_objective_distribution": {
+    "2_failures_2_inversion_events": 456
+  },
+  "source_failure_output_patterns": [
+    {
+      "residual_inversions": [[11, 12], [9, 10]],
+      "candidates": 184
+    },
+    {
+      "residual_inversions": [[4, 5], [6, 7]],
+      "candidates": 160
+    },
+    {
+      "residual_inversions": [[9, 10], [11, 12]],
+      "candidates": 80
+    },
+    {
+      "residual_inversions": [[6, 7], [4, 5]],
+      "candidates": 32
+    }
+  ],
+  "result": "no single comparator replacement improves any source below (2,2); coordinated radius-two-or-larger edits are required"
+}

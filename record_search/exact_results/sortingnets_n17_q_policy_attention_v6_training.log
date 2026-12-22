@@ -1,0 +1,47 @@
+parents=41543 variants=83086 workers=16 trajectory_batch_size=64 minimum_position=32 transitions=3240354 samples=24002 unique_states=24002 state_tokens=7594502 dataset_mib=32.4 output=/workspace/sortingnets-record-search/record_search/n17_q_policy_attention_v6/demonstrations_hybrid_feedback_suffix32_deduplicated.npz
+inputs=2 loaded_samples=49712 unique_states=31848 original_transitions=5087550 state_tokens=10346500 output=/workspace/sortingnets-record-search/record_search/n17_q_policy_attention_v6/demonstrations_post_dqn_hybrid_suffix32_deduplicated.npz
+training_samples=30256 validation_samples=1592
+epoch=43 baseline_validation_loss=1.589881 baseline_validation_demonstration_accuracy=0.5031 baseline_validation_acceptable_action_accuracy=0.6972
+epoch=44 loss=1.562989 demonstration_accuracy=0.5059 acceptable_action_accuracy=0.6998
+epoch=44 validation_loss=1.576959 validation_demonstration_accuracy=0.5031 validation_acceptable_action_accuracy=0.7016
+epoch=45 loss=1.544711 demonstration_accuracy=0.5089 acceptable_action_accuracy=0.7038
+epoch=45 validation_loss=1.562278 validation_demonstration_accuracy=0.5006 validation_acceptable_action_accuracy=0.7004
+epoch=46 loss=1.529739 demonstration_accuracy=0.5119 acceptable_action_accuracy=0.7074
+epoch=46 validation_loss=1.548938 validation_demonstration_accuracy=0.5006 validation_acceptable_action_accuracy=0.6979
+epoch=47 loss=1.516557 demonstration_accuracy=0.5165 acceptable_action_accuracy=0.7118
+epoch=47 validation_loss=1.534313 validation_demonstration_accuracy=0.5132 validation_acceptable_action_accuracy=0.7111
+epoch=48 loss=1.503813 demonstration_accuracy=0.5187 acceptable_action_accuracy=0.7151
+epoch=48 validation_loss=1.529536 validation_demonstration_accuracy=0.5113 validation_acceptable_action_accuracy=0.7098
+epoch=49 loss=1.492489 demonstration_accuracy=0.5234 acceptable_action_accuracy=0.7189
+epoch=49 validation_loss=1.515791 validation_demonstration_accuracy=0.5144 validation_acceptable_action_accuracy=0.7142
+epoch=50 loss=1.482335 demonstration_accuracy=0.5232 acceptable_action_accuracy=0.7205
+epoch=50 validation_loss=1.510971 validation_demonstration_accuracy=0.5119 validation_acceptable_action_accuracy=0.7129
+epoch=51 loss=1.473040 demonstration_accuracy=0.5267 acceptable_action_accuracy=0.7231
+epoch=51 validation_loss=1.500353 validation_demonstration_accuracy=0.5188 validation_acceptable_action_accuracy=0.7211
+epoch=52 loss=1.463274 demonstration_accuracy=0.5295 acceptable_action_accuracy=0.7264
+epoch=52 validation_loss=1.494636 validation_demonstration_accuracy=0.5201 validation_acceptable_action_accuracy=0.7198
+epoch=53 loss=1.454309 demonstration_accuracy=0.5328 acceptable_action_accuracy=0.7298
+epoch=53 validation_loss=1.487061 validation_demonstration_accuracy=0.5258 validation_acceptable_action_accuracy=0.7274
+epoch=54 loss=1.445981 demonstration_accuracy=0.5335 acceptable_action_accuracy=0.7310
+epoch=54 validation_loss=1.480335 validation_demonstration_accuracy=0.5214 validation_acceptable_action_accuracy=0.7230
+epoch=55 loss=1.438527 demonstration_accuracy=0.5378 acceptable_action_accuracy=0.7357
+epoch=55 validation_loss=1.473200 validation_demonstration_accuracy=0.5308 validation_acceptable_action_accuracy=0.7305
+epoch=56 loss=1.431196 demonstration_accuracy=0.5402 acceptable_action_accuracy=0.7377
+epoch=56 validation_loss=1.466313 validation_demonstration_accuracy=0.5283 validation_acceptable_action_accuracy=0.7293
+epoch=57 loss=1.423901 demonstration_accuracy=0.5422 acceptable_action_accuracy=0.7393
+epoch=57 validation_loss=1.461913 validation_demonstration_accuracy=0.5320 validation_acceptable_action_accuracy=0.7324
+epoch=58 loss=1.417222 demonstration_accuracy=0.5448 acceptable_action_accuracy=0.7416
+epoch=58 validation_loss=1.457489 validation_demonstration_accuracy=0.5302 validation_acceptable_action_accuracy=0.7324
+epoch=59 loss=1.410522 demonstration_accuracy=0.5458 acceptable_action_accuracy=0.7445
+epoch=59 validation_loss=1.449084 validation_demonstration_accuracy=0.5295 validation_acceptable_action_accuracy=0.7312
+epoch=60 loss=1.404268 demonstration_accuracy=0.5480 acceptable_action_accuracy=0.7466
+epoch=60 validation_loss=1.441704 validation_demonstration_accuracy=0.5327 validation_acceptable_action_accuracy=0.7318
+epoch=61 loss=1.398123 demonstration_accuracy=0.5512 acceptable_action_accuracy=0.7487
+epoch=61 validation_loss=1.438689 validation_demonstration_accuracy=0.5333 validation_acceptable_action_accuracy=0.7337
+epoch=62 loss=1.391800 demonstration_accuracy=0.5538 acceptable_action_accuracy=0.7518
+epoch=62 validation_loss=1.431259 validation_demonstration_accuracy=0.5402 validation_acceptable_action_accuracy=0.7312
+epoch=63 loss=1.386102 demonstration_accuracy=0.5528 acceptable_action_accuracy=0.7517
+epoch=63 validation_loss=1.426621 validation_demonstration_accuracy=0.5446 validation_acceptable_action_accuracy=0.7399
+epoch=64 loss=1.380523 demonstration_accuracy=0.5567 acceptable_action_accuracy=0.7551
+epoch=64 validation_loss=1.422789 validation_demonstration_accuracy=0.5402 validation_acceptable_action_accuracy=0.7387
+n17 attention-v6 incremental policy training complete

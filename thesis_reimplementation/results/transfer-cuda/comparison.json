@@ -1,0 +1,20 @@
+{
+  "fixed-prefix": {
+    "records": 8281,
+    "differing": 2,
+    "cpu_valid": 6843,
+    "cuda_valid": 6841
+  },
+  "published": {
+    "records": 1,
+    "differing": 0,
+    "cpu_valid": 1,
+    "cuda_valid": 1
+  },
+  "zero-shot": {
+    "records": 1000,
+    "differing": 0,
+    "cpu_valid": 117,
+    "cuda_valid": 117
+  }
+}

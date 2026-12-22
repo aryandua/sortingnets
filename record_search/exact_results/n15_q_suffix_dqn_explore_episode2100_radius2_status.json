@@ -1,0 +1,11 @@
+{
+  "phase": "stopped",
+  "generation": 1,
+  "candidates_evaluated": 131074,
+  "elapsed_seconds": 0.609,
+  "gpu_kernel_seconds": 0.128,
+  "end_to_end_candidates_per_second": 215263.824,
+  "best_failing_input_count": 17,
+  "best_inversion_events": 22,
+  "best_bad_channel_mask": 5
+}

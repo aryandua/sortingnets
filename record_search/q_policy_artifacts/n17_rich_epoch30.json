@@ -1,0 +1,47 @@
+{
+  "n": 17,
+  "source_checkpoint": "record_search/n17_q_policy_transfer/model/checkpoint_epoch20.pt",
+  "source_checkpoint_sha256": "b7279704531066d484687eec8107f8279095aef6ca027ace8ff833944b0e9031",
+  "checkpoint": "record_search/n17_q_policy_rich/model/checkpoint_epoch30.pt",
+  "checkpoint_bytes": 813000133,
+  "checkpoint_sha256": "ddb45914ad3e3c5046c2ca614e90a87b016800d78e7dc4eda9eecffd5fd04060",
+  "architecture": {
+    "state_encoder": "mean-pooled sparse EmbeddingBag",
+    "embedding_dimension": 512,
+    "hidden_dimensions": [
+      512,
+      512
+    ],
+    "actions": 136,
+    "state_features": [
+      "cardinality",
+      "inversion"
+    ]
+  },
+  "dataset": {
+    "path": "record_search/n17_q_policy_rich/demonstrations_suffix32.npz",
+    "bytes": 466662169,
+    "sha256": "50a2b05aee23371b4e7f1c28a0457d3005095292ae39084832d7f9ae94a80bb5",
+    "valid_parents": 7060,
+    "oriented_variants": 14120,
+    "minimum_demonstration_position": 32,
+    "transitions": 550680,
+    "unique_states": 28240,
+    "state_tokens": 95986230,
+    "multi_action_targets": true
+  },
+  "source_parents": {
+    "external_path": "record_search/seeds/n17_parent_walk_q_transfer_g75_valid71_parents.json",
+    "bytes": 21033278,
+    "sha256": "202496693822fd360cd90ef6a035a1ee1b7ef20338f085974338e3394e075c6a",
+    "reproducible_from": "record_search/candidates/n17_parent_walk_q_transfer_g75_promising_parents_checkpoint.txt",
+    "metadata": "record_search/candidates/n17_parent_walk_q_transfer_g75_valid71_parents.metadata.json"
+  },
+  "metrics": {
+    "epoch": 30,
+    "loss": 1.384591,
+    "demonstration_accuracy": 0.4656,
+    "acceptable_action_accuracy": 0.9657
+  },
+  "reproduction_script": "record_search/run_q_policy_rich_n17_a100.sh"
+}

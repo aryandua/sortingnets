@@ -1,0 +1,11 @@
+parents=7060 variants=14120 workers=16 minimum_position=32 transitions=550680 unique_states=28240 state_tokens=95986230 dataset_mib=445.0 output=/workspace/sortingnets-record-search/record_search/n17_q_policy_rich/demonstrations_suffix32.npz
+epoch=21 loss=1.576900 demonstration_accuracy=0.4661 acceptable_action_accuracy=0.9199
+epoch=22 loss=1.476054 demonstration_accuracy=0.4862 acceptable_action_accuracy=0.9433
+epoch=23 loss=1.449689 demonstration_accuracy=0.4828 acceptable_action_accuracy=0.9503
+epoch=24 loss=1.432985 demonstration_accuracy=0.4805 acceptable_action_accuracy=0.9546
+epoch=25 loss=1.420424 demonstration_accuracy=0.4781 acceptable_action_accuracy=0.9577
+epoch=26 loss=1.410997 demonstration_accuracy=0.4748 acceptable_action_accuracy=0.9599
+epoch=27 loss=1.402936 demonstration_accuracy=0.4729 acceptable_action_accuracy=0.9620
+epoch=28 loss=1.396078 demonstration_accuracy=0.4699 acceptable_action_accuracy=0.9634
+epoch=29 loss=1.390064 demonstration_accuracy=0.4679 acceptable_action_accuracy=0.9646
+epoch=30 loss=1.384591 demonstration_accuracy=0.4656 acceptable_action_accuracy=0.9657

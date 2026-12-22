@@ -1,0 +1,26 @@
+{
+  "n": 16,
+  "source_checkpoint": "record_search/n16_q_policy/model/checkpoint_epoch30.pt",
+  "checkpoint": "record_search/n16_q_policy_features/model/checkpoint_epoch40.pt",
+  "checkpoint_bytes": 409986245,
+  "checkpoint_sha256": "c36a121825bb74362505c216bbcea4fefb72f0f3aa95cede8d7697f9b469305f",
+  "dataset": "record_search/n16_q_policy_features/n16_suffix_demonstrations_episode6200.npz",
+  "dataset_bytes": 18583141,
+  "dataset_sha256": "179435ee4a5d91e37767442854599b371447f51ab4d82612cb78408a599d9ce4",
+  "source_parents": "record_search/seeds/n16_q_suffix_dqn_episode6200_novel_60.json",
+  "source_parent_count": 784,
+  "oriented_and_commuted_variants": 3106,
+  "minimum_demonstration_position": 40,
+  "transitions": 62120,
+  "unique_states": 8152,
+  "state_tokens": 2557981,
+  "state_features": [
+    "cardinality",
+    "inversion"
+  ],
+  "epoch": 40,
+  "loss": 1.488412,
+  "demonstration_accuracy": 0.3914,
+  "acceptable_action_accuracy": 0.8602,
+  "reproduction_script": "record_search/run_q_policy_features_n16_a100.sh"
+}
